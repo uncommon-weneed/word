@@ -2326,7 +2326,7 @@ videoMap: {
           135: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20221019/1042464/MOV000360986_700X466.mp4"]
         }
       }, 
-            "cat04": {
+            "cat4": {
         title: "의생활",
         disabled: false,
         hidden: false,
@@ -3610,7 +3610,7 @@ videoMap: {
           96: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20220727/1001912/MOV000359489_700X466.mp4"]
         }
       },
-      "cat08": {
+      "cat8": {
         title: "교육",
         disabled: false,
         hidden: false,
@@ -3878,7 +3878,7 @@ videoMap: {
           68: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20191018/628558/MOV000254775_700X466.webm"]
         }
       },
-            "cat09": {
+            "cat9": {
         title: "나라명 및 지명",
         disabled: false,
         hidden: false,
