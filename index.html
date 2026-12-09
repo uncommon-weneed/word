@@ -154,13 +154,21 @@
       color: var(--text-secondary);
       margin-bottom: 8px;
     }
-    .welcome-id-row {
+.welcome-id-row {
       display: flex;
+      align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      width: 100%;
+    }
+    .welcome-id-row .btn-primary {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .welcome-input {
       flex: 1;
+      min-width: 0;
+      width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -830,24 +838,24 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px 18px;
-      height: 118px;
+      height: 124px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
       overflow: hidden;
+      box-sizing: border-box;
     }
     .word-header-main {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      justify-content: flex-start;
       gap: 5px;
       min-width: 0;
       flex: 1;
-      max-height: 100%;
-      overflow-y: auto;
-      scrollbar-gutter: stable;
-      padding-right: 4px;
+      height: 100%;
+      overflow: hidden;
     }
     .word-meta-row {
       display: flex;
@@ -865,22 +873,28 @@
       border-radius: 999px;
     }
     .word-title-text {
-      font-size: calc(1.5rem * var(--word-font-scale));
+      font-size: calc(1.45rem * var(--word-font-scale));
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
       word-break: keep-all;
       overflow-wrap: anywhere;
-      line-height: 1.28;
+      line-height: 1.24;
       width: 100%;
+      flex-shrink: 0;
     }
     .word-synonyms-wrap {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
+      align-content: flex-start;
       gap: 5px;
       margin-top: 2px;
       width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
     }
     .word-synonyms-wrap.expanded {
       padding-bottom: 2px;
@@ -921,6 +935,7 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+      align-self: center;
     }
     .circle-icon-btn {
       width: 38px;
@@ -1118,8 +1133,7 @@
       min-height: 128px;
       max-height: 128px;
       overflow-y: auto;
-      scrollbar-gutter: stable;
-      padding-right: 4px;
+      padding-right: 2px;
     }
     .desc-block {
       background: var(--bg-surface);
@@ -1344,7 +1358,7 @@
     }
     html[data-layout="mobile"] .word-header-card {
       padding: 10px 14px;
-      height: 102px;
+      height: 112px;
     }
     html[data-layout="mobile"] .desc-body {
       height: 108px;
@@ -1750,7 +1764,7 @@
       <div class="welcome-box">
         <label class="welcome-label" for="inputUserId">👤 학습자 아이디 (기존 기록 자동 연동)</label>
         <div class="welcome-id-row">
-          <input type="text" id="inputUserId" class="welcome-input" placeholder="아이디 입력">
+          <input type="text" id="inputUserId" class="welcome-input" placeholder="아이디 입력 (예: 홍길동)">
           <button type="button" id="btnWelcomeLogin" class="btn-primary">확인</button>
         </div>
         <div id="userStatusMsg" style="font-size:0.76rem; color:var(--text-muted); line-height:1.4;">
@@ -3272,8 +3286,8 @@
       document.getElementById('progress').textContent = `단어 ${currentIndex + 1} / ${total} (${pct}%)`;
       document.getElementById('progressFill').style.width = `${pct}%`;
       document.getElementById('wordNumBadge').textContent = `#${id}`;
-      const whMain = document.querySelector('.word-header-main');
-      if (whMain) whMain.scrollTop = 0;
+      const synWrapEl = document.getElementById('wordSynonymsWrap');
+      if (synWrapEl) synWrapEl.scrollTop = 0;
       const dBody = document.getElementById('detailContent');
       if (dBody) dBody.scrollTop = 0;
 
