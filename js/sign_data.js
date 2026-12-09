@@ -1,6 +1,5 @@
 const SIGN_CATEGORIES = {
-      
-              "cat1": {
+      "cat1": {
         title: "인간",
         disabled: false,
         hidden: false,
