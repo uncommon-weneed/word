@@ -453,21 +453,7 @@
       border-radius: 8px;
     }
     .tab-add:hover { background: var(--accent-soft); }
-
-    /* 데모 데이터 안내 배너 (sign_data.js 없을 때만 표시) */
-    .demo-banner {
-      display: none;
-      width: 100%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-bottom: 1px solid var(--accent-border);
-      padding: 7px 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    /* =========================================
+/* =========================================
        3. 워크스페이스 레이아웃 (PC 2단 vs Mobile 1단+드로어)
        ========================================= */
     .workspace {
@@ -1757,12 +1743,7 @@
       <!-- 멀티 탭 바 -->
       <nav class="tab-bar" id="tabBar"></nav>
 
-      <!-- sign_data.js 미로드 시 안내 -->
-      <div class="demo-banner" id="demoBanner">
-        ℹ️ <b>미리보기 샘플 모드:</b> 외부 <code>js/sign_data.js</code> 파일이 연결된 Git 환경에 올리면 기존 전체 수어 데이터가 자동으로 연동됩니다.
-      </div>
-
-      <!-- 워크스페이스 -->
+<!-- 워크스페이스 -->
       <div class="workspace">
         <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
@@ -2301,11 +2282,12 @@
 
   <div id="toast">알림</div>
 
-  <!-- Git 퍼블리싱 환경의 js/sign_data.js는 아래 초기화 시 자동 로드되며, 없을 경우 샘플 데이터로 동작합니다 -->
+  <!-- 외부 수어 데이터 파일 연결 -->
+  <script src="js/sign_data.js"></script>
 
   <script>
     /* =========================================================
-       0. 안전한 Storage 유틸 & 폴백 샘플 데이터 (js/sign_data.js 미존재 시)
+       0. 안전한 Storage 유틸 & 외부 데이터(js/sign_data.js) 연결
        ========================================================= */
     const safeStorage = {
       get(key, fallback = null) {
@@ -2313,54 +2295,6 @@
       },
       set(key, val) {
         try { localStorage.setItem(key, val); } catch (_) {}
-      }
-    };
-
-    const FALLBACK_SIGN_CATEGORIES = {
-      cat1: {
-        title: "1과 · 기본 인사 및 일상 (샘플)",
-        rawData: [
-          "1 안녕하세요", "2 감사합니다", "3 미안합니다", "4 애매하다,가물거리다,가물대다,불분명하다,막연하다,묘연하다,아물거리다,흐리다,희미하다,모호,불확실,어렴풋이",
-          "5 반갑습니다", "6 수고하셨습니다", "7 도와주세요", "8 축하합니다"
-        ],
-        videoMap: {
-          1: "https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20191021/628353/MOV000249231_700X466.mp4",
-          2: "https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20191021/628365/MOV000249243_700X466.mp4"
-        },
-        descriptions: {
-          1: "두 주먹을 쥐고 가슴 앞에서 위아래로 가볍게 흔든 뒤, 양손바닥을 마주 보며 고개를 살짝 숙입니다.",
-          2: "왼손 등을 위로 향하게 펴고, 오른손 날로 왼손 등을 두 번 가볍게 두드립니다.",
-          3: "오른손 엄지와 검지로 이마를 가볍게 잡았다가 떼며 미안한 표정을 짓습니다.",
-          4: "오른손바닥을 왼쪽 뺨에 대었다가 아래로 부드럽게 내리며 고개를 끄덕입니다.",
-          5: "양손바닥을 마주 대고 가슴 앞에서 위아래로 번갈아 비비며 밝게 웃습니다.",
-          6: "오른손바닥으로 왼쪽 어깨를 두 번 가볍게 두드려 격려를 표현합니다.",
-          7: "왼 주먹을 세우고 오른손바닥으로 왼 팔꿈치를 받쳐 앞으로 살짝 밀어 올립니다.",
-          8: "양손을 펴서 머리 양옆에서 꽃가루가 퍼지듯 바깥쪽으로 흔듭니다."
-        },
-        combinations: {
-          1: "[안녕 + 하다]",
-          2: "[감사 + 하다]",
-          5: "[반갑다 + 인사]",
-          7: "[돕다 + 주다]"
-        },
-        urls: {
-          1: "https://sldict.korean.go.kr",
-          2: "https://sldict.korean.go.kr"
-        }
-      },
-      cat_life: {
-        title: "생활 · 감정 표현 (샘플)",
-        rawData: ["1 기쁘다", "2 슬프다", "3 화나다", "4 사랑하다", "5 행복하다"],
-        videoMap: {},
-        descriptions: {
-          1: "두 손바닥을 가슴 앞에서 번갈아 위로 쓸어 올리며 밝게 웃습니다.",
-          2: "두 손가락을 눈 아래에서 뺨을 타고 아래로 내리며 눈물이 흐르는 모양을 나타냅니다.",
-          3: "오른손을 갈고리 모양으로 구부려 배에서 가슴 위로 강하게 끌어올립니다.",
-          4: "왼 주먹을 세우고 오른손바닥으로 왼 주먹 위를 부드럽게 쓰다듬습니다.",
-          5: "오른손바닥을 턱 아래에 대고 위로 부드럽게 들어 올리며 미소 짓습니다."
-        },
-        combinations: {},
-        urls: {}
       }
     };
 
@@ -2372,8 +2306,7 @@
       "cat_life", "cat_food", "cat_housing"
     ];
 
-    let isUsingFallbackData = (typeof SIGN_CATEGORIES === 'undefined');
-    let CATEGORIES = isUsingFallbackData ? FALLBACK_SIGN_CATEGORIES : SIGN_CATEGORIES;
+    let CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
 
     /* =========================================================
        1. 전역 상태 (기존 localStorage 키 100% 호환 유지)
@@ -3290,6 +3223,7 @@
         const st = statusMap[getWordKey(w.id)];
         return st === 'unknown' || st === 'review';
       });
+      const uncheckedInActive = activeList.filter(w => !statusMap[getWordKey(w.id)]).length;
 
       if (currentMode === 'REVIEW' && rem.length === 0 && type === 'known') {
         updateCard();
@@ -3299,7 +3233,13 @@
 
       if (currentIndex === activeList.length - 1) {
         updateCard();
-        if (type !== 'none') showEndResultModal();
+        if (type !== 'none') {
+          if (currentMode === 'FULL' && uncheckedInActive > 0) {
+            showToast(`마지막 단어입니다. (아직 미체크 ${uncheckedInActive}개 남음)`);
+          } else {
+            showEndResultModal();
+          }
+        }
       } else {
         if (type !== 'none') nextWord();
         else updateCard();
@@ -3732,13 +3672,15 @@
     }
 
     // 최종 결과 모달
+    let endModalActionMode = 'all_known';
     function showEndResultModal() {
-      let known = 0, unknown = 0, review = 0;
+      let known = 0, unknown = 0, review = 0, unchecked = 0;
       wordList.forEach(w => {
         const st = statusMap[getWordKey(w.id)];
         if (st === 'known') known++;
         else if (st === 'unknown') unknown++;
         else if (st === 'review') review++;
+        else unchecked++;
       });
 
       document.getElementById('endResultSummary').innerHTML = `
@@ -3746,16 +3688,28 @@
         <div>• 아는 단어: <b style="color:var(--known);">${known}</b>개</div>
         <div>• 모르는 단어: <b style="color:var(--unknown);">${unknown}</b>개</div>
         <div>• 재확인: <b style="color:var(--review);">${review}</b>개</div>
+        <div>• 미체크: <b style="color:var(--text-muted);">${unchecked}</b>개</div>
       `;
 
-      endModalIsAllKnown = (unknown + review === 0);
-      document.getElementById('endModalTitle').textContent = endModalIsAllKnown ? '🏆 오답노트 완벽 정복!' : '🎉 학습 회차 완료!';
-      document.getElementById('endModalDesc').textContent = endModalIsAllKnown
-        ? '모든 단어를 아는 문제로 완료했습니다!'
-        : `아직 복습이 필요한 단어가 ${unknown + review}개 남아있습니다.`;
-      document.getElementById('endModalActionBtn').textContent = endModalIsAllKnown
-        ? '🏠 전체 학습 모드로 복귀'
-        : '✏️ 남은 오답노트 바로 시작하기';
+      const isTrulyAllKnown = (wordList.length > 0 && unknown === 0 && review === 0 && unchecked === 0);
+      endModalIsAllKnown = isTrulyAllKnown;
+
+      if (isTrulyAllKnown) {
+        endModalActionMode = 'all_known';
+        document.getElementById('endModalTitle').textContent = '🏆 모든 단어 학습 완료!';
+        document.getElementById('endModalDesc').textContent = '이 과목의 모든 단어를 아는 문제로 완료했습니다!';
+        document.getElementById('endModalActionBtn').textContent = '🏠 전체 학습 모드로 복귀';
+      } else if (unknown + review > 0) {
+        endModalActionMode = 'has_wrong';
+        document.getElementById('endModalTitle').textContent = '🎉 현재 학습 회차 완료!';
+        document.getElementById('endModalDesc').textContent = `아직 복습이 필요한 오답·재확인 단어가 ${unknown + review}개 남아있습니다.`;
+        document.getElementById('endModalActionBtn').textContent = '✏️ 남은 오답노트 바로 시작하기';
+      } else {
+        endModalActionMode = 'has_unchecked';
+        document.getElementById('endModalTitle').textContent = '✅ 현재 목록 확인 완료!';
+        document.getElementById('endModalDesc').textContent = `현재 복습 목록을 마쳤습니다. 아직 미체크 단어가 ${unchecked}개 남아있습니다.`;
+        document.getElementById('endModalActionBtn').textContent = '⚪ 남은 미체크 단어 학습하기';
+      }
       document.getElementById('endModal').classList.add('open');
     }
 
@@ -4283,7 +4237,8 @@
       document.getElementById('btnCloseEndModal').addEventListener('click', closeEnd);
       document.getElementById('endModalActionBtn').addEventListener('click', () => {
         closeEnd();
-        if (endModalIsAllKnown) returnToFullMode();
+        if (endModalActionMode === 'all_known') returnToFullMode();
+        else if (endModalActionMode === 'has_unchecked') startSpecificReviewMode('none');
         else startSpecificReviewMode('all_review');
       });
 
@@ -4359,13 +4314,7 @@
     }
 
     function bootApplication() {
-      isUsingFallbackData = (typeof SIGN_CATEGORIES === 'undefined');
-      CATEGORIES = isUsingFallbackData ? FALLBACK_SIGN_CATEGORIES : SIGN_CATEGORIES;
-      if (isUsingFallbackData) {
-        document.getElementById('demoBanner').style.display = 'block';
-      } else {
-        document.getElementById('demoBanner').style.display = 'none';
-      }
+      CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       initUserSystem();
       loadUiPrefs();
       loadShortcuts();
@@ -4378,25 +4327,7 @@
       loadVoices();
     }
 
-    window.onload = () => {
-      if (typeof SIGN_CATEGORIES !== 'undefined') {
-        bootApplication();
-        return;
-      }
-      const canLoadRelative = (location.protocol === 'http:' || location.protocol === 'https:' || location.protocol === 'file:') && location.origin !== 'null';
-      if (!canLoadRelative) {
-        bootApplication();
-        return;
-      }
-      let booted = false;
-      const done = () => { if (!booted) { booted = true; bootApplication(); } };
-      const script = document.createElement('script');
-      script.src = 'js/' + 'sign_data.js';
-      script.onload = done;
-      script.onerror = done;
-      document.head.appendChild(script);
-      setTimeout(done, 1500);
-    };
+    window.onload = bootApplication;
   </script>
 </body>
 </html>
