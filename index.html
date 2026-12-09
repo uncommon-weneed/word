@@ -829,19 +829,25 @@
       background: var(--bg-subtle);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
+      padding: 14px 18px;
+      height: 118px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      overflow: hidden;
     }
     .word-header-main {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
       flex: 1;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      padding-right: 4px;
     }
     .word-meta-row {
       display: flex;
@@ -875,11 +881,9 @@
       gap: 5px;
       margin-top: 2px;
       width: 100%;
-      max-height: 86px;
-      overflow-y: auto;
     }
     .word-synonyms-wrap.expanded {
-      max-height: 180px;
+      padding-bottom: 2px;
     }
     .synonym-chip {
       display: inline-flex;
@@ -1110,8 +1114,12 @@
       line-height: 1.6;
       color: var(--text-primary);
       text-align: left;
-      max-height: 180px;
+      height: 128px;
+      min-height: 128px;
+      max-height: 128px;
       overflow-y: auto;
+      scrollbar-gutter: stable;
+      padding-right: 4px;
     }
     .desc-block {
       background: var(--bg-surface);
@@ -1335,7 +1343,13 @@
       gap: 11px;
     }
     html[data-layout="mobile"] .word-header-card {
-      padding: 12px 14px;
+      padding: 10px 14px;
+      height: 102px;
+    }
+    html[data-layout="mobile"] .desc-body {
+      height: 108px;
+      min-height: 108px;
+      max-height: 108px;
     }
     html[data-layout="mobile"] .word-title-text {
       font-size: calc(1.22rem * var(--word-font-scale));
@@ -1446,6 +1460,15 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+    #settingsModal .modal-card {
+      height: min(620px, calc(100vh - 32px));
+    }
+    #settingsModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
     }
     .settings-pane { display: none; flex-direction: column; gap: 12px; }
     .settings-pane.active { display: flex; }
@@ -3249,6 +3272,10 @@
       document.getElementById('progress').textContent = `단어 ${currentIndex + 1} / ${total} (${pct}%)`;
       document.getElementById('progressFill').style.width = `${pct}%`;
       document.getElementById('wordNumBadge').textContent = `#${id}`;
+      const whMain = document.querySelector('.word-header-main');
+      if (whMain) whMain.scrollTop = 0;
+      const dBody = document.getElementById('detailContent');
+      if (dBody) dBody.scrollTop = 0;
 
       const statusLabels = { known: '아는 문제', unknown: '모르는 문제', review: '재확인', none: '미체크' };
       const statusBadge = document.getElementById('wordStatusBadge');
@@ -4329,6 +4356,8 @@
           document.querySelectorAll('.settings-pane').forEach(p => p.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById(paneId).classList.add('active');
+          const sBody = document.querySelector('#settingsModal .modal-body');
+          if (sBody) sBody.scrollTop = 0;
         });
       });
 
