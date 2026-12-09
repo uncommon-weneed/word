@@ -1656,6 +1656,64 @@
       visibility: visible;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* 관리자 학습자 명단 편집 UI */
+    .admin-user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .admin-user-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 8px;
+    }
+    .admin-user-select {
+      flex: 1;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .admin-user-select:hover { color: var(--accent); }
+    .admin-user-action {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .admin-user-action:hover { border-color: var(--accent); color: var(--accent); }
+    .admin-user-action.danger:hover { border-color: var(--unknown); color: var(--unknown); background: var(--unknown-soft); }
+    .admin-rename-input {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 8px;
+      border: 1.5px solid var(--accent);
+      border-radius: 7px;
+      font-size: 0.78rem;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
   </style>
 </head>
 <body>
@@ -1676,8 +1734,8 @@
           아이디를 입력하면 개인 채점·메모·즐겨찾기가 자동 저장됩니다.
         </div>
         <div id="adminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--unknown); margin-bottom:6px;">👑 관리자 모드: 전체 학습자 명단</div>
-          <div id="adminUserList" style="display:flex; gap:6px; flex-wrap:wrap; max-height:85px; overflow-y:auto;"></div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--unknown); margin-bottom:6px;">👑 관리자 모드: 학습자 명단 관리 (클릭: 조회 · ✏️ 이름 변경 · 🗑️ 삭제)</div>
+          <div id="adminUserList" class="admin-user-list"></div>
         </div>
       </div>
 
@@ -2190,6 +2248,10 @@
           전환할 아이디를 입력하세요. 기존 기록이 있으면 자동으로 불러옵니다.
         </p>
         <input type="text" id="modalNicknameInput" class="welcome-input" placeholder="아이디 입력...">
+        <div id="modalAdminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--unknown); margin-bottom:6px;">👑 관리자 모드: 학습자 명단 관리 (클릭: 조회 · ✏️ 이름 변경 · 🗑️ 삭제)</div>
+          <div id="modalAdminUserList" class="admin-user-list"></div>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" id="btnCancelNick" class="btn-secondary">취소</button>
@@ -2564,28 +2626,135 @@
       loadCurrentUserRecords();
     }
 
-    function renderAdminUserList() {
-      const container = document.getElementById('adminUserList');
+    function renameUserProfile(oldName, newName) {
+      const trimmed = (newName || '').trim();
+      if (!trimmed) { showToast('새 닉네임을 입력해주세요.'); return false; }
+      if (trimmed === oldName) return true;
+      if (trimmed === ADMIN_KEYWORD) { showToast('관리자 키워드는 닉네임으로 사용할 수 없습니다.'); return false; }
+      if (userProfiles[trimmed]) { showToast(`이미 존재하는 아이디 [${trimmed}]입니다.`); return false; }
+
+      userProfiles[trimmed] = { ...userProfiles[oldName], updatedAt: new Date().toISOString() };
+      delete userProfiles[oldName];
+      if (currentUserId === oldName) {
+        currentUserId = trimmed;
+        safeStorage.set(STORAGE_CURRENT_KEY, trimmed);
+      }
+      saveAllProfiles();
+      updateTopNicknameDisplay();
+      renderAdminUserList();
+      showToast(`✏️ [${oldName}] → [${trimmed}] 이름으로 변경했습니다.`);
+      return true;
+    }
+
+    function deleteUserProfile(targetName) {
+      openConfirmModal(
+        '학습자 삭제',
+        `[${targetName}] 학습자의 모든 채점·메모·즐겨찾기 기록을 삭제할까요?`,
+        () => {
+          delete userProfiles[targetName];
+          if (currentUserId === targetName) {
+            currentUserId = '게스트';
+            safeStorage.set(STORAGE_CURRENT_KEY, '게스트');
+            loadCurrentUserRecords();
+          }
+          saveAllProfiles();
+          updateTopNicknameDisplay();
+          renderAdminUserList();
+          showToast(`🗑️ [${targetName}] 학습자를 삭제했습니다.`);
+        }
+      );
+    }
+
+    function renderAdminUserListInto(container, closeModalOnSelect = false) {
+      if (!container) return;
       container.innerHTML = '';
       const users = Object.keys(userProfiles);
       if (users.length === 0) {
-        container.innerHTML = '<span style="font-size:0.75rem; color:var(--text-muted);">등록된 학습자가 없습니다.</span>';
+        container.innerHTML = '<span style="font-size:0.75rem; color:var(--text-muted); padding:4px 2px;">등록된 학습자가 없습니다.</span>';
         return;
       }
       users.forEach(u => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mini-btn';
-        const cnt = Object.keys(userProfiles[u].statusMap || {}).length;
-        btn.textContent = `${u} (${cnt})`;
-        btn.addEventListener('click', () => {
-          currentUserId = u;
-          loadCurrentUserRecords();
-          updateTopNicknameDisplay();
-          showToast(`[${u}] 학습자 기록을 불러왔습니다.`);
-        });
-        container.appendChild(btn);
+        const row = document.createElement('div');
+        row.className = 'admin-user-row';
+
+        const renderNormalRow = () => {
+          row.innerHTML = '';
+          const selectBtn = document.createElement('button');
+          selectBtn.type = 'button';
+          selectBtn.className = 'admin-user-select';
+          const cnt = Object.keys(userProfiles[u]?.statusMap || {}).length;
+          selectBtn.textContent = `${u} (${cnt}개 기록)`;
+          selectBtn.title = `[${u}] 기록 불러오기`;
+          selectBtn.addEventListener('click', () => {
+            currentUserId = u;
+            safeStorage.set(STORAGE_CURRENT_KEY, u);
+            loadCurrentUserRecords();
+            updateTopNicknameDisplay();
+            if (closeModalOnSelect) document.getElementById('nicknameModal').classList.remove('open');
+            showToast(`[${u}] 학습자 기록을 불러왔습니다.`);
+          });
+
+          const renameBtn = document.createElement('button');
+          renameBtn.type = 'button';
+          renameBtn.className = 'admin-user-action';
+          renameBtn.textContent = '✏️';
+          renameBtn.title = '이름 변경';
+          renameBtn.addEventListener('click', () => renderRenameRow());
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'admin-user-action danger';
+          delBtn.textContent = '🗑️';
+          delBtn.title = '삭제';
+          delBtn.addEventListener('click', () => deleteUserProfile(u));
+
+          row.appendChild(selectBtn);
+          row.appendChild(renameBtn);
+          row.appendChild(delBtn);
+        };
+
+        const renderRenameRow = () => {
+          row.innerHTML = '';
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'admin-rename-input';
+          input.value = u;
+          input.placeholder = '새 닉네임 입력';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'admin-user-action';
+          saveBtn.textContent = '저장';
+          const doSave = () => {
+            if (!renameUserProfile(u, input.value)) input.focus();
+          };
+          saveBtn.addEventListener('click', doSave);
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'admin-user-action';
+          cancelBtn.textContent = '취소';
+          cancelBtn.addEventListener('click', renderNormalRow);
+
+          input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); doSave(); }
+            if (e.key === 'Escape') { e.preventDefault(); renderNormalRow(); }
+          });
+
+          row.appendChild(input);
+          row.appendChild(saveBtn);
+          row.appendChild(cancelBtn);
+          setTimeout(() => { input.focus(); input.select(); }, 20);
+        };
+
+        renderNormalRow();
+        container.appendChild(row);
       });
+    }
+
+    function renderAdminUserList() {
+      renderAdminUserListInto(document.getElementById('adminUserList'), false);
+      renderAdminUserListInto(document.getElementById('modalAdminUserList'), true);
     }
 
     function loadCurrentUserRecords() {
@@ -3883,6 +4052,13 @@
       // 닉네임 모달
       document.getElementById('displayUserNickname').addEventListener('click', () => {
         document.getElementById('modalNicknameInput').value = currentUserId === ADMIN_KEYWORD ? '' : currentUserId;
+        const modalAdminPanel = document.getElementById('modalAdminPanel');
+        if (currentUserId === ADMIN_KEYWORD) {
+          modalAdminPanel.style.display = 'block';
+          renderAdminUserList();
+        } else {
+          modalAdminPanel.style.display = 'none';
+        }
         document.getElementById('nicknameModal').classList.add('open');
         setTimeout(() => document.getElementById('modalNicknameInput').focus(), 60);
       });
@@ -3894,14 +4070,21 @@
         if (!val) { showToast('아이디를 입력해주세요.'); return; }
         currentUserId = val;
         safeStorage.set(STORAGE_CURRENT_KEY, val);
-        if (val !== ADMIN_KEYWORD) {
-          ensureProfile(val);
-          saveAllProfiles();
-          loadCurrentUserRecords();
+        const modalAdminPanel = document.getElementById('modalAdminPanel');
+        if (val === ADMIN_KEYWORD) {
+          updateTopNicknameDisplay();
+          modalAdminPanel.style.display = 'block';
+          renderAdminUserList();
+          showToast('👑 관리자 모드 전환: 아래에서 학습자 명단을 편집할 수 있습니다.');
+          return;
         }
+        modalAdminPanel.style.display = 'none';
+        ensureProfile(val);
+        saveAllProfiles();
+        loadCurrentUserRecords();
         updateTopNicknameDisplay();
         closeNick();
-        showToast(val === ADMIN_KEYWORD ? '👑 관리자 모드 전환' : `🔄 [${val}] 님 기록 연동 완료`);
+        showToast(`🔄 [${val}] 님 기록 연동 완료`);
       };
       document.getElementById('btnSubmitNick').addEventListener('click', submitNick);
       document.getElementById('modalNicknameInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitNick(); });
