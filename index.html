@@ -2617,6 +2617,321 @@
       color: var(--text);
       outline: none;
     }
+
+    /* === 3단계 계층 카테고리 선택기 === */
+    #catSelect.select-cat {
+      display: none !important;
+    }
+    .cat-picker-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .cat-picker-trigger:hover {
+      border-color: var(--accent);
+      background: var(--surface-muted, var(--surface));
+    }
+    .cat-picker-trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cat-picker-l1-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cat-picker-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cat-picker-caret {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .cat-tree-card {
+      max-width: 740px !important;
+      width: 94vw;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-tree-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .cat-tree-search {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+    .cat-tree-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .cat-tree-hidden-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .cat-tree-l1-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-wrap: wrap;
+    }
+    .cat-l1-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary, var(--text-primary));
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .cat-l1-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .cat-tree-body {
+      padding: 14px 18px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .cat-l1-section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 6px 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-l2-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .cat-l2-folder {
+      grid-column: 1 / -1;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .cat-l2-folder.is-open {
+      border-color: var(--accent);
+    }
+    .cat-l2-folder-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .cat-l2-folder-head:hover {
+      background: rgba(59, 130, 246, 0.05);
+    }
+    .cat-l2-folder-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cat-l3-chips {
+      display: none;
+      padding: 8px 14px 12px;
+      border-top: 1px dashed var(--border);
+      background: rgba(148, 163, 184, 0.06);
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 7px;
+    }
+    .cat-l2-folder.is-open .cat-l3-chips {
+      display: grid;
+    }
+    .cat-l3-chip, .cat-l2-direct {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .cat-l3-chip:hover, .cat-l2-direct:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .cat-l3-chip.active, .cat-l2-direct.active {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+    }
+    .cat-l3-chip:disabled, .cat-l2-direct:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .cat-chip-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .cat-hidden-tag {
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    /* === 날짜별 학습 기록 탐색 바 & 잔디 선택 === */
+    .grass-cell {
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .grass-cell:hover {
+      transform: scale(1.18);
+    }
+    .grass-cell.is-selected {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .log-date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 8px;
+    }
+    .log-date-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .log-date-input {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .log-date-summary {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* === 하이브리드 외부 수어사전 연동 === */
+    .dict-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .dict-ext-btn:hover {
+      background: rgba(59, 130, 246, 0.18);
+    }
+    .hybrid-empty-card {
+      padding: 18px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border);
+      background: rgba(59, 130, 246, 0.04);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .hybrid-empty-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
@@ -2744,6 +3059,13 @@
           </div>
 
           <select id="catSelect" class="select-cat" aria-label="학습 과목 선택"></select>
+          <button type="button" id="catPickerTrigger" class="cat-picker-trigger" aria-label="3단계 학습 과목 선택 열기" title="클릭하여 대분류 · 중분류 · 분할 묶음 선택">
+            <span class="cat-picker-trigger-main">
+              <span class="cat-picker-l1-badge" id="catPickerL1Badge">일반</span>
+              <span class="cat-picker-title" id="catPickerTitle">과목 불러오는 중...</span>
+            </span>
+            <span class="cat-picker-caret">▾</span>
+          </button>
 
           <div class="search-row">
             <input type="text" id="searchInput" class="search-input" placeholder="🔍 검색 또는 #번호 입력 후 Enter">
@@ -3316,6 +3638,7 @@
       <div class="global-dict-search-bar">
         <input type="text" id="globalDictSearchInput" placeholder="전체 과목에서 단어명, 유의어, 수형 설명, 번호(#12) 검색...">
         <span id="globalDictCountBadge" style="align-self:center; font-size:0.78rem; font-weight:700; color:var(--text-muted); white-space:nowrap;">0건</span>
+        <a id="btnGlobalDictExtSearch" class="dict-ext-btn" href="https://sldict.korean.go.kr/front/main/main.do" target="_blank" rel="noopener noreferrer" title="국립국어원 한국수어사전에서 직접 검색">🌐 수어사전 ↗</a>
       </div>
       <div class="global-dict-body">
         <div class="global-dict-list" id="globalDictResults"></div>
@@ -3328,15 +3651,43 @@
     </div>
   </div>
 
+  <!-- 3단계 계층 카테고리 선택 모달 -->
+  <div class="modal-overlay" id="catTreeModal">
+    <div class="modal-card cat-tree-card">
+      <div class="modal-header">
+        <h3>📂 학습 과목 선택 (대분류 › 중분류 › 묶음)</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseCatTreeX">✕</button>
+      </div>
+      <div class="cat-tree-toolbar">
+        <input type="text" id="catTreeSearchInput" class="cat-tree-search" placeholder="🔍 과목·분야명 검색 (예: 의학, 법률, 기타, 음식)...">
+        <label class="cat-tree-hidden-toggle" title="sign_data.js에서 hidden: true로 숨겨둔 과목도 함께 표시합니다">
+          <input type="checkbox" id="chkShowHiddenCats">
+          <span>🔒 숨김 과목 표시</span>
+        </label>
+      </div>
+      <div class="cat-tree-l1-tabs" id="catTreeL1Tabs" role="tablist"></div>
+      <div class="cat-tree-body" id="catTreeBody"></div>
+    </div>
+  </div>
+
   <!-- 오늘 체크한 단어 과목별 로그 & 연속 학습 잔디 달력 모달 -->
   <div class="modal-overlay" id="todayLogModal">
-    <div class="modal-card" style="max-width:660px;">
+    <div class="modal-card" style="max-width:680px;">
       <div class="modal-header">
-        <h3>📅 학습 리듬 · 오늘 체크한 단어 로그</h3>
+        <h3>📅 학습 리듬 · 날짜별 학습 기록</h3>
         <button type="button" class="modal-close-btn" id="btnCloseTodayLogX">✕</button>
       </div>
       <div class="modal-body today-log-modal-body">
         <div class="streak-panel" id="todayStreakPanel"></div>
+        <div class="log-date-bar" id="logDateBar">
+          <div class="log-date-controls">
+            <button type="button" id="btnLogPrevDay" class="mini-btn" title="이전 날짜">◀</button>
+            <input type="date" id="logDatePicker" class="log-date-input" aria-label="조회할 학습 날짜 선택">
+            <button type="button" id="btnLogNextDay" class="mini-btn" title="다음 날짜">▶</button>
+            <button type="button" id="btnLogToday" class="mini-btn">오늘</button>
+          </div>
+          <span class="log-date-summary" id="logDateSummary">오늘 기록</span>
+        </div>
         <div id="todayLogModalBody" style="display:flex; flex-direction:column; gap:10px;"></div>
       </div>
       <div class="modal-footer">
@@ -3450,7 +3801,9 @@
       "cat1", "cat2", "cat3", "cat4", "cat5", "cat6", "cat7", "cat8", "cat9", "cat10",
       "cat11", "cat12", "cat13", "cat14", "cat15", "cat16", "cat17", "cat18", "cat19", "cat20",
       "cat21", "cat22", "cat23", "cat24", "cat25", "cat26", "cat27", "cat28", "cat29", "cat30",
-      "cat31", "cat32", "cat33", "cat34", "cat35",
+      "cat31", "cat32", "cat33", "cat34", "cat35", "cat36", "cat37", "cat38", "cat39", "cat40",
+      "cat41", "cat42", "cat43", "cat44", "cat45", "cat46", "cat47", "cat48", "cat49", "cat50",
+      "cat51", "cat52", "cat53", "cat54", "cat55", "cat56", "cat57", "cat58", "cat59",
       "cat_life", "cat_food", "cat_housing"
     ];
 
@@ -4295,11 +4648,14 @@
       updateDailyGoalDisplay();
     }
 
-    function buildTodayLogGroupsMarkup(container, closeModalOnClick = false) {
+    let selectedLogDate = '';
+
+    function buildTodayLogGroupsMarkup(container, closeModalOnClick = false, targetDateStr = null) {
       if (!container) return 0;
       const prof = getCurrentUserProfile();
-      const todayKey = getTodayDateStr();
-      const todayMap = (prof && prof.dailyWordLog && prof.dailyWordLog[todayKey]) ? prof.dailyWordLog[todayKey] : {};
+      const dateKey = targetDateStr || getTodayDateStr();
+      const isToday = dateKey === getTodayDateStr();
+      const todayMap = (prof && prof.dailyWordLog && prof.dailyWordLog[dateKey]) ? prof.dailyWordLog[dateKey] : {};
       const catKeys = Object.keys(todayMap).filter(ck => todayMap[ck] && Array.isArray(todayMap[ck].items) && todayMap[ck].items.length > 0);
       // 과목 순서대로 정렬 (CATEGORY_ORDER 우선)
       catKeys.sort((a, b) => {
@@ -4310,7 +4666,10 @@
 
       container.innerHTML = '';
       if (catKeys.length === 0) {
-        container.innerHTML = '<div class="today-log-empty">오늘 아직 체크한 단어가 없습니다. 아는/모름/재확인으로 체크하면 과목별로 자동 기록됩니다.</div>';
+        const emptyMsg = isToday
+          ? '오늘 아직 체크한 단어가 없습니다. 아는/모름/재확인으로 체크하면 과목별로 자동 기록됩니다.'
+          : `${dateKey}에 기록된 단어별 학습 로그가 없습니다. (다른 날짜를 잔디 달력에서 클릭해 보세요)`;
+        container.innerHTML = `<div class="today-log-empty">${emptyMsg}</div>`;
         return 0;
       }
 
@@ -4429,8 +4788,9 @@
 
       const panel = document.getElementById('todayStreakPanel');
       if (!panel) return;
+      const activeDate = selectedLogDate || getTodayDateStr();
       const cellsHtml = info.days30.map(d =>
-        `<div class="grass-cell lv-${d.level}${d.isToday ? ' is-today' : ''}" title="${d.date} · ${d.count}회 체크"></div>`
+        `<div class="grass-cell lv-${d.level}${d.isToday ? ' is-today' : ''}${d.date === activeDate ? ' is-selected' : ''}" data-date="${d.date}" title="${d.date} · ${d.count}회 체크 (클릭하여 상세 보기)"></div>`
       ).join('');
 
       panel.innerHTML = `
@@ -4445,21 +4805,52 @@
         <div class="grass-grid" aria-label="최근 30일 학습 잔디 달력">${cellsHtml}</div>
         <div class="grass-legend">
           <span>30일 전</span>
-          <span>적음 ▫️🟩🟩🟩🟩 많음 (마우스를 올리면 날짜별 횟수 표시)</span>
+          <span>적음 ▫️🟩🟩🟩🟩 많음 (날짜 칸을 클릭하면 해당 날짜 기록 표시)</span>
           <span>오늘</span>
         </div>
       `;
+
+      panel.querySelectorAll('.grass-cell[data-date]').forEach(cell => {
+        cell.addEventListener('click', () => {
+          selectLogDateAndRender(cell.dataset.date);
+        });
+      });
+    }
+
+    function selectLogDateAndRender(dateStr) {
+      selectedLogDate = dateStr || getTodayDateStr();
+      const picker = document.getElementById('logDatePicker');
+      if (picker) picker.value = selectedLogDate;
+      const uniqueCnt = buildTodayLogGroupsMarkup(document.getElementById('todayLogModalBody'), true, selectedLogDate);
+      const prof = getCurrentUserProfile();
+      const totalChecks = (prof && prof.dailyLog && prof.dailyLog[selectedLogDate]) ? prof.dailyLog[selectedLogDate] : 0;
+      const dayMap = (prof && prof.dailyWordLog && prof.dailyWordLog[selectedLogDate]) ? prof.dailyWordLog[selectedLogDate] : {};
+      const catCnt = Object.keys(dayMap).filter(ck => dayMap[ck] && Array.isArray(dayMap[ck].items) && dayMap[ck].items.length > 0).length;
+      const sumEl = document.getElementById('logDateSummary');
+      if (sumEl) {
+        const label = selectedLogDate === getTodayDateStr() ? `${selectedLogDate} (오늘)` : selectedLogDate;
+        sumEl.textContent = `${label} · ${catCnt}개 과목 · ${uniqueCnt}개 단어 (총 ${totalChecks}회 체크)`;
+      }
+      renderStreakPanel();
+    }
+
+    function shiftLogDate(deltaDays) {
+      const base = selectedLogDate || getTodayDateStr();
+      const parts = base.split('-').map(Number);
+      const d = (parts.length === 3) ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+      d.setDate(d.getDate() + deltaDays);
+      selectLogDateAndRender(formatDateKey(d));
     }
 
     function renderTodayWordLog() {
       const dockGroups = document.getElementById('todayLogGroups');
       const totalEl = document.getElementById('todayLogTotalCount');
-      const totalUnique = buildTodayLogGroupsMarkup(dockGroups, false);
+      const totalUnique = buildTodayLogGroupsMarkup(dockGroups, false, getTodayDateStr());
       if (totalEl) totalEl.textContent = totalUnique;
       renderStreakPanel();
       const modal = document.getElementById('todayLogModal');
       if (modal && modal.classList.contains('open')) {
-        buildTodayLogGroupsMarkup(document.getElementById('todayLogModalBody'), true);
+        selectLogDateAndRender(selectedLogDate || getTodayDateStr());
       }
     }
 
@@ -4555,8 +4946,10 @@
           modal.classList.remove('open');
           if (currentCatKey !== row.catKey) {
             currentCatKey = row.catKey;
+            ensureCategoryOptionInSelect(row.catKey);
             const catSel = document.getElementById('catSelect');
             if (catSel) catSel.value = row.catKey;
+            updateCatPickerTrigger();
             loadCategoryData();
           }
           showToast(`📂 [${row.title}] 과목으로 이동했습니다.`);
@@ -4701,8 +5094,10 @@
       }
       if (currentCatKey !== catKey) {
         currentCatKey = catKey;
+        ensureCategoryOptionInSelect(catKey);
         const catSel = document.getElementById('catSelect');
         if (catSel) catSel.value = catKey;
+        updateCatPickerTrigger();
         loadCategoryData();
       }
       jumpToWord(wordId);
@@ -4794,11 +5189,33 @@
         matched = all.filter(entry => tokens.every(tk => entry.searchBlob.includes(tk)));
       }
 
+      const rawQuery = (queryStr || '').trim();
+      const extBtn = document.getElementById('btnGlobalDictExtSearch');
+      if (extBtn) {
+        extBtn.href = buildSldictSearchUrl(rawQuery);
+        extBtn.textContent = rawQuery ? `🌐 '${rawQuery.slice(0, 10)}' 수어사전 ↗` : '🌐 수어사전 ↗';
+      }
+
       if (badgeEl) badgeEl.textContent = `${matched.length}건`;
       listEl.innerHTML = '';
 
       if (matched.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.84rem;">검색 결과가 없습니다.</div>';
+        const allUrl = buildSldictSearchUrl(rawQuery);
+        const speUrl = buildSldictSearchUrl(rawQuery, 'SPE');
+        const cteUrl = buildSldictSearchUrl(rawQuery, 'CTE');
+        const cardHtml = `
+          <div class="hybrid-empty-card">
+            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary);">내 단어장에 '${escapeHtml(rawQuery)}' 검색 결과가 없습니다.</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.45;">국립국어원 한국수어사전에서 바로 찾아보실 수 있습니다.</div>
+            <div class="hybrid-empty-links">
+              <a class="dict-ext-btn" href="${allUrl}" target="_blank" rel="noopener noreferrer">🔗 전체 수어사전 검색 ↗</a>
+              <a class="dict-ext-btn" href="${cteUrl}" target="_blank" rel="noopener noreferrer">💬 일상생활 수어 ↗</a>
+              <a class="dict-ext-btn" href="${speUrl}" target="_blank" rel="noopener noreferrer">🔬 전문용어 ↗</a>
+            </div>
+          </div>`;
+        listEl.innerHTML = cardHtml;
+        const prevBox = document.getElementById('globalDictPreview');
+        if (prevBox) prevBox.innerHTML = cardHtml;
         return;
       }
 
@@ -4858,7 +5275,10 @@
       box.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <span class="dict-result-cat">${escapeHtml(entry.catTitle)} · #${entry.id}</span>
-          <button type="button" id="btnDictJumpToStudy" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;">🚀 이 단어로 학습 이동</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <a href="${dictSearchUrl}" target="_blank" rel="noopener noreferrer" class="dict-ext-btn">🔗 수어사전 원문 ↗</a>
+            <button type="button" id="btnDictJumpToStudy" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;">🚀 이 단어로 학습 이동</button>
+          </div>
         </div>
         <div style="font-size:1.15rem; font-weight:800; color:var(--text-primary); line-height:1.35;">${escapeHtml(terms.join(', '))}</div>
         <div class="dict-preview-video-box">${mediaHtml}</div>
@@ -5326,6 +5746,275 @@
 
       currentCatKey = firstValidKey || orderList[0] || '';
       select.value = currentCatKey;
+      updateCatPickerTrigger();
+    }
+
+    function buildSldictSearchUrl(keyword, topCategory = '') {
+      const q = String(keyword || '').trim();
+      if (!q) {
+        if (topCategory) return `https://sldict.korean.go.kr/front/sign/signList.do?top_category=${encodeURIComponent(topCategory)}`;
+        return 'https://sldict.korean.go.kr/front/main/main.do';
+      }
+      const base = `https://sldict.korean.go.kr/front/sign/signList.do?searchKeyword=${encodeURIComponent(q)}`;
+      return topCategory ? `${base}&top_category=${encodeURIComponent(topCategory)}` : base;
+    }
+
+    /* === 3단계 계층 카테고리 선택기 (대분류 > 중분류 > 분할 묶음) === */
+    const SPE_DOMAIN_PREFIXES = ['법률', '교통', '의학', '정보통신', '불교', '천주교', '기독교', '국어 교과 용어', '경제', '정치'];
+    let catTreeActiveL1 = 'ALL';
+    const catTreeOpenFolders = new Set();
+
+    function parseCategoryHierarchyMeta(key, cat) {
+      const rawTitle = String((cat && cat.title) || key).trim();
+      let l1 = '📚 일반 수어';
+      let cleanTitle = rawTitle;
+
+      const prefixMatch = rawTitle.match(/^([^\-:]+)\s*[-:]\s*(.+)$/);
+      if (prefixMatch) {
+        const p = prefixMatch[1].trim();
+        cleanTitle = prefixMatch[2].trim();
+        if (p.includes('전문')) l1 = '🔬 전문용어';
+        else if (p.includes('용례')) l1 = '💬 용례';
+        else l1 = '📂 ' + p;
+      } else {
+        const numKeyMatch = String(key).match(/^cat(\d+)$/);
+        const numKey = numKeyMatch ? parseInt(numKeyMatch[1], 10) : -1;
+        const isSpeDomain = SPE_DOMAIN_PREFIXES.some(dom => cleanTitle === dom || cleanTitle.startsWith(dom + ' '));
+        if ((numKey >= 21 && numKey <= 99) || isSpeDomain) {
+          l1 = '🔬 전문용어';
+        }
+      }
+
+      // 분할 묶음 패턴 감지 (예: "의학 1", "기타 5", "국어 교과 용어 3")
+      let baseName = cleanTitle;
+      let chunkNum = null;
+      const chunkMatch = cleanTitle.match(/^(.+?)\s+(\d+)$/);
+      if (chunkMatch && !/제\s*\d+$/.test(chunkMatch[1])) {
+        baseName = chunkMatch[1].trim();
+        chunkNum = parseInt(chunkMatch[2], 10);
+      }
+
+      const wordCnt = (cat && Array.isArray(cat.rawData)) ? cat.rawData.length : 0;
+      let knownCnt = 0;
+      if (cat && Array.isArray(cat.rawData)) {
+        cat.rawData.forEach((raw, idx) => {
+          const m = String(raw).trim().match(/^(\d+)\s*/);
+          const wid = m ? parseInt(m[1], 10) : idx + 1;
+          if (statusMap[`${key}_${wid}`] === 'known') knownCnt++;
+        });
+      }
+
+      return { key, cat, rawTitle, cleanTitle, l1, baseName, chunkNum, wordCnt, knownCnt };
+    }
+
+    function updateCatPickerTrigger() {
+      const badgeEl = document.getElementById('catPickerL1Badge');
+      const titleEl = document.getElementById('catPickerTitle');
+      if (!badgeEl || !titleEl) return;
+      const cat = CATEGORIES[currentCatKey];
+      if (!cat) {
+        badgeEl.textContent = '과목';
+        titleEl.textContent = '과목을 선택하세요';
+        return;
+      }
+      const meta = parseCategoryHierarchyMeta(currentCatKey, cat);
+      badgeEl.textContent = meta.l1.replace(/^[^\s]+\s*/, '');
+      titleEl.textContent = meta.wordCnt > 0 ? `${meta.cleanTitle} (${meta.wordCnt})` : meta.cleanTitle;
+    }
+
+    function ensureCategoryOptionInSelect(key) {
+      const select = document.getElementById('catSelect');
+      if (!select || !CATEGORIES[key]) return;
+      const exists = Array.from(select.options).some(o => o.value === key);
+      if (!exists) {
+        const cat = CATEGORIES[key];
+        const opt = document.createElement('option');
+        opt.value = key;
+        const cnt = Array.isArray(cat.rawData) ? cat.rawData.length : 0;
+        opt.textContent = cnt > 0 ? `${cat.title || key} (${cnt})` : (cat.title || key);
+        select.appendChild(opt);
+      }
+    }
+
+    function selectCategoryFromTree(key) {
+      if (!CATEGORIES[key] || CATEGORIES[key].disabled) return;
+      ensureCategoryOptionInSelect(key);
+      const select = document.getElementById('catSelect');
+      clearAllTimers();
+      currentCatKey = key;
+      if (select) select.value = key;
+      updateCatPickerTrigger();
+      loadCategoryData();
+      closeCatTreeModal();
+      showToast(`📂 [${CATEGORIES[key].title || key}] 과목으로 이동했습니다.`);
+    }
+
+    function openCatTreeModal() {
+      const curCat = CATEGORIES[currentCatKey];
+      if (curCat) {
+        const meta = parseCategoryHierarchyMeta(currentCatKey, curCat);
+        catTreeOpenFolders.add(`${meta.l1}::${meta.baseName}`);
+      }
+      renderCatTreeModal();
+      document.getElementById('catTreeModal').classList.add('open');
+      const inp = document.getElementById('catTreeSearchInput');
+      if (inp) setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeCatTreeModal() {
+      document.getElementById('catTreeModal').classList.remove('open');
+    }
+
+    function renderCatTreeModal() {
+      const tabsEl = document.getElementById('catTreeL1Tabs');
+      const bodyEl = document.getElementById('catTreeBody');
+      if (!tabsEl || !bodyEl) return;
+
+      const showHidden = Boolean(document.getElementById('chkShowHiddenCats') && document.getElementById('chkShowHiddenCats').checked);
+      const q = String((document.getElementById('catTreeSearchInput') && document.getElementById('catTreeSearchInput').value) || '').trim().toLowerCase();
+
+      const allKeys = Object.keys(CATEGORIES);
+      const orderList = [...new Set([...CATEGORY_ORDER.filter(k => k in CATEGORIES), ...allKeys])];
+
+      const entries = [];
+      orderList.forEach(key => {
+        const cat = CATEGORIES[key];
+        if (!cat) return;
+        if (cat.hidden && !showHidden && key !== currentCatKey) return;
+        const meta = parseCategoryHierarchyMeta(key, cat);
+        if (q) {
+          const hay = `${meta.l1} ${meta.rawTitle} ${meta.cleanTitle} ${meta.baseName} ${key}`.toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+        entries.push(meta);
+      });
+
+      // 대분류 목록 및 단어 수 집계
+      const l1List = [];
+      const l1Counts = {};
+      entries.forEach(e => {
+        if (!l1Counts[e.l1]) {
+          l1List.push(e.l1);
+          l1Counts[e.l1] = { cats: 0, words: 0 };
+        }
+        l1Counts[e.l1].cats++;
+        l1Counts[e.l1].words += e.wordCnt;
+      });
+
+      if (catTreeActiveL1 !== 'ALL' && !l1Counts[catTreeActiveL1]) {
+        catTreeActiveL1 = 'ALL';
+      }
+
+      // 1단계 대분류 탭 렌더링
+      tabsEl.innerHTML = '';
+      const totalWordsAll = entries.reduce((acc, e) => acc + e.wordCnt, 0);
+      const tabDefs = [{ id: 'ALL', label: `전체 (${entries.length} · ${totalWordsAll.toLocaleString()}단어)` }]
+        .concat(l1List.map(l1 => ({ id: l1, label: `${l1} (${l1Counts[l1].cats})` })));
+
+      tabDefs.forEach(td => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-l1-tab' + (catTreeActiveL1 === td.id ? ' active' : '');
+        btn.textContent = td.label;
+        btn.addEventListener('click', () => {
+          catTreeActiveL1 = td.id;
+          renderCatTreeModal();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      // 2단계(중분류) & 3단계(분할 묶음) 렌더링
+      bodyEl.innerHTML = '';
+      const targetL1s = catTreeActiveL1 === 'ALL' ? l1List : [catTreeActiveL1];
+
+      if (entries.length === 0) {
+        bodyEl.innerHTML = '<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.86rem;">표시할 과목이 없습니다. 상단의 [숨김 과목 표시]를 켜거나 검색어를 바꿔보세요.</div>';
+        return;
+      }
+
+      targetL1s.forEach(l1 => {
+        const groupEntries = entries.filter(e => e.l1 === l1);
+        if (groupEntries.length === 0) return;
+
+        const secTitle = document.createElement('div');
+        secTitle.className = 'cat-l1-section-title';
+        const secWords = groupEntries.reduce((s, e) => s + e.wordCnt, 0);
+        secTitle.innerHTML = `<span>${escapeHtml(l1)}</span><span>${groupEntries.length}개 과목 · ${secWords.toLocaleString()}단어</span>`;
+        bodyEl.appendChild(secTitle);
+
+        // 같은 baseName으로 2개 이상 묶이는 항목 판별
+        const baseBuckets = {};
+        groupEntries.forEach(e => {
+          if (!baseBuckets[e.baseName]) baseBuckets[e.baseName] = [];
+          baseBuckets[e.baseName].push(e);
+        });
+
+        const grid = document.createElement('div');
+        grid.className = 'cat-l2-grid';
+        const renderedBases = new Set();
+
+        groupEntries.forEach(e => {
+          const bucket = baseBuckets[e.baseName];
+          if (bucket.length >= 2) {
+            if (renderedBases.has(e.baseName)) return;
+            renderedBases.add(e.baseName);
+
+            const folderId = `${l1}::${e.baseName}`;
+            const hasActiveChild = bucket.some(ch => ch.key === currentCatKey);
+            const isOpen = catTreeOpenFolders.has(folderId) || Boolean(q);
+            const sumWords = bucket.reduce((s, ch) => s + ch.wordCnt, 0);
+            const sumKnown = bucket.reduce((s, ch) => s + ch.knownCnt, 0);
+
+            const folder = document.createElement('div');
+            folder.className = 'cat-l2-folder' + (isOpen ? ' is-open' : '');
+
+            const head = document.createElement('button');
+            head.type = 'button';
+            head.className = 'cat-l2-folder-head';
+            head.innerHTML = `
+              <span>${isOpen ? '📂' : '📁'} ${escapeHtml(e.baseName)}${hasActiveChild ? ' <span style="color:var(--accent); font-size:0.74rem;">● 학습 중</span>' : ''}</span>
+              <span class="cat-l2-folder-meta">
+                <span>${bucket.length}묶음 · ${sumWords.toLocaleString()}단어${sumKnown > 0 ? ` · 완료 ${sumKnown}` : ''}</span>
+                <span>${isOpen ? '▴' : '▾'}</span>
+              </span>
+            `;
+            head.addEventListener('click', () => {
+              if (catTreeOpenFolders.has(folderId)) catTreeOpenFolders.delete(folderId);
+              else catTreeOpenFolders.add(folderId);
+              renderCatTreeModal();
+            });
+            folder.appendChild(head);
+
+            const chips = document.createElement('div');
+            chips.className = 'cat-l3-chips';
+            bucket.forEach(ch => {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'cat-l3-chip' + (ch.key === currentCatKey ? ' active' : '');
+              if (ch.cat.disabled) chip.disabled = true;
+              const hiddenBadge = ch.cat.hidden ? '<span class="cat-hidden-tag">숨김</span>' : '';
+              const subTxt = ch.knownCnt > 0 ? `${ch.knownCnt}/${ch.wordCnt}` : `${ch.wordCnt}단어`;
+              chip.innerHTML = `<span>${escapeHtml(ch.cleanTitle)}${hiddenBadge}</span><span class="cat-chip-sub">${subTxt}</span>`;
+              chip.addEventListener('click', () => selectCategoryFromTree(ch.key));
+              chips.appendChild(chip);
+            });
+            folder.appendChild(chips);
+            grid.appendChild(folder);
+          } else {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cat-l2-direct' + (e.key === currentCatKey ? ' active' : '');
+            if (e.cat.disabled) btn.disabled = true;
+            const hiddenBadge = e.cat.hidden ? '<span class="cat-hidden-tag">숨김</span>' : '';
+            const subTxt = e.wordCnt > 0 ? (e.knownCnt > 0 ? `${e.knownCnt}/${e.wordCnt}` : `${e.wordCnt}단어`) : '준비중';
+            btn.innerHTML = `<span>${escapeHtml(e.cleanTitle)}${hiddenBadge}</span><span class="cat-chip-sub">${subTxt}</span>`;
+            btn.addEventListener('click', () => selectCategoryFromTree(e.key));
+            grid.appendChild(btn);
+          }
+        });
+
+        bodyEl.appendChild(grid);
+      });
     }
 
     function createNewTab() {
@@ -5356,7 +6045,9 @@
         saveCurrentTabState();
         activeTabId = newTabId;
         currentCatKey = newTab.currentCatKey;
+        ensureCategoryOptionInSelect(currentCatKey);
         document.getElementById('catSelect').value = currentCatKey;
+        updateCatPickerTrigger();
         loadCategoryData();
       }
       renderTabsUI();
@@ -5404,7 +6095,9 @@
       isGlobalHidden = tab.isGlobalHidden;
 
       document.getElementById('globalHideCheck').checked = isGlobalHidden;
+      ensureCategoryOptionInSelect(currentCatKey);
       document.getElementById('catSelect').value = currentCatKey;
+      updateCatPickerTrigger();
       syncModeButtonsUI();
       updateOrderButtonUI();
       renderTabsUI();
@@ -6045,7 +6738,31 @@
       }
 
       if (displayList.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center; padding:24px 8px; color:var(--text-muted); font-size:0.82rem;">해당하는 단어가 없습니다.</div>';
+        if (query) {
+          const rawQ = (document.getElementById('searchInput').value || '').trim();
+          const extUrl = buildSldictSearchUrl(rawQ);
+          listEl.innerHTML = `
+            <div class="hybrid-empty-card" style="margin:8px 4px;">
+              <div style="font-size:0.8rem; color:var(--text-muted);">현재 과목에 '${escapeHtml(rawQ)}' 단어가 없습니다.</div>
+              <div class="hybrid-empty-links">
+                <button type="button" id="btnSideSearchGlobal" class="mini-btn">📖 전체 과목 검색</button>
+                <a class="dict-ext-btn" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 9px; font-size:0.74rem;">🌐 수어사전 ↗</a>
+              </div>
+            </div>`;
+          const gBtn = document.getElementById('btnSideSearchGlobal');
+          if (gBtn) {
+            gBtn.addEventListener('click', () => {
+              openGlobalDictModal();
+              const inp = document.getElementById('globalDictSearchInput');
+              if (inp) {
+                inp.value = rawQ;
+                renderGlobalDictResults(rawQ);
+              }
+            });
+          }
+        } else {
+          listEl.innerHTML = '<div style="text-align:center; padding:24px 8px; color:var(--text-muted); font-size:0.82rem;">해당하는 단어가 없습니다.</div>';
+        }
         return;
       }
 
@@ -6598,8 +7315,10 @@
         currentCatKey = savedLastSession.catKey;
         const curTab = tabs.find(t => t.id === activeTabId);
         if (curTab) curTab.currentCatKey = currentCatKey;
+        ensureCategoryOptionInSelect(currentCatKey);
         const catSel = document.getElementById('catSelect');
         if (catSel) catSel.value = currentCatKey;
+        updateCatPickerTrigger();
         loadCategoryData();
         if (savedLastSession.wordId !== undefined && savedLastSession.wordId !== null) {
           jumpToWord(Number(savedLastSession.wordId));
@@ -6725,12 +7444,27 @@
         renderGlobalDictResults(e.target.value);
       });
 
-      // 오늘 체크한 단어 로그 모달
+      // 오늘 체크한 단어 로그 & 날짜별 학습 기록 모달
       const openTodayLog = () => {
-        renderStreakPanel();
-        buildTodayLogGroupsMarkup(document.getElementById('todayLogModalBody'), true);
+        selectedLogDate = getTodayDateStr();
+        selectLogDateAndRender(selectedLogDate);
         document.getElementById('todayLogModal').classList.add('open');
       };
+      document.getElementById('btnLogPrevDay').addEventListener('click', () => shiftLogDate(-1));
+      document.getElementById('btnLogNextDay').addEventListener('click', () => shiftLogDate(1));
+      document.getElementById('btnLogToday').addEventListener('click', () => selectLogDateAndRender(getTodayDateStr()));
+      document.getElementById('logDatePicker').addEventListener('change', e => {
+        if (e.target.value) selectLogDateAndRender(e.target.value);
+      });
+
+      // 3단계 카테고리 선택 모달 바인딩
+      document.getElementById('catPickerTrigger').addEventListener('click', openCatTreeModal);
+      document.getElementById('btnCloseCatTreeX').addEventListener('click', closeCatTreeModal);
+      document.getElementById('catTreeModal').addEventListener('click', e => {
+        if (e.target.id === 'catTreeModal') closeCatTreeModal();
+      });
+      document.getElementById('catTreeSearchInput').addEventListener('input', renderCatTreeModal);
+      document.getElementById('chkShowHiddenCats').addEventListener('change', renderCatTreeModal);
 
       // 추가기능 2: 전체 과목 정복률 대시보드 바인딩
       document.getElementById('btnOpenDashboard').addEventListener('click', openMasteryDashboard);
@@ -6928,6 +7662,7 @@
       document.getElementById('catSelect').addEventListener('change', e => {
         clearAllTimers();
         currentCatKey = e.target.value;
+        updateCatPickerTrigger();
         loadCategoryData();
         showToast('과목이 변경되었습니다.');
       });
