@@ -3111,6 +3111,236 @@
       justify-content: center;
       gap: 6px;
     }
+  
+    /* === 고정 레이아웃 · 박스 크기 안정화 (설정창 기준 통일) === */
+    .modal-header,
+    .modal-footer {
+      flex-shrink: 0;
+    }
+
+    /* 1. 학습 과목 선택 모달 (#catTreeModal): 탭·폴더 전환 시 크기/위치 완전 고정 + 균일 그리드 정렬 */
+    #catTreeModal .cat-tree-card {
+      width: min(760px, 94vw);
+      max-width: 760px !important;
+      height: min(680px, calc(100vh - 32px));
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+    #catTreeModal .cat-tree-toolbar,
+    #catTreeModal .cat-tree-l1-tabs {
+      flex-shrink: 0;
+    }
+    #catTreeModal .cat-tree-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #catTreeModal .cat-l2-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    #catTreeModal .cat-l3-chips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      align-items: stretch;
+    }
+    #catTreeModal .cat-l2-direct,
+    #catTreeModal .cat-l3-chip {
+      width: 100%;
+      min-height: 44px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #catTreeModal .cat-l2-direct > span:first-child,
+    #catTreeModal .cat-l3-chip > span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    #catTreeModal .cat-chip-sub {
+      flex-shrink: 0;
+    }
+    #catTreeModal .cat-l2-folder-head {
+      min-height: 44px;
+      box-sizing: border-box;
+    }
+
+    /* 2. 오늘 체크한 단어 로그 독 (#todayLogDock) & 잔디·로그 모달 (#todayLogModal) 크기 고정 */
+    .today-log-groups {
+      height: 176px;
+      min-height: 176px;
+      max-height: 176px;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      padding-right: 4px;
+    }
+    .today-log-empty {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    #todayLogModal .modal-card {
+      width: min(680px, 94vw);
+      max-width: 680px;
+      height: min(700px, calc(100vh - 32px));
+    }
+    #todayLogModal .modal-body.today-log-modal-body {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    /* 3. 전체 과목 정복률 대시보드 (#masteryDashboardModal) 크기 고정 + 정렬 통일 */
+    #masteryDashboardModal .modal-card {
+      width: min(780px, 94vw);
+      max-width: 780px;
+      height: min(680px, calc(100vh - 32px));
+    }
+    #masteryDashboardModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #masteryDashboardModal .dash-summary-box,
+    #masteryDashboardModal .dash-filter-bar {
+      flex-shrink: 0;
+    }
+    #masteryDashboardModal .dash-cat-list {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-content: start;
+      padding-right: 4px;
+    }
+
+    /* 4. 약점 복습 큐 (#weaknessQueueModal) 크기 고정 */
+    #weaknessQueueModal .modal-card {
+      width: min(540px, 94vw);
+      max-width: 540px;
+      height: min(620px, calc(100vh - 32px));
+    }
+    #weaknessQueueModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    #weaknessQueueModal .weak-desc-box {
+      height: 96px;
+      min-height: 96px;
+      max-height: 96px;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    /* 5. 선택 단어 퀵 퀴즈 (#miniQuizModal) 크기 고정 */
+    #miniQuizModal .modal-card {
+      width: min(480px, 94vw);
+      max-width: 480px;
+      height: min(480px, calc(100vh - 32px));
+    }
+    #miniQuizModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      justify-content: space-between;
+    }
+
+    /* 6. 체크 횟수·이력 수정 모달 (#wordHistoryEditModal) 크기 고정 */
+    #wordHistoryEditModal .modal-card {
+      width: min(480px, 94vw);
+      max-width: 480px;
+      height: min(520px, calc(100vh - 32px));
+    }
+    #wordHistoryEditModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #wordHistoryEditModal .hist-edit-list {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      padding-right: 4px;
+    }
+
+    /* 7. 중간 학습 결과 모달 (#pauseModal) 크기 고정 */
+    #pauseModal .modal-card {
+      width: min(440px, 94vw);
+      max-width: 440px;
+      height: min(430px, calc(100vh - 32px));
+    }
+    #pauseModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    #pauseModal .unchecked-list-box {
+      height: 150px;
+      min-height: 150px;
+      max-height: 150px;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    /* 8. 통합 사전 빠른 검색 모달 (#globalDictModal) 스크롤바 여백 고정 */
+    #globalDictModal .global-dict-card {
+      height: min(680px, calc(100vh - 32px));
+    }
+    #globalDictModal .global-dict-list,
+    #globalDictModal .global-dict-preview {
+      scrollbar-gutter: stable;
+    }
+
+    /* 9. 모바일/좁은 화면 대응 */
+    @media (max-width: 640px) {
+      #catTreeModal .cat-l2-grid,
+      #catTreeModal .cat-l3-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #masteryDashboardModal .dash-cat-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    html[data-layout="mobile"] #catTreeModal .cat-l2-grid,
+    html[data-layout="mobile"] #catTreeModal .cat-l3-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html[data-layout="mobile"] #masteryDashboardModal .dash-cat-list {
+      grid-template-columns: 1fr;
+    }
+
   </style>
 </head>
 <body>
