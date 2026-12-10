@@ -11901,7 +11901,7 @@ videoMap: {
         }
       },
       "cat21": {
-        title: "법률",
+        title: "전문용어 - 법률",
         disabled: false,
         hidden: false,
         rawData: [
@@ -13809,7 +13809,7 @@ videoMap: {
         }
       },     
       "cat22": {
-        title: "교통",
+        title: "전문용어 - 교통",
         disabled: false,
         hidden: false,
         rawData: [
@@ -15871,7 +15871,7 @@ videoMap: {
         }
       },
       "cat23": {
-        title: "의학",
+        title: "전문용어 - 의학",
         disabled: false,
         hidden: false,
         rawData: [
@@ -19708,7 +19708,7 @@ videoMap: {
         }
       },
       "cat24": {
-        title: "정보통신",
+        title: "전문용어 - 정보통신",
         disabled: false,
         hidden: false,
         rawData: [
@@ -21884,7 +21884,7 @@ videoMap: {
         }
       },
       "cat25": {
-        title: "불교",
+        title: "전문용어 - 불교",
         disabled: false,
         hidden: false,
         rawData: [
@@ -26014,8 +26014,8 @@ videoMap: {
           1117: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20160325/251450/MOV000263204_700X466.webm"]
         }
       },
-            "cat26": {
-        title: "천주교",
+       "cat26": {
+        title: "전문용어 - 천주교",
         disabled: false,
         hidden: false,
         rawData: [
@@ -29719,8 +29719,8 @@ videoMap: {
           995: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20160325/251605/MOV000263733_700X466.webm"]
         }
       },
-            "cat27": {
-        title: "기독교",
+       "cat27": {
+        title: "전문용어 - 기독교",
         disabled: false,
         hidden: false,
         rawData: [
@@ -34605,8 +34605,8 @@ videoMap: {
           1296: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20160325/284390/MOV000281282_700X466.webm"]
         }
       },
-            "cat28": {
-        title: "국어 교과 용어",
+       "cat28": {
+        title: "전문용어 - 국어 교과 용어",
         disabled: false,
         hidden: false,
         rawData: [
@@ -39327,7 +39327,7 @@ videoMap: {
         }
       },
       "cat29": {
-        title: "경제",
+        title: "전문용어 - 경제",
         disabled: false,
         hidden: false,
         rawData: [
@@ -44098,8 +44098,8 @@ videoMap: {
           1343: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20160325/285163/MOV000283798_700X466.webm"]
         }
       },
-            "cat30": {
-        title: "정치",
+       "cat30": {
+        title: "전문용어 - 정치",
         disabled: false,
         hidden: false,
         rawData: [
@@ -49944,7 +49944,7 @@ videoMap: {
           1541: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20160325/288474/MOV000296843_700X466.webm"]
         }
       },
-            "cat31": {
+        "cat31": {
         title: "용례 - 인간",
         disabled: false,
         hidden: false,
@@ -51730,7 +51730,7 @@ videoMap: {
           207: ["https://sldict.korean.go.kr/multimedia/multimedia_files/convert/20201216/787774/MOV000357395_700X466.webm"]
         }
       },
-      
+
       "cat99": {
         title: "제 18과 (준비중)",
         disabled: false,
