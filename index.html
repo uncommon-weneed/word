@@ -3414,6 +3414,7 @@
     let adminSessionToken = '';
     try { adminSessionToken = sessionStorage.getItem(STORAGE_ADMIN_TOKEN_KEY) || ''; } catch (_) {}
     let pendingApprovalList = [];
+    const recentlyHandledPending = {}; // KV list() 전파 지연(최대 60초) 동안 거절/승인 항목 재노출 방지
     let userProfiles = {};
 
     function isAdminAuthenticated() {
@@ -3904,7 +3905,7 @@
       if (!base || !uid || uid === ADMIN_ROLE_ID || uid === '게스트') return false;
       updateCloudStatusBadge('syncing', '☁️ 불러오는중…');
       try {
-        const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}`, { method: 'GET' });
+        const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || '조회 실패');
 
@@ -4033,8 +4034,9 @@
       if (!base || !isAdminAuthenticated()) return false;
       updateCloudStatusBadge('syncing', '☁️ 목록조회…');
       try {
-        const res = await fetch(`${base}/admin/users`, {
+        const res = await fetch(`${base}/admin/users?_t=${Date.now()}`, {
           method: 'GET',
+          cache: 'no-store',
           headers: getAdminAuthHeaders()
         });
         const data = await res.json();
@@ -4045,7 +4047,11 @@
         }
         if (!res.ok || !data.ok) throw new Error(data.error || '관리자 조회 실패');
         userProfiles = (data.profiles && typeof data.profiles === 'object') ? data.profiles : {};
-        pendingApprovalList = Array.isArray(data.pending) ? data.pending : [];
+        const nowMs = Date.now();
+        Object.keys(recentlyHandledPending).forEach(k => {
+          if (nowMs - recentlyHandledPending[k] > 65000) delete recentlyHandledPending[k];
+        });
+        pendingApprovalList = (Array.isArray(data.pending) ? data.pending : []).filter(p => !recentlyHandledPending[p.uid]);
         saveAllProfiles();
         renderAdminUserList();
         updateCloudStatusBadge('synced');
@@ -4069,6 +4075,9 @@
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || '승인 실패');
+        recentlyHandledPending[target] = Date.now();
+        pendingApprovalList = pendingApprovalList.filter(p => p.uid !== target);
+        renderAdminUserList();
         showToast(`✅ [${target}] 아이디를 승인했습니다.`);
         await fetchAllCloudProfilesForAdmin();
       } catch (err) {
@@ -4078,16 +4087,20 @@
 
     async function adminRejectUid(uid) {
       const base = getCloudBaseUrl();
-      if (!base || !isAdminAuthenticated() || !uid) return;
+      const target = (uid || '').trim();
+      if (!base || !isAdminAuthenticated() || !target) return;
       try {
         const res = await fetch(`${base}/admin/reject`, {
           method: 'POST',
           headers: getAdminAuthHeaders(),
-          body: JSON.stringify({ uid })
+          body: JSON.stringify({ uid: target })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || '거절 실패');
-        showToast(`❌ [${uid}] 승인 요청을 거절했습니다.`);
+        recentlyHandledPending[target] = Date.now();
+        pendingApprovalList = pendingApprovalList.filter(p => p.uid !== target);
+        renderAdminUserList();
+        showToast(`❌ [${target}] 승인 요청을 거절했습니다.`);
         await fetchAllCloudProfilesForAdmin();
       } catch (err) {
         showToast(`❌ 거절 실패: ${err.message || ''}`);
