@@ -1893,6 +1893,39 @@
     }
     .hist-edit-del:hover { filter: brightness(0.95); }
 
+    /* Cloudflare 온라인 동기화 상태 배지 & 설정 박스 */
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .cloud-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .cloud-pill.synced { background: var(--known-bg); border-color: var(--known-border); color: var(--known); }
+    .cloud-pill.syncing { background: var(--review-bg); border-color: var(--review-border); color: var(--review); }
+    .cloud-pill.error { background: var(--unknown-bg); border-color: var(--unknown-border); color: var(--unknown); }
+    .cloud-url-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .cloud-url-input:focus { border-color: var(--accent); }
+
     /* 하단 오답노트 & 집중 복습 독 (메인 화면 바로가기) */
     .review-dock {
       margin-top: 2px;
@@ -2468,6 +2501,7 @@
         </div>
 
         <div class="header-right">
+          <button type="button" id="cloudStatusPill" class="cloud-pill" title="클릭하여 Cloudflare 온라인 동기화 설정 열기">☁️ 로컬</button>
           <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">📖 사전</button>
           <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">📊 진도</button>
           <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 체크한 단어 로그 보기">
@@ -2911,6 +2945,23 @@
           </div>
 
           <div class="setting-group">
+            <div class="setting-group-title">☁️ Cloudflare 온라인 실시간 동기화 (GitHub 유지)</div>
+            <input type="url" id="cloudSyncUrlInput" class="cloud-url-input" placeholder="Worker 주소 입력 (예: https://sign-sync.아이디.workers.dev)">
+            <div class="setting-row" style="margin-top:4px;">
+              <span>체크 시 자동 클라우드 저장</span>
+              <label class="switch"><input type="checkbox" id="cloudAutoSync" checked><span class="slider"></span></label>
+            </div>
+            <div class="action-grid-2">
+              <button type="button" id="btnCloudTest" class="btn-secondary" style="font-size:0.8rem;">🔌 연결 테스트</button>
+              <button type="button" id="btnCloudPull" class="btn-secondary" style="font-size:0.8rem;">⬇️ 클라우드 불러오기</button>
+            </div>
+            <button type="button" id="btnCloudPush" class="btn-primary" style="width:100%; font-size:0.84rem;">⬆️ 현재 기록 클라우드에 지금 저장</button>
+            <div id="cloudSyncHelpText" style="font-size:0.74rem; color:var(--text-muted); line-height:1.45;">
+              Worker URL을 한 번 입력하면 PC·모바일·관리자 모드가 온라인으로 자동 연동됩니다.
+            </div>
+          </div>
+
+          <div class="setting-group">
             <div class="setting-group-title">💾 데이터 관리 및 기기 간 동기화</div>
             <div class="action-grid-2">
               <button type="button" id="btnExportData" class="btn-secondary">📤 기록 JSON 백업</button>
@@ -3178,6 +3229,8 @@
     const STORAGE_PROFILES_KEY = 'sign_study_profiles';
     const STORAGE_CURRENT_KEY = 'sign_study_current_user';
     const STORAGE_UI_PREFS_KEY = 'sign_study_ui_prefs_v2';
+    // Cloudflare Worker 주소를 코드에 고정하려면 아래 빈 문자열에 URL을 넣으세요 (예: 'https://sign-sync.myname.workers.dev')
+    const DEFAULT_CLOUD_SYNC_URL = '';
 
     let currentUserId = safeStorage.get(STORAGE_CURRENT_KEY, '게스트') || '게스트';
     let userProfiles = {};
@@ -3186,7 +3239,9 @@
       theme: 'light',
       showDesc: true,
       wordScale: '1',
-      dailyGoal: ''
+      dailyGoal: '',
+      cloudSyncUrl: '',
+      cloudAutoSync: true
     };
 
     let currentCatKey = CATEGORY_ORDER[0];
@@ -3297,6 +3352,11 @@
       document.getElementById('setDailyGoal').value = goalVal;
       const goalSuffixEl = document.getElementById('dailyGoalSuffix');
       if (goalSuffixEl) goalSuffixEl.textContent = goalVal ? `/${goalVal}` : '개';
+      const cloudUrlEl = document.getElementById('cloudSyncUrlInput');
+      if (cloudUrlEl) cloudUrlEl.value = getCloudBaseUrl();
+      const cloudAutoEl = document.getElementById('cloudAutoSync');
+      if (cloudAutoEl) cloudAutoEl.checked = uiPrefs.cloudAutoSync !== false;
+      updateCloudStatusBadge(getCloudBaseUrl() ? 'ready' : 'local');
 
       if (uiPrefs.layout === 'pc') closeMobileDrawer();
       if (activeList.length > 0 && activeList[currentIndex]) renderWordHeaderTitle(activeList[currentIndex]);
@@ -3578,12 +3638,171 @@
       if (currentUserId && currentUserId !== '게스트' && currentUserId !== ADMIN_KEYWORD) {
         ensureProfile(currentUserId);
         saveAllProfiles();
+        if (getCloudBaseUrl()) pullUserProfileFromCloud(currentUserId, true);
+      } else if (currentUserId === ADMIN_KEYWORD && getCloudBaseUrl()) {
+        fetchAllCloudProfilesForAdmin();
       }
       updateTopNicknameDisplay();
     }
 
     function saveAllProfiles() {
       safeStorage.set(STORAGE_PROFILES_KEY, JSON.stringify(userProfiles));
+    }
+
+    /* =========================================================
+       Cloudflare Workers + KV 온라인 실시간 동기화
+       ========================================================= */
+    let cloudPushTimer = null;
+
+    function getCloudBaseUrl() {
+      const raw = (uiPrefs.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL || '').trim();
+      return raw.replace(/\/+$/, '');
+    }
+
+    function updateCloudStatusBadge(state, customText = '') {
+      const pill = document.getElementById('cloudStatusPill');
+      if (!pill) return;
+      pill.classList.remove('synced', 'syncing', 'error');
+      if (state === 'synced') {
+        pill.classList.add('synced');
+        pill.textContent = customText || '☁️ 동기화됨';
+      } else if (state === 'syncing') {
+        pill.classList.add('syncing');
+        pill.textContent = customText || '☁️ 저장중…';
+      } else if (state === 'error') {
+        pill.classList.add('error');
+        pill.textContent = customText || '☁️ 연결오류';
+      } else if (state === 'ready') {
+        pill.textContent = customText || '☁️ 연결대기';
+      } else {
+        pill.textContent = customText || '☁️ 로컬';
+      }
+    }
+
+    async function testCloudConnection() {
+      const base = getCloudBaseUrl();
+      if (!base) {
+        showToast('먼저 Cloudflare Worker URL을 입력해주세요.');
+        return false;
+      }
+      updateCloudStatusBadge('syncing', '☁️ 확인중…');
+      try {
+        const res = await fetch(`${base}/health`, { method: 'GET' });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '응답 오류');
+        updateCloudStatusBadge('synced', '☁️ 연결됨');
+        showToast('✅ Cloudflare Worker 연결 성공!');
+        return true;
+      } catch (err) {
+        updateCloudStatusBadge('error');
+        showToast(`❌ 연결 실패: ${err.message || 'URL 및 KV 바인딩을 확인하세요.'}`);
+        return false;
+      }
+    }
+
+    async function pullUserProfileFromCloud(uid, silent = false) {
+      const base = getCloudBaseUrl();
+      if (!base || !uid || uid === ADMIN_KEYWORD || uid === '게스트') return false;
+      updateCloudStatusBadge('syncing', '☁️ 불러오는중…');
+      try {
+        const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}`, { method: 'GET' });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '조회 실패');
+
+        if (data.profile) {
+          const localProf = userProfiles[uid];
+          const cloudTime = Date.parse(data.profile.updatedAt || 0) || 0;
+          const localTime = Date.parse((localProf && localProf.updatedAt) || 0) || 0;
+          if (!localProf || cloudTime >= localTime || Object.keys(localProf.statusMap || {}).length === 0) {
+            userProfiles[uid] = data.profile;
+            ensureProfile(uid);
+            saveAllProfiles();
+            if (currentUserId === uid) loadCurrentUserRecords();
+          }
+          updateCloudStatusBadge('synced');
+          if (!silent) showToast(`☁️ [${uid}] 클라우드 기록을 불러왔습니다.`);
+          return true;
+        } else {
+          // 클라우드에 아직 없으면 현재 로컬 기록이 있을 때 업로드
+          if (userProfiles[uid] && Object.keys(userProfiles[uid].statusMap || {}).length > 0) {
+            await pushUserProfileToCloud(uid, true);
+          } else {
+            updateCloudStatusBadge('synced');
+          }
+          if (!silent) showToast(`☁️ [${uid}] 클라우드에 저장된 기록이 없어 현재 기록과 연동했습니다.`);
+          return true;
+        }
+      } catch (err) {
+        updateCloudStatusBadge('error');
+        if (!silent) showToast(`❌ 클라우드 불러오기 실패: ${err.message || ''}`);
+        return false;
+      }
+    }
+
+    async function pushUserProfileToCloud(uid, silent = false) {
+      const base = getCloudBaseUrl();
+      if (!base || !uid || uid === ADMIN_KEYWORD || uid === '게스트') return false;
+      const prof = ensureProfile(uid);
+      prof.updatedAt = new Date().toISOString();
+      updateCloudStatusBadge('syncing');
+      try {
+        const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile: prof })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '저장 실패');
+        updateCloudStatusBadge('synced');
+        if (!silent) showToast(`☁️ [${uid}] 클라우드에 저장 완료!`);
+        return true;
+      } catch (err) {
+        updateCloudStatusBadge('error');
+        if (!silent) showToast(`❌ 클라우드 저장 실패: ${err.message || ''}`);
+        return false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      const base = getCloudBaseUrl();
+      if (!base || uiPrefs.cloudAutoSync === false) return;
+      if (!currentUserId || currentUserId === ADMIN_KEYWORD || currentUserId === '게스트') return;
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        pushUserProfileToCloud(currentUserId, true);
+      }, 900);
+    }
+
+    async function fetchAllCloudProfilesForAdmin() {
+      const base = getCloudBaseUrl();
+      if (!base || currentUserId !== ADMIN_KEYWORD) return false;
+      updateCloudStatusBadge('syncing', '☁️ 목록조회…');
+      try {
+        const res = await fetch(`${base}/admin/users`, {
+          method: 'GET',
+          headers: { 'X-Admin-Key': ADMIN_KEYWORD }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '관리자 조회 실패');
+        if (data.profiles && typeof data.profiles === 'object') {
+          Object.keys(data.profiles).forEach(uid => {
+            const cProf = data.profiles[uid];
+            const lProf = userProfiles[uid];
+            const cTime = Date.parse(cProf && cProf.updatedAt || 0) || 0;
+            const lTime = Date.parse(lProf && lProf.updatedAt || 0) || 0;
+            if (!lProf || cTime >= lTime) {
+              userProfiles[uid] = cProf;
+            }
+          });
+          saveAllProfiles();
+          renderAdminUserList();
+        }
+        updateCloudStatusBadge('synced');
+        return true;
+      } catch (err) {
+        updateCloudStatusBadge('error');
+        return false;
+      }
     }
 
     function updateTopNicknameDisplay() {
@@ -4255,6 +4474,7 @@
         adminPanel.style.display = 'block';
         renderAdminUserList();
         updateTopNicknameDisplay();
+        if (getCloudBaseUrl()) fetchAllCloudProfilesForAdmin();
         return;
       }
 
@@ -4271,6 +4491,7 @@
       safeStorage.set(STORAGE_CURRENT_KEY, currentUserId);
       updateTopNicknameDisplay();
       loadCurrentUserRecords();
+      if (getCloudBaseUrl()) pullUserProfileFromCloud(currentUserId, false);
     }
 
     function renameUserProfile(oldName, newName) {
@@ -4431,6 +4652,7 @@
       prof.bookmarks = Array.from(bookmarkSet);
       prof.updatedAt = new Date().toISOString();
       saveAllProfiles();
+      scheduleCloudPush();
     }
 
     function loadCurrentWordMemo() {
@@ -6278,6 +6500,44 @@
         closeSettings();
         document.getElementById('pauseModal').classList.add('open');
       });
+      // Cloudflare 온라인 동기화 UI 바인딩
+      document.getElementById('cloudStatusPill').addEventListener('click', () => {
+        openSettings();
+        const toolsTabBtn = document.querySelector('.settings-tab-btn[data-tab="paneTools"]');
+        if (toolsTabBtn) toolsTabBtn.click();
+      });
+      document.getElementById('cloudSyncUrlInput').addEventListener('change', e => {
+        uiPrefs.cloudSyncUrl = (e.target.value || '').trim().replace(/\/+$/, '');
+        saveUiPrefs();
+        updateCloudStatusBadge(getCloudBaseUrl() ? 'ready' : 'local');
+      });
+      document.getElementById('cloudAutoSync').addEventListener('change', e => {
+        uiPrefs.cloudAutoSync = e.target.checked;
+        saveUiPrefs();
+      });
+      document.getElementById('btnCloudTest').addEventListener('click', () => {
+        uiPrefs.cloudSyncUrl = (document.getElementById('cloudSyncUrlInput').value || '').trim().replace(/\/+$/, '');
+        saveUiPrefs();
+        testCloudConnection();
+      });
+      document.getElementById('btnCloudPull').addEventListener('click', () => {
+        uiPrefs.cloudSyncUrl = (document.getElementById('cloudSyncUrlInput').value || '').trim().replace(/\/+$/, '');
+        saveUiPrefs();
+        if (currentUserId === ADMIN_KEYWORD) fetchAllCloudProfilesForAdmin();
+        else if (currentUserId === '게스트') showToast('게스트 계정은 아이디 로그인 후 동기화할 수 있습니다.');
+        else pullUserProfileFromCloud(currentUserId, false);
+      });
+      document.getElementById('btnCloudPush').addEventListener('click', () => {
+        uiPrefs.cloudSyncUrl = (document.getElementById('cloudSyncUrlInput').value || '').trim().replace(/\/+$/, '');
+        saveUiPrefs();
+        if (currentUserId === '게스트' || currentUserId === ADMIN_KEYWORD) {
+          showToast('학습자 아이디로 로그인한 상태에서 저장할 수 있습니다.');
+        } else {
+          syncUserRecords();
+          pushUserProfileToCloud(currentUserId, false);
+        }
+      });
+
       document.getElementById('btnExportData').addEventListener('click', exportProfilesJson);
       document.getElementById('btnImportData').addEventListener('click', () => document.getElementById('importFileInput').click());
       document.getElementById('importFileInput').addEventListener('change', e => {
