@@ -2630,7 +2630,7 @@
       <div class="welcome-box">
         <label class="welcome-label" for="inputUserId">👤 승인된 학습자 아이디 (미승인 아이디 입장 제한)</label>
         <div class="welcome-id-row">
-          <input type="text" id="inputUserId" class="welcome-input" placeholder="승인된 아이디 입력 (예: 홍길동)">
+          <input type="text" id="inputUserId" class="welcome-input" placeholder="승인된 아이디 입력 (예: 홍길동)" autocomplete="off">
           <button type="button" id="btnWelcomeLogin" class="btn-primary">확인</button>
         </div>
         <div id="userStatusMsg" style="font-size:0.76rem; color:var(--text-muted); line-height:1.45;">
@@ -2638,7 +2638,10 @@
         </div>
         <div id="approvalRequestArea" style="display:none;"></div>
 
-        <div style="display:flex; justify-content:flex-end;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:var(--text-secondary); cursor:pointer; user-select:none;">
+            <input type="checkbox" id="chkRememberUserId"> 이 기기에서 아이디 기억하기
+          </label>
           <button type="button" id="btnToggleAdminLogin" class="admin-toggle-link">🔐 관리자 로그인</button>
         </div>
         <div id="adminLoginBox" class="admin-login-box">
@@ -3460,6 +3463,7 @@
     const STORAGE_ADMIN_TOKEN_KEY = 'sign_study_admin_token';
     const STORAGE_PROFILES_KEY = 'sign_study_profiles';
     const STORAGE_CURRENT_KEY = 'sign_study_current_user';
+    const STORAGE_LAST_SESSION_KEY = 'sign_study_last_session_v1';
     const STORAGE_UI_PREFS_KEY = 'sign_study_ui_prefs_v2';
     // Cloudflare Worker 주소를 코드에 고정하려면 아래 빈 문자열에 URL을 넣으세요 (예: 'https://sign-sync.myname.workers.dev')
     const DEFAULT_CLOUD_SYNC_URL = 'https://sign-sync.jhjscope.workers.dev';
@@ -3488,7 +3492,8 @@
       cloudAutoSync: true,
       sidebarWidth: 320,
       sidebarCollapsed: false,
-      autoResume: true
+      autoResume: true,
+      rememberUserId: false
     };
     let isRestoringLastSession = false;
 
@@ -3610,6 +3615,8 @@
       if (cloudAutoEl) cloudAutoEl.checked = uiPrefs.cloudAutoSync !== false;
       const autoResumeEl = document.getElementById('setAutoResume');
       if (autoResumeEl) autoResumeEl.checked = uiPrefs.autoResume !== false;
+      const rememberEl = document.getElementById('chkRememberUserId');
+      if (rememberEl) rememberEl.checked = !!uiPrefs.rememberUserId;
       updateCloudStatusBadge(getCloudBaseUrl() ? 'ready' : 'local');
 
       if (uiPrefs.layout === 'pc') closeMobileDrawer();
@@ -3892,7 +3899,7 @@
       if (currentUserId === ADMIN_ROLE_ID && isAdminAuthenticated() && getCloudBaseUrl()) {
         approvedUserId = ADMIN_ROLE_ID;
         fetchAllCloudProfilesForAdmin();
-      } else if (currentUserId && currentUserId !== '게스트' && currentUserId !== ADMIN_ROLE_ID) {
+      } else if (uiPrefs.rememberUserId && currentUserId && currentUserId !== '게스트' && currentUserId !== ADMIN_ROLE_ID) {
         const inp = document.getElementById('inputUserId');
         if (inp) inp.value = currentUserId;
         if (getCloudBaseUrl()) {
@@ -3900,6 +3907,9 @@
         }
       } else {
         currentUserId = '';
+        if (!uiPrefs.rememberUserId) safeStorage.set(STORAGE_CURRENT_KEY, '');
+        const inp = document.getElementById('inputUserId');
+        if (inp) inp.value = '';
         if (getCloudBaseUrl()) {
           fetch(`${getCloudBaseUrl()}/health`, { method: 'GET' })
             .then(r => r.json())
@@ -3912,6 +3922,40 @@
 
     function saveAllProfiles() {
       safeStorage.set(STORAGE_PROFILES_KEY, JSON.stringify(userProfiles));
+    }
+
+    function readLocalLastSessionsMap() {
+      try {
+        const raw = safeStorage.get(STORAGE_LAST_SESSION_KEY, '{}');
+        const parsed = JSON.parse(raw || '{}');
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function writeLocalLastSession(uid, sessionObj) {
+      if (!uid || !sessionObj) return;
+      const map = readLocalLastSessionsMap();
+      map[uid] = sessionObj;
+      safeStorage.set(STORAGE_LAST_SESSION_KEY, JSON.stringify(map));
+    }
+
+    function pickNewerLastSession(a, b) {
+      if (!a && !b) return null;
+      if (!a) return b;
+      if (!b) return a;
+      const ta = Date.parse(a.updatedAt || 0) || 0;
+      const tb = Date.parse(b.updatedAt || 0) || 0;
+      return tb > ta ? b : a;
+    }
+
+    function getSavedLastSession(uid) {
+      if (!uid) return null;
+      const localMap = readLocalLastSessionsMap();
+      const fromLocal = localMap[uid] || null;
+      const fromProfile = (userProfiles[uid] && userProfiles[uid].lastSession) || null;
+      return pickNewerLastSession(fromLocal, fromProfile);
     }
 
     /* =========================================================
@@ -3979,7 +4023,12 @@
           const cloudTime = Date.parse(data.profile.updatedAt || 0) || 0;
           const localTime = Date.parse((localProf && localProf.updatedAt) || 0) || 0;
           if (!localProf || cloudTime >= localTime || Object.keys(localProf.statusMap || {}).length === 0) {
+            const bestLast = pickNewerLastSession(getSavedLastSession(uid), data.profile.lastSession || null);
             userProfiles[uid] = data.profile;
+            if (bestLast) {
+              userProfiles[uid].lastSession = bestLast;
+              writeLocalLastSession(uid, bestLast);
+            }
             ensureProfile(uid);
             saveAllProfiles();
             if (currentUserId === uid) loadCurrentUserRecords();
@@ -4004,16 +4053,19 @@
       }
     }
 
-    async function pushUserProfileToCloud(uid, silent = false) {
+    async function pushUserProfileToCloud(uid, silent = false, useKeepalive = false) {
       const base = getCloudBaseUrl();
       if (!base || !uid || uid === ADMIN_ROLE_ID || uid === '게스트') return false;
       const prof = ensureProfile(uid);
+      const bestLast = getSavedLastSession(uid);
+      if (bestLast) prof.lastSession = bestLast;
       prof.updatedAt = new Date().toISOString();
       updateCloudStatusBadge('syncing');
       try {
         const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
+          keepalive: !!useKeepalive,
           body: JSON.stringify({ profile: prof })
         });
         const data = await res.json();
@@ -4847,9 +4899,15 @@
           if (adminPanel && !isAdminAuthenticated()) adminPanel.style.display = 'none';
           approvedUserId = userId;
           currentUserId = userId;
-          safeStorage.set(STORAGE_CURRENT_KEY, userId);
+          safeStorage.set(STORAGE_CURRENT_KEY, uiPrefs.rememberUserId ? userId : '');
+          const prevLocalLast = getSavedLastSession(userId);
           if (data.profile) {
+            const bestLast = pickNewerLastSession(prevLocalLast, data.profile.lastSession || null);
             userProfiles[userId] = data.profile;
+            if (bestLast) {
+              userProfiles[userId].lastSession = bestLast;
+              writeLocalLastSession(userId, bestLast);
+            }
           }
           ensureProfile(userId);
           saveAllProfiles();
@@ -5759,21 +5817,26 @@
       if (isRestoringLastSession) return;
       const mainAppEl = document.getElementById('mainApp');
       if (!mainAppEl || mainAppEl.style.display === 'none') return;
-      if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
+      if (!currentUserId || currentUserId === '게스트') return;
       if (!catKey || wordId === undefined || wordId === null) return;
-      const prof = ensureProfile(currentUserId);
-      const prev = prof.lastSession;
-      if (prev && prev.catKey === catKey && prev.wordId === wordId && prev.studyType === studyType) return;
+      const numericId = Number(wordId);
+      const prev = getSavedLastSession(currentUserId);
+      if (prev && prev.catKey === catKey && Number(prev.wordId) === numericId && prev.studyType === studyType) return;
       const nowIso = new Date().toISOString();
-      prof.lastSession = {
+      const sessionObj = {
         catKey,
-        wordId,
+        wordId: numericId,
         studyType,
         updatedAt: nowIso
       };
-      prof.updatedAt = nowIso;
-      saveAllProfiles();
-      scheduleCloudPush();
+      writeLocalLastSession(currentUserId, sessionObj);
+      if (currentUserId !== ADMIN_ROLE_ID) {
+        const prof = ensureProfile(currentUserId);
+        prof.lastSession = sessionObj;
+        prof.updatedAt = nowIso;
+        saveAllProfiles();
+        scheduleCloudPush();
+      }
     }
 
     function autoFitChoiceButton(btn) {
@@ -6516,9 +6579,7 @@
         if (inp) inp.focus();
         return;
       }
-      const savedLastSession = (currentUserId && currentUserId !== ADMIN_ROLE_ID && userProfiles[currentUserId] && userProfiles[currentUserId].lastSession)
-        ? { ...userProfiles[currentUserId].lastSession }
-        : null;
+      const savedLastSession = currentUserId ? getSavedLastSession(currentUserId) : null;
 
       isRestoringLastSession = true;
       document.getElementById('welcomeScreen').style.display = 'none';
@@ -6536,7 +6597,7 @@
         if (catSel) catSel.value = currentCatKey;
         loadCategoryData();
         if (savedLastSession.wordId !== undefined && savedLastSession.wordId !== null) {
-          jumpToWord(savedLastSession.wordId);
+          jumpToWord(Number(savedLastSession.wordId));
         }
         const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || currentCatKey;
         const curItem = activeList[currentIndex];
@@ -6568,6 +6629,29 @@
         document.getElementById('btnChoiceTest').classList.remove('active');
       });
       document.getElementById('btnEnterStudy').addEventListener('click', enterStudyRoom);
+      const chkRemember = document.getElementById('chkRememberUserId');
+      if (chkRemember) {
+        chkRemember.addEventListener('change', e => {
+          uiPrefs.rememberUserId = !!e.target.checked;
+          saveUiPrefs();
+          if (uiPrefs.rememberUserId && approvedUserId && approvedUserId !== ADMIN_ROLE_ID) {
+            safeStorage.set(STORAGE_CURRENT_KEY, approvedUserId);
+          } else if (!uiPrefs.rememberUserId) {
+            safeStorage.set(STORAGE_CURRENT_KEY, '');
+          }
+        });
+      }
+      const flushPendingSessionSync = () => {
+        if (cloudPushTimer && currentUserId && currentUserId !== ADMIN_ROLE_ID && currentUserId !== '게스트') {
+          clearTimeout(cloudPushTimer);
+          cloudPushTimer = null;
+          pushUserProfileToCloud(currentUserId, true, true);
+        }
+      };
+      window.addEventListener('pagehide', flushPendingSessionSync);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingSessionSync();
+      });
 
       // 상단 헤더
       document.getElementById('btnLayoutPC').addEventListener('click', () => setLayoutMode('pc', true));
