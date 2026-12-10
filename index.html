@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>수어 단어 암기장 — 스마트 리모델링 에디션</title>
+  <title>수어 단어 암기장</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='40' font-weight='900' fill='%23ffffff'%3EJ%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg-app: #f4f6fb;
@@ -678,10 +679,38 @@
       font-size: 0.84rem;
       transition: 0.14s;
     }
+    .brand-j-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: -0.03em;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.32);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .brand-j-badge.sm {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+    }
+    .sidebar-list {
+      user-select: none;
+      -webkit-user-select: none;
+    }
     .sidebar-item {
       position: relative;
       overflow: hidden;
       z-index: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .sidebar-item::before {
       content: '';
@@ -1647,6 +1676,223 @@
       }
     }
 
+    /* 추가기능 1: 연속 학습일(스트릭) & 최근 30일 미니 잔디 달력 */
+    .streak-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .streak-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .streak-stat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .streak-pill.hot {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #c2410c;
+    }
+    [data-theme="dark"] .streak-pill.hot {
+      background: rgba(234, 88, 12, 0.22);
+      border-color: #ea580c;
+      color: #fdba74;
+    }
+    .grass-grid {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 5px;
+    }
+    .grass-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: transform 0.12s;
+    }
+    .grass-cell:hover { transform: scale(1.18); z-index: 2; }
+    .grass-cell.lv-1 { background: #bbf7d0; border-color: #86efac; }
+    .grass-cell.lv-2 { background: #4ade80; border-color: #22c55e; }
+    .grass-cell.lv-3 { background: #16a34a; border-color: #15803d; }
+    .grass-cell.lv-4 { background: #14532d; border-color: #166534; }
+    [data-theme="dark"] .grass-cell.lv-1 { background: #14532d; border-color: #166534; }
+    [data-theme="dark"] .grass-cell.lv-2 { background: #15803d; border-color: #16a34a; }
+    [data-theme="dark"] .grass-cell.lv-3 { background: #22c55e; border-color: #4ade80; }
+    [data-theme="dark"] .grass-cell.lv-4 { background: #86efac; border-color: #bbf7d0; }
+    .grass-cell.is-today { box-shadow: 0 0 0 2px var(--accent); }
+    .grass-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* 추가기능 2: 전체 15개 과목 정복률 대시보드 */
+    .dash-summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dash-cat-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 9px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .dash-cat-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: 0.15s;
+      color: var(--text-primary);
+    }
+    .dash-cat-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .dash-cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .dash-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      overflow: hidden;
+      display: flex;
+    }
+    .dash-seg-known { background: var(--known); height: 100%; }
+    .dash-seg-review { background: var(--review); height: 100%; }
+    .dash-seg-unknown { background: var(--unknown); height: 100%; }
+    .dash-cat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 추가기능 3: 체크 이력 기반 오늘의 약점 복습 큐 */
+    .weak-video-box {
+      width: 100%;
+      height: 230px;
+      background: #0f172a;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .weak-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .weak-desc-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      text-align: left;
+      max-height: 110px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* 체크 횟수/이력 수정·초기화 UI */
+    .chk-count-pill.editable {
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .chk-count-pill.editable:hover {
+      transform: scale(1.06);
+      filter: brightness(0.95);
+    }
+    .hist-edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .hist-edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    .hist-edit-row select {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .hist-edit-del {
+      border: 1px solid var(--unknown-border);
+      background: var(--unknown-bg);
+      color: var(--unknown);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hist-edit-del:hover { filter: brightness(0.95); }
+
     /* 하단 오답노트 & 집중 복습 독 (메인 화면 바로가기) */
     .review-dock {
       margin-top: 2px;
@@ -2158,7 +2404,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge">🤟 수어교실 중급반 스마트 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어교실 중급반 스마트 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -2215,7 +2461,7 @@
       <header class="top-header">
         <div class="header-left">
           <div class="brand-title">
-            <span>🤟</span>
+            <span class="brand-j-badge" aria-hidden="true">J</span>
             <span class="brand-text">수어 암기장</span>
           </div>
           <button type="button" id="displayUserNickname" class="user-pill" title="클릭하여 닉네임 변경">게스트</button>
@@ -2223,7 +2469,8 @@
 
         <div class="header-right">
           <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">📖 사전</button>
-          <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 오늘 체크한 단어 로그 보기">
+          <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">📊 진도</button>
+          <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 체크한 단어 로그 보기">
             🔥 오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span>
           </button>
           <div class="layout-switch" role="group" aria-label="PC 및 모바일 모드 전환">
@@ -2439,6 +2686,7 @@
               </div>
               <div class="review-util-row">
                 <button type="button" id="btnMainReviewBookmarked" class="review-pill-btn bookmark">⭐ 즐겨찾기 (<span id="mainCntBookmarked">0</span>)</button>
+                <button type="button" id="btnOpenWeaknessQueue" class="review-pill-btn all-wrong">🎯 약점 큐</button>
                 <button type="button" id="btnMainPauseModal" class="review-pill-btn">📊 중간 결과</button>
                 <button type="button" id="btnMainRestart" class="review-pill-btn">🔀 새로 셔플</button>
               </div>
@@ -2447,8 +2695,10 @@
             <!-- 오늘 체크한 단어 과목별 로그 독 (큰 단어장 목록 아래 배치) -->
             <div class="today-log-dock" id="todayLogDock" aria-label="오늘 체크한 단어 과목별 로그">
               <div class="today-log-header">
-                <span>📋 오늘 체크한 단어 로그 (과목별 구분 · <b id="todayLogTotalCount">0</b>개)</span>
-                <button type="button" id="btnOpenTodayLogModal" class="mini-btn">🔍 크게 보기</button>
+                <span>📋 오늘 체크한 단어 로그 (과목별 구분 · <b id="todayLogTotalCount">0</b>개) <span id="todayStreakInline" style="color:#ea580c; margin-left:4px;"></span></span>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" id="btnOpenTodayLogModal" class="mini-btn">📅 잔디·로그</button>
+                </div>
               </div>
               <div class="today-log-groups" id="todayLogGroups">
                 <div class="today-log-empty">오늘 아직 체크한 단어가 없습니다. 아는/모름/재확인으로 체크하면 과목별로 자동 기록됩니다.</div>
@@ -2668,6 +2918,10 @@
             </div>
             <input type="file" id="importFileInput" accept=".json" style="display:none;">
             <button type="button" id="btnToolResetCategory" class="btn-secondary" style="color:var(--unknown); border-color:var(--unknown-border);">🗑️ 현재 과목 채점 기록 초기화</button>
+            <div class="action-grid-2" style="margin-top:6px;">
+              <button type="button" id="btnToolResetCatHistory" class="btn-secondary" style="font-size:0.8rem;">🧹 현재 과목 체크 횟수 초기화</button>
+              <button type="button" id="btnToolResetAllHistory" class="btn-secondary" style="font-size:0.8rem; color:var(--unknown); border-color:var(--unknown-border);">🔄 전체 체크 횟수·오늘 로그 초기화</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2789,22 +3043,88 @@
     </div>
   </div>
 
-  <!-- 오늘 체크한 단어 과목별 로그 상세 모달 -->
+  <!-- 오늘 체크한 단어 과목별 로그 & 연속 학습 잔디 달력 모달 -->
   <div class="modal-overlay" id="todayLogModal">
-    <div class="modal-card" style="max-width:640px;">
+    <div class="modal-card" style="max-width:660px;">
       <div class="modal-header">
-        <h3>📋 오늘 체크한 단어 로그 (과목별 구분)</h3>
+        <h3>📅 학습 리듬 · 오늘 체크한 단어 로그</h3>
         <button type="button" class="modal-close-btn" id="btnCloseTodayLogX">✕</button>
       </div>
-      <div class="modal-body today-log-modal-body" id="todayLogModalBody"></div>
+      <div class="modal-body today-log-modal-body">
+        <div class="streak-panel" id="todayStreakPanel"></div>
+        <div id="todayLogModalBody" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
       <div class="modal-footer">
         <button type="button" class="btn-primary" id="btnCloseTodayLogOk">닫기</button>
       </div>
     </div>
   </div>
 
+  <!-- 추가기능 2: 전체 과목 정복률 대시보드 모달 -->
+  <div class="modal-overlay" id="masteryDashboardModal">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="modal-header">
+        <h3>📊 전체 과목 정복률 대시보드</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseDashboardX">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="dash-summary-box" id="dashSummaryBox"></div>
+        <div class="dash-cat-list" id="dashCatList"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="mini-btn warn" id="btnDashStartWeakQueue" style="padding:8px 14px; font-size:0.84rem;">🎯 전 과목 약점 복습 큐 시작</button>
+        <button type="button" class="btn-primary" id="btnCloseDashboardOk">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 추가기능 3: 체크 이력 기반 오늘의 약점 복습 큐 모달 -->
+  <div class="modal-overlay" id="weaknessQueueModal">
+    <div class="modal-card" style="max-width:540px;">
+      <div class="modal-header">
+        <h3>🎯 오늘의 약점 복습 큐 (전 과목 자동 선별)</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseWeakQueueX">✕</button>
+      </div>
+      <div class="modal-body" id="weakQueueBody" style="text-align:center; display:flex; flex-direction:column; gap:10px;"></div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="mini-btn" id="btnWeakJumpStudy" style="padding:7px 12px;">🚀 이 단어로 학습 이동</button>
+        <button type="button" class="btn-primary" id="btnCloseWeakQueueOk">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 마우스 위치 체크 히스토리 호버 툴팁 -->
   <div class="word-history-tooltip" id="wordHistoryTooltip" role="tooltip"></div>
+
+  <!-- 개별 단어 체크 횟수·이력 수정/초기화 모달 -->
+  <div class="modal-overlay" id="wordHistoryEditModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>✎ 체크 횟수 · 이력 수정</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseHistEditX">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <b id="histEditWordTitle" style="font-size:0.98rem;">단어명</b>
+          <span id="histEditCountBadge" class="chk-count-pill">총 0회</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" id="btnHistUndoLast" class="btn-secondary" style="font-size:0.82rem;">↩️ 마지막 1회 취소</button>
+          <button type="button" id="btnHistClearWord" class="btn-secondary" style="font-size:0.82rem; color:var(--unknown); border-color:var(--unknown-border);">🗑️ 이 단어 0회로 초기화</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:0.76rem; color:var(--text-muted);">
+          <span>회차 직접 추가:</span>
+          <button type="button" id="btnHistAddKnown" class="mini-btn success">+ 아는</button>
+          <button type="button" id="btnHistAddUnknown" class="mini-btn" style="color:var(--unknown);">+ 모름</button>
+          <button type="button" id="btnHistAddReview" class="mini-btn warn">+ 재확인</button>
+        </div>
+        <div class="hist-edit-list" id="histEditList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="btnCloseHistEditOk">완료</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 인페이지 확인 모달 (confirm 대체) -->
   <div class="modal-overlay" id="confirmModal">
@@ -3133,6 +3453,122 @@
       if (tip) tip.classList.remove('visible');
     }
 
+    /* =========================================================
+       개별 단어 체크 횟수·이력 수정 / 취소 / 초기화
+       ========================================================= */
+    let editingHistTarget = null; // { wordKey, wordTitle, catKey, wordId }
+
+    function decrementTodayLogIfSameDay(prof, isoTime, catKey, wordId) {
+      if (!prof || !isoTime) return;
+      const d = new Date(isoTime);
+      if (isNaN(d.getTime())) return;
+      const dateStr = formatDateKey(d);
+      if (prof.dailyLog && prof.dailyLog[dateStr] > 0) {
+        prof.dailyLog[dateStr] = Math.max(0, prof.dailyLog[dateStr] - 1);
+      }
+      if (prof.dailyWordLog && prof.dailyWordLog[dateStr] && prof.dailyWordLog[dateStr][catKey]) {
+        const grp = prof.dailyWordLog[dateStr][catKey];
+        const idx = grp.items.findIndex(it => it.id === wordId);
+        if (idx !== -1) {
+          if ((grp.items[idx].count || 1) > 1) {
+            grp.items[idx].count--;
+          } else {
+            grp.items.splice(idx, 1);
+          }
+        }
+      }
+    }
+
+    function openWordHistoryEditModal(wordKey, wordTitle, catKey, wordId) {
+      if (currentUserId === ADMIN_KEYWORD) {
+        showToast('관리자 보기 모드에서는 학습자 기록을 수정할 수 없습니다.');
+        return;
+      }
+      editingHistTarget = { wordKey, wordTitle, catKey, wordId };
+      renderWordHistoryEditModal();
+      const modal = document.getElementById('wordHistoryEditModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function refreshAfterHistoryChange() {
+      syncUserRecords();
+      updateDailyGoalDisplay();
+      updateStats();
+      renderSidebar();
+      updateCard();
+      renderWordHistoryEditModal();
+    }
+
+    function renderWordHistoryEditModal() {
+      if (!editingHistTarget) return;
+      const { wordKey, wordTitle, catKey, wordId } = editingHistTarget;
+      const uid = currentUserId || '게스트';
+      const prof = ensureProfile(uid);
+      if (!Array.isArray(prof.wordHistory[wordKey])) prof.wordHistory[wordKey] = [];
+      const hist = prof.wordHistory[wordKey];
+
+      const titleEl = document.getElementById('histEditWordTitle');
+      const cntEl = document.getElementById('histEditCountBadge');
+      const listEl = document.getElementById('histEditList');
+      if (titleEl) titleEl.textContent = wordTitle;
+      if (cntEl) cntEl.textContent = `총 ${hist.length}회`;
+      if (!listEl) return;
+
+      listEl.innerHTML = '';
+      if (hist.length === 0) {
+        listEl.innerHTML = '<div class="today-log-empty">체크 기록이 0회입니다.</div>';
+        return;
+      }
+
+      hist.forEach((entry, idx) => {
+        const row = document.createElement('div');
+        row.className = 'hist-edit-row';
+
+        const left = document.createElement('span');
+        left.innerHTML = `<b>${idx + 1}회차</b> <span style="color:var(--text-muted); font-size:0.74rem; margin-left:4px;">${escapeHtml(formatTimeShort(entry.t))}</span>`;
+
+        const right = document.createElement('div');
+        right.style.cssText = 'display:flex; align-items:center; gap:6px;';
+
+        const sel = document.createElement('select');
+        sel.innerHTML = `
+          <option value="known"${entry.s === 'known' ? ' selected' : ''}>✅ 아는</option>
+          <option value="unknown"${entry.s === 'unknown' ? ' selected' : ''}>❌ 모름</option>
+          <option value="review"${entry.s === 'review' ? ' selected' : ''}>⚠️ 재확인</option>
+        `;
+        sel.addEventListener('change', () => {
+          hist[idx].s = sel.value;
+          if (idx === hist.length - 1) {
+            statusMap[wordKey] = sel.value;
+          }
+          refreshAfterHistoryChange();
+          showToast(`${idx + 1}회차 선택을 변경했습니다.`);
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'hist-edit-del';
+        delBtn.textContent = '삭제';
+        delBtn.addEventListener('click', () => {
+          const [removed] = hist.splice(idx, 1);
+          decrementTodayLogIfSameDay(prof, removed && removed.t, catKey, wordId);
+          if (hist.length > 0) {
+            statusMap[wordKey] = hist[hist.length - 1].s;
+          } else {
+            delete statusMap[wordKey];
+          }
+          refreshAfterHistoryChange();
+          showToast(`${idx + 1}회차 기록을 삭제했습니다.`);
+        });
+
+        right.appendChild(sel);
+        right.appendChild(delBtn);
+        row.appendChild(left);
+        row.appendChild(right);
+        listEl.appendChild(row);
+      });
+    }
+
     function initUserSystem() {
       try {
         userProfiles = JSON.parse(safeStorage.get(STORAGE_PROFILES_KEY, '{}') || '{}');
@@ -3283,15 +3719,340 @@
       return totalUnique;
     }
 
+    /* =========================================================
+       추가기능 1: 연속 학습일(스트릭) & 최근 30일 미니 잔디 달력
+       ========================================================= */
+    function formatDateKey(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+
+    function getStudyStreakInfo(prof) {
+      const dailyLog = (prof && prof.dailyLog) ? prof.dailyLog : {};
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      // 현재 연속 학습일 (오늘 기록이 있으면 오늘부터, 없으면 어제부터 역산)
+      let currentStreak = 0;
+      const todayStr = formatDateKey(today);
+      const startOffset = (dailyLog[todayStr] || 0) > 0 ? 0 : 1;
+      for (let i = startOffset; i < 3650; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const k = formatDateKey(d);
+        if ((dailyLog[k] || 0) > 0) currentStreak++;
+        else break;
+      }
+
+      // 최장 연속 학습일
+      const activeDates = Object.keys(dailyLog).filter(k => (dailyLog[k] || 0) > 0).sort();
+      let bestStreak = 0;
+      let run = 0;
+      let prevTime = null;
+      activeDates.forEach(ds => {
+        const parts = ds.split('-').map(Number);
+        if (parts.length !== 3) return;
+        const t = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+        if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
+          run++;
+        } else {
+          run = 1;
+        }
+        if (run > bestStreak) bestStreak = run;
+        prevTime = t;
+      });
+
+      // 최근 30일 잔디 데이터
+      const days30 = [];
+      let total30DaysCount = 0;
+      let activeDays30 = 0;
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const k = formatDateKey(d);
+        const cnt = dailyLog[k] || 0;
+        total30DaysCount += cnt;
+        if (cnt > 0) activeDays30++;
+        const lv = cnt <= 0 ? 0 : cnt < 10 ? 1 : cnt < 25 ? 2 : cnt < 50 ? 3 : 4;
+        days30.push({ date: k, count: cnt, level: lv, isToday: i === 0 });
+      }
+
+      return { currentStreak, bestStreak, activeDays30, total30DaysCount, days30 };
+    }
+
+    function renderStreakPanel() {
+      const prof = getCurrentUserProfile();
+      const info = getStudyStreakInfo(prof);
+
+      const inlineEl = document.getElementById('todayStreakInline');
+      if (inlineEl) {
+        inlineEl.textContent = info.currentStreak > 0 ? `🔥 ${info.currentStreak}일 연속 학습 중` : '';
+      }
+
+      const panel = document.getElementById('todayStreakPanel');
+      if (!panel) return;
+      const cellsHtml = info.days30.map(d =>
+        `<div class="grass-cell lv-${d.level}${d.isToday ? ' is-today' : ''}" title="${d.date} · ${d.count}회 체크"></div>`
+      ).join('');
+
+      panel.innerHTML = `
+        <div class="streak-metrics">
+          <div class="streak-stat-pills">
+            <span class="streak-pill ${info.currentStreak > 0 ? 'hot' : ''}">🔥 연속 ${info.currentStreak}일</span>
+            <span class="streak-pill">🏆 최고 ${info.bestStreak}일</span>
+            <span class="streak-pill">📆 최근 30일 중 ${info.activeDays30}일 출석</span>
+          </div>
+          <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">최근 30일 누적 ${info.total30DaysCount}회</span>
+        </div>
+        <div class="grass-grid" aria-label="최근 30일 학습 잔디 달력">${cellsHtml}</div>
+        <div class="grass-legend">
+          <span>30일 전</span>
+          <span>적음 ▫️🟩🟩🟩🟩 많음 (마우스를 올리면 날짜별 횟수 표시)</span>
+          <span>오늘</span>
+        </div>
+      `;
+    }
+
     function renderTodayWordLog() {
       const dockGroups = document.getElementById('todayLogGroups');
       const totalEl = document.getElementById('todayLogTotalCount');
       const totalUnique = buildTodayLogGroupsMarkup(dockGroups, false);
       if (totalEl) totalEl.textContent = totalUnique;
+      renderStreakPanel();
       const modal = document.getElementById('todayLogModal');
       if (modal && modal.classList.contains('open')) {
         buildTodayLogGroupsMarkup(document.getElementById('todayLogModalBody'), true);
       }
+    }
+
+    /* =========================================================
+       추가기능 2: 전체 과목 정복률 대시보드
+       ========================================================= */
+    function computeCategoryMasteryStats() {
+      const orderList = [...new Set([...CATEGORY_ORDER.filter(k => k in CATEGORIES), ...Object.keys(CATEGORIES)])];
+      let grandTotal = 0, grandKnown = 0, grandReview = 0, grandUnknown = 0, grandNone = 0;
+      const rows = [];
+
+      orderList.forEach(catKey => {
+        const cat = CATEGORIES[catKey];
+        if (!cat || !Array.isArray(cat.rawData) || cat.rawData.length === 0 || cat.hidden || cat.disabled) return;
+        let known = 0, review = 0, unknown = 0, none = 0;
+        cat.rawData.forEach((raw, idx) => {
+          const str = String(raw).trim();
+          const m = str.match(/^(\d+)\s*(.*)/);
+          const id = m ? parseInt(m[1], 10) : idx + 1;
+          const st = statusMap[`${catKey}_${id}`] || 'none';
+          if (st === 'known') known++;
+          else if (st === 'review') review++;
+          else if (st === 'unknown') unknown++;
+          else none++;
+        });
+        const total = cat.rawData.length;
+        const pct = total > 0 ? Math.round((known / total) * 100) : 0;
+        grandTotal += total;
+        grandKnown += known;
+        grandReview += review;
+        grandUnknown += unknown;
+        grandNone += none;
+        rows.push({ catKey, title: cat.title || catKey, total, known, review, unknown, none, pct });
+      });
+
+      const grandPct = grandTotal > 0 ? Math.round((grandKnown / grandTotal) * 100) : 0;
+      return { grandTotal, grandKnown, grandReview, grandUnknown, grandNone, grandPct, rows };
+    }
+
+    function openMasteryDashboard() {
+      const modal = document.getElementById('masteryDashboardModal');
+      const summaryBox = document.getElementById('dashSummaryBox');
+      const listEl = document.getElementById('dashCatList');
+      if (!modal || !summaryBox || !listEl) return;
+
+      const st = computeCategoryMasteryStats();
+      const kPct = st.grandTotal ? (st.grandKnown / st.grandTotal) * 100 : 0;
+      const rPct = st.grandTotal ? (st.grandReview / st.grandTotal) * 100 : 0;
+      const uPct = st.grandTotal ? (st.grandUnknown / st.grandTotal) * 100 : 0;
+
+      summaryBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span style="font-size:0.95rem; font-weight:800;">전체 ${st.rows.length}개 과목 · 총 ${st.grandTotal.toLocaleString()}단어</span>
+          <span style="font-size:1.02rem; font-weight:900; color:var(--known);">정복률 ${st.grandPct}%</span>
+        </div>
+        <div class="dash-bar-track" style="height:12px;">
+          <div class="dash-seg-known" style="width:${kPct.toFixed(2)}%;"></div>
+          <div class="dash-seg-review" style="width:${rPct.toFixed(2)}%;"></div>
+          <div class="dash-seg-unknown" style="width:${uPct.toFixed(2)}%;"></div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; font-weight:700;">
+          <span style="color:var(--known);">✅ 완료 ${st.grandKnown}</span>
+          <span style="color:var(--review);">⚠️ 재확인 ${st.grandReview}</span>
+          <span style="color:var(--unknown);">❌ 모름 ${st.grandUnknown}</span>
+          <span style="color:var(--text-muted);">⚪ 미체크 ${st.grandNone}</span>
+        </div>
+      `;
+
+      listEl.innerHTML = '';
+      st.rows.forEach(row => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dash-cat-card';
+        const rk = row.total ? (row.known / row.total) * 100 : 0;
+        const rr = row.total ? (row.review / row.total) * 100 : 0;
+        const ru = row.total ? (row.unknown / row.total) * 100 : 0;
+        btn.innerHTML = `
+          <div class="dash-cat-top">
+            <span>${escapeHtml(row.title)}</span>
+            <span style="color:${row.pct === 100 ? 'var(--known)' : 'var(--accent)'};">${row.pct}%</span>
+          </div>
+          <div class="dash-bar-track">
+            <div class="dash-seg-known" style="width:${rk.toFixed(2)}%;"></div>
+            <div class="dash-seg-review" style="width:${rr.toFixed(2)}%;"></div>
+            <div class="dash-seg-unknown" style="width:${ru.toFixed(2)}%;"></div>
+          </div>
+          <div class="dash-cat-meta">
+            <span>완료 ${row.known}/${row.total}</span>
+            <span>❌ ${row.unknown} · ⚠️ ${row.review} · ⚪ ${row.none}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          if (currentCatKey !== row.catKey) {
+            currentCatKey = row.catKey;
+            const catSel = document.getElementById('catSelect');
+            if (catSel) catSel.value = row.catKey;
+            loadCategoryData();
+          }
+          showToast(`📂 [${row.title}] 과목으로 이동했습니다.`);
+        });
+        listEl.appendChild(btn);
+      });
+
+      modal.classList.add('open');
+    }
+
+    /* =========================================================
+       추가기능 3: 체크 이력 기반 오늘의 약점 복습 큐
+       ========================================================= */
+    let weaknessQueueItems = [];
+    let weaknessQueueIdx = 0;
+
+    function buildWeaknessQueue(limit = 15) {
+      const all = buildGlobalDictIndex();
+      const prof = getCurrentUserProfile();
+      const histMap = (prof && prof.wordHistory) ? prof.wordHistory : {};
+      const candidates = [];
+
+      all.forEach(entry => {
+        const wKey = `${entry.catKey}_${entry.id}`;
+        const st = statusMap[wKey] || 'none';
+        const hist = Array.isArray(histMap[wKey]) ? histMap[wKey] : [];
+        let uCnt = 0, rCnt = 0, kCnt = 0;
+        hist.forEach(h => {
+          if (h.s === 'unknown') uCnt++;
+          else if (h.s === 'review') rCnt++;
+          else if (h.s === 'known') kCnt++;
+        });
+
+        let score = 0;
+        if (st === 'unknown') score += 50;
+        else if (st === 'review') score += 30;
+        score += uCnt * 12 + rCnt * 6 - kCnt * 4;
+
+        // 현재 모름/재확인이거나, 과거 오답·재확인 이력이 있는 단어만 선별
+        if (st === 'unknown' || st === 'review' || uCnt > 0 || rCnt > 0) {
+          candidates.push({ ...entry, wKey, st, uCnt, rCnt, kCnt, score });
+        }
+      });
+
+      candidates.sort((a, b) => b.score - a.score);
+      return candidates.slice(0, limit);
+    }
+
+    function openWeaknessQueueModal() {
+      weaknessQueueItems = buildWeaknessQueue(15);
+      weaknessQueueIdx = 0;
+      const modal = document.getElementById('weaknessQueueModal');
+      if (!modal) return;
+      renderWeaknessQueueCard();
+      modal.classList.add('open');
+    }
+
+    function closeWeaknessQueueModal() {
+      const modal = document.getElementById('weaknessQueueModal');
+      if (modal) modal.classList.remove('open');
+      const vid = document.querySelector('#weakQueueBody video');
+      if (vid) { try { vid.pause(); } catch (_) {} }
+    }
+
+    function renderWeaknessQueueCard() {
+      const body = document.getElementById('weakQueueBody');
+      const jumpBtn = document.getElementById('btnWeakJumpStudy');
+      if (!body) return;
+
+      if (weaknessQueueItems.length === 0) {
+        if (jumpBtn) jumpBtn.style.display = 'none';
+        body.innerHTML = `
+          <div style="padding:28px 12px; color:var(--text-secondary); font-size:0.9rem; line-height:1.6;">
+            🎉 현재 전 과목에 <b>모름 / 재확인</b>으로 체크된 약점 단어가 없습니다!<br>
+            <span style="font-size:0.8rem; color:var(--text-muted);">학습 중 모르는 단어나 재확인 단어를 체크하면 이곳에 자동으로 모입니다.</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (weaknessQueueIdx >= weaknessQueueItems.length) {
+        if (jumpBtn) jumpBtn.style.display = 'none';
+        body.innerHTML = `
+          <div style="padding:28px 12px;">
+            <div style="font-size:1.2rem; font-weight:900; color:var(--known); margin-bottom:8px;">🎉 오늘의 약점 복습 큐 완료!</div>
+            <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">선별된 ${weaknessQueueItems.length}개 약점 단어를 모두 점검했습니다.</div>
+            <button type="button" id="btnWeakRestartQueue" class="btn-primary">🔄 약점 큐 다시 뽑기</button>
+          </div>
+        `;
+        const reBtn = document.getElementById('btnWeakRestartQueue');
+        if (reBtn) reBtn.addEventListener('click', openWeaknessQueueModal);
+        return;
+      }
+
+      if (jumpBtn) jumpBtn.style.display = 'inline-flex';
+      const item = weaknessQueueItems[weaknessQueueIdx];
+      const terms = parseWordTerms(item.text);
+      const vidUrl = extractVideoSrc(item.videoRaw);
+      const cleanDesc = decodeHtmlEntities(String(item.desc || '')).trim();
+      const cleanComb = decodeHtmlEntities(String(item.comb || '')).trim();
+      const mediaHtml = vidUrl
+        ? `<video controls playsinline autoplay muted loop src="${escapeHtml(vidUrl)}"></video>`
+        : `<div style="color:#cbd5e1; font-size:0.84rem; padding:16px;">등록된 수어 영상이 없습니다.</div>`;
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:800;">
+          <span style="color:var(--accent);">약점 ${weaknessQueueIdx + 1} / ${weaknessQueueItems.length}</span>
+          <span class="dict-result-cat">${escapeHtml(item.catTitle)} · #${item.id}</span>
+        </div>
+        <div style="font-size:1.18rem; font-weight:900; color:var(--text-primary);">${escapeHtml(terms.join(', '))}</div>
+        <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">누적 기록: ❌ 모름 ${item.uCnt}회 · ⚠️ 재확인 ${item.rCnt}회 · ✅ 아는 ${item.kCnt}회</div>
+        <div class="weak-video-box">${mediaHtml}</div>
+        <div class="weak-desc-box">${escapeHtml(cleanDesc || '수형 설명이 등록되지 않은 단어입니다.')}${cleanComb ? `
+
+[결합] ${escapeHtml(cleanComb)}` : ''}</div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:2px;">
+          <button type="button" class="mark-btn known" id="btnWeakMarkKnown">✅ 아는</button>
+          <button type="button" class="mark-btn unknown" id="btnWeakMarkUnknown">❌ 모름</button>
+          <button type="button" class="mark-btn review" id="btnWeakMarkReview">⚠️ 재확인</button>
+        </div>
+      `;
+
+      const markWeak = type => {
+        statusMap[item.wKey] = type;
+        recordTodayStudyHit({ id: item.id, text: item.text }, type, item.catKey);
+        syncUserRecords();
+        updateStats();
+        renderSidebar();
+        updateCard();
+        weaknessQueueIdx++;
+        renderWeaknessQueueCard();
+      };
+      document.getElementById('btnWeakMarkKnown').addEventListener('click', () => markWeak('known'));
+      document.getElementById('btnWeakMarkUnknown').addEventListener('click', () => markWeak('unknown'));
+      document.getElementById('btnWeakMarkReview').addEventListener('click', () => markWeak('review'));
     }
 
     function jumpToCategoryWord(catKey, wordId) {
@@ -4148,21 +4909,36 @@
       // 1~7회 체크 배경 게이지 & 횟수 배지 적용 (word-header-card)
       const headerCardEl = document.querySelector('.word-header-card');
       const chkInfo = applyCheckVisual(headerCardEl, key);
+      const isAnswerHiddenMode = (studyType === 'REVERSE' || studyType === 'CHOICE') && !isRevealed;
       if (headerCardEl) {
         headerCardEl.dataset.wordKey = key;
-        headerCardEl.dataset.wordTitle = `#${id} ${parseWordTerms(current.text)[0] || current.text}`;
+        headerCardEl.dataset.wordTitle = isAnswerHiddenMode
+          ? `#${id} ❓ (정답 확인 전)`
+          : `#${id} ${parseWordTerms(current.text)[0] || current.text}`;
       }
       let cardChkPill = document.getElementById('wordCheckCountBadge');
       if (!cardChkPill && statusBadge && statusBadge.parentElement) {
-        cardChkPill = document.createElement('span');
+        cardChkPill = document.createElement('button');
+        cardChkPill.type = 'button';
         cardChkPill.id = 'wordCheckCountBadge';
-        cardChkPill.className = 'chk-count-pill';
+        cardChkPill.className = 'chk-count-pill editable';
+        cardChkPill.title = '클릭하여 체크 횟수 수정·되돌리기·초기화';
+        cardChkPill.addEventListener('click', e => {
+          e.stopPropagation();
+          const curItem = activeList[currentIndex];
+          if (curItem) {
+            const wk = getWordKey(curItem.id);
+            const hideTitle = (studyType === 'REVERSE' || studyType === 'CHOICE') && !isRevealed;
+            const wt = hideTitle ? `#${curItem.id} ❓ (정답 확인 전)` : `#${curItem.id} ${parseWordTerms(curItem.text)[0] || curItem.text}`;
+            openWordHistoryEditModal(wk, wt, currentCatKey, curItem.id);
+          }
+        });
         statusBadge.parentElement.appendChild(cardChkPill);
       }
       if (cardChkPill) {
         if (chkInfo.count > 0) {
           cardChkPill.style.display = 'inline-flex';
-          cardChkPill.textContent = chkInfo.count >= 7 ? `${chkInfo.count}회 ★` : `${chkInfo.count}회`;
+          cardChkPill.textContent = chkInfo.count >= 7 ? `${chkInfo.count}회 ★ ✎` : `${chkInfo.count}회 ✎`;
         } else {
           cardChkPill.style.display = 'none';
         }
@@ -4473,7 +5249,8 @@
         cb.checked = selectedWords.has(item.id);
         cb.style.pointerEvents = 'none';
         cbWrap.appendChild(cb);
-        cbWrap.addEventListener('mousedown', () => {
+        cbWrap.addEventListener('mousedown', e => {
+          e.preventDefault();
           isSelectingDrag = !cb.checked;
           cb.checked = isSelectingDrag;
           if (isSelectingDrag) selectedWords.add(item.id);
@@ -4511,7 +5288,7 @@
         });
 
         const chkInfo = applyCheckVisual(div, key);
-        const tooltipTitle = `${item.id}. ${sideTerms[0] || item.text}`;
+        const tooltipTitle = isHidden ? `${item.id}. 🙈 (가려진 단어)` : `${item.id}. ${sideTerms[0] || item.text}`;
         div.addEventListener('mouseenter', e => showWordHistoryTooltip(e, key, tooltipTitle));
         div.addEventListener('mousemove', e => positionHistoryTooltip(e));
         div.addEventListener('mouseleave', hideWordHistoryTooltip);
@@ -4523,9 +5300,16 @@
         div.appendChild(cbWrap);
         div.appendChild(label);
         if (chkInfo.count > 0) {
-          const cntPill = document.createElement('span');
-          cntPill.className = 'chk-count-pill';
-          cntPill.textContent = chkInfo.count >= 7 ? `${chkInfo.count}회` : `${chkInfo.count}회`;
+          const cntPill = document.createElement('button');
+          cntPill.type = 'button';
+          cntPill.className = 'chk-count-pill editable';
+          cntPill.textContent = `${chkInfo.count}회`;
+          cntPill.title = '클릭하여 체크 횟수 수정·초기화';
+          cntPill.addEventListener('click', e => {
+            e.stopPropagation();
+            hideWordHistoryTooltip();
+            openWordHistoryEditModal(key, tooltipTitle, currentCatKey, item.id);
+          });
           div.appendChild(cntPill);
         }
         div.appendChild(maskBtn);
@@ -5004,9 +5788,121 @@
 
       // 오늘 체크한 단어 로그 모달
       const openTodayLog = () => {
+        renderStreakPanel();
         buildTodayLogGroupsMarkup(document.getElementById('todayLogModalBody'), true);
         document.getElementById('todayLogModal').classList.add('open');
       };
+
+      // 추가기능 2: 전체 과목 정복률 대시보드 바인딩
+      document.getElementById('btnOpenDashboard').addEventListener('click', openMasteryDashboard);
+      const closeDash = () => document.getElementById('masteryDashboardModal').classList.remove('open');
+      document.getElementById('btnCloseDashboardX').addEventListener('click', closeDash);
+      document.getElementById('btnCloseDashboardOk').addEventListener('click', closeDash);
+      document.getElementById('masteryDashboardModal').addEventListener('click', e => {
+        if (e.target.id === 'masteryDashboardModal') closeDash();
+      });
+      document.getElementById('btnDashStartWeakQueue').addEventListener('click', () => {
+        closeDash();
+        openWeaknessQueueModal();
+      });
+
+      // 추가기능 3: 오늘의 약점 복습 큐 바인딩
+      document.getElementById('btnOpenWeaknessQueue').addEventListener('click', openWeaknessQueueModal);
+      document.getElementById('btnCloseWeakQueueX').addEventListener('click', closeWeaknessQueueModal);
+      document.getElementById('btnCloseWeakQueueOk').addEventListener('click', closeWeaknessQueueModal);
+      document.getElementById('weaknessQueueModal').addEventListener('click', e => {
+        if (e.target.id === 'weaknessQueueModal') closeWeaknessQueueModal();
+      });
+      document.getElementById('btnWeakJumpStudy').addEventListener('click', () => {
+        if (weaknessQueueIdx < weaknessQueueItems.length) {
+          const cur = weaknessQueueItems[weaknessQueueIdx];
+          closeWeaknessQueueModal();
+          jumpToCategoryWord(cur.catKey, cur.id);
+        }
+      });
+
+      // 개별 단어 체크 횟수·이력 수정 모달 바인딩
+      const closeHistEdit = () => document.getElementById('wordHistoryEditModal').classList.remove('open');
+      document.getElementById('btnCloseHistEditX').addEventListener('click', closeHistEdit);
+      document.getElementById('btnCloseHistEditOk').addEventListener('click', closeHistEdit);
+      document.getElementById('wordHistoryEditModal').addEventListener('click', e => {
+        if (e.target.id === 'wordHistoryEditModal') closeHistEdit();
+      });
+      document.getElementById('btnHistUndoLast').addEventListener('click', () => {
+        if (!editingHistTarget) return;
+        const { wordKey, catKey, wordId } = editingHistTarget;
+        const prof = ensureProfile(currentUserId || '게스트');
+        const hist = prof.wordHistory[wordKey] || [];
+        if (hist.length === 0) {
+          showToast('취소할 체크 기록이 없습니다.');
+          return;
+        }
+        const removed = hist.pop();
+        decrementTodayLogIfSameDay(prof, removed && removed.t, catKey, wordId);
+        if (hist.length > 0) statusMap[wordKey] = hist[hist.length - 1].s;
+        else delete statusMap[wordKey];
+        refreshAfterHistoryChange();
+        showToast('↩️ 마지막 체크 1회를 취소했습니다.');
+      });
+      document.getElementById('btnHistClearWord').addEventListener('click', () => {
+        if (!editingHistTarget) return;
+        const { wordKey, catKey, wordId } = editingHistTarget;
+        const prof = ensureProfile(currentUserId || '게스트');
+        const hist = prof.wordHistory[wordKey] || [];
+        hist.forEach(entry => decrementTodayLogIfSameDay(prof, entry.t, catKey, wordId));
+        prof.wordHistory[wordKey] = [];
+        delete statusMap[wordKey];
+        refreshAfterHistoryChange();
+        showToast('🗑️ 이 단어의 체크 횟수를 0회로 초기화했습니다.');
+      });
+      const addManualHist = type => {
+        if (!editingHistTarget) return;
+        const { wordKey, catKey, wordId, wordTitle } = editingHistTarget;
+        statusMap[wordKey] = type;
+        recordTodayStudyHit({ id: wordId, text: wordTitle.replace(/^#\d+\s*/, '') }, type, catKey);
+        refreshAfterHistoryChange();
+      };
+      document.getElementById('btnHistAddKnown').addEventListener('click', () => addManualHist('known'));
+      document.getElementById('btnHistAddUnknown').addEventListener('click', () => addManualHist('unknown'));
+      document.getElementById('btnHistAddReview').addEventListener('click', () => addManualHist('review'));
+
+      // 설정창: 현재 과목 / 전체 체크 횟수 초기화
+      document.getElementById('btnToolResetCatHistory').addEventListener('click', () => {
+        const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || currentCatKey;
+        openConfirmModal(
+          '현재 과목 체크 횟수 초기화',
+          `[${catTitle}] 과목의 1~7회 체크 횟수·게이지 기록만 0회로 초기화할까요?`,
+          () => {
+            const prof = ensureProfile(currentUserId || '게스트');
+            const prefix = `${currentCatKey}_`;
+            Object.keys(prof.wordHistory || {}).forEach(k => {
+              if (k.startsWith(prefix)) delete prof.wordHistory[k];
+            });
+            syncUserRecords();
+            renderSidebar();
+            updateCard();
+            showToast(`🧹 [${catTitle}] 체크 횟수를 초기화했습니다.`);
+          }
+        );
+      });
+      document.getElementById('btnToolResetAllHistory').addEventListener('click', () => {
+        openConfirmModal(
+          '전체 체크 횟수·오늘 로그 초기화',
+          '모든 과목의 1~7회 체크 횟수 기록과 오늘 체크한 단어 로그를 0으로 초기화할까요?',
+          () => {
+            const prof = ensureProfile(currentUserId || '게스트');
+            prof.wordHistory = {};
+            const todayKey = getTodayDateStr();
+            if (prof.dailyWordLog) delete prof.dailyWordLog[todayKey];
+            if (prof.dailyLog) prof.dailyLog[todayKey] = 0;
+            syncUserRecords();
+            updateDailyGoalDisplay();
+            renderSidebar();
+            updateCard();
+            showToast('🔄 전체 체크 횟수와 오늘 로그를 초기화했습니다.');
+          }
+        );
+      });
       const closeTodayLog = () => document.getElementById('todayLogModal').classList.remove('open');
       document.getElementById('dailyGoalPill').addEventListener('click', openTodayLog);
       document.getElementById('btnOpenTodayLogModal').addEventListener('click', openTodayLog);
@@ -5437,6 +6333,7 @@
 
         if (e.key === 'Escape') {
           closeGlobalDictModal();
+          closeWeaknessQueueModal();
           document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
           closeMobileDrawer();
           return;
