@@ -3496,6 +3496,7 @@
       rememberUserId: false
     };
     let isRestoringLastSession = false;
+    let isStudyRoomActive = false;
 
     let currentCatKey = CATEGORY_ORDER[0];
     let wordList = [], fullActiveList = [], activeList = [];
@@ -5814,9 +5815,11 @@
     }
 
     function saveLastStudySession(catKey, wordId) {
-      if (isRestoringLastSession) return;
+      if (!isStudyRoomActive || isRestoringLastSession) return;
       const mainAppEl = document.getElementById('mainApp');
-      if (!mainAppEl || mainAppEl.style.display === 'none') return;
+      const welcomeEl = document.getElementById('welcomeScreen');
+      if (!mainAppEl || window.getComputedStyle(mainAppEl).display === 'none') return;
+      if (welcomeEl && window.getComputedStyle(welcomeEl).display !== 'none') return;
       if (!currentUserId || currentUserId === '게스트') return;
       if (!catKey || wordId === undefined || wordId === null) return;
       const numericId = Number(wordId);
@@ -6593,6 +6596,8 @@
       let resumedLabel = '';
       if (uiPrefs.autoResume !== false && savedLastSession && savedLastSession.catKey && CATEGORIES[savedLastSession.catKey]) {
         currentCatKey = savedLastSession.catKey;
+        const curTab = tabs.find(t => t.id === activeTabId);
+        if (curTab) curTab.currentCatKey = currentCatKey;
         const catSel = document.getElementById('catSelect');
         if (catSel) catSel.value = currentCatKey;
         loadCategoryData();
@@ -6604,6 +6609,7 @@
         resumedLabel = curItem ? `${catTitle} #${curItem.id}` : catTitle;
       }
       isRestoringLastSession = false;
+      isStudyRoomActive = true;
 
       if (resumedLabel) {
         showToast(`🔖 이전 학습 위치(${resumedLabel})에서 이어서 시작합니다!`);
@@ -7419,8 +7425,8 @@
 
     function bootApplication() {
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
-      initUserSystem();
       loadUiPrefs();
+      initUserSystem();
       loadShortcuts();
       refreshShortcutHints();
       initCategorySelector();
