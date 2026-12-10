@@ -2896,6 +2896,185 @@
       color: var(--accent);
     }
 
+    /* === 월간 학습 캘린더 & 대시보드 필터 === */
+    .cal-view-switch {
+      display: inline-flex;
+      background: var(--bg-muted);
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .cal-view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .cal-view-btn.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .cal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cal-month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-month-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      min-width: 96px;
+      text-align: center;
+      color: var(--text-primary);
+    }
+    .cal-month-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding-bottom: 2px;
+    }
+    .cal-weekdays span:first-child { color: var(--unknown); }
+    .cal-weekdays span:last-child { color: var(--accent); }
+    .cal-month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-day-cell {
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.14s, background 0.14s;
+      font-family: inherit;
+    }
+    .cal-day-cell:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .cal-day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-day-cell.lv-1 { background: #dcfce7; border-color: #86efac; }
+    .cal-day-cell.lv-2 { background: #86efac; border-color: #4ade80; }
+    .cal-day-cell.lv-3 { background: #22c55e; border-color: #16a34a; color: #fff; }
+    .cal-day-cell.lv-4 { background: #15803d; border-color: #166534; color: #fff; }
+    [data-theme="dark"] .cal-day-cell.lv-1 { background: rgba(34, 197, 94, 0.16); border-color: rgba(74, 222, 128, 0.35); }
+    [data-theme="dark"] .cal-day-cell.lv-2 { background: rgba(34, 197, 94, 0.32); border-color: #22c55e; }
+    [data-theme="dark"] .cal-day-cell.lv-3 { background: rgba(22, 163, 74, 0.62); border-color: #4ade80; color: #fff; }
+    [data-theme="dark"] .cal-day-cell.lv-4 { background: #15803d; border-color: #86efac; color: #fff; }
+    .cal-day-cell.is-today {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    .cal-day-cell.is-selected {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+      z-index: 1;
+    }
+    .cal-day-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .cal-day-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      line-height: 1.2;
+    }
+    .cal-day-cell.lv-3 .cal-day-badge,
+    .cal-day-cell.lv-4 .cal-day-badge {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    .recent-dates-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .recent-date-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .recent-date-chip:hover,
+    .recent-date-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .dash-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dash-l1-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dash-l1-tab {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .dash-l1-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     /* === 하이브리드 외부 수어사전 연동 === */
     .dict-ext-btn {
       display: inline-flex;
@@ -3705,6 +3884,13 @@
       </div>
       <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
         <div class="dash-summary-box" id="dashSummaryBox"></div>
+        <div class="dash-filter-bar">
+          <div class="dash-l1-tabs" id="dashL1Tabs"></div>
+          <label class="cat-tree-hidden-toggle" title="hidden: true로 숨겨진 전문용어(cat21~cat59 등)도 함께 표시합니다">
+            <input type="checkbox" id="chkDashShowHidden">
+            <span>🔒 숨김 과목 포함</span>
+          </label>
+        </div>
         <div class="dash-cat-list" id="dashCatList"></div>
       </div>
       <div class="modal-footer" style="justify-content:space-between;">
@@ -4778,6 +4964,10 @@
       return { currentStreak, bestStreak, activeDays30, total30DaysCount, days30 };
     }
 
+    let logCalViewMode = 'month'; // 'month' | 'grass'
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth(); // 0-indexed
+
     function renderStreakPanel() {
       const prof = getCurrentUserProfile();
       const info = getStudyStreakInfo(prof);
@@ -4790,36 +4980,138 @@
       const panel = document.getElementById('todayStreakPanel');
       if (!panel) return;
       const activeDate = selectedLogDate || getTodayDateStr();
-      const cellsHtml = info.days30.map(d =>
-        `<div class="grass-cell lv-${d.level}${d.isToday ? ' is-today' : ''}${d.date === activeDate ? ' is-selected' : ''}" data-date="${d.date}" title="${d.date} · ${d.count}회 체크 (클릭하여 상세 보기)"></div>`
-      ).join('');
+      const todayStr = getTodayDateStr();
+      const dailyLog = (prof && prof.dailyLog) ? prof.dailyLog : {};
+      const dailyWordLog = (prof && prof.dailyWordLog) ? prof.dailyWordLog : {};
+
+      // 기록 있는 최근 날짜 7개 추출
+      const studiedDates = [...new Set([
+        ...Object.keys(dailyLog).filter(k => (dailyLog[k] || 0) > 0),
+        ...Object.keys(dailyWordLog).filter(k => dailyWordLog[k] && Object.keys(dailyWordLog[k]).length > 0)
+      ])].sort().reverse().slice(0, 7);
+
+      const recentChipsHtml = studiedDates.length > 0
+        ? `<div class="recent-dates-strip"><span>최근 학습일:</span>${studiedDates.map(ds => {
+            const cnt = dailyLog[ds] || 0;
+            const shortDs = ds.slice(5);
+            return `<button type="button" class="recent-date-chip${ds === activeDate ? ' active' : ''}" data-date="${ds}">${shortDs}${cnt ? ` (${cnt})` : ''}</button>`;
+          }).join('')}</div>`
+        : '';
+
+      let calendarBodyHtml = '';
+      if (logCalViewMode === 'month') {
+        const firstDay = new Date(calViewYear, calViewMonth, 1);
+        const startWeekday = firstDay.getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        let monthActiveDays = 0;
+        let monthTotalChecks = 0;
+        const cells = [];
+
+        for (let i = 0; i < startWeekday; i++) {
+          cells.push('<div class="cal-day-cell empty" aria-hidden="true"></div>');
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const cnt = dailyLog[ds] || 0;
+          if (cnt > 0) {
+            monthActiveDays++;
+            monthTotalChecks += cnt;
+          }
+          const lv = cnt <= 0 ? 0 : cnt < 10 ? 1 : cnt < 25 ? 2 : cnt < 50 ? 3 : 4;
+          const isToday = ds === todayStr;
+          const isSel = ds === activeDate;
+          cells.push(`
+            <button type="button" class="cal-day-cell lv-${lv}${isToday ? ' is-today' : ''}${isSel ? ' is-selected' : ''}" data-date="${ds}" title="${ds} · ${cnt}회 체크">
+              <span class="cal-day-num">${day}</span>
+              ${cnt > 0 ? `<span class="cal-day-badge">${cnt}</span>` : '<span style="height:14px;"></span>'}
+            </button>
+          `);
+        }
+
+        calendarBodyHtml = `
+          <div class="cal-header-bar">
+            <div class="cal-month-nav">
+              <button type="button" class="mini-btn" id="btnCalPrevMonth" title="이전 달">◀</button>
+              <span class="cal-month-label">${calViewYear}년 ${calViewMonth + 1}월</span>
+              <button type="button" class="mini-btn" id="btnCalNextMonth" title="다음 달">▶</button>
+              <button type="button" class="mini-btn" id="btnCalThisMonth">이번 달</button>
+            </div>
+            <span class="cal-month-meta">이달 ${monthActiveDays}일 출석 · ${monthTotalChecks}회 체크</span>
+          </div>
+          <div class="cal-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-month-grid" aria-label="월간 학습 캘린더">${cells.join('')}</div>
+        `;
+      } else {
+        const cellsHtml = info.days30.map(d =>
+          `<div class="grass-cell lv-${d.level}${d.isToday ? ' is-today' : ''}${d.date === activeDate ? ' is-selected' : ''}" data-date="${d.date}" title="${d.date} · ${d.count}회 체크 (클릭하여 상세 보기)"></div>`
+        ).join('');
+        calendarBodyHtml = `
+          <div class="grass-grid" aria-label="최근 30일 학습 잔디 달력">${cellsHtml}</div>
+          <div class="grass-legend">
+            <span>30일 전</span>
+            <span>적음 ▫️🟩🟩🟩🟩 많음 (날짜 칸을 클릭하면 해당 날짜 기록 표시)</span>
+            <span>오늘</span>
+          </div>
+        `;
+      }
 
       panel.innerHTML = `
         <div class="streak-metrics">
           <div class="streak-stat-pills">
             <span class="streak-pill ${info.currentStreak > 0 ? 'hot' : ''}">🔥 연속 ${info.currentStreak}일</span>
             <span class="streak-pill">🏆 최고 ${info.bestStreak}일</span>
-            <span class="streak-pill">📆 최근 30일 중 ${info.activeDays30}일 출석</span>
+            <span class="streak-pill">📆 최근 30일 ${info.activeDays30}일 출석</span>
           </div>
-          <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">최근 30일 누적 ${info.total30DaysCount}회</span>
+          <div class="cal-view-switch" role="group" aria-label="캘린더 보기 전환">
+            <button type="button" class="cal-view-btn${logCalViewMode === 'month' ? ' active' : ''}" data-cal-view="month">📆 월간 캘린더</button>
+            <button type="button" class="cal-view-btn${logCalViewMode === 'grass' ? ' active' : ''}" data-cal-view="grass">🟩 30일 잔디</button>
+          </div>
         </div>
-        <div class="grass-grid" aria-label="최근 30일 학습 잔디 달력">${cellsHtml}</div>
-        <div class="grass-legend">
-          <span>30일 전</span>
-          <span>적음 ▫️🟩🟩🟩🟩 많음 (날짜 칸을 클릭하면 해당 날짜 기록 표시)</span>
-          <span>오늘</span>
-        </div>
+        ${calendarBodyHtml}
+        ${recentChipsHtml}
       `;
 
-      panel.querySelectorAll('.grass-cell[data-date]').forEach(cell => {
-        cell.addEventListener('click', () => {
-          selectLogDateAndRender(cell.dataset.date);
+      panel.querySelectorAll('.cal-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          logCalViewMode = btn.dataset.calView;
+          renderStreakPanel();
+        });
+      });
+
+      const prevM = panel.querySelector('#btnCalPrevMonth');
+      const nextM = panel.querySelector('#btnCalNextMonth');
+      const thisM = panel.querySelector('#btnCalThisMonth');
+      if (prevM) prevM.addEventListener('click', () => {
+        calViewMonth--;
+        if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+        renderStreakPanel();
+      });
+      if (nextM) nextM.addEventListener('click', () => {
+        calViewMonth++;
+        if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+        renderStreakPanel();
+      });
+      if (thisM) thisM.addEventListener('click', () => {
+        const now = new Date();
+        calViewYear = now.getFullYear();
+        calViewMonth = now.getMonth();
+        selectLogDateAndRender(getTodayDateStr());
+      });
+
+      panel.querySelectorAll('[data-date]').forEach(el => {
+        el.addEventListener('click', () => {
+          selectLogDateAndRender(el.dataset.date);
         });
       });
     }
 
     function selectLogDateAndRender(dateStr) {
       selectedLogDate = dateStr || getTodayDateStr();
+      const parts = selectedLogDate.split('-').map(Number);
+      if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        calViewYear = parts[0];
+        calViewMonth = parts[1] - 1;
+      }
       const picker = document.getElementById('logDatePicker');
       if (picker) picker.value = selectedLogDate;
       const uniqueCnt = buildTodayLogGroupsMarkup(document.getElementById('todayLogModalBody'), true, selectedLogDate);
@@ -4858,14 +5150,18 @@
     /* =========================================================
        추가기능 2: 전체 과목 정복률 대시보드
        ========================================================= */
-    function computeCategoryMasteryStats() {
+    let dashActiveL1 = 'ALL';
+
+    function computeCategoryMasteryStats(includeHidden = false) {
       const orderList = [...new Set([...CATEGORY_ORDER.filter(k => k in CATEGORIES), ...Object.keys(CATEGORIES)])];
       let grandTotal = 0, grandKnown = 0, grandReview = 0, grandUnknown = 0, grandNone = 0;
       const rows = [];
 
       orderList.forEach(catKey => {
         const cat = CATEGORIES[catKey];
-        if (!cat || !Array.isArray(cat.rawData) || cat.rawData.length === 0 || cat.hidden || cat.disabled) return;
+        if (!cat || !Array.isArray(cat.rawData) || cat.rawData.length === 0 || cat.disabled) return;
+        if (cat.hidden && !includeHidden) return;
+        const meta = parseCategoryHierarchyMeta(catKey, cat);
         let known = 0, review = 0, unknown = 0, none = 0;
         cat.rawData.forEach((raw, idx) => {
           const str = String(raw).trim();
@@ -4884,28 +5180,68 @@
         grandReview += review;
         grandUnknown += unknown;
         grandNone += none;
-        rows.push({ catKey, title: cat.title || catKey, total, known, review, unknown, none, pct });
+        rows.push({
+          catKey,
+          title: cat.title || catKey,
+          l1: meta.l1,
+          hidden: Boolean(cat.hidden),
+          total, known, review, unknown, none, pct
+        });
       });
 
       const grandPct = grandTotal > 0 ? Math.round((grandKnown / grandTotal) * 100) : 0;
       return { grandTotal, grandKnown, grandReview, grandUnknown, grandNone, grandPct, rows };
     }
 
-    function openMasteryDashboard() {
+    function renderMasteryDashboardContent() {
       const modal = document.getElementById('masteryDashboardModal');
       const summaryBox = document.getElementById('dashSummaryBox');
+      const tabsEl = document.getElementById('dashL1Tabs');
       const listEl = document.getElementById('dashCatList');
+      const chkHidden = document.getElementById('chkDashShowHidden');
       if (!modal || !summaryBox || !listEl) return;
 
-      const st = computeCategoryMasteryStats();
-      const kPct = st.grandTotal ? (st.grandKnown / st.grandTotal) * 100 : 0;
-      const rPct = st.grandTotal ? (st.grandReview / st.grandTotal) * 100 : 0;
-      const uPct = st.grandTotal ? (st.grandUnknown / st.grandTotal) * 100 : 0;
+      const includeHidden = Boolean(chkHidden && chkHidden.checked);
+      const st = computeCategoryMasteryStats(includeHidden);
+
+      const l1List = [];
+      st.rows.forEach(r => { if (!l1List.includes(r.l1)) l1List.push(r.l1); });
+      if (dashActiveL1 !== 'ALL' && !l1List.includes(dashActiveL1)) dashActiveL1 = 'ALL';
+
+      if (tabsEl) {
+        tabsEl.innerHTML = '';
+        const defs = [{ id: 'ALL', label: `전체 (${st.rows.length})` }]
+          .concat(l1List.map(l1 => ({ id: l1, label: `${l1} (${st.rows.filter(r => r.l1 === l1).length})` })));
+        defs.forEach(td => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dash-l1-tab' + (dashActiveL1 === td.id ? ' active' : '');
+          b.textContent = td.label;
+          b.addEventListener('click', () => {
+            dashActiveL1 = td.id;
+            renderMasteryDashboardContent();
+          });
+          tabsEl.appendChild(b);
+        });
+      }
+
+      const filteredRows = dashActiveL1 === 'ALL' ? st.rows : st.rows.filter(r => r.l1 === dashActiveL1);
+      const fTotal = filteredRows.reduce((s, r) => s + r.total, 0);
+      const fKnown = filteredRows.reduce((s, r) => s + r.known, 0);
+      const fReview = filteredRows.reduce((s, r) => s + r.review, 0);
+      const fUnknown = filteredRows.reduce((s, r) => s + r.unknown, 0);
+      const fNone = filteredRows.reduce((s, r) => s + r.none, 0);
+      const fPct = fTotal > 0 ? Math.round((fKnown / fTotal) * 100) : 0;
+
+      const kPct = fTotal ? (fKnown / fTotal) * 100 : 0;
+      const rPct = fTotal ? (fReview / fTotal) * 100 : 0;
+      const uPct = fTotal ? (fUnknown / fTotal) * 100 : 0;
+      const scopeLabel = dashActiveL1 === 'ALL' ? '전체' : dashActiveL1;
 
       summaryBox.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <span style="font-size:0.95rem; font-weight:800;">전체 ${st.rows.length}개 과목 · 총 ${st.grandTotal.toLocaleString()}단어</span>
-          <span style="font-size:1.02rem; font-weight:900; color:var(--known);">정복률 ${st.grandPct}%</span>
+          <span style="font-size:0.95rem; font-weight:800;">${escapeHtml(scopeLabel)} ${filteredRows.length}개 과목 · 총 ${fTotal.toLocaleString()}단어</span>
+          <span style="font-size:1.02rem; font-weight:900; color:var(--known);">정복률 ${fPct}%</span>
         </div>
         <div class="dash-bar-track" style="height:12px;">
           <div class="dash-seg-known" style="width:${kPct.toFixed(2)}%;"></div>
@@ -4913,24 +5249,25 @@
           <div class="dash-seg-unknown" style="width:${uPct.toFixed(2)}%;"></div>
         </div>
         <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; font-weight:700;">
-          <span style="color:var(--known);">✅ 완료 ${st.grandKnown}</span>
-          <span style="color:var(--review);">⚠️ 재확인 ${st.grandReview}</span>
-          <span style="color:var(--unknown);">❌ 모름 ${st.grandUnknown}</span>
-          <span style="color:var(--text-muted);">⚪ 미체크 ${st.grandNone}</span>
+          <span style="color:var(--known);">✅ 완료 ${fKnown}</span>
+          <span style="color:var(--review);">⚠️ 재확인 ${fReview}</span>
+          <span style="color:var(--unknown);">❌ 모름 ${fUnknown}</span>
+          <span style="color:var(--text-muted);">⚪ 미체크 ${fNone}</span>
         </div>
       `;
 
       listEl.innerHTML = '';
-      st.rows.forEach(row => {
+      filteredRows.forEach(row => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'dash-cat-card';
         const rk = row.total ? (row.known / row.total) * 100 : 0;
         const rr = row.total ? (row.review / row.total) * 100 : 0;
         const ru = row.total ? (row.unknown / row.total) * 100 : 0;
+        const hiddenBadge = row.hidden ? '<span class="cat-hidden-tag">숨김</span>' : '';
         btn.innerHTML = `
           <div class="dash-cat-top">
-            <span>${escapeHtml(row.title)}</span>
+            <span>${escapeHtml(row.title)}${hiddenBadge}</span>
             <span style="color:${row.pct === 100 ? 'var(--known)' : 'var(--accent)'};">${row.pct}%</span>
           </div>
           <div class="dash-bar-track">
@@ -4957,7 +5294,12 @@
         });
         listEl.appendChild(btn);
       });
+    }
 
+    function openMasteryDashboard() {
+      const modal = document.getElementById('masteryDashboardModal');
+      if (!modal) return;
+      renderMasteryDashboardContent();
       modal.classList.add('open');
     }
 
@@ -7469,6 +7811,8 @@
 
       // 추가기능 2: 전체 과목 정복률 대시보드 바인딩
       document.getElementById('btnOpenDashboard').addEventListener('click', openMasteryDashboard);
+      const chkDashHidden = document.getElementById('chkDashShowHidden');
+      if (chkDashHidden) chkDashHidden.addEventListener('change', renderMasteryDashboardContent);
       const closeDash = () => document.getElementById('masteryDashboardModal').classList.remove('open');
       document.getElementById('btnCloseDashboardX').addEventListener('click', closeDash);
       document.getElementById('btnCloseDashboardOk').addEventListener('click', closeDash);
@@ -8010,7 +8354,7 @@
       // Cloudflare 온라인 동기화 UI 바인딩
       document.getElementById('cloudStatusPill').addEventListener('click', () => {
         openSettings();
-        const toolsTabBtn = document.querySelector('.settings-tab-btn[data-tab="paneTools"]');
+        const toolsTabBtn = document.querySelector('.settings-tab-btn[data-pane="paneTools"]');
         if (toolsTabBtn) toolsTabBtn.click();
       });
       document.getElementById('cloudSyncUrlInput').addEventListener('change', e => {
