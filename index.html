@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>수어 단어 암기장</title>
+  <title>수어 단어 암기장 — 스마트 리모델링 에디션</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='40' font-weight='900' fill='%23ffffff'%3EJ%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -1926,6 +1926,80 @@
     }
     .cloud-url-input:focus { border-color: var(--accent); }
 
+    /* 보안 승인제 & 관리자 비밀번호 로그인 UI */
+    .admin-toggle-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .admin-toggle-link:hover { color: var(--accent); }
+    .admin-login-box {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .admin-login-box.open { display: flex; }
+    .pending-section {
+      background: var(--review-bg);
+      border: 1px solid var(--review-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .pending-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-bottom: 1px dashed var(--review-border);
+    }
+    .pending-row:last-child { border-bottom: none; }
+    .preapprove-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .preapprove-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+    }
+    .request-approve-btn {
+      margin-top: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+    .request-approve-btn:hover { filter: brightness(0.96); }
+
     /* 하단 오답노트 & 집중 복습 독 (메인 화면 바로가기) */
     .review-dock {
       margin-top: 2px;
@@ -2007,8 +2081,72 @@
     html[data-layout="mobile"] .pc-sidebar-trigger { display: none; }
     html[data-layout="mobile"] .mobile-drawer-trigger { display: inline-flex; }
     html[data-layout="mobile"] .goal-pill { display: none; }
-    html[data-layout="mobile"] .brand-title span.brand-text { display: none; }
-    html[data-layout="mobile"] .top-header { padding: 8px 12px; }
+    html[data-layout="mobile"] .top-header {
+      padding: 8px 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+    html[data-layout="mobile"] .header-left {
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    html[data-layout="mobile"] .header-right {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 5px;
+    }
+    html[data-layout="mobile"] .header-right .icon-btn {
+      padding: 5px 8px;
+      font-size: 0.76rem;
+    }
+    html[data-layout="mobile"] .header-right .cloud-pill {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+    html[data-layout="mobile"] .header-right .layout-switch button {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+    html[data-layout="mobile"] .header-right #btnOpenSettings {
+      margin-left: auto;
+    }
+    @media (max-width: 640px) {
+      .top-header {
+        padding: 8px 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+        box-sizing: border-box;
+      }
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 5px;
+      }
+      .header-right .icon-btn {
+        padding: 5px 8px;
+        font-size: 0.76rem;
+      }
+      .header-right .cloud-pill {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+      }
+      .header-right .layout-switch button {
+        padding: 4px 8px;
+        font-size: 0.74rem;
+      }
+      .header-right #btnOpenSettings {
+        margin-left: auto;
+      }
+    }
     html[data-layout="mobile"] .workspace {
       padding: 0 10px;
       margin: 10px auto 16px auto;
@@ -2441,16 +2579,37 @@
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
-        <label class="welcome-label" for="inputUserId">👤 학습자 아이디 (기존 기록 자동 연동)</label>
+        <label class="welcome-label" for="inputUserId">👤 승인된 학습자 아이디 (미승인 아이디 입장 제한)</label>
         <div class="welcome-id-row">
-          <input type="text" id="inputUserId" class="welcome-input" placeholder="아이디 입력 (예: 홍길동)">
+          <input type="text" id="inputUserId" class="welcome-input" placeholder="승인된 아이디 입력 (예: 홍길동)">
           <button type="button" id="btnWelcomeLogin" class="btn-primary">확인</button>
         </div>
-        <div id="userStatusMsg" style="font-size:0.76rem; color:var(--text-muted); line-height:1.4;">
-          아이디를 입력하면 개인 채점·메모·즐겨찾기가 자동 저장됩니다.
+        <div id="userStatusMsg" style="font-size:0.76rem; color:var(--text-muted); line-height:1.45;">
+          관리자 승인을 받은 아이디만 학습 화면에 입장할 수 있습니다.
         </div>
+        <div id="approvalRequestArea" style="display:none;"></div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btnToggleAdminLogin" class="admin-toggle-link">🔐 관리자 로그인</button>
+        </div>
+        <div id="adminLoginBox" class="admin-login-box">
+          <div style="font-size:0.75rem; font-weight:800; color:var(--text-secondary);">🔐 관리자 비밀번호 인증 (서버 암호화 검증)</div>
+          <div class="welcome-id-row" style="margin-bottom:0;">
+            <input type="password" id="adminPasswordInput" class="welcome-input" placeholder="관리자 비밀번호 입력" autocomplete="current-password">
+            <button type="button" id="btnAdminLoginSubmit" class="btn-primary">인증</button>
+          </div>
+        </div>
+
         <div id="adminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--unknown); margin-bottom:6px;">👑 관리자 모드: 학습자 명단 관리 (클릭: 조회 · ✏️ 이름 변경 · 🗑️ 삭제)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--unknown);">👑 관리자 모드: 승인 · 명단 관리</span>
+            <button type="button" id="btnAdminRefreshWelcome" class="mini-btn" style="font-size:0.72rem;">🔄 새로고침</button>
+          </div>
+          <div id="adminPendingList"></div>
+          <div class="preapprove-row">
+            <input type="text" id="preapproveInputWelcome" placeholder="수강생 아이디 사전 등록...">
+            <button type="button" id="btnPreapproveWelcome" class="mini-btn accent">➕ 사전 승인</button>
+          </div>
           <div id="adminUserList" class="admin-user-list"></div>
         </div>
       </div>
@@ -2992,11 +3151,28 @@
       </div>
       <div class="modal-body">
         <p style="margin:0; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
-          전환할 아이디를 입력하세요. 기존 기록이 있으면 자동으로 불러옵니다.
+          전환할 <b>승인된 아이디</b>를 입력하세요.
         </p>
-        <input type="text" id="modalNicknameInput" class="welcome-input" placeholder="아이디 입력...">
+        <input type="text" id="modalNicknameInput" class="welcome-input" placeholder="승인된 아이디 입력...">
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btnToggleModalAdminLogin" class="admin-toggle-link">🔐 관리자 인증</button>
+        </div>
+        <div id="modalAdminLoginBox" class="admin-login-box">
+          <div class="welcome-id-row" style="margin-bottom:0;">
+            <input type="password" id="modalAdminPasswordInput" class="welcome-input" placeholder="관리자 비밀번호 입력" autocomplete="current-password">
+            <button type="button" id="btnModalAdminLoginSubmit" class="btn-primary">인증</button>
+          </div>
+        </div>
         <div id="modalAdminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--unknown); margin-bottom:6px;">👑 관리자 모드: 학습자 명단 관리 (클릭: 조회 · ✏️ 이름 변경 · 🗑️ 삭제)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--unknown);">👑 관리자 모드: 승인 · 명단 관리</span>
+            <button type="button" id="btnAdminRefreshModal" class="mini-btn" style="font-size:0.72rem;">🔄 새로고침</button>
+          </div>
+          <div id="modalAdminPendingList"></div>
+          <div class="preapprove-row">
+            <input type="text" id="preapproveInputModal" placeholder="수강생 아이디 사전 등록...">
+            <button type="button" id="btnPreapproveModal" class="mini-btn accent">➕ 사전 승인</button>
+          </div>
           <div id="modalAdminUserList" class="admin-user-list"></div>
         </div>
       </div>
@@ -3225,15 +3401,27 @@
     /* =========================================================
        1. 전역 상태 (기존 localStorage 키 100% 호환 유지)
        ========================================================= */
-    const ADMIN_KEYWORD = 'lightandsalt';
+    const ADMIN_ROLE_ID = '__ADMIN__';
+    const STORAGE_ADMIN_TOKEN_KEY = 'sign_study_admin_token';
     const STORAGE_PROFILES_KEY = 'sign_study_profiles';
     const STORAGE_CURRENT_KEY = 'sign_study_current_user';
     const STORAGE_UI_PREFS_KEY = 'sign_study_ui_prefs_v2';
     // Cloudflare Worker 주소를 코드에 고정하려면 아래 빈 문자열에 URL을 넣으세요 (예: 'https://sign-sync.myname.workers.dev')
-    const DEFAULT_CLOUD_SYNC_URL = '';
+    const DEFAULT_CLOUD_SYNC_URL = 'https://sign-sync.jhjscope.workers.dev';
 
-    let currentUserId = safeStorage.get(STORAGE_CURRENT_KEY, '게스트') || '게스트';
+    let currentUserId = safeStorage.get(STORAGE_CURRENT_KEY, '') || '';
+    let approvedUserId = '';
+    let adminSessionToken = '';
+    try { adminSessionToken = sessionStorage.getItem(STORAGE_ADMIN_TOKEN_KEY) || ''; } catch (_) {}
+    let pendingApprovalList = [];
     let userProfiles = {};
+
+    function isAdminAuthenticated() {
+      return Boolean(adminSessionToken);
+    }
+    function isAdminViewingMode() {
+      return currentUserId === ADMIN_ROLE_ID && isAdminAuthenticated();
+    }
     let uiPrefs = {
       layout: window.innerWidth < 900 ? 'mobile' : 'pc',
       theme: 'light',
@@ -3540,7 +3728,7 @@
     }
 
     function openWordHistoryEditModal(wordKey, wordTitle, catKey, wordId) {
-      if (currentUserId === ADMIN_KEYWORD) {
+      if (currentUserId === ADMIN_ROLE_ID) {
         showToast('관리자 보기 모드에서는 학습자 기록을 수정할 수 없습니다.');
         return;
       }
@@ -3635,12 +3823,23 @@
       } catch (_) {
         userProfiles = {};
       }
-      if (currentUserId && currentUserId !== '게스트' && currentUserId !== ADMIN_KEYWORD) {
-        ensureProfile(currentUserId);
-        saveAllProfiles();
-        if (getCloudBaseUrl()) pullUserProfileFromCloud(currentUserId, true);
-      } else if (currentUserId === ADMIN_KEYWORD && getCloudBaseUrl()) {
+      if (currentUserId === ADMIN_ROLE_ID && isAdminAuthenticated() && getCloudBaseUrl()) {
+        approvedUserId = ADMIN_ROLE_ID;
         fetchAllCloudProfilesForAdmin();
+      } else if (currentUserId && currentUserId !== '게스트' && currentUserId !== ADMIN_ROLE_ID) {
+        const inp = document.getElementById('inputUserId');
+        if (inp) inp.value = currentUserId;
+        if (getCloudBaseUrl()) {
+          verifyLearnerApproval(currentUserId, true);
+        }
+      } else {
+        currentUserId = '';
+        if (getCloudBaseUrl()) {
+          fetch(`${getCloudBaseUrl()}/health`, { method: 'GET' })
+            .then(r => r.json())
+            .then(d => updateCloudStatusBadge(d && d.ok ? 'synced' : 'error', d && d.ok ? '☁️ 연결됨' : '☁️ 연결오류'))
+            .catch(() => updateCloudStatusBadge('error'));
+        }
       }
       updateTopNicknameDisplay();
     }
@@ -3702,7 +3901,7 @@
 
     async function pullUserProfileFromCloud(uid, silent = false) {
       const base = getCloudBaseUrl();
-      if (!base || !uid || uid === ADMIN_KEYWORD || uid === '게스트') return false;
+      if (!base || !uid || uid === ADMIN_ROLE_ID || uid === '게스트') return false;
       updateCloudStatusBadge('syncing', '☁️ 불러오는중…');
       try {
         const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}`, { method: 'GET' });
@@ -3741,7 +3940,7 @@
 
     async function pushUserProfileToCloud(uid, silent = false) {
       const base = getCloudBaseUrl();
-      if (!base || !uid || uid === ADMIN_KEYWORD || uid === '게스트') return false;
+      if (!base || !uid || uid === ADMIN_ROLE_ID || uid === '게스트') return false;
       const prof = ensureProfile(uid);
       prof.updatedAt = new Date().toISOString();
       updateCloudStatusBadge('syncing');
@@ -3766,49 +3965,139 @@
     function scheduleCloudPush() {
       const base = getCloudBaseUrl();
       if (!base || uiPrefs.cloudAutoSync === false) return;
-      if (!currentUserId || currentUserId === ADMIN_KEYWORD || currentUserId === '게스트') return;
+      if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
         pushUserProfileToCloud(currentUserId, true);
       }, 900);
     }
 
+    function getAdminAuthHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${adminSessionToken}`
+      };
+    }
+
+    async function performAdminLogin(password, isFromModal = false) {
+      const base = getCloudBaseUrl();
+      if (!base) {
+        showToast('Cloudflare Worker URL이 설정되지 않았습니다.');
+        return false;
+      }
+      if (!password) {
+        showToast('관리자 비밀번호를 입력해주세요.');
+        return false;
+      }
+      updateCloudStatusBadge('syncing', '🔐 인증중…');
+      try {
+        const res = await fetch(`${base}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !data.token) {
+          throw new Error(data.error || '관리자 인증에 실패했습니다.');
+        }
+        adminSessionToken = data.token;
+        try { sessionStorage.setItem(STORAGE_ADMIN_TOKEN_KEY, adminSessionToken); } catch (_) {}
+        currentUserId = ADMIN_ROLE_ID;
+        approvedUserId = ADMIN_ROLE_ID;
+        updateTopNicknameDisplay();
+        updateCloudStatusBadge('synced', '👑 관리자');
+
+        const statusMsg = document.getElementById('userStatusMsg');
+        const adminPanel = document.getElementById('adminPanel');
+        const modalAdminPanel = document.getElementById('modalAdminPanel');
+        if (statusMsg) statusMsg.innerHTML = `<b style="color:var(--unknown);">👑 관리자 서버 인증 완료: 대기 요청을 승인하거나 학습자를 관리할 수 있습니다.</b>`;
+        if (adminPanel) adminPanel.style.display = 'block';
+        if (modalAdminPanel) modalAdminPanel.style.display = 'block';
+        document.getElementById('adminLoginBox')?.classList.remove('open');
+        document.getElementById('modalAdminLoginBox')?.classList.remove('open');
+        const pw1 = document.getElementById('adminPasswordInput'); if (pw1) pw1.value = '';
+        const pw2 = document.getElementById('modalAdminPasswordInput'); if (pw2) pw2.value = '';
+
+        await fetchAllCloudProfilesForAdmin();
+        showToast('👑 관리자 인증 완료!');
+        return true;
+      } catch (err) {
+        updateCloudStatusBadge('error');
+        showToast(`❌ ${err.message || '관리자 인증 실패'}`);
+        return false;
+      }
+    }
+
     async function fetchAllCloudProfilesForAdmin() {
       const base = getCloudBaseUrl();
-      if (!base || currentUserId !== ADMIN_KEYWORD) return false;
+      if (!base || !isAdminAuthenticated()) return false;
       updateCloudStatusBadge('syncing', '☁️ 목록조회…');
       try {
         const res = await fetch(`${base}/admin/users`, {
           method: 'GET',
-          headers: { 'X-Admin-Key': ADMIN_KEYWORD }
+          headers: getAdminAuthHeaders()
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || '관리자 조회 실패');
-        if (data.profiles && typeof data.profiles === 'object') {
-          Object.keys(data.profiles).forEach(uid => {
-            const cProf = data.profiles[uid];
-            const lProf = userProfiles[uid];
-            const cTime = Date.parse(cProf && cProf.updatedAt || 0) || 0;
-            const lTime = Date.parse(lProf && lProf.updatedAt || 0) || 0;
-            if (!lProf || cTime >= lTime) {
-              userProfiles[uid] = cProf;
-            }
-          });
-          saveAllProfiles();
-          renderAdminUserList();
+        if (res.status === 403 || res.status === 401) {
+          adminSessionToken = '';
+          try { sessionStorage.removeItem(STORAGE_ADMIN_TOKEN_KEY); } catch (_) {}
+          throw new Error('관리자 세션이 만료되었습니다. 다시 인증해주세요.');
         }
+        if (!res.ok || !data.ok) throw new Error(data.error || '관리자 조회 실패');
+        userProfiles = (data.profiles && typeof data.profiles === 'object') ? data.profiles : {};
+        pendingApprovalList = Array.isArray(data.pending) ? data.pending : [];
+        saveAllProfiles();
+        renderAdminUserList();
         updateCloudStatusBadge('synced');
         return true;
       } catch (err) {
         updateCloudStatusBadge('error');
+        showToast(`❌ ${err.message || '목록 조회 실패'}`);
         return false;
+      }
+    }
+
+    async function adminApproveUid(uid, isPreapprove = false) {
+      const base = getCloudBaseUrl();
+      const target = (uid || '').trim();
+      if (!base || !isAdminAuthenticated() || !target) return;
+      try {
+        const res = await fetch(`${base}${isPreapprove ? '/admin/preapprove' : '/admin/approve'}`, {
+          method: 'POST',
+          headers: getAdminAuthHeaders(),
+          body: JSON.stringify({ uid: target })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '승인 실패');
+        showToast(`✅ [${target}] 아이디를 승인했습니다.`);
+        await fetchAllCloudProfilesForAdmin();
+      } catch (err) {
+        showToast(`❌ 승인 실패: ${err.message || ''}`);
+      }
+    }
+
+    async function adminRejectUid(uid) {
+      const base = getCloudBaseUrl();
+      if (!base || !isAdminAuthenticated() || !uid) return;
+      try {
+        const res = await fetch(`${base}/admin/reject`, {
+          method: 'POST',
+          headers: getAdminAuthHeaders(),
+          body: JSON.stringify({ uid })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '거절 실패');
+        showToast(`❌ [${uid}] 승인 요청을 거절했습니다.`);
+        await fetchAllCloudProfilesForAdmin();
+      } catch (err) {
+        showToast(`❌ 거절 실패: ${err.message || ''}`);
       }
     }
 
     function updateTopNicknameDisplay() {
       const el = document.getElementById('displayUserNickname');
       if (!el) return;
-      if (currentUserId === ADMIN_KEYWORD) {
+      if (currentUserId === ADMIN_ROLE_ID) {
         el.textContent = '👑 관리자';
         el.className = 'user-pill admin';
       } else {
@@ -3832,7 +4121,7 @@
     }
 
     function recordTodayStudyHit(wordItem, statusType, catKeyOverride) {
-      if (currentUserId === ADMIN_KEYWORD) return;
+      if (currentUserId === ADMIN_ROLE_ID) return;
       if (!statusType || statusType === 'none') return;
       const uid = currentUserId || '게스트';
       const prof = ensureProfile(uid);
@@ -4456,49 +4745,109 @@
       }
     }
 
-    function loginOrRegisterUser() {
+    async function verifyLearnerApproval(userId, silent = false) {
+      const base = getCloudBaseUrl();
+      const statusMsg = document.getElementById('userStatusMsg');
+      const reqArea = document.getElementById('approvalRequestArea');
+      const adminPanel = document.getElementById('adminPanel');
+      if (reqArea) { reqArea.style.display = 'none'; reqArea.innerHTML = ''; }
+      if (!base) {
+        if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--unknown);">❌ 서버 주소가 설정되지 않아 승인 확인을 할 수 없습니다.</span>`;
+        return false;
+      }
+      updateCloudStatusBadge('syncing', '☁️ 확인중…');
+      try {
+        const res = await fetch(`${base}/auth/check`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uid: userId })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '승인 확인 실패');
+
+        if (data.status === 'approved') {
+          if (adminPanel && !isAdminAuthenticated()) adminPanel.style.display = 'none';
+          approvedUserId = userId;
+          currentUserId = userId;
+          safeStorage.set(STORAGE_CURRENT_KEY, userId);
+          if (data.profile) {
+            userProfiles[userId] = data.profile;
+          }
+          ensureProfile(userId);
+          saveAllProfiles();
+          updateTopNicknameDisplay();
+          loadCurrentUserRecords();
+          updateCloudStatusBadge('synced', '☁️ 승인됨');
+          if (statusMsg) {
+            statusMsg.innerHTML = `<span style="color:var(--known); font-weight:700;">✅ [${escapeHtml(userId)}] 승인 확인 완료! 아래 [학습 시작하기]를 눌러 입장하세요.</span>`;
+          }
+          if (!silent) showToast(`✅ [${userId}] 승인된 학습자로 로그인했습니다.`);
+          return true;
+        }
+
+        // 미승인 차단
+        approvedUserId = '';
+        updateCloudStatusBadge('ready', '🔒 미승인');
+        if (data.status === 'pending') {
+          if (statusMsg) {
+            statusMsg.innerHTML = `<span style="color:var(--review); font-weight:700;">⏳ [${escapeHtml(userId)}] 님은 현재 관리자 승인 대기 중입니다. 승인 후 입장할 수 있습니다.</span>`;
+          }
+          if (!silent) showToast('⏳ 관리자 승인 대기 중인 아이디입니다.');
+          return false;
+        }
+
+        // 등록되지 않은 아이디 -> 승인 요청 버튼 제공
+        if (statusMsg) {
+          statusMsg.innerHTML = `<span style="color:var(--unknown); font-weight:700;">🔒 [${escapeHtml(userId)}] 은(는) 아직 승인되지 않은 아이디입니다.</span>`;
+        }
+        if (reqArea) {
+          reqArea.style.display = 'block';
+          reqArea.innerHTML = `<button type="button" id="btnSendApprovalRequest" class="request-approve-btn">📩 [${escapeHtml(userId)}] 가입 승인 요청하기</button>`;
+          document.getElementById('btnSendApprovalRequest').addEventListener('click', async () => {
+            try {
+              const r = await fetch(`${base}/auth/request`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ uid: userId })
+              });
+              const rd = await r.json();
+              if (!r.ok || !rd.ok) throw new Error(rd.error || '요청 실패');
+              reqArea.style.display = 'none';
+              if (statusMsg) {
+                statusMsg.innerHTML = `<span style="color:var(--review); font-weight:700;">📩 [${escapeHtml(userId)}] 가입 승인 요청이 접수되었습니다. 관리자 승인 후 다시 확인을 눌러주세요.</span>`;
+              }
+              showToast('📩 가입 승인 요청이 전송되었습니다!');
+            } catch (e) {
+              showToast(`❌ 요청 실패: ${e.message || ''}`);
+            }
+          });
+        }
+        if (!silent) showToast('🔒 미승인 아이디입니다. 승인 요청 후 입장할 수 있습니다.');
+        return false;
+      } catch (err) {
+        approvedUserId = '';
+        updateCloudStatusBadge('error');
+        if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--unknown);">❌ 서버 연결 오류: ${escapeHtml(err.message || '잠시 후 다시 시도해주세요.')}</span>`;
+        if (!silent) showToast('❌ 서버와 연결할 수 없습니다.');
+        return false;
+      }
+    }
+
+    async function loginOrRegisterUser() {
       const input = document.getElementById('inputUserId');
       const userId = input.value.trim();
-      const statusMsg = document.getElementById('userStatusMsg');
-      const adminPanel = document.getElementById('adminPanel');
-
       if (!userId) {
         showToast('아이디를 입력해주세요.');
         return;
       }
-
-      if (userId === ADMIN_KEYWORD) {
-        currentUserId = ADMIN_KEYWORD;
-        safeStorage.set(STORAGE_CURRENT_KEY, ADMIN_KEYWORD);
-        statusMsg.innerHTML = `<b style="color:var(--unknown);">👑 관리자 인증 완료: 학습자를 클릭해 기록을 볼 수 있습니다.</b>`;
-        adminPanel.style.display = 'block';
-        renderAdminUserList();
-        updateTopNicknameDisplay();
-        if (getCloudBaseUrl()) fetchAllCloudProfilesForAdmin();
-        return;
-      }
-
-      adminPanel.style.display = 'none';
-      const isNew = !userProfiles[userId];
-      ensureProfile(userId);
-      saveAllProfiles();
-
-      statusMsg.innerHTML = isNew
-        ? `<span style="color:var(--known);">✨ 신규 학습자 [${userId}] 등록 완료!</span>`
-        : `<span style="color:var(--accent);">🔄 [${userId}] 님의 기존 학습 기록을 불러왔습니다.</span>`;
-
-      currentUserId = userId;
-      safeStorage.set(STORAGE_CURRENT_KEY, currentUserId);
-      updateTopNicknameDisplay();
-      loadCurrentUserRecords();
-      if (getCloudBaseUrl()) pullUserProfileFromCloud(currentUserId, false);
+      await verifyLearnerApproval(userId, false);
     }
 
     function renameUserProfile(oldName, newName) {
       const trimmed = (newName || '').trim();
       if (!trimmed) { showToast('새 닉네임을 입력해주세요.'); return false; }
       if (trimmed === oldName) return true;
-      if (trimmed === ADMIN_KEYWORD) { showToast('관리자 키워드는 닉네임으로 사용할 수 없습니다.'); return false; }
+      if (trimmed === ADMIN_ROLE_ID) { showToast('관리자 키워드는 닉네임으로 사용할 수 없습니다.'); return false; }
       if (userProfiles[trimmed]) { showToast(`이미 존재하는 아이디 [${trimmed}]입니다.`); return false; }
 
       userProfiles[trimmed] = { ...userProfiles[oldName], updatedAt: new Date().toISOString() };
@@ -4510,6 +4859,13 @@
       saveAllProfiles();
       updateTopNicknameDisplay();
       renderAdminUserList();
+      if (getCloudBaseUrl() && isAdminAuthenticated()) {
+        fetch(`${getCloudBaseUrl()}/admin/rename`, {
+          method: 'POST',
+          headers: getAdminAuthHeaders(),
+          body: JSON.stringify({ oldName, newName: trimmed })
+        }).catch(() => {});
+      }
       showToast(`✏️ [${oldName}] → [${trimmed}] 이름으로 변경했습니다.`);
       return true;
     }
@@ -4520,6 +4876,12 @@
         `[${targetName}] 학습자의 모든 채점·메모·즐겨찾기 기록을 삭제할까요?`,
         () => {
           delete userProfiles[targetName];
+          if (getCloudBaseUrl() && isAdminAuthenticated()) {
+            fetch(`${getCloudBaseUrl()}/profile/${encodeURIComponent(targetName)}`, {
+              method: 'DELETE',
+              headers: getAdminAuthHeaders()
+            }).catch(() => {});
+          }
           if (currentUserId === targetName) {
             currentUserId = '게스트';
             safeStorage.set(STORAGE_CURRENT_KEY, '게스트');
@@ -4554,6 +4916,7 @@
           selectBtn.textContent = `${u} (${cnt}개 기록)`;
           selectBtn.title = `[${u}] 기록 불러오기`;
           selectBtn.addEventListener('click', () => {
+            approvedUserId = u;
             currentUserId = u;
             safeStorage.set(STORAGE_CURRENT_KEY, u);
             loadCurrentUserRecords();
@@ -4620,13 +4983,47 @@
       });
     }
 
+    function renderPendingListInto(container) {
+      if (!container) return;
+      if (!Array.isArray(pendingApprovalList) || pendingApprovalList.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = `<div class="pending-section"><div style="font-size:0.75rem; font-weight:800; color:var(--review); margin-bottom:5px;">🔔 승인 대기 요청 (${pendingApprovalList.length}건)</div><div class="pending-rows-wrap"></div></div>`;
+      const wrap = container.querySelector('.pending-rows-wrap');
+      pendingApprovalList.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'pending-row';
+        row.innerHTML = `<span>👤 ${escapeHtml(item.uid)}</span>`;
+        const btns = document.createElement('div');
+        btns.style.cssText = 'display:flex; gap:4px;';
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'mini-btn success';
+        okBtn.textContent = '✅ 승인';
+        okBtn.addEventListener('click', () => adminApproveUid(item.uid, false));
+        const noBtn = document.createElement('button');
+        noBtn.type = 'button';
+        noBtn.className = 'mini-btn';
+        noBtn.style.color = 'var(--unknown)';
+        noBtn.textContent = '❌ 거절';
+        noBtn.addEventListener('click', () => adminRejectUid(item.uid));
+        btns.appendChild(okBtn);
+        btns.appendChild(noBtn);
+        row.appendChild(btns);
+        wrap.appendChild(row);
+      });
+    }
+
     function renderAdminUserList() {
+      renderPendingListInto(document.getElementById('adminPendingList'));
+      renderPendingListInto(document.getElementById('modalAdminPendingList'));
       renderAdminUserListInto(document.getElementById('adminUserList'), false);
       renderAdminUserListInto(document.getElementById('modalAdminUserList'), true);
     }
 
     function loadCurrentUserRecords() {
-      if (currentUserId === ADMIN_KEYWORD) return;
+      if (currentUserId === ADMIN_ROLE_ID) return;
       const uid = currentUserId || '게스트';
       const prof = ensureProfile(uid);
 
@@ -4645,7 +5042,7 @@
     }
 
     function syncUserRecords() {
-      if (currentUserId === ADMIN_KEYWORD) return;
+      if (currentUserId === ADMIN_ROLE_ID) return;
       const uid = currentUserId || '게스트';
       const prof = ensureProfile(uid);
       prof.statusMap = { ...statusMap };
@@ -5958,13 +6355,21 @@
        11. 이벤트 바인딩 & 초기화
        ========================================================= */
     function enterStudyRoom() {
+      const canEnter = isAdminAuthenticated() || (approvedUserId && currentUserId === approvedUserId);
+      if (!canEnter) {
+        showToast('🔒 관리자 승인을 받은 아이디로 먼저 [확인]을 눌러 로그인해주세요.');
+        const inp = document.getElementById('inputUserId');
+        if (inp) inp.focus();
+        return;
+      }
       document.getElementById('welcomeScreen').style.display = 'none';
       document.getElementById('mainApp').style.display = 'flex';
       updateTopNicknameDisplay();
       loadCurrentUserRecords();
       loadVoices();
       setStudyType(studyType, false);
-      showToast(`✨ [${currentUserId || '게스트'}] 님 학습을 시작합니다!`);
+      const displayLabel = currentUserId === ADMIN_ROLE_ID ? '관리자' : currentUserId;
+      showToast(`✨ [${displayLabel}] 님 학습을 시작합니다!`);
     }
 
     function bindEvents() {
@@ -6146,13 +6551,49 @@
         mainWordHeaderCard.addEventListener('mouseleave', hideWordHistoryTooltip);
       }
 
-      // 닉네임 모달
+      // 시작 화면 & 모달 관리자 인증 / 사전승인 / 새로고침 바인딩
+      document.getElementById('btnToggleAdminLogin').addEventListener('click', () => {
+        const box = document.getElementById('adminLoginBox');
+        box.classList.toggle('open');
+        if (box.classList.contains('open')) setTimeout(() => document.getElementById('adminPasswordInput').focus(), 40);
+      });
+      document.getElementById('btnAdminLoginSubmit').addEventListener('click', () => {
+        performAdminLogin(document.getElementById('adminPasswordInput').value, false);
+      });
+      document.getElementById('adminPasswordInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') performAdminLogin(e.target.value, false);
+      });
+      document.getElementById('btnAdminRefreshWelcome').addEventListener('click', fetchAllCloudProfilesForAdmin);
+      document.getElementById('btnAdminRefreshModal').addEventListener('click', fetchAllCloudProfilesForAdmin);
+
+      document.getElementById('btnPreapproveWelcome').addEventListener('click', () => {
+        const inp = document.getElementById('preapproveInputWelcome');
+        if (inp && inp.value.trim()) { adminApproveUid(inp.value.trim(), true); inp.value = ''; }
+      });
+      document.getElementById('btnPreapproveModal').addEventListener('click', () => {
+        const inp = document.getElementById('preapproveInputModal');
+        if (inp && inp.value.trim()) { adminApproveUid(inp.value.trim(), true); inp.value = ''; }
+      });
+
+      document.getElementById('btnToggleModalAdminLogin').addEventListener('click', () => {
+        const box = document.getElementById('modalAdminLoginBox');
+        box.classList.toggle('open');
+        if (box.classList.contains('open')) setTimeout(() => document.getElementById('modalAdminPasswordInput').focus(), 40);
+      });
+      document.getElementById('btnModalAdminLoginSubmit').addEventListener('click', () => {
+        performAdminLogin(document.getElementById('modalAdminPasswordInput').value, true);
+      });
+      document.getElementById('modalAdminPasswordInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') performAdminLogin(e.target.value, true);
+      });
+
+      // 닉네임 모달 (승인된 아이디만 전환 허용)
       document.getElementById('displayUserNickname').addEventListener('click', () => {
-        document.getElementById('modalNicknameInput').value = currentUserId === ADMIN_KEYWORD ? '' : currentUserId;
+        document.getElementById('modalNicknameInput').value = currentUserId === ADMIN_ROLE_ID ? '' : currentUserId;
         const modalAdminPanel = document.getElementById('modalAdminPanel');
-        if (currentUserId === ADMIN_KEYWORD) {
+        if (isAdminAuthenticated()) {
           modalAdminPanel.style.display = 'block';
-          renderAdminUserList();
+          fetchAllCloudProfilesForAdmin();
         } else {
           modalAdminPanel.style.display = 'none';
         }
@@ -6162,26 +6603,11 @@
       const closeNick = () => document.getElementById('nicknameModal').classList.remove('open');
       document.getElementById('btnCloseNickX').addEventListener('click', closeNick);
       document.getElementById('btnCancelNick').addEventListener('click', closeNick);
-      const submitNick = () => {
+      const submitNick = async () => {
         const val = document.getElementById('modalNicknameInput').value.trim();
         if (!val) { showToast('아이디를 입력해주세요.'); return; }
-        currentUserId = val;
-        safeStorage.set(STORAGE_CURRENT_KEY, val);
-        const modalAdminPanel = document.getElementById('modalAdminPanel');
-        if (val === ADMIN_KEYWORD) {
-          updateTopNicknameDisplay();
-          modalAdminPanel.style.display = 'block';
-          renderAdminUserList();
-          showToast('👑 관리자 모드 전환: 아래에서 학습자 명단을 편집할 수 있습니다.');
-          return;
-        }
-        modalAdminPanel.style.display = 'none';
-        ensureProfile(val);
-        saveAllProfiles();
-        loadCurrentUserRecords();
-        updateTopNicknameDisplay();
-        closeNick();
-        showToast(`🔄 [${val}] 님 기록 연동 완료`);
+        const ok = await verifyLearnerApproval(val, false);
+        if (ok) closeNick();
       };
       document.getElementById('btnSubmitNick').addEventListener('click', submitNick);
       document.getElementById('modalNicknameInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitNick(); });
@@ -6371,13 +6797,13 @@
       });
       document.getElementById('wordMemoInput').addEventListener('input', e => {
         const cur = activeList[currentIndex];
-        if (!cur || currentUserId === ADMIN_KEYWORD) return;
+        if (!cur || currentUserId === ADMIN_ROLE_ID) return;
         const prof = ensureProfile(currentUserId || '게스트');
         prof.wordMemos[getWordKey(cur.id)] = e.target.value;
         saveAllProfiles();
       });
       document.getElementById('globalMemoInput').addEventListener('input', e => {
-        if (currentUserId === ADMIN_KEYWORD) return;
+        if (currentUserId === ADMIN_ROLE_ID) return;
         const prof = ensureProfile(currentUserId || '게스트');
         prof.globalMemo = e.target.value;
         saveAllProfiles();
@@ -6523,14 +6949,14 @@
       document.getElementById('btnCloudPull').addEventListener('click', () => {
         uiPrefs.cloudSyncUrl = (document.getElementById('cloudSyncUrlInput').value || '').trim().replace(/\/+$/, '');
         saveUiPrefs();
-        if (currentUserId === ADMIN_KEYWORD) fetchAllCloudProfilesForAdmin();
+        if (currentUserId === ADMIN_ROLE_ID) fetchAllCloudProfilesForAdmin();
         else if (currentUserId === '게스트') showToast('게스트 계정은 아이디 로그인 후 동기화할 수 있습니다.');
         else pullUserProfileFromCloud(currentUserId, false);
       });
       document.getElementById('btnCloudPush').addEventListener('click', () => {
         uiPrefs.cloudSyncUrl = (document.getElementById('cloudSyncUrlInput').value || '').trim().replace(/\/+$/, '');
         saveUiPrefs();
-        if (currentUserId === '게스트' || currentUserId === ADMIN_KEYWORD) {
+        if (currentUserId === '게스트' || currentUserId === ADMIN_ROLE_ID) {
           showToast('학습자 아이디로 로그인한 상태에서 저장할 수 있습니다.');
         } else {
           syncUserRecords();
