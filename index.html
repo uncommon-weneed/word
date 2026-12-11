@@ -4129,12 +4129,13 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    /* === 접이식 유의어·관련 단어 수납 서랍 (5개 이상 깔끔 수납) === */
+    /* === 접이식 유의어·관련 단어 수납 서랍 (모바일/PC 최적화) === */
     .related-drawer {
-      margin-top: 12px;
+      margin-top: 6px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg-subtle);
+      border-radius: 14px;
+      background: var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       overflow: hidden;
     }
     .related-drawer-header {
@@ -4142,7 +4143,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 12px;
+      padding: 10px 14px;
       cursor: pointer;
       user-select: none;
       background: var(--bg-surface);
@@ -4151,6 +4152,7 @@
     }
     .related-drawer.open .related-drawer-header {
       border-bottom-color: var(--border);
+      background: var(--bg-subtle);
     }
     .related-drawer-header:hover {
       background: var(--bg-muted);
@@ -4158,21 +4160,29 @@
     .related-drawer-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
+      gap: 7px;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--text-primary);
+      min-width: 0;
+    }
+    .related-drawer-title > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .related-drawer-count {
+      flex-shrink: 0;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
     }
     .related-drawer-toggle {
-      font-size: 0.74rem;
+      flex-shrink: 0;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
@@ -4180,6 +4190,7 @@
     .related-drawer-body {
       display: none;
       padding: 10px 12px 12px;
+      background: var(--bg-subtle);
     }
     .related-drawer.open .related-drawer-body {
       display: block;
@@ -4187,19 +4198,21 @@
     .related-filter-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 9px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .related-filter-btn {
+      flex-shrink: 0;
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-secondary);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 0.72rem;
+      padding: 4px 10px;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .related-filter-btn:hover {
       border-color: var(--accent);
@@ -4211,40 +4224,71 @@
       border-color: var(--accent);
     }
     .related-chips-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 7px;
     }
     .related-chips-grid.expanded {
-      max-height: 210px;
+      max-height: 240px;
       overflow-y: auto;
-      padding-right: 4px;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 3px;
     }
     .related-chip-item {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 9px;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
-      max-width: 100%;
+      min-width: 0;
     }
     .related-chip-item:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
       transform: translateY(-1px);
     }
+    .related-chip-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+      gap: 1px;
+    }
+    .related-chip-word {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .related-chip-cat {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .related-chip-right {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
     .related-chip-reason {
       font-size: 0.65rem;
       font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 5px;
+      padding: 2px 6px;
+      border-radius: 6px;
       white-space: nowrap;
     }
     .related-chip-reason.r-syn { background: rgba(6, 182, 212, 0.14); color: #0891b2; }
@@ -4259,24 +4303,31 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      padding: 0 2px;
+      padding: 3px 4px;
+      border-radius: 6px;
       line-height: 1;
+      min-width: 24px;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .related-chip-pin:hover,
     .related-chip-pin.pinned {
       color: var(--accent);
+      background: var(--accent-soft);
     }
     .related-more-btn {
-      margin-top: 8px;
+      margin-top: 9px;
       width: 100%;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
       border: 1px dashed var(--border-strong);
       background: var(--bg-surface);
       color: var(--accent);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       transition: background 0.15s ease;
@@ -4284,39 +4335,53 @@
     .related-more-btn:hover {
       background: var(--accent-soft);
     }
-
-    /* === 국립국어원 수어사전 실시간 탭 배너 & 카드 === */
-    .sldict-live-banner {
+    .dict-estimated-banner {
       padding: 9px 11px;
       margin-bottom: 8px;
       border-radius: 10px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.10);
+      color: var(--text-primary);
       font-size: 0.76rem;
       line-height: 1.45;
-      color: var(--text-primary);
     }
-    .sldict-live-badge {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--accent);
-      color: #ffffff;
-      margin-right: 4px;
+    .badge-estimated {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
-    .dict-scope-btn.sldict-tab-btn {
-      border-color: var(--accent-border);
-      color: var(--accent);
-      font-weight: 800;
+    [data-theme="dark"] .badge-estimated {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fcd34d;
+      border-color: rgba(251, 191, 36, 0.35);
     }
-    .dict-scope-btn.sldict-tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+    html[data-layout="mobile"] .related-filter-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
-
+    html[data-layout="mobile"] .related-filter-tabs::-webkit-scrollbar { display: none; }
+    html[data-layout="mobile"] .related-chips-grid {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 720px) {
+      .related-filter-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .related-filter-tabs::-webkit-scrollbar { display: none; }
+      .related-chips-grid {
+        grid-template-columns: 1fr;
+      }
+      .related-chip-item {
+        padding: 8px 10px;
+      }
+    }
     .badge-ngram {
       background: rgba(139, 92, 246, 0.14);
       color: #7c3aed;
@@ -5057,7 +5122,6 @@
           <button type="button" class="dict-scope-btn" data-scope="general">📚 일반 수어</button>
           <button type="button" class="dict-scope-btn" data-scope="special">🔬 전문용어</button>
           <button type="button" class="dict-scope-btn" data-scope="bookmarked">⭐ 즐겨찾기</button>
-          <button type="button" class="dict-scope-btn sldict-tab-btn" data-scope="sldict" title="국립국어원 한국수어사전 실시간 검색 + 내 사전 유의어/관련어 바로보기">🌐 수어사전 실시간</button>
         </div>
         <span style="font-size:0.74rem; color:var(--text-muted);">↑↓ 이동 · Enter 선택 · 📌 비교 담기</span>
       </div>
@@ -7525,17 +7589,25 @@
           chip.className = 'related-chip-item';
           chip.title = `[${item.reasonLabel}] ${se.catTitle} #${se.id}` + (se.comb ? ` · 결합: ${se.comb}` : '');
 
-          const labelSpan = document.createElement('span');
-          labelSpan.textContent = mode === 'compare'
+          const mainDiv = document.createElement('div');
+          mainDiv.className = 'related-chip-main';
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'related-chip-word';
+          wordSpan.textContent = mode === 'compare'
             ? `+ ${(se.terms && se.terms[0]) || se.text}`
             : `${(se.terms && se.terms[0]) || se.text}`;
+          const catSpan = document.createElement('span');
+          catSpan.className = 'related-chip-cat';
+          catSpan.textContent = `${se.catTitle} · #${se.id}`;
+          mainDiv.appendChild(wordSpan);
+          mainDiv.appendChild(catSpan);
 
+          const rightDiv = document.createElement('div');
+          rightDiv.className = 'related-chip-right';
           const badgeSpan = document.createElement('span');
           badgeSpan.className = `related-chip-reason ${item.reasonClass}`;
           badgeSpan.textContent = item.primaryLabel;
-
-          chip.appendChild(labelSpan);
-          chip.appendChild(badgeSpan);
+          rightDiv.appendChild(badgeSpan);
 
           if (mode === 'preview') {
             const pinBtn = document.createElement('button');
@@ -7549,8 +7621,11 @@
               pinBtn.classList.toggle('pinned', isInCompareTray(se.catKey, se.id));
               pinBtn.textContent = isInCompareTray(se.catKey, se.id) ? '⚖️' : '📌';
             });
-            chip.appendChild(pinBtn);
+            rightDiv.appendChild(pinBtn);
           }
+
+          chip.appendChild(mainDiv);
+          chip.appendChild(rightDiv);
 
           chip.addEventListener('click', () => {
             if (mode === 'compare') {
@@ -7606,256 +7681,66 @@
     }
 
     /* =========================================================
-       국립국어원 한국수어사전 실시간 검색 & 즉시 미리보기 (Worker 연동 + 로컬 폴백)
+       검색 결과 없음 시 유사 단어 추정 추천 엔진 (자모·음절·초성·설명 복합 점수)
        ========================================================= */
-    const sldictSearchCache = new Map();
-    const sldictDetailCache = new Map();
-    let sldictAbortController = null;
+    function findEstimatedDictSuggestions(rawQuery, scopedList, limit = 16) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      if (!q || !Array.isArray(scopedList) || scopedList.length === 0) return [];
 
-    async function renderSldictLiveSearch(rawQuery) {
-      const listEl = document.getElementById('globalDictResults');
-      const badgeEl = document.getElementById('globalDictCountBadge');
-      const previewEl = document.getElementById('globalDictPreview');
-      if (!listEl) return;
-
-      const q = String(rawQuery || '').trim();
-      const extBtn = document.getElementById('btnGlobalDictExtSearch');
-      if (extBtn) {
-        extBtn.href = buildSldictSearchUrl(q);
-        extBtn.textContent = q ? `🌐 '${q.slice(0, 10)}' 수어사전 ↗` : '🌐 수어사전 ↗';
+      const qJamo = decomposeHangulJamo(q);
+      const qBigrams = getJamoBigrams(qJamo);
+      const qCho = getHangulChoseong(q.replace(/\s+/g, ''));
+      const qSyllables = [];
+      const qCompact = q.replace(/\s+/g, '');
+      for (let i = 0; i < qCompact.length - 1; i++) {
+        qSyllables.push(qCompact.slice(i, i + 2));
       }
+      const qChars = [...new Set(qCompact.split('').filter(c => c >= '가' && c <= '힣'))];
 
-      if (!q) {
-        if (badgeEl) badgeEl.textContent = '실시간';
-        listEl.innerHTML = `
-          <div class="sldict-live-banner">
-            <span class="sldict-live-badge">국립국어원</span>
-            <strong>한국수어사전 홈페이지 바로 검색</strong><br>
-            검색어를 입력하면 국립국어원 수어사전 검색 결과를 이 화면에서 바로 확인하고, 내 단어장의 유의어·관련 단어도 함께 추천해 드립니다.
-          </div>
-          <div style="text-align:center; color:var(--text-muted); padding:26px 12px; font-size:0.84rem;">
-            위 검색창에 찾고 싶은 수어 단어를 입력해 보세요. (예: 재판, 집행, 사라지다, 기독교)
-          </div>
-        `;
-        return;
-      }
+      const scored = [];
+      for (const entry of scopedList) {
+        let best = 0;
 
-      const baseUrl = getCloudBaseUrl();
-      const localAll = buildGlobalDictIndex();
-      const qLower = q.toLowerCase();
-      const localMatches = localAll
-        .filter(e => e.searchBlob.includes(qLower) || matchKoreanLiveQuery(e.textLower, e.choStr, qLower))
-        .sort((a, b) => scoreDictEntry(b, qLower) - scoreDictEntry(a, qLower))
-        .slice(0, 40);
-
-      // Worker URL이 있으면 실시간 국립국어원 크롤링 검색 시도
-      let liveItems = null;
-      let liveError = '';
-
-      if (baseUrl) {
-        if (sldictSearchCache.has(q)) {
-          liveItems = sldictSearchCache.get(q);
-        } else {
-          if (sldictAbortController) {
-            try { sldictAbortController.abort(); } catch (_) {}
+        // 1) 완화된 자모 N-gram 유사도 (오타·긴 어구·변형 포착)
+        if (qJamo.length >= 2 && entry.jamoTerms) {
+          for (const jt of entry.jamoTerms) {
+            const sim = calcJamoNgramSimilarity(qJamo, jt, qBigrams);
+            if (sim >= 0.36) best = Math.max(best, sim * 100);
           }
-          sldictAbortController = new AbortController();
-          listEl.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.85rem;">🌐 국립국어원 수어사전에서 <strong>'${escapeHtml(q)}'</strong> 검색 중…</div>`;
-          try {
-            const resp = await fetch(`${baseUrl}/sldict/search?q=${encodeURIComponent(q)}`, { signal: sldictAbortController.signal });
-            if (resp.ok) {
-              const data = await resp.json();
-              if (data && data.ok && Array.isArray(data.items)) {
-                liveItems = data.items;
-                sldictSearchCache.set(q, liveItems);
-              } else {
-                liveError = (data && data.error) || '실시간 결과를 불러오지 못했습니다.';
-              }
-            } else {
-              liveError = `Worker 응답 오류 (${resp.status}) — 최신 cloudflare_worker.js 배포 여부를 확인하세요.`;
-            }
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-            liveError = 'Worker 연결 실패 — 내장 수어사전 데이터로 즉시 표시합니다.';
+        }
+
+        // 2) 2글자 음절 조각 겹침 (예: '사전검색' -> '사전', '검색')
+        if (qSyllables.length > 0) {
+          let sylHits = 0;
+          for (const syl of qSyllables) {
+            if (entry.textLower.includes(syl)) sylHits += 22;
+            else if (entry.desc && entry.desc.includes(syl)) sylHits += 8;
+            else if (entry.comb && entry.comb.toLowerCase().includes(syl)) sylHits += 12;
           }
+          if (sylHits > 0) best = Math.max(best, Math.min(85, sylHits));
+        }
+
+        // 3) 개별 한글 글자 + 초성 순서 유사도
+        if (best < 40 && qChars.length >= 2) {
+          let charHits = 0;
+          for (const ch of qChars) {
+            if (entry.textLower.includes(ch)) charHits++;
+          }
+          if (charHits >= Math.ceil(qChars.length * 0.5)) {
+            best = Math.max(best, 34 + charHits * 10);
+          }
+        }
+        if (best < 35 && qCho.length >= 2 && entry.choStr && entry.choStr.includes(qCho)) {
+          best = Math.max(best, 45);
+        }
+
+        if (best >= 36) {
+          scored.push({ entry, score: best });
         }
       }
 
-      listEl.innerHTML = '';
-      const frag = document.createDocumentFragment();
-
-      // 상단 상태 배너
-      const banner = document.createElement('div');
-      banner.className = 'sldict-live-banner';
-      if (liveItems && liveItems.length > 0) {
-        banner.innerHTML = `<span class="sldict-live-badge">실시간 연동</span> 국립국어원 한국수어사전 <strong>${liveItems.length}건</strong> 수신 완료 · 클릭 시 영상·설명·유의어 바로 표시`;
-      } else if (!baseUrl) {
-        banner.innerHTML = `<span class="sldict-live-badge">내장 사전 연동</span> 내 수어사전 데이터(국립국어원 원문 영상 포함)에서 즉시 검색했습니다. 신규 단어까지 실시간 크롤링하려면 설정에서 Cloudflare Worker URL을 연결하세요. <a href="${buildSldictSearchUrl(q)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:800; text-decoration:underline; margin-left:4px;">원문 열기 ↗</a>`;
-      } else {
-        banner.innerHTML = `<span class="sldict-live-badge">대체 표시</span> ${escapeHtml(liveError || '실시간 검색 결과가 없어 내장 수어사전 결과를 표시합니다.')} <a href="${buildSldictSearchUrl(q)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:800; text-decoration:underline; margin-left:4px;">원문 열기 ↗</a>`;
-      }
-      frag.appendChild(banner);
-
-      const renderLiveItems = liveItems && liveItems.length > 0;
-      if (badgeEl) badgeEl.textContent = renderLiveItems ? `실시간 ${liveItems.length}건` : `${localMatches.length}건`;
-
-      if (renderLiveItems) {
-        liveItems.forEach((item, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dict-result-item' + (idx === 0 ? ' active' : '');
-          btn.innerHTML = `
-            <div style="min-width:0; flex:1;">
-              <div class="dict-result-word">${escapeHtml(item.title)}</div>
-              <div class="dict-result-sub">${escapeHtml(item.category || '국립국어원 한국수어사전')} · origin_no ${escapeHtml(item.originNo)}</div>
-            </div>
-            <span class="dict-result-cat">🌐 원문</span>
-          `;
-          btn.addEventListener('click', () => {
-            listEl.querySelectorAll('.dict-result-item').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderSldictLivePreview(item, q);
-            setDictMobileDetailOpen(true);
-          });
-          frag.appendChild(btn);
-        });
-        listEl.appendChild(frag);
-        // 첫 번째 결과 즉시 미리보기!
-        renderSldictLivePreview(liveItems[0], q);
-      } else if (localMatches.length > 0) {
-        localMatches.forEach((entry, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dict-result-item' + (idx === 0 ? ' active' : '');
-          btn.innerHTML = `
-            <div style="min-width:0; flex:1;">
-              <div class="dict-result-word">${escapeHtml(entry.terms.join(', '))}</div>
-              <div class="dict-result-sub">${escapeHtml(entry.catTitle)} · #${entry.id}${entry.comb ? ' · ' + escapeHtml(entry.comb) : ''}</div>
-            </div>
-            <span class="dict-result-cat">${escapeHtml(entry.catTitle)}</span>
-          `;
-          btn.addEventListener('click', () => {
-            listEl.querySelectorAll('.dict-result-item').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            selectedDictEntry = entry;
-            renderGlobalDictPreview(entry);
-            setDictMobileDetailOpen(true);
-          });
-          frag.appendChild(btn);
-        });
-        listEl.appendChild(frag);
-        selectedDictEntry = localMatches[0];
-        renderGlobalDictPreview(localMatches[0]);
-      } else {
-        const empty = document.createElement('div');
-        empty.style.cssText = 'text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.84rem;';
-        empty.innerHTML = `<strong>'${escapeHtml(q)}'</strong>에 대한 일치 항목이 없습니다.<br><a href="${buildSldictSearchUrl(q)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:800; display:inline-block; margin-top:8px;">🌐 국립국어원 한국수어사전에서 직접 보기 ↗</a>`;
-        frag.appendChild(empty);
-        listEl.appendChild(frag);
-        if (previewEl) {
-          const relByQuery = findRichRelatedEntriesByQuery(q, '', '', 50);
-          previewEl.innerHTML = `
-            <div style="padding:12px 4px;">
-              <div style="font-size:1rem; font-weight:800; color:var(--text-primary); margin-bottom:6px;">🌐 '${escapeHtml(q)}' 관련 추천 단어</div>
-              <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">정확한 일치 단어가 없어도 유의어·관련 단어를 바로 확인할 수 있습니다.</div>
-              <div id="dictPreviewRelatedDrawer"></div>
-            </div>
-          `;
-          renderRelatedWordsDrawer(document.getElementById('dictPreviewRelatedDrawer'), `'${q}' 유의어 · 관련 단어`, relByQuery, { defaultOpen: true, initialLimit: 8, mode: 'preview' });
-        }
-      }
-    }
-
-    async function renderSldictLivePreview(item, searchQuery = '') {
-      const box = document.getElementById('globalDictPreview');
-      if (!box || !item) return;
-
-      const baseUrl = getCloudBaseUrl();
-      let detail = sldictDetailCache.get(item.originNo) || null;
-
-      if (!detail && baseUrl && item.originNo) {
-        box.innerHTML = `<div style="text-align:center; padding:40px 16px; color:var(--text-muted); font-size:0.86rem;">🎬 국립국어원 수어사전에서 <strong>'${escapeHtml(item.title)}'</strong> 영상과 수형 설명을 불러오는 중…</div>`;
-        try {
-          const resp = await fetch(`${baseUrl}/sldict/detail?origin_no=${encodeURIComponent(item.originNo)}`);
-          if (resp.ok) {
-            const d = await resp.json();
-            if (d && d.ok) {
-              detail = d;
-              sldictDetailCache.set(item.originNo, detail);
-            }
-          }
-        } catch (_) {}
-      }
-
-      const title = (detail && detail.title) || item.title;
-      const vidUrl = (detail && detail.videoUrl) || '';
-      const desc = (detail && detail.desc) || '';
-      const comb = (detail && detail.comb) || '';
-      const detailUrl = (detail && detail.detailUrl) || item.detailUrl || buildSldictSearchUrl(title);
-      const category = (detail && detail.category) || item.category || '국립국어원 한국수어사전';
-
-      const mediaHtml = vidUrl
-        ? `<video id="dictPreviewVideo" controls playsinline autoplay muted loop src="${escapeHtml(vidUrl)}"></video>`
-        : `<div style="text-align:center; padding:20px; color:#cbd5e1; font-size:0.84rem;">
-            ${item.thumbUrl ? `<img src="${escapeHtml(item.thumbUrl)}" alt="${escapeHtml(title)}" style="max-height:140px; border-radius:8px; margin-bottom:10px;"><br>` : ''}
-            영상을 직접 불러오지 못했습니다.<br>
-            <a href="${escapeHtml(detailUrl)}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:700; display:inline-block; margin-top:8px;">🌐 국립국어원 원문에서 영상 보기 ↗</a>
-          </div>`;
-
-      box.innerHTML = `
-        <div class="dict-preview-tools">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button type="button" id="btnDictMobileBack" class="dict-mobile-back-btn">← 목록</button>
-            <span class="dict-result-cat">🌐 ${escapeHtml(category)}</span>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <a href="${escapeHtml(detailUrl)}" target="_blank" rel="noopener noreferrer" class="dict-ext-btn">🔗 국립국어원 원문 ↗</a>
-          </div>
-        </div>
-        <div style="font-size:1.18rem; font-weight:800; color:var(--text-primary); line-height:1.38;">${escapeHtml(title)}</div>
-        <div class="dict-preview-video-box">${mediaHtml}</div>
-        ${vidUrl ? `
-        <div class="dict-preview-tools" style="margin-top:-4px;">
-          <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">🎬 미리보기 배속</span>
-          <div class="dict-speed-group">
-            ${[0.5, 0.75, 1.0, 1.25].map(sp => `<button type="button" class="mini-btn dict-sp-btn${globalDictPreviewSpeed === sp ? ' active' : ''}" data-speed="${sp}">${sp}x</button>`).join('')}
-          </div>
-        </div>` : ''}
-        <div class="dict-preview-desc">${escapeHtml(desc || '수형 설명 정보가 원문 페이지에 표시됩니다.')}${comb ? `
-
-[결합] ${escapeHtml(comb)}` : ''}</div>
-        <div id="dictPreviewRelatedDrawer"></div>
-      `;
-      box.scrollTop = 0;
-
-      const vidEl = document.getElementById('dictPreviewVideo');
-      if (vidEl) {
-        vidEl.playbackRate = globalDictPreviewSpeed;
-        vidEl.play().catch(() => {});
-      }
-      const backBtn = document.getElementById('btnDictMobileBack');
-      if (backBtn) {
-        backBtn.addEventListener('click', () => {
-          if (vidEl) { try { vidEl.pause(); } catch (_) {} }
-          setDictMobileDetailOpen(false);
-        });
-      }
-      box.querySelectorAll('.dict-sp-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          globalDictPreviewSpeed = parseFloat(btn.dataset.speed) || 1.0;
-          if (vidEl) vidEl.playbackRate = globalDictPreviewSpeed;
-          box.querySelectorAll('.dict-sp-btn').forEach(b => b.classList.toggle('active', b === btn));
-        });
-      });
-
-      // 검색한 단어와 비슷한 내 사전 유의어·관련 단어 서랍 (최대 50개, 깔끔 수납)
-      const relList = findRichRelatedEntriesByQuery(title || searchQuery, desc, comb, 50);
-      renderRelatedWordsDrawer(
-        document.getElementById('dictPreviewRelatedDrawer'),
-        `'${title}' 유의어 · 관련 단어`,
-        relList,
-        { defaultOpen: true, initialLimit: 8, mode: 'preview' }
-      );
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, limit).map(x => x.entry);
     }
 
     function renderGlobalDictResults(queryStr) {
@@ -7867,11 +7752,6 @@
 
       const rawQuery = (queryStr || '').trim();
       if (clearBtn) clearBtn.classList.toggle('visible', rawQuery.length > 0);
-
-      if (globalDictScope === 'sldict') {
-        renderSldictLiveSearch(rawQuery);
-        return;
-      }
 
       const all = buildGlobalDictIndex();
       let scoped = all;
@@ -7964,8 +7844,20 @@
         }
         window.__lastDictNgramMatchSet = ngramMatchSet;
         matched = directMatched.concat(ngramExtras, semanticExtras);
+
+        // 정확·어근·유의어 결과가 0건일 때 유사 단어 추정 추천 실행
+        const estimatedMatchSet = new Set();
+        if (matched.length === 0 && q.length >= 1) {
+          const est = findEstimatedDictSuggestions(rawQuery, scoped, 16);
+          est.forEach(e => estimatedMatchSet.add(`${e.catKey}_${e.id}`));
+          matched = est;
+        }
+        window.__lastDictEstimatedMode = (estimatedMatchSet.size > 0);
+        window.__lastDictEstimatedMatchSet = estimatedMatchSet;
       } else {
         window.__lastDictNgramMatchSet = new Set();
+        window.__lastDictEstimatedMode = false;
+        window.__lastDictEstimatedMatchSet = new Set();
       }
 
       globalDictCurrentMatches = matched;
@@ -8009,6 +7901,12 @@
       const maxShow = 120;
       const slice = matched.slice(0, maxShow);
       const frag = document.createDocumentFragment();
+      if (window.__lastDictEstimatedMode && rawQuery) {
+        const estBanner = document.createElement('div');
+        estBanner.className = 'dict-estimated-banner';
+        estBanner.innerHTML = `💡 <strong>'${escapeHtml(rawQuery)}'</strong>와 정확히 일치하는 단어는 없지만, 형태·설명이 비슷한 단어를 추정해 추천합니다. <a href="${buildSldictSearchUrl(rawQuery)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:800; text-decoration:underline; margin-left:4px;">수어사전 직접 검색 ↗</a>`;
+        frag.appendChild(estBanner);
+      }
       const statusBadgeMap = {
         known: '<span class="status-dot-badge badge-known">완료</span>',
         unknown: '<span class="status-dot-badge badge-unknown">모름</span>',
@@ -8030,7 +7928,11 @@
         const wKey = `${entry.catKey}_${entry.id}`;
         const semHtml = semanticMatchSet.has(wKey)
           ? '<span class="status-dot-badge badge-semantic">💬 유사뜻</span>'
-          : ((window.__lastDictNgramMatchSet && window.__lastDictNgramMatchSet.has(wKey)) ? '<span class="status-dot-badge badge-ngram">🔤 유사표기</span>' : '');
+          : ((window.__lastDictNgramMatchSet && window.__lastDictNgramMatchSet.has(wKey))
+              ? '<span class="status-dot-badge badge-ngram">🔤 유사표기</span>'
+              : ((window.__lastDictEstimatedMatchSet && window.__lastDictEstimatedMatchSet.has(wKey))
+                  ? '<span class="status-dot-badge badge-estimated">💡 유사추정</span>'
+                  : ''));
         const stHtml = semHtml + (statusBadgeMap[statusMap[wKey]] || '');
         const bmMark = bookmarkSet.has(wKey) ? '⭐ ' : '';
         btn.innerHTML = `
