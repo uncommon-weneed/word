@@ -52203,16 +52203,5 @@ videoMap: {
         }
       },
 
-      "cat99": {
-        title: "제 18과 (준비중)",
-        disabled: false,
-        hidden: true,
-        rawData: [],
-        imageMap: {},
-        descriptions: {},
-        combinations: {},
-        urls: {},
-        videoMap: {}
-      },      
 
     };

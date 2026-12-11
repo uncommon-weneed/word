@@ -3341,6 +3341,373 @@
       grid-template-columns: 1fr;
     }
 
+
+    /* === 사전 버그 수정 · 수형설명 리사이저 · PC/모바일 화면 확대 및 최적화 === */
+    :root {
+      --desc-height: 150px;
+    }
+
+    /* 메인 수형설명 칸 크기 조절 (영상 리사이저와 동일 방식) */
+    .desc-body {
+      height: var(--desc-height);
+      min-height: 76px;
+      max-height: 60vh;
+      overflow-y: auto;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      scrollbar-gutter: stable;
+    }
+    html[data-layout="mobile"] .desc-body {
+      height: var(--desc-height);
+      min-height: 76px;
+      max-height: 55vh;
+    }
+    .desc-resizer {
+      width: 100%;
+      height: 14px;
+      margin-top: -2px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 9px;
+      cursor: row-resize;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      touch-action: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .desc-resizer:hover,
+    .desc-resizer.dragging {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .desc-resizer::after {
+      content: '';
+      width: 38px;
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+    .desc-resizer:hover::after,
+    .desc-resizer.dragging::after {
+      background: var(--accent);
+    }
+
+    /* 모바일에서도 영상 리사이저 자유 조절 허용 */
+    html[data-layout="mobile"] .viewport-box {
+      height: var(--vp-height);
+      min-height: 170px;
+      max-height: 62dvh;
+    }
+
+    /* 통합 수어 사전 모달: PC 화면 확대 + Flexbox 찌그러짐(영상/긴설명 사라짐) 완전 수정 + 빈 결과 단일 화면 */
+    #globalDictModal .global-dict-card {
+      max-width: 1120px;
+      width: min(1120px, 95vw);
+      height: min(800px, calc(100vh - 28px));
+      height: min(800px, calc(100dvh - 28px));
+    }
+    .global-dict-search-bar {
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dict-search-input-wrap {
+      flex: 1 1 240px;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .dict-search-input-wrap input {
+      width: 100%;
+      padding-right: 36px;
+    }
+    .dict-search-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .dict-search-clear-btn.visible {
+      display: inline-flex;
+    }
+    .dict-search-clear-btn:hover {
+      background: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .dict-scope-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .dict-scope-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dict-scope-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .dict-scope-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .global-dict-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.28fr);
+      overflow: hidden;
+    }
+    .global-dict-body.is-empty {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: 1fr !important;
+    }
+    .global-dict-body.is-empty .global-dict-list {
+      border-right: none;
+      border-bottom: none;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .global-dict-body.is-empty .global-dict-preview {
+      display: none !important;
+    }
+    .global-dict-list {
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .global-dict-preview {
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-subtle);
+    }
+    /* 핵심 버그 수정: flex-shrink: 0 으로 영상/긴 수형설명이 절대 찌그러지지 않게 고정 */
+    .global-dict-preview > * {
+      flex-shrink: 0;
+    }
+    .dict-preview-video-box {
+      width: 100%;
+      height: 280px;
+      flex-shrink: 0;
+      background: #0f172a;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .dict-preview-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .dict-preview-desc {
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .dict-preview-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dict-speed-group {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .dict-mobile-back-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dict-result-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* 모바일 사전 모달: 좁은 상하 분할 대신 2단계 전체화면 전환 (목록 <-> 상세) */
+    html[data-layout="mobile"] #globalDictModal,
+    html[data-layout="mobile"] #catTreeModal,
+    html[data-layout="mobile"] #todayLogModal,
+    html[data-layout="mobile"] #masteryDashboardModal,
+    html[data-layout="mobile"] #weaknessQueueModal,
+    html[data-layout="mobile"] #settingsModal {
+      padding: 8px;
+    }
+    html[data-layout="mobile"] #globalDictModal .global-dict-card {
+      width: 100%;
+      max-width: 100%;
+      height: calc(100vh - 16px);
+      height: calc(100dvh - 16px);
+      border-radius: 18px;
+    }
+    html[data-layout="mobile"] .global-dict-body {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+    html[data-layout="mobile"] .global-dict-list {
+      border-right: none;
+      border-bottom: none;
+      display: flex;
+    }
+    html[data-layout="mobile"] .global-dict-preview {
+      display: none;
+      padding: 12px 14px 18px;
+    }
+    html[data-layout="mobile"] .global-dict-body.mobile-detail-open .global-dict-list {
+      display: none;
+    }
+    html[data-layout="mobile"] .global-dict-body.mobile-detail-open .global-dict-preview {
+      display: flex;
+    }
+    html[data-layout="mobile"] .dict-mobile-back-btn {
+      display: inline-flex;
+    }
+    html[data-layout="mobile"] .dict-preview-video-box {
+      height: 220px;
+    }
+    @media (max-width: 720px) {
+      .modal-overlay {
+        padding: 8px;
+      }
+      #globalDictModal .global-dict-card {
+        width: 100%;
+        max-width: 100%;
+        height: calc(100vh - 16px);
+        height: calc(100dvh - 16px);
+        border-radius: 18px;
+      }
+      .global-dict-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+      }
+      .global-dict-list {
+        border-right: none;
+        border-bottom: none;
+        display: flex;
+      }
+      .global-dict-preview {
+        display: none;
+        padding: 12px 14px 18px;
+      }
+      .global-dict-body.mobile-detail-open .global-dict-list {
+        display: none;
+      }
+      .global-dict-body.mobile-detail-open .global-dict-preview {
+        display: flex;
+      }
+      .dict-mobile-back-btn {
+        display: inline-flex;
+      }
+      .dict-preview-video-box {
+        height: 220px;
+      }
+    }
+
+    /* 다른 모달들도 PC 화면 여유 확대 & 동일 Flexbox 찌그러짐 방지 */
+    #catTreeModal .cat-tree-card {
+      width: min(900px, 95vw);
+      max-width: 900px !important;
+      height: min(760px, calc(100vh - 28px));
+      height: min(760px, calc(100dvh - 28px));
+    }
+    #masteryDashboardModal .modal-card {
+      width: min(960px, 95vw);
+      max-width: 960px;
+      height: min(780px, calc(100vh - 28px));
+      height: min(780px, calc(100dvh - 28px));
+    }
+    #todayLogModal .modal-card {
+      width: min(800px, 95vw);
+      max-width: 800px;
+      height: min(780px, calc(100vh - 28px));
+      height: min(780px, calc(100dvh - 28px));
+    }
+    #weaknessQueueModal .modal-card {
+      width: min(640px, 95vw);
+      max-width: 640px;
+      height: min(720px, calc(100vh - 28px));
+      height: min(720px, calc(100dvh - 28px));
+    }
+    #settingsModal .modal-card {
+      width: min(580px, 94vw);
+      max-width: 580px;
+      height: min(680px, calc(100vh - 28px));
+      height: min(680px, calc(100dvh - 28px));
+    }
+    .weak-video-box {
+      height: 250px;
+      flex-shrink: 0;
+    }
+    #weaknessQueueModal .weak-desc-box {
+      height: auto;
+      min-height: 88px;
+      max-height: 200px;
+      flex-shrink: 0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .mini-quiz-video-box {
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -3348,7 +3715,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어교실 중급반 스마트 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 정효재 전용 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -3610,6 +3977,7 @@
               </div>
               <div id="hintPreviewText" style="display:none; font-size:0.82rem; color:var(--review); font-weight:600; background:var(--review-bg); padding:8px 10px; border-radius:8px;"></div>
               <div class="desc-body" id="detailContent">학습할 단어를 선택하세요.</div>
+              <div class="desc-resizer" id="descResizer" title="드래그하여 수형 설명 높이 조절 (더블클릭: 기본값)"></div>
 
               <!-- 메모 패널 (접이식) -->
               <div class="memo-panel" id="memoPanel">
@@ -3675,6 +4043,7 @@
               <div class="today-log-header">
                 <span>📋 오늘 체크한 단어 로그 (과목별 구분 · <b id="todayLogTotalCount">0</b>개) <span id="todayStreakInline" style="color:#ea580c; margin-left:4px;"></span></span>
                 <div style="display:flex; gap:6px;">
+                  <button type="button" id="btnStudyTodayDock" class="mini-btn accent" title="오늘 학습한 단어 전체를 메인 화면에서 다시 학습">🚀 오늘 단어 복습</button>
                   <button type="button" id="btnOpenTodayLogModal" class="mini-btn">📅 잔디·로그</button>
                 </div>
               </div>
@@ -4045,11 +4414,23 @@
         <button type="button" class="modal-close-btn" id="btnCloseGlobalDictX">✕</button>
       </div>
       <div class="global-dict-search-bar">
-        <input type="text" id="globalDictSearchInput" placeholder="전체 과목에서 단어명, 유의어, 수형 설명, 번호(#12) 검색...">
+        <div class="dict-search-input-wrap">
+          <input type="text" id="globalDictSearchInput" placeholder="전체 과목에서 단어명, 유의어, 수형 설명, 번호(#12) 검색..." autocomplete="off">
+          <button type="button" id="btnClearGlobalDictSearch" class="dict-search-clear-btn" title="검색어 지우기">✕</button>
+        </div>
         <span id="globalDictCountBadge" style="align-self:center; font-size:0.78rem; font-weight:700; color:var(--text-muted); white-space:nowrap;">0건</span>
         <a id="btnGlobalDictExtSearch" class="dict-ext-btn" href="https://sldict.korean.go.kr/front/main/main.do" target="_blank" rel="noopener noreferrer" title="국립국어원 한국수어사전에서 직접 검색">🌐 수어사전 ↗</a>
       </div>
-      <div class="global-dict-body">
+      <div class="dict-scope-bar">
+        <div class="dict-scope-tabs" id="dictScopeTabs">
+          <button type="button" class="dict-scope-btn active" data-scope="all">전체</button>
+          <button type="button" class="dict-scope-btn" data-scope="general">📚 일반 수어</button>
+          <button type="button" class="dict-scope-btn" data-scope="special">🔬 전문용어</button>
+          <button type="button" class="dict-scope-btn" data-scope="bookmarked">⭐ 즐겨찾기</button>
+        </div>
+        <span style="font-size:0.74rem; color:var(--text-muted);">↑↓ 이동 · Enter 선택</span>
+      </div>
+      <div class="global-dict-body" id="globalDictBody">
         <div class="global-dict-list" id="globalDictResults"></div>
         <div class="global-dict-preview" id="globalDictPreview">
           <div style="text-align:center; color:var(--text-muted); padding:40px 16px; font-size:0.86rem;">
@@ -4099,8 +4480,12 @@
         </div>
         <div id="todayLogModalBody" style="display:flex; flex-direction:column; gap:10px;"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-primary" id="btnCloseTodayLogOk">닫기</button>
+      <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="btnRestudyLogDate" style="font-size:0.84rem;" disabled>🚀 이 날짜 전체 다시 학습 (0개)</button>
+          <button type="button" class="btn-secondary" id="btnRestudyLogDateShuffle" style="font-size:0.84rem;" disabled>🔀 셔플로 다시 학습</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btnCloseTodayLogOk">닫기</button>
       </div>
     </div>
   </div>
@@ -4262,6 +4647,8 @@
       cloudAutoSync: true,
       sidebarWidth: 320,
       sidebarCollapsed: false,
+      vpHeight: 360,
+      descHeight: 150,
       autoResume: true,
       rememberUserId: false
     };
@@ -4362,6 +4749,11 @@
       document.documentElement.style.setProperty('--word-font-scale', uiPrefs.wordScale || '1');
       const clampedSbWidth = Math.min(480, Math.max(240, parseInt(uiPrefs.sidebarWidth, 10) || 320));
       document.documentElement.style.setProperty('--sidebar-width', `${clampedSbWidth}px`);
+      const defaultVpH = uiPrefs.layout === 'mobile' ? 240 : 360;
+      const clampedVpH = Math.min(680, Math.max(170, parseInt(uiPrefs.vpHeight, 10) || defaultVpH));
+      document.documentElement.style.setProperty('--vp-height', `${clampedVpH}px`);
+      const clampedDescH = Math.min(520, Math.max(76, parseInt(uiPrefs.descHeight, 10) || 150));
+      document.documentElement.style.setProperty('--desc-height', `${clampedDescH}px`);
       const sbEl = document.getElementById('sidebar');
       if (sbEl) sbEl.classList.toggle('pc-collapsed', uiPrefs.layout === 'pc' && !!uiPrefs.sidebarCollapsed);
 
@@ -5103,7 +5495,26 @@
 
         const head = document.createElement('div');
         head.className = 'today-log-group-head';
-        head.innerHTML = `<span>📂 ${escapeHtml(grp.catTitle || ck)}</span><span class="today-log-group-count">${items.length}개 단어</span>`;
+        head.innerHTML = `<span>📂 ${escapeHtml(grp.catTitle || ck)}</span>`;
+        const headRight = document.createElement('div');
+        headRight.style.cssText = 'display:flex; align-items:center; gap:6px;';
+        const cntSpan = document.createElement('span');
+        cntSpan.className = 'today-log-group-count';
+        cntSpan.textContent = `${items.length}개 단어`;
+        const catStudyBtn = document.createElement('button');
+        catStudyBtn.type = 'button';
+        catStudyBtn.className = 'mini-btn';
+        catStudyBtn.textContent = '▶ 이 과목만 복습';
+        catStudyBtn.title = `${dateKey}에 학습한 [${grp.catTitle || ck}] 단어만 다시 학습`;
+        catStudyBtn.addEventListener('click', () => {
+          startDateLogStudy(dateKey, { shuffle: false, filterCatKey: ck });
+          if (closeModalOnClick) {
+            document.getElementById('todayLogModal').classList.remove('open');
+          }
+        });
+        headRight.appendChild(cntSpan);
+        headRight.appendChild(catStudyBtn);
+        head.appendChild(headRight);
         grpEl.appendChild(head);
 
         const chipsWrap = document.createElement('div');
@@ -5354,7 +5765,116 @@
         const label = selectedLogDate === getTodayDateStr() ? `${selectedLogDate} (오늘)` : selectedLogDate;
         sumEl.textContent = `${label} · ${catCnt}개 과목 · ${uniqueCnt}개 단어 (총 ${totalChecks}회 체크)`;
       }
+      const dateWords = collectDateLogWords(selectedLogDate);
+      const restudyBtn = document.getElementById('btnRestudyLogDate');
+      const restudyShufBtn = document.getElementById('btnRestudyLogDateShuffle');
+      if (restudyBtn) {
+        restudyBtn.disabled = dateWords.length === 0;
+        restudyBtn.textContent = `🚀 이 날짜 전체 다시 학습 (${dateWords.length}개)`;
+      }
+      if (restudyShufBtn) {
+        restudyShufBtn.disabled = dateWords.length === 0;
+      }
       renderStreakPanel();
+    }
+
+    function collectDateLogWords(dateStr, filterCatKey = null) {
+      const prof = getCurrentUserProfile();
+      if (!prof || !dateStr) return [];
+      const seen = new Set();
+      const rawRefs = [];
+
+      const dayMap = (prof.dailyWordLog && prof.dailyWordLog[dateStr]) ? prof.dailyWordLog[dateStr] : {};
+      const catKeys = Object.keys(dayMap).filter(ck => !filterCatKey || ck === filterCatKey);
+      catKeys.sort((a, b) => {
+        const ia = CATEGORY_ORDER.indexOf(a);
+        const ib = CATEGORY_ORDER.indexOf(b);
+        return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
+      });
+      catKeys.forEach(ck => {
+        const grp = dayMap[ck];
+        if (!grp || !Array.isArray(grp.items)) return;
+        grp.items.forEach(it => {
+          const wKey = `${ck}_${it.id}`;
+          if (!seen.has(wKey)) {
+            seen.add(wKey);
+            rawRefs.push({ catKey: ck, id: Number(it.id), fallbackText: it.text || '' });
+          }
+        });
+      });
+
+      // 구버전 기록(wordHistory에만 있고 dailyWordLog가 비어 있는 날짜) 보조 복원
+      if (rawRefs.length === 0 && prof.wordHistory) {
+        Object.entries(prof.wordHistory).forEach(([wKey, hist]) => {
+          if (!Array.isArray(hist)) return;
+          const hit = hist.some(h => h && h.t && formatDateKey(new Date(h.t)) === dateStr);
+          if (!hit) return;
+          const lastUnderscore = wKey.lastIndexOf('_');
+          if (lastUnderscore <= 0) return;
+          const ck = wKey.slice(0, lastUnderscore);
+          const wid = parseInt(wKey.slice(lastUnderscore + 1), 10);
+          if (filterCatKey && ck !== filterCatKey) return;
+          if (!isNaN(wid) && !seen.has(wKey)) {
+            seen.add(wKey);
+            rawRefs.push({ catKey: ck, id: wid, fallbackText: '' });
+          }
+        });
+      }
+
+      const resolved = [];
+      rawRefs.forEach(ref => {
+        const cat = CATEGORIES[ref.catKey];
+        if (!cat || !Array.isArray(cat.rawData)) return;
+        let found = null;
+        for (let i = 0; i < cat.rawData.length; i++) {
+          const str = String(cat.rawData[i]).trim();
+          const m = str.match(/^(\d+)\s*(.*)/);
+          const id = m ? parseInt(m[1], 10) : i + 1;
+          if (id === ref.id) {
+            found = {
+              id,
+              text: m ? (m[2] || str) : str,
+              originalText: str,
+              catKey: ref.catKey,
+              catTitle: cat.title || ref.catKey
+            };
+            break;
+          }
+        }
+        if (found) resolved.push(found);
+      });
+      return resolved;
+    }
+
+    function startDateLogStudy(dateStr, options = {}) {
+      const targetDate = dateStr || getTodayDateStr();
+      const { shuffle = false, filterCatKey = null } = options;
+      const items = collectDateLogWords(targetDate, filterCatKey);
+      if (items.length === 0) {
+        showToast(`${targetDate}에 다시 학습할 단어가 없습니다.`);
+        return;
+      }
+      clearAllTimers();
+      currentMode = 'DATE_LOG';
+      activeList = [...items];
+      if (shuffle) {
+        shuffleArray(activeList);
+        isShuffled = true;
+        updateOrderButtonUI('shuffle');
+      } else {
+        isShuffled = false;
+        updateOrderButtonUI('numeric');
+      }
+      currentIndex = 0;
+      isRevealed = (studyType === 'VOCAB');
+
+      const shortDate = targetDate === getTodayDateStr() ? '오늘' : targetDate;
+      const catSuffix = filterCatKey && CATEGORIES[filterCatKey] ? ` · ${CATEGORIES[filterCatKey].title}` : '';
+      updateModeBadge(`📅 ${shortDate}${catSuffix} 복습 (${activeList.length})`, 'CUSTOM');
+      updateCard();
+      renderSidebar();
+      closeMobileDrawer();
+      showToast(`📅 ${shortDate}${catSuffix} 학습 단어 ${activeList.length}개 다시 학습을 시작합니다!`);
     }
 
     function shiftLogDate(deltaDays) {
@@ -5683,6 +6203,11 @@
        ========================================================= */
     let globalDictIndexCache = null;
     let selectedDictEntry = null;
+    let globalDictScope = 'all';
+    let globalDictCurrentMatches = [];
+    let globalDictPreviewSpeed = 1.0;
+    let isDictComposing = false;
+    let dictSearchDebounceTimer = null;
 
     function extractVideoSrc(rawVids) {
       if (!rawVids) return '';
@@ -5698,6 +6223,8 @@
       orderList.forEach(catKey => {
         const cat = CATEGORIES[catKey];
         if (!cat || !Array.isArray(cat.rawData)) return;
+        const meta = parseCategoryHierarchyMeta(catKey, cat);
+        const isSpecial = meta.l1.includes('전문');
         cat.rawData.forEach((raw, idx) => {
           const str = String(raw).trim();
           const m = str.match(/^(\d+)\s*(.*)/);
@@ -5712,11 +6239,17 @@
           const videoRaw = lookupField(cat.videoMap, itemObj) || '';
           const rawUrl = lookupField(cat.urls, itemObj) || '';
           const url = (typeof rawUrl === 'string' && rawUrl.trim()) ? rawUrl.trim() : '';
+          const terms = parseWordTerms(text);
+          const termsLower = terms.map(t => t.toLowerCase());
           list.push({
             catKey,
             catTitle: cat.title || catKey,
+            isSpecial,
             id,
             text,
+            terms,
+            termsLower,
+            textLower: text.toLowerCase(),
             originalText: str,
             desc,
             comb,
@@ -5730,10 +6263,26 @@
       return list;
     }
 
+    function resetGlobalDictPreviewPlaceholder() {
+      const box = document.getElementById('globalDictPreview');
+      if (!box) return;
+      box.innerHTML = `
+        <div style="text-align:center; color:var(--text-muted); padding:48px 18px; font-size:0.88rem; line-height:1.6;">
+          왼쪽 검색 결과에서 단어를 선택하면<br>수어 영상과 수형 설명이 여기에 표시됩니다.
+        </div>
+      `;
+    }
+
+    function setDictMobileDetailOpen(open) {
+      const bodyEl = document.getElementById('globalDictBody');
+      if (bodyEl) bodyEl.classList.toggle('mobile-detail-open', !!open);
+    }
+
     function openGlobalDictModal() {
       const modal = document.getElementById('globalDictModal');
       if (!modal) return;
       buildGlobalDictIndex();
+      setDictMobileDetailOpen(false);
       modal.classList.add('open');
       const input = document.getElementById('globalDictSearchInput');
       renderGlobalDictResults(input ? input.value : '');
@@ -5743,69 +6292,122 @@
     function closeGlobalDictModal() {
       const modal = document.getElementById('globalDictModal');
       if (modal) modal.classList.remove('open');
+      setDictMobileDetailOpen(false);
       const prevVid = document.querySelector('#globalDictPreview video');
       if (prevVid) {
         try { prevVid.pause(); } catch (_) {}
       }
     }
 
+    function scoreDictEntry(entry, q) {
+      if (!q) return 0;
+      if (q === `#${entry.id}` || q === String(entry.id)) return 1000;
+      for (const t of entry.termsLower) {
+        if (t === q) return 900;
+      }
+      if (entry.termsLower[0] && entry.termsLower[0].startsWith(q)) return 750;
+      for (const t of entry.termsLower) {
+        if (t.startsWith(q)) return 680;
+      }
+      if (entry.textLower.includes(q)) return 520;
+      if (entry.comb && entry.comb.toLowerCase().includes(q)) return 320;
+      return 100;
+    }
+
     function renderGlobalDictResults(queryStr) {
+      const bodyEl = document.getElementById('globalDictBody');
       const listEl = document.getElementById('globalDictResults');
       const badgeEl = document.getElementById('globalDictCountBadge');
+      const clearBtn = document.getElementById('btnClearGlobalDictSearch');
       if (!listEl) return;
-      const all = buildGlobalDictIndex();
-      const q = (queryStr || '').trim().toLowerCase();
-
-      let matched = all;
-      if (q) {
-        const tokens = q.split(/\s+/).filter(Boolean);
-        matched = all.filter(entry => tokens.every(tk => entry.searchBlob.includes(tk)));
-      }
 
       const rawQuery = (queryStr || '').trim();
+      if (clearBtn) clearBtn.classList.toggle('visible', rawQuery.length > 0);
+
+      const all = buildGlobalDictIndex();
+      let scoped = all;
+      if (globalDictScope === 'general') {
+        scoped = all.filter(e => !e.isSpecial);
+      } else if (globalDictScope === 'special') {
+        scoped = all.filter(e => e.isSpecial);
+      } else if (globalDictScope === 'bookmarked') {
+        scoped = all.filter(e => bookmarkSet.has(`${e.catKey}_${e.id}`));
+      }
+
+      const q = rawQuery.toLowerCase();
+      let matched = scoped;
+      if (q) {
+        const tokens = q.split(/\s+/).filter(Boolean);
+        matched = scoped.filter(entry => tokens.every(tk => entry.searchBlob.includes(tk)));
+        matched.sort((a, b) => scoreDictEntry(b, q) - scoreDictEntry(a, q));
+      }
+
+      globalDictCurrentMatches = matched;
+
       const extBtn = document.getElementById('btnGlobalDictExtSearch');
       if (extBtn) {
         extBtn.href = buildSldictSearchUrl(rawQuery);
         extBtn.textContent = rawQuery ? `🌐 '${rawQuery.slice(0, 10)}' 수어사전 ↗` : '🌐 수어사전 ↗';
       }
 
-      if (badgeEl) badgeEl.textContent = `${matched.length}건`;
+      if (badgeEl) badgeEl.textContent = `${matched.length.toLocaleString()}건`;
       listEl.innerHTML = '';
 
       if (matched.length === 0) {
+        selectedDictEntry = null;
+        setDictMobileDetailOpen(false);
+        if (bodyEl) bodyEl.classList.add('is-empty');
         const allUrl = buildSldictSearchUrl(rawQuery);
         const speUrl = buildSldictSearchUrl(rawQuery, 'SPE');
         const cteUrl = buildSldictSearchUrl(rawQuery, 'CTE');
-        const cardHtml = `
-          <div class="hybrid-empty-card">
-            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary);">내 단어장에 '${escapeHtml(rawQuery)}' 검색 결과가 없습니다.</div>
-            <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.45;">국립국어원 한국수어사전에서 바로 찾아보실 수 있습니다.</div>
+        const titleMsg = rawQuery
+          ? `내 단어장에 '${escapeHtml(rawQuery)}' 검색 결과가 없습니다.`
+          : (globalDictScope === 'bookmarked'
+              ? '즐겨찾기한 단어가 아직 없습니다.'
+              : '표시할 단어가 없습니다.');
+        listEl.innerHTML = `
+          <div class="hybrid-empty-card" style="max-width:460px; width:100%;">
+            <div style="font-size:0.94rem; font-weight:800; color:var(--text-primary);">${titleMsg}</div>
+            <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">국립국어원 한국수어사전에서 바로 찾아보실 수 있습니다.</div>
             <div class="hybrid-empty-links">
               <a class="dict-ext-btn" href="${allUrl}" target="_blank" rel="noopener noreferrer">🔗 전체 수어사전 검색 ↗</a>
               <a class="dict-ext-btn" href="${cteUrl}" target="_blank" rel="noopener noreferrer">💬 일상생활 수어 ↗</a>
               <a class="dict-ext-btn" href="${speUrl}" target="_blank" rel="noopener noreferrer">🔬 전문용어 ↗</a>
             </div>
           </div>`;
-        listEl.innerHTML = cardHtml;
-        const prevBox = document.getElementById('globalDictPreview');
-        if (prevBox) prevBox.innerHTML = cardHtml;
         return;
       }
 
+      if (bodyEl) bodyEl.classList.remove('is-empty');
+
       const maxShow = 120;
       const slice = matched.slice(0, maxShow);
-      slice.forEach(entry => {
+      const frag = document.createDocumentFragment();
+      const statusBadgeMap = {
+        known: '<span class="status-dot-badge badge-known">완료</span>',
+        unknown: '<span class="status-dot-badge badge-unknown">모름</span>',
+        review: '<span class="status-dot-badge badge-review">재확인</span>'
+      };
+
+      const stillExists = selectedDictEntry && slice.some(
+        e => e.catKey === selectedDictEntry.catKey && e.id === selectedDictEntry.id
+      );
+
+      slice.forEach((entry, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        const isSel = selectedDictEntry && selectedDictEntry.catKey === entry.catKey && selectedDictEntry.id === entry.id;
+        btn.dataset.dictIdx = String(idx);
+        const isSel = stillExists && selectedDictEntry.catKey === entry.catKey && selectedDictEntry.id === entry.id;
         btn.className = 'dict-result-item' + (isSel ? ' active' : '');
-        const terms = parseWordTerms(entry.text);
-        const primary = terms[0] || entry.text;
-        const extra = terms.length > 1 ? ` · ${terms.slice(1, 4).join(', ')}` : '';
+        const primary = entry.terms[0] || entry.text;
+        const extra = entry.terms.length > 1 ? ` · ${entry.terms.slice(1, 4).join(', ')}` : '';
+        const wKey = `${entry.catKey}_${entry.id}`;
+        const stHtml = statusBadgeMap[statusMap[wKey]] || '';
+        const bmMark = bookmarkSet.has(wKey) ? '⭐ ' : '';
         btn.innerHTML = `
           <div class="dict-result-top">
-            <span>#${entry.id} ${escapeHtml(primary)}</span>
-            <span class="dict-result-cat">${escapeHtml(entry.catTitle)}</span>
+            <span>${bmMark}#${entry.id} ${escapeHtml(primary)}</span>
+            <span class="dict-result-badges">${stHtml}<span class="dict-result-cat">${escapeHtml(entry.catTitle)}</span></span>
           </div>
           <div class="dict-result-sub">${escapeHtml((extra || entry.desc || '수형 설명 없음').replace(/^\s*·\s*/, ''))}</div>
         `;
@@ -5814,30 +6416,41 @@
           listEl.querySelectorAll('.dict-result-item').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           renderGlobalDictPreview(entry);
+          setDictMobileDetailOpen(true);
         });
-        listEl.appendChild(btn);
+        frag.appendChild(btn);
       });
 
       if (matched.length > maxShow) {
         const more = document.createElement('div');
         more.style.cssText = 'text-align:center; padding:8px; font-size:0.76rem; color:var(--text-muted);';
-        more.textContent = `상위 ${maxShow}건만 표시 중 (총 ${matched.length}건 — 검색어를 더 구체적으로 입력해보세요)`;
-        listEl.appendChild(more);
+        more.textContent = `상위 ${maxShow}건만 표시 중 (총 ${matched.length.toLocaleString()}건 — 검색어를 더 구체적으로 입력해보세요)`;
+        frag.appendChild(more);
+      }
+
+      listEl.appendChild(frag);
+      listEl.scrollTop = 0;
+
+      if (!stillExists) {
+        selectedDictEntry = null;
+        resetGlobalDictPreviewPlaceholder();
       }
     }
 
     function renderGlobalDictPreview(entry) {
       const box = document.getElementById('globalDictPreview');
       if (!box || !entry) return;
-      const terms = parseWordTerms(entry.text);
+      const terms = entry.terms || parseWordTerms(entry.text);
       const vidUrl = extractVideoSrc(entry.videoRaw);
       const cleanDesc = decodeHtmlEntities(String(entry.desc || '')).trim();
       const cleanComb = decodeHtmlEntities(String(entry.comb || '')).trim();
       const dictSearchUrl = entry.url || `https://sldict.korean.go.kr/front/sign/signList.do?searchKeyword=${encodeURIComponent(terms[0] || entry.text)}`;
+      const wKey = `${entry.catKey}_${entry.id}`;
+      const isBm = bookmarkSet.has(wKey);
 
       let mediaHtml = '';
       if (vidUrl) {
-        mediaHtml = `<video controls playsinline autoplay muted loop src="${escapeHtml(vidUrl)}"></video>`;
+        mediaHtml = `<video id="dictPreviewVideo" controls playsinline autoplay muted loop src="${escapeHtml(vidUrl)}"></video>`;
       } else {
         mediaHtml = `<div style="text-align:center; padding:16px; color:#cbd5e1; font-size:0.84rem;">
           등록된 영상이 없습니다.<br>
@@ -5846,19 +6459,86 @@
       }
 
       box.innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span class="dict-result-cat">${escapeHtml(entry.catTitle)} · #${entry.id}</span>
+        <div class="dict-preview-tools">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnDictMobileBack" class="dict-mobile-back-btn">← 목록</button>
+            <span class="dict-result-cat">${escapeHtml(entry.catTitle)} · #${entry.id}</span>
+          </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <a href="${dictSearchUrl}" target="_blank" rel="noopener noreferrer" class="dict-ext-btn">🔗 수어사전 원문 ↗</a>
-            <button type="button" id="btnDictJumpToStudy" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;">🚀 이 단어로 학습 이동</button>
+            <button type="button" id="btnDictToggleBm" class="mini-btn${isBm ? ' warn' : ''}" title="즐겨찾기">${isBm ? '★ 즐겨찾기' : '☆ 즐겨찾기'}</button>
+            <button type="button" id="btnDictCopyDesc" class="mini-btn" title="단어와 수형 설명 복사">📋 복사</button>
+            <a href="${dictSearchUrl}" target="_blank" rel="noopener noreferrer" class="dict-ext-btn">🔗 원문 ↗</a>
+            <button type="button" id="btnDictJumpToStudy" class="btn-primary" style="padding:7px 13px; font-size:0.8rem;">🚀 학습 이동</button>
           </div>
         </div>
-        <div style="font-size:1.15rem; font-weight:800; color:var(--text-primary); line-height:1.35;">${escapeHtml(terms.join(', '))}</div>
+        <div style="font-size:1.18rem; font-weight:800; color:var(--text-primary); line-height:1.38; word-break:keep-all; overflow-wrap:anywhere;">${escapeHtml(terms.join(', '))}</div>
         <div class="dict-preview-video-box">${mediaHtml}</div>
+        ${vidUrl ? `
+        <div class="dict-preview-tools" style="margin-top:-4px;">
+          <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">🎬 미리보기 배속</span>
+          <div class="dict-speed-group">
+            ${[0.5, 0.75, 1.0, 1.25].map(sp => `<button type="button" class="mini-btn dict-sp-btn${globalDictPreviewSpeed === sp ? ' active' : ''}" data-speed="${sp}">${sp}x</button>`).join('')}
+          </div>
+        </div>` : ''}
         <div class="dict-preview-desc">${escapeHtml(cleanDesc || '수형 설명이 등록되지 않은 단어입니다.')}${cleanComb ? `
 
 [결합] ${escapeHtml(cleanComb)}` : ''}</div>
       `;
+      box.scrollTop = 0;
+
+      const vidEl = document.getElementById('dictPreviewVideo');
+      if (vidEl) {
+        vidEl.playbackRate = globalDictPreviewSpeed;
+        vidEl.play().catch(() => {});
+      }
+
+      const backBtn = document.getElementById('btnDictMobileBack');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          if (vidEl) { try { vidEl.pause(); } catch (_) {} }
+          setDictMobileDetailOpen(false);
+        });
+      }
+
+      box.querySelectorAll('.dict-sp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          globalDictPreviewSpeed = parseFloat(btn.dataset.speed) || 1.0;
+          if (vidEl) vidEl.playbackRate = globalDictPreviewSpeed;
+          box.querySelectorAll('.dict-sp-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      const bmBtn = document.getElementById('btnDictToggleBm');
+      if (bmBtn) {
+        bmBtn.addEventListener('click', () => {
+          if (bookmarkSet.has(wKey)) {
+            bookmarkSet.delete(wKey);
+            showToast('즐겨찾기 해제');
+          } else {
+            bookmarkSet.add(wKey);
+            showToast('⭐ 즐겨찾기에 추가했습니다.');
+          }
+          syncUserRecords();
+          updateStats();
+          renderSidebar();
+          updateCard();
+          renderGlobalDictPreview(entry);
+        });
+      }
+
+      const copyBtn = document.getElementById('btnDictCopyDesc');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const copyText = `[${entry.catTitle} #${entry.id}] ${terms.join(', ')}
+${cleanDesc || '수형 설명 없음'}${cleanComb ? `
+[결합] ${cleanComb}` : ''}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyText).then(() => showToast('📋 단어와 수형 설명을 복사했습니다.')).catch(() => showToast('복사에 실패했습니다.'));
+          } else {
+            showToast('이 브라우저에서는 자동 복사를 지원하지 않습니다.');
+          }
+        });
+      }
 
       const jumpBtn = document.getElementById('btnDictJumpToStudy');
       if (jumpBtn) {
@@ -6191,7 +6871,7 @@
       }
       const cur = activeList[currentIndex];
       if (!cur) { input.value = ''; return; }
-      const key = getWordKey(cur.id);
+      const key = getWordKey(cur.id, getItemCatKey(cur));
       input.value = (userProfiles[uid].wordMemos && userProfiles[uid].wordMemos[key]) || '';
     }
 
@@ -6264,7 +6944,8 @@
     /* =========================================================
        6. 멀티 탭 & 카테고리 관리
        ========================================================= */
-    function getWordKey(id) { return `${currentCatKey}_${id}`; }
+    function getItemCatKey(item) { return (item && item.catKey) ? item.catKey : currentCatKey; }
+    function getWordKey(id, catKeyOverride) { return `${catKeyOverride || currentCatKey}_${id}`; }
 
     function initCategorySelector() {
       const select = document.getElementById('catSelect');
@@ -6932,8 +7613,9 @@
     }
 
     function updateCard() {
-      const cat = CATEGORIES[currentCatKey] || {};
       const current = activeList[currentIndex];
+      const itemCatKey = getItemCatKey(current);
+      const cat = CATEGORIES[itemCatKey] || {};
 
       if (!current) {
         document.getElementById('progress').textContent = '단어 0 / 0';
@@ -6945,14 +7627,14 @@
       }
 
       const id = current.id;
-      const key = getWordKey(id);
+      const key = getWordKey(id, itemCatKey);
       const status = statusMap[key] || 'none';
       const total = activeList.length;
       const pct = total > 0 ? Math.round(((currentIndex + 1) / total) * 100) : 0;
 
       document.getElementById('progress').textContent = `단어 ${currentIndex + 1} / ${total} (${pct}%)`;
       document.getElementById('progressFill').style.width = `${pct}%`;
-      document.getElementById('wordNumBadge').textContent = `#${id}`;
+      document.getElementById('wordNumBadge').textContent = current.catKey ? `${cat.title || itemCatKey} · #${id}` : `#${id}`;
       const synWrapEl = document.getElementById('wordSynonymsWrap');
       if (synWrapEl) synWrapEl.scrollTop = 0;
       const dBody = document.getElementById('detailContent');
@@ -6984,10 +7666,11 @@
           e.stopPropagation();
           const curItem = activeList[currentIndex];
           if (curItem) {
-            const wk = getWordKey(curItem.id);
+            const icKey = getItemCatKey(curItem);
+            const wk = getWordKey(curItem.id, icKey);
             const hideTitle = (studyType === 'REVERSE' || studyType === 'CHOICE') && !isRevealed;
             const wt = hideTitle ? `#${curItem.id} ❓ (정답 확인 전)` : `#${curItem.id} ${parseWordTerms(curItem.text)[0] || curItem.text}`;
-            openWordHistoryEditModal(wk, wt, currentCatKey, curItem.id);
+            openWordHistoryEditModal(wk, wt, icKey, curItem.id);
           }
         });
         statusBadge.parentElement.appendChild(cardChkPill);
@@ -7077,7 +7760,7 @@
       updateStats();
       updateSidebarActive();
       loadCurrentWordMemo();
-      saveLastStudySession(currentCatKey, id);
+      if (currentMode !== 'DATE_LOG') saveLastStudySession(itemCatKey, id);
     }
 
     function saveLastStudySession(catKey, wordId) {
@@ -7124,7 +7807,17 @@
     function renderChoiceQuizButtons(current) {
       const grid = document.getElementById('choiceQuizGrid');
       grid.innerHTML = '';
-      const others = wordList.filter(w => w.id !== current.id);
+      const itemCatKey = getItemCatKey(current);
+      let choicePool = wordList;
+      if (current.catKey && CATEGORIES[itemCatKey] && Array.isArray(CATEGORIES[itemCatKey].rawData)) {
+        choicePool = CATEGORIES[itemCatKey].rawData.map((raw, idx) => {
+          const str = String(raw).trim();
+          const m = str.match(/^(\d+)\s*(.*)/);
+          return m ? { id: parseInt(m[1], 10), text: m[2] || str, originalText: str, catKey: itemCatKey }
+                   : { id: idx + 1, text: str, originalText: str, catKey: itemCatKey };
+        });
+      }
+      const others = choicePool.filter(w => w.id !== current.id);
       shuffleArray(others);
       const choices = [current, ...others.slice(0, 3)];
       shuffleArray(choices);
@@ -7162,14 +7855,15 @@
     function markCurrent(type) {
       if (activeList.length === 0 || isSpeaking) return;
       const cur = activeList[currentIndex];
-      const key = getWordKey(cur.id);
+      const itemCatKey = getItemCatKey(cur);
+      const key = getWordKey(cur.id, itemCatKey);
 
       if (type === 'none') {
         delete statusMap[key];
         showToast('⚪ 미체크로 변경했습니다.');
       } else {
         statusMap[key] = type;
-        recordTodayStudyHit(cur, type);
+        recordTodayStudyHit(cur, type, itemCatKey);
         const labels = { known: '✅ 아는 문제로 체크', unknown: '❌ 모르는 문제로 체크', review: '⚠️ 재확인으로 체크' };
         showToast(labels[type]);
       }
@@ -7301,9 +7995,9 @@
       let displayList = (currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList];
 
       if (currentSidebarFilter === 'bookmarked') {
-        displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id)));
+        displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
       } else if (currentSidebarFilter !== 'all') {
-        displayList = displayList.filter(item => (statusMap[getWordKey(item.id)] || 'none') === currentSidebarFilter);
+        displayList = displayList.filter(item => (statusMap[getWordKey(item.id, getItemCatKey(item))] || 'none') === currentSidebarFilter);
       }
 
       if (query) {
@@ -7339,13 +8033,16 @@
         return;
       }
 
+      const sbFrag = document.createDocumentFragment();
       displayList.forEach(item => {
         const div = document.createElement('div');
-        const isActive = activeList.length > 0 && activeList[currentIndex] && activeList[currentIndex].id === item.id;
+        const itemCatKey = getItemCatKey(item);
+        const curActive = activeList.length > 0 ? activeList[currentIndex] : null;
+        const isActive = Boolean(curActive && curActive.id === item.id && getItemCatKey(curActive) === itemCatKey);
         div.className = 'sidebar-item' + (isActive ? ' active' : '');
-        div.id = `side-item-${item.id}`;
+        div.id = item.catKey ? `side-item-${itemCatKey}-${item.id}` : `side-item-${item.id}`;
 
-        const key = getWordKey(item.id);
+        const key = getWordKey(item.id, itemCatKey);
         const st = statusMap[key] || 'none';
         const badgeText = st === 'known' ? '완료' : st === 'unknown' ? '모름' : st === 'review' ? '재확인' : '미체크';
         const isHidden = hiddenWords.has(item.id);
@@ -7378,10 +8075,11 @@
         label.className = 'word-label' + (isHidden ? ' blurred' : '');
         const sideTerms = parseWordTerms(item.text);
         const synExtra = sideTerms.length > 1 ? ` (+${sideTerms.length - 1})` : '';
-        label.textContent = `${item.id}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
-        if (!isHidden) label.title = `${item.id}. ${item.text}`;
+        const catPrefix = item.catKey ? `[${item.catTitle || itemCatKey}] ` : '';
+        label.textContent = `${catPrefix}${item.id}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
+        if (!isHidden) label.title = `${catPrefix}${item.id}. ${item.text}`;
         label.addEventListener('click', () => {
-          jumpToWord(item.id);
+          jumpToWord(item.id, item.catKey || null);
           if (uiPrefs.layout === 'mobile') closeMobileDrawer();
         });
 
@@ -7418,28 +8116,29 @@
           cntPill.addEventListener('click', e => {
             e.stopPropagation();
             hideWordHistoryTooltip();
-            openWordHistoryEditModal(key, tooltipTitle, currentCatKey, item.id);
+            openWordHistoryEditModal(key, tooltipTitle, itemCatKey, item.id);
           });
           div.appendChild(cntPill);
         }
         div.appendChild(maskBtn);
         div.appendChild(badge);
-        listEl.appendChild(div);
+        sbFrag.appendChild(div);
       });
+      listEl.appendChild(sbFrag);
     }
 
     function updateSidebarActive() {
       const cur = activeList[currentIndex];
       if (!cur) return;
       document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
-      const el = document.getElementById(`side-item-${cur.id}`);
+      const el = document.getElementById(cur.catKey ? `side-item-${cur.catKey}-${cur.id}` : `side-item-${cur.id}`);
       if (el) el.classList.add('active');
     }
 
-    function jumpToWord(id) {
+    function jumpToWord(id, targetCatKey = null) {
       clearAllTimers();
       currentVideoPlayCount = 0;
-      let idx = activeList.findIndex(w => w.id === id);
+      let idx = activeList.findIndex(w => w.id === id && (!targetCatKey || getItemCatKey(w) === targetCatKey));
       if (idx === -1) {
         // 현재 필터/복습 목록에 없는 단어를 사이드바에서 클릭 시 전체 모드로 점프
         activeList = [...wordList];
@@ -7815,10 +8514,13 @@
        ========================================================= */
     function initViewportResizer() {
       const resizer = document.getElementById('vpResizer');
-      let startY = 0, startH = 0;
+      if (!resizer) return;
+      let startY = 0, startH = 0, lastH = 360;
       const onDrag = e => {
         const y = e.touches ? e.touches[0].clientY : e.clientY;
-        const h = Math.max(180, Math.min(window.innerHeight * 0.78, startH + (y - startY)));
+        const maxH = Math.round(window.innerHeight * (uiPrefs.layout === 'mobile' ? 0.62 : 0.78));
+        const h = Math.round(Math.max(170, Math.min(maxH, startH + (y - startY))));
+        lastH = h;
         document.documentElement.style.setProperty('--vp-height', `${h}px`);
       };
       const stop = () => {
@@ -7826,19 +8528,77 @@
         document.removeEventListener('mouseup', stop);
         document.removeEventListener('touchmove', onDrag);
         document.removeEventListener('touchend', stop);
+        uiPrefs.vpHeight = lastH;
+        saveUiPrefs();
       };
       resizer.addEventListener('mousedown', e => {
+        e.preventDefault();
         startY = e.clientY;
         startH = document.getElementById('dictViewport').getBoundingClientRect().height;
+        lastH = Math.round(startH);
         document.addEventListener('mousemove', onDrag);
         document.addEventListener('mouseup', stop);
       });
       resizer.addEventListener('touchstart', e => {
         startY = e.touches[0].clientY;
         startH = document.getElementById('dictViewport').getBoundingClientRect().height;
+        lastH = Math.round(startH);
         document.addEventListener('touchmove', onDrag, { passive: true });
         document.addEventListener('touchend', stop);
       }, { passive: true });
+      resizer.addEventListener('dblclick', () => {
+        const defH = uiPrefs.layout === 'mobile' ? 240 : 360;
+        uiPrefs.vpHeight = defH;
+        document.documentElement.style.setProperty('--vp-height', `${defH}px`);
+        saveUiPrefs();
+        showToast(`🎬 영상 높이를 기본값(${defH}px)으로 되돌렸습니다.`);
+      });
+    }
+
+    function initDescResizer() {
+      const resizer = document.getElementById('descResizer');
+      const bodyEl = document.getElementById('detailContent');
+      if (!resizer || !bodyEl) return;
+      let startY = 0, startH = 0, lastH = 150;
+      const onDrag = e => {
+        const y = e.touches ? e.touches[0].clientY : e.clientY;
+        const maxH = Math.round(window.innerHeight * 0.6);
+        const h = Math.round(Math.max(76, Math.min(maxH, startH + (y - startY))));
+        lastH = h;
+        document.documentElement.style.setProperty('--desc-height', `${h}px`);
+      };
+      const stop = () => {
+        resizer.classList.remove('dragging');
+        document.removeEventListener('mousemove', onDrag);
+        document.removeEventListener('mouseup', stop);
+        document.removeEventListener('touchmove', onDrag);
+        document.removeEventListener('touchend', stop);
+        uiPrefs.descHeight = lastH;
+        saveUiPrefs();
+      };
+      resizer.addEventListener('mousedown', e => {
+        e.preventDefault();
+        resizer.classList.add('dragging');
+        startY = e.clientY;
+        startH = bodyEl.getBoundingClientRect().height;
+        lastH = Math.round(startH);
+        document.addEventListener('mousemove', onDrag);
+        document.addEventListener('mouseup', stop);
+      });
+      resizer.addEventListener('touchstart', e => {
+        resizer.classList.add('dragging');
+        startY = e.touches[0].clientY;
+        startH = bodyEl.getBoundingClientRect().height;
+        lastH = Math.round(startH);
+        document.addEventListener('touchmove', onDrag, { passive: true });
+        document.addEventListener('touchend', stop);
+      }, { passive: true });
+      resizer.addEventListener('dblclick', () => {
+        uiPrefs.descHeight = 150;
+        document.documentElement.style.setProperty('--desc-height', '150px');
+        saveUiPrefs();
+        showToast('📖 수형 설명 높이를 기본값(150px)으로 되돌렸습니다.');
+      });
     }
 
     function initMobileSwipe() {
@@ -8007,14 +8767,63 @@
       document.getElementById('btnCloseDrawer').addEventListener('click', closeMobileDrawer);
       document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileDrawer);
 
-      // 통합 수어 사전 빠른 검색 팝업
+      // 통합 수어 사전 빠른 검색 팝업 (한글 조합 안전 처리 + 디바운스 + 키보드 탐색)
       document.getElementById('btnOpenGlobalDict').addEventListener('click', openGlobalDictModal);
       document.getElementById('btnCloseGlobalDictX').addEventListener('click', closeGlobalDictModal);
       document.getElementById('globalDictModal').addEventListener('click', e => {
         if (e.target.id === 'globalDictModal') closeGlobalDictModal();
       });
-      document.getElementById('globalDictSearchInput').addEventListener('input', e => {
-        renderGlobalDictResults(e.target.value);
+      const dictInputEl = document.getElementById('globalDictSearchInput');
+      const triggerDictSearch = (val, immediate = false) => {
+        setDictMobileDetailOpen(false);
+        clearTimeout(dictSearchDebounceTimer);
+        if (immediate) {
+          renderGlobalDictResults(val);
+        } else {
+          dictSearchDebounceTimer = setTimeout(() => renderGlobalDictResults(val), 90);
+        }
+      };
+      dictInputEl.addEventListener('compositionstart', () => { isDictComposing = true; });
+      dictInputEl.addEventListener('compositionend', e => {
+        isDictComposing = false;
+        triggerDictSearch(e.target.value, true);
+      });
+      dictInputEl.addEventListener('input', e => {
+        const clearBtn = document.getElementById('btnClearGlobalDictSearch');
+        if (clearBtn) clearBtn.classList.toggle('visible', e.target.value.trim().length > 0);
+        if (isDictComposing) return;
+        triggerDictSearch(e.target.value, false);
+      });
+      dictInputEl.addEventListener('keydown', e => {
+        if (isDictComposing) return;
+        const items = Array.from(document.querySelectorAll('#globalDictResults .dict-result-item'));
+        if (items.length === 0) return;
+        const curIdx = items.findIndex(b => b.classList.contains('active'));
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = items[Math.min(items.length - 1, curIdx + 1)];
+          if (next) { next.click(); next.scrollIntoView({ block: 'nearest' }); }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = items[Math.max(0, curIdx <= 0 ? 0 : curIdx - 1)];
+          if (prev) { prev.click(); prev.scrollIntoView({ block: 'nearest' }); }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const target = curIdx >= 0 ? items[curIdx] : items[0];
+          if (target) target.click();
+        }
+      });
+      document.getElementById('btnClearGlobalDictSearch').addEventListener('click', () => {
+        dictInputEl.value = '';
+        triggerDictSearch('', true);
+        dictInputEl.focus();
+      });
+      document.querySelectorAll('#dictScopeTabs .dict-scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          globalDictScope = btn.dataset.scope || 'all';
+          document.querySelectorAll('#dictScopeTabs .dict-scope-btn').forEach(b => b.classList.toggle('active', b === btn));
+          triggerDictSearch(dictInputEl.value, true);
+        });
       });
 
       // 오늘 체크한 단어 로그 & 날짜별 학습 기록 모달
@@ -8028,6 +8837,19 @@
       document.getElementById('btnLogToday').addEventListener('click', () => selectLogDateAndRender(getTodayDateStr()));
       document.getElementById('logDatePicker').addEventListener('change', e => {
         if (e.target.value) selectLogDateAndRender(e.target.value);
+      });
+      document.getElementById('btnRestudyLogDate').addEventListener('click', () => {
+        const targetDate = selectedLogDate || getTodayDateStr();
+        document.getElementById('todayLogModal').classList.remove('open');
+        startDateLogStudy(targetDate, { shuffle: false });
+      });
+      document.getElementById('btnRestudyLogDateShuffle').addEventListener('click', () => {
+        const targetDate = selectedLogDate || getTodayDateStr();
+        document.getElementById('todayLogModal').classList.remove('open');
+        startDateLogStudy(targetDate, { shuffle: true });
+      });
+      document.getElementById('btnStudyTodayDock').addEventListener('click', () => {
+        startDateLogStudy(getTodayDateStr(), { shuffle: false });
       });
 
       // 3단계 카테고리 선택 모달 바인딩
@@ -8241,7 +9063,11 @@
         loadCategoryData();
         showToast('과목이 변경되었습니다.');
       });
-      document.getElementById('searchInput').addEventListener('input', renderSidebar);
+      let sbSearchTimer = null;
+      document.getElementById('searchInput').addEventListener('input', () => {
+        clearTimeout(sbSearchTimer);
+        sbSearchTimer = setTimeout(renderSidebar, 80);
+      });
       document.getElementById('searchInput').addEventListener('keydown', e => {
         if (e.key !== 'Enter') return;
         const raw = (e.target.value || '').trim();
@@ -8397,7 +9223,7 @@
       document.getElementById('btnBookmarkWord').addEventListener('click', () => {
         const cur = activeList[currentIndex];
         if (!cur) return;
-        const key = getWordKey(cur.id);
+        const key = getWordKey(cur.id, getItemCatKey(cur));
         if (bookmarkSet.has(key)) {
           bookmarkSet.delete(key);
           showToast('즐겨찾기 해제');
@@ -8415,7 +9241,7 @@
       document.getElementById('btnHandHint').addEventListener('click', () => {
         const cur = activeList[currentIndex];
         if (!cur) return;
-        const desc = lookupField((CATEGORIES[currentCatKey] || {}).descriptions, cur);
+        const desc = lookupField((CATEGORIES[getItemCatKey(cur)] || {}).descriptions, cur);
         const el = document.getElementById('hintPreviewText');
         if (el.style.display === 'none') {
           const cleanHint = decodeHtmlEntities(extractInlineCombination(desc, '').desc);
@@ -8449,7 +9275,7 @@
         const cur = activeList[currentIndex];
         if (!cur || currentUserId === ADMIN_ROLE_ID) return;
         const prof = ensureProfile(currentUserId || '게스트');
-        prof.wordMemos[getWordKey(cur.id)] = e.target.value;
+        prof.wordMemos[getWordKey(cur.id, getItemCatKey(cur))] = e.target.value;
         saveAllProfiles();
       });
       document.getElementById('globalMemoInput').addEventListener('input', e => {
@@ -8743,6 +9569,7 @@
       bindEvents();
       createNewTab();
       initViewportResizer();
+      initDescResizer();
       initMobileSwipe();
       loadVoices();
     }
