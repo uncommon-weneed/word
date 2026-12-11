@@ -4392,6 +4392,139 @@
       color: #c4b5fd;
       border-color: rgba(167, 139, 250, 0.35);
     }
+
+    /* === 사전 과목 필터, 검색 필드(수형설명/결합식) & 더 보기 버튼 === */
+    .dict-cat-select {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      max-width: 210px;
+      min-width: 130px;
+      cursor: pointer;
+    }
+    .dict-cat-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .dict-field-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
+    }
+    .dict-field-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .dict-field-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .dict-field-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .dict-field-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .dict-handshape-bar {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .dict-handshape-bar::-webkit-scrollbar { display: none; }
+    .dict-handshape-bar.visible {
+      display: flex;
+    }
+    .dict-hs-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dict-hs-chip:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .dict-load-more-wrap {
+      display: flex;
+      gap: 6px;
+      padding: 10px 6px 14px;
+    }
+    .dict-load-more-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dict-load-more-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .dict-scroll-top-btn {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .dict-cat-select {
+        max-width: 100%;
+        flex: 1;
+      }
+      .dict-field-bar {
+        padding: 6px 10px;
+      }
+      .dict-field-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .dict-field-tabs::-webkit-scrollbar { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -4399,7 +4532,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 정효재 수어 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어교실 중급반 스마트 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -5123,7 +5256,33 @@
           <button type="button" class="dict-scope-btn" data-scope="special">🔬 전문용어</button>
           <button type="button" class="dict-scope-btn" data-scope="bookmarked">⭐ 즐겨찾기</button>
         </div>
-        <span style="font-size:0.74rem; color:var(--text-muted);">↑↓ 이동 · Enter 선택 · 📌 비교 담기</span>
+        <select id="dictCategoryFilterSelect" class="dict-cat-select" title="특정 과목만 골라 보기">
+          <option value="all">📂 전체 과목</option>
+        </select>
+      </div>
+      <div class="dict-field-bar">
+        <div class="dict-field-tabs" id="dictFieldFilterTabs">
+          <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted); margin-right:2px; white-space:nowrap;">검색 대상:</span>
+          <button type="button" class="dict-field-btn active" data-field="all">전체</button>
+          <button type="button" class="dict-field-btn" data-field="word">🔤 단어명</button>
+          <button type="button" class="dict-field-btn" data-field="desc">✋ 수형설명</button>
+          <button type="button" class="dict-field-btn" data-field="comb">🧩 결합식</button>
+        </div>
+        <span style="font-size:0.72rem; color:var(--text-muted);">↑↓ 이동 · Enter 선택 · 📌 비교 담기</span>
+      </div>
+      <div class="dict-handshape-bar" id="dictHandshapeQuickBar">
+        <span style="font-size:0.71rem; font-weight:800; color:var(--text-muted); flex-shrink:0;">✋ 수형 빠른 조합:</span>
+        <button type="button" class="dict-hs-chip" data-hs="주먹">주먹</button>
+        <button type="button" class="dict-hs-chip" data-hs="1지">1지</button>
+        <button type="button" class="dict-hs-chip" data-hs="1·5지">1·5지</button>
+        <button type="button" class="dict-hs-chip" data-hs="손바닥">손바닥</button>
+        <button type="button" class="dict-hs-chip" data-hs="손등">손등</button>
+        <button type="button" class="dict-hs-chip" data-hs="이마">이마</button>
+        <button type="button" class="dict-hs-chip" data-hs="가슴">가슴</button>
+        <button type="button" class="dict-hs-chip" data-hs="턱">턱</button>
+        <button type="button" class="dict-hs-chip" data-hs="교차">교차</button>
+        <button type="button" class="dict-hs-chip" data-hs="돌려">돌려</button>
+        <button type="button" class="dict-hs-chip" data-hs="내린다">내린다</button>
       </div>
       <div class="dict-recent-bar" id="dictRecentBar"></div>
       <div class="global-dict-body" id="globalDictBody">
@@ -6940,6 +7099,10 @@
     let globalDictIndexCache = null;
     let selectedDictEntry = null;
     let globalDictScope = 'all';
+    let globalDictCatFilter = 'all';
+    let globalDictFieldFilter = 'all'; // 'all' | 'word' | 'desc' | 'comb'
+    const DICT_PAGE_SIZE = 120;
+    let globalDictVisibleLimit = DICT_PAGE_SIZE;
     let globalDictCurrentMatches = [];
     let globalDictPreviewSpeed = 1.0;
     let dictSearchDebounceTimer = null;
@@ -7273,10 +7436,46 @@
       if (bodyEl) bodyEl.classList.toggle('mobile-detail-open', !!open);
     }
 
+    function populateDictCategoryFilter() {
+      const sel = document.getElementById('dictCategoryFilterSelect');
+      if (!sel) return;
+      const all = buildGlobalDictIndex();
+      const catCounts = new Map();
+      const catTitles = new Map();
+      for (const e of all) {
+        if (globalDictScope === 'general' && e.isSpecial) continue;
+        if (globalDictScope === 'special' && !e.isSpecial) continue;
+        if (globalDictScope === 'bookmarked' && !bookmarkSet.has(`${e.catKey}_${e.id}`)) continue;
+        catCounts.set(e.catKey, (catCounts.get(e.catKey) || 0) + 1);
+        if (!catTitles.has(e.catKey)) catTitles.set(e.catKey, e.catTitle);
+      }
+      const prevVal = globalDictCatFilter;
+      sel.innerHTML = '';
+      const optAll = document.createElement('option');
+      optAll.value = 'all';
+      optAll.textContent = `📂 전체 과목 (${catCounts.size}개)`;
+      sel.appendChild(optAll);
+
+      for (const [ck, cnt] of catCounts.entries()) {
+        const opt = document.createElement('option');
+        opt.value = ck;
+        opt.textContent = `${catTitles.get(ck)} (${cnt})`;
+        sel.appendChild(opt);
+      }
+      if (prevVal !== 'all' && catCounts.has(prevVal)) {
+        sel.value = prevVal;
+      } else {
+        globalDictCatFilter = 'all';
+        sel.value = 'all';
+      }
+    }
+
     function openGlobalDictModal() {
       const modal = document.getElementById('globalDictModal');
       if (!modal) return;
       buildGlobalDictIndex();
+      populateDictCategoryFilter();
+      globalDictVisibleLimit = DICT_PAGE_SIZE;
       renderDictRecentBar();
       refreshCompareUI();
       setDictMobileDetailOpen(false);
@@ -7743,12 +7942,16 @@
       return scored.slice(0, limit).map(x => x.entry);
     }
 
-    function renderGlobalDictResults(queryStr) {
+    function renderGlobalDictResults(queryStr, opts = {}) {
+      const preserveScroll = !!opts.preserveScroll;
       const bodyEl = document.getElementById('globalDictBody');
       const listEl = document.getElementById('globalDictResults');
       const badgeEl = document.getElementById('globalDictCountBadge');
       const clearBtn = document.getElementById('btnClearGlobalDictSearch');
       if (!listEl) return;
+
+      const prevScrollTop = preserveScroll ? listEl.scrollTop : 0;
+      if (!preserveScroll) globalDictVisibleLimit = DICT_PAGE_SIZE;
 
       const rawQuery = (queryStr || '').trim();
       if (clearBtn) clearBtn.classList.toggle('visible', rawQuery.length > 0);
@@ -7762,20 +7965,41 @@
       } else if (globalDictScope === 'bookmarked') {
         scoped = all.filter(e => bookmarkSet.has(`${e.catKey}_${e.id}`));
       }
+      if (globalDictCatFilter && globalDictCatFilter !== 'all') {
+        scoped = scoped.filter(e => e.catKey === globalDictCatFilter);
+      }
+      if (globalDictFieldFilter === 'comb') {
+        scoped = scoped.filter(e => Boolean(e.comb && e.comb.trim()));
+      }
 
       const q = rawQuery.toLowerCase();
       let matched = scoped;
       const semanticMatchSet = new Set();
       if (q) {
         const tokens = q.split(/\s+/).filter(Boolean);
-        const directMatched = scoped.filter(entry => tokens.every(tk =>
-          entry.searchBlob.includes(tk) || matchKoreanLiveQuery(entry.textLower, entry.choStr, tk)
-        ));
+        const directMatched = scoped.filter(entry => {
+          if (globalDictFieldFilter === 'word') {
+            return tokens.every(tk =>
+              entry.textLower.includes(tk) || `#${entry.id}` === tk || String(entry.id) === tk || matchKoreanLiveQuery(entry.textLower, entry.choStr, tk)
+            );
+          }
+          if (globalDictFieldFilter === 'desc') {
+            const dl = (entry.desc || '').toLowerCase();
+            return tokens.every(tk => dl.includes(tk));
+          }
+          if (globalDictFieldFilter === 'comb') {
+            const cl = (entry.comb || '').toLowerCase();
+            return tokens.every(tk => cl.includes(tk));
+          }
+          return tokens.every(tk =>
+            entry.searchBlob.includes(tk) || matchKoreanLiveQuery(entry.textLower, entry.choStr, tk)
+          );
+        });
         directMatched.sort((a, b) => scoreDictEntry(b, q) - scoreDictEntry(a, q));
 
         // 2글자 이상 검색어일 때 유의어·연관 뜻 단어도 함께 추천 (예: '사라지다' -> '없어지다', '날아가다', '소멸')
         let semanticExtras = [];
-        if (q.length >= 2 && !isPureChoseong(q)) {
+        if (q.length >= 2 && !isPureChoseong(q) && (globalDictFieldFilter === 'all' || globalDictFieldFilter === 'word')) {
           const directKeys = new Set(directMatched.map(e => `${e.catKey}_${e.id}`));
           const relatedTerms = expandRelatedKoreanTerms(tokens);
           if (relatedTerms.size > 0) {
@@ -7804,7 +8028,7 @@
         // 어근 추출 + 자모 N-gram 유사도 매칭 (활용형·띄어쓰기 변형·오타 보정)
         let ngramExtras = [];
         const ngramMatchSet = new Set();
-        if (q.length >= 2 && !isPureChoseong(q)) {
+        if (q.length >= 2 && !isPureChoseong(q) && (globalDictFieldFilter === 'all' || globalDictFieldFilter === 'word')) {
           const seenKeys = new Set(directMatched.map(e => `${e.catKey}_${e.id}`));
           semanticExtras.forEach(e => seenKeys.add(`${e.catKey}_${e.id}`));
           const qJamo = decomposeHangulJamo(q);
@@ -7898,7 +8122,7 @@
 
       if (bodyEl) bodyEl.classList.remove('is-empty');
 
-      const maxShow = 120;
+      const maxShow = globalDictVisibleLimit;
       const slice = matched.slice(0, maxShow);
       const frag = document.createDocumentFragment();
       if (window.__lastDictEstimatedMode && rawQuery) {
@@ -7940,7 +8164,13 @@
             <span>${bmMark}#${entry.id} ${escapeHtml(primary)}</span>
             <span class="dict-result-badges">${stHtml}<span class="dict-result-cat">${escapeHtml(entry.catTitle)}</span></span>
           </div>
-          <div class="dict-result-sub">${escapeHtml((extra || entry.desc || '수형 설명 없음').replace(/^\s*·\s*/, ''))}</div>
+          <div class="dict-result-sub">${escapeHtml(
+            globalDictFieldFilter === 'desc'
+              ? (entry.desc || '수형 설명 없음')
+              : (globalDictFieldFilter === 'comb'
+                  ? (entry.comb || '결합식 없음')
+                  : (extra || entry.desc || '수형 설명 없음').replace(/^\s*·\s*/, ''))
+          )}</div>
         `;
         btn.addEventListener('click', () => {
           selectedDictEntry = entry;
@@ -7975,15 +8205,35 @@
         frag.appendChild(rowWrap);
       });
 
-      if (matched.length > maxShow) {
-        const more = document.createElement('div');
-        more.style.cssText = 'text-align:center; padding:8px; font-size:0.76rem; color:var(--text-muted);';
-        more.textContent = `상위 ${maxShow}건만 표시 중 (총 ${matched.length.toLocaleString()}건 — 검색어를 더 구체적으로 입력해보세요)`;
-        frag.appendChild(more);
+      if (matched.length > maxShow || maxShow > DICT_PAGE_SIZE) {
+        const moreWrap = document.createElement('div');
+        moreWrap.className = 'dict-load-more-wrap';
+        if (matched.length > maxShow) {
+          const remaining = matched.length - maxShow;
+          const step = Math.min(DICT_PAGE_SIZE, remaining);
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'dict-load-more-btn';
+          moreBtn.textContent = `➕ ${step}개 더 보기 (${maxShow.toLocaleString()} / ${matched.length.toLocaleString()}건)`;
+          moreBtn.addEventListener('click', () => {
+            globalDictVisibleLimit += DICT_PAGE_SIZE;
+            renderGlobalDictResults(rawQuery, { preserveScroll: true });
+          });
+          moreWrap.appendChild(moreBtn);
+        }
+        if (maxShow > DICT_PAGE_SIZE) {
+          const topBtn = document.createElement('button');
+          topBtn.type = 'button';
+          topBtn.className = 'dict-scroll-top-btn';
+          topBtn.textContent = '⬆️ 맨 위로';
+          topBtn.addEventListener('click', () => { listEl.scrollTop = 0; });
+          moreWrap.appendChild(topBtn);
+        }
+        frag.appendChild(moreWrap);
       }
 
       listEl.appendChild(frag);
-      listEl.scrollTop = 0;
+      listEl.scrollTop = preserveScroll ? prevScrollTop : 0;
 
       if (!selectedDictEntry) {
         resetGlobalDictPreviewPlaceholder();
@@ -8018,6 +8268,7 @@
             <span class="dict-result-cat">${escapeHtml(entry.catTitle)} · #${entry.id}</span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnDictFindSameShape" class="mini-btn" title="이 단어의 핵심 수형 키워드로 비슷한 수형 단어 목록 보기">✋ 유사 수형</button>
             <button type="button" id="btnDictToggleCompare" class="mini-btn${isInCompareTray(entry.catKey, entry.id) ? ' accent' : ''}" title="비교함에 담아 다른 단어와 나란히 비교">${isInCompareTray(entry.catKey, entry.id) ? '⚖️ 비교 담김 ✓' : '📌 비교 담기'}</button>
             <button type="button" id="btnDictToggleBm" class="mini-btn${isBm ? ' warn' : ''}" title="즐겨찾기">${isBm ? '★ 즐겨찾기' : '☆ 즐겨찾기'}</button>
             <button type="button" id="btnDictCopyDesc" class="mini-btn" title="단어와 수형 설명 복사">📋 복사</button>
@@ -8092,6 +8343,32 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           } else {
             showToast('이 브라우저에서는 자동 복사를 지원하지 않습니다.');
           }
+        });
+      }
+
+      const sameShapeBtn = document.getElementById('btnDictFindSameShape');
+      if (sameShapeBtn) {
+        sameShapeBtn.addEventListener('click', () => {
+          const hsStop = new Set(['오른', '왼', '손', '두', '양', '위', '아래', '앞', '뒤', '옆', '안', '밖', '쪽으로', '향해', '모아', '펴서', '대고', '움직인다', '가볍게', '다음', '끝을', '세워', '앞에서', '하여', '되게', '약간']);
+          const tokens = (cleanDesc || '')
+            .replace(/\[결합[^\]]*\]/g, ' ')
+            .replace(/[^가-힣0-9·\s]/g, ' ')
+            .split(/\s+/)
+            .filter(w => w.length >= 2 && !hsStop.has(w));
+          const picked = [...new Set(tokens)].slice(0, 2).join(' ');
+          if (!picked) {
+            showToast('이 단어에는 수형 설명 키워드가 충분하지 않습니다.');
+            return;
+          }
+          globalDictFieldFilter = 'desc';
+          document.querySelectorAll('#dictFieldFilterTabs .dict-field-btn').forEach(b => b.classList.toggle('active', b.dataset.field === 'desc'));
+          const hsBar = document.getElementById('dictHandshapeQuickBar');
+          if (hsBar) hsBar.classList.add('visible');
+          const inp = document.getElementById('globalDictSearchInput');
+          if (inp) inp.value = picked;
+          setDictMobileDetailOpen(false);
+          renderGlobalDictResults(picked);
+          showToast(`✋ '${picked}' 수형 설명이 들어간 단어를 모았습니다.`);
         });
       }
 
@@ -10923,8 +11200,38 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.querySelectorAll('#dictScopeTabs .dict-scope-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           globalDictScope = btn.dataset.scope || 'all';
+          globalDictCatFilter = 'all';
           document.querySelectorAll('#dictScopeTabs .dict-scope-btn').forEach(b => b.classList.toggle('active', b === btn));
+          populateDictCategoryFilter();
           triggerDictSearch(dictInputEl.value, true);
+        });
+      });
+      const dictCatSel = document.getElementById('dictCategoryFilterSelect');
+      if (dictCatSel) {
+        dictCatSel.addEventListener('change', e => {
+          globalDictCatFilter = e.target.value || 'all';
+          triggerDictSearch(dictInputEl.value, true);
+        });
+      }
+      document.querySelectorAll('#dictFieldFilterTabs .dict-field-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          globalDictFieldFilter = btn.dataset.field || 'all';
+          document.querySelectorAll('#dictFieldFilterTabs .dict-field-btn').forEach(b => b.classList.toggle('active', b === btn));
+          const hsBar = document.getElementById('dictHandshapeQuickBar');
+          if (hsBar) hsBar.classList.toggle('visible', globalDictFieldFilter === 'desc');
+          triggerDictSearch(dictInputEl.value, true);
+        });
+      });
+      document.querySelectorAll('#dictHandshapeQuickBar .dict-hs-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const kw = chip.dataset.hs || '';
+          if (!kw) return;
+          const cur = (dictInputEl.value || '').trim();
+          const parts = cur ? cur.split(/\s+/) : [];
+          if (!parts.includes(kw)) parts.push(kw);
+          dictInputEl.value = parts.join(' ');
+          triggerDictSearch(dictInputEl.value, true);
+          dictInputEl.focus();
         });
       });
 
