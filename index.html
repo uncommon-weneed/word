@@ -3708,6 +3708,72 @@
     .mini-quiz-video-box {
       flex-shrink: 0;
     }
+
+    /* === 단어목록 모바일 넘침 방지 + N회/눈/상태배지 세로 열 정렬 === */
+    .sidebar-item {
+      max-width: 100%;
+      gap: 5px;
+    }
+    .word-label {
+      min-width: 0;
+    }
+    .sidebar-item-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .sidebar-item .chk-count-slot {
+      width: 36px;
+      min-width: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-item .chk-count-pill {
+      width: 100%;
+      padding: 1px 3px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sidebar-item .mask-mini-btn {
+      width: 26px;
+      min-width: 26px;
+      height: 22px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-item .status-dot-badge {
+      width: 46px;
+      min-width: 46px;
+      padding: 2px 0;
+      text-align: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    html[data-layout="mobile"] .sidebar-item {
+      padding: 6px 7px;
+      gap: 4px;
+      font-size: 0.82rem;
+    }
+    html[data-layout="mobile"] .sidebar-item .chk-count-slot {
+      width: 32px;
+      min-width: 32px;
+    }
+    html[data-layout="mobile"] .sidebar-item .mask-mini-btn {
+      width: 24px;
+      min-width: 24px;
+    }
+    html[data-layout="mobile"] .sidebar-item .status-dot-badge {
+      width: 42px;
+      min-width: 42px;
+      font-size: 0.66rem;
+    }
   </style>
 </head>
 <body>
@@ -3715,7 +3781,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 정효재 전용 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 정효재 수어 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -3883,6 +3949,15 @@
                 <button type="button" id="btnSelectAll" class="mini-btn">전체선택</button>
                 <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
               </div>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">🙈 선택 가리기</button>
+              <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">👁️ 선택 보이기</button>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="btnBulkMarkKnown" class="mini-btn success" title="선택한 단어 일괄 완료 처리">✅ 선택 완료</button>
+              <button type="button" id="btnBulkMarkReview" class="mini-btn warn" title="선택한 단어 일괄 재확인 처리">⚠️ 선택 재확인</button>
+              <button type="button" id="btnBulkMarkNone" class="mini-btn" title="선택한 단어 일괄 미체크 처리">⚪ 선택 미체크</button>
             </div>
             <div class="tool-btn-row">
               <button type="button" id="btnStudySelected" class="mini-btn accent">✨ 선택학습</button>
@@ -4619,6 +4694,7 @@
     const STORAGE_PROFILES_KEY = 'sign_study_profiles';
     const STORAGE_CURRENT_KEY = 'sign_study_current_user';
     const STORAGE_LAST_SESSION_KEY = 'sign_study_last_session_v1';
+    const STORAGE_TABS_KEY = 'sign_study_tabs_v1';
     const STORAGE_UI_PREFS_KEY = 'sign_study_ui_prefs_v2';
     // Cloudflare Worker 주소를 코드에 고정하려면 아래 빈 문자열에 URL을 넣으세요 (예: 'https://sign-sync.myname.workers.dev')
     const DEFAULT_CLOUD_SYNC_URL = 'https://sign-sync.jhjscope.workers.dev';
@@ -6206,8 +6282,80 @@
     let globalDictScope = 'all';
     let globalDictCurrentMatches = [];
     let globalDictPreviewSpeed = 1.0;
-    let isDictComposing = false;
     let dictSearchDebounceTimer = null;
+
+    const HANGUL_CHOSEONG = [
+      'ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'
+    ];
+    const HANGUL_CHOSEONG_SET = new Set(HANGUL_CHOSEONG);
+
+    function getHangulChoseong(str) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          out += HANGUL_CHOSEONG[Math.floor((code - 0xAC00) / 588)];
+        } else {
+          out += str[i];
+        }
+      }
+      return out;
+    }
+
+    function isPureChoseong(str) {
+      if (!str) return false;
+      for (let i = 0; i < str.length; i++) {
+        if (!HANGUL_CHOSEONG_SET.has(str[i])) return false;
+      }
+      return true;
+    }
+
+    function matchSingleCharIncremental(targetChar, queryChar) {
+      if (targetChar === queryChar) return true;
+      const tCode = targetChar.charCodeAt(0);
+      if (tCode < 0xAC00 || tCode > 0xD7A3) return false;
+      // 1) queryChar가 초성 자모인 경우 (예: 'ㄱ' -> '계', '가', '국')
+      if (HANGUL_CHOSEONG_SET.has(queryChar)) {
+        return HANGUL_CHOSEONG[Math.floor((tCode - 0xAC00) / 588)] === queryChar;
+      }
+      // 2) queryChar가 받침 없는 완성형 한글인 경우 (예: '하' -> '한', '함', '학' 매칭)
+      const qCode = queryChar.charCodeAt(0);
+      if (qCode >= 0xAC00 && qCode <= 0xD7A3) {
+        const qOffset = qCode - 0xAC00;
+        if (qOffset % 28 === 0) {
+          const tBase = Math.floor((tCode - 0xAC00) / 28);
+          const qBase = Math.floor(qOffset / 28);
+          if (tBase === qBase) return true;
+        }
+      }
+      return false;
+    }
+
+    // 예: 'ㅎ' -> '하' -> '한' -> '한ㄱ' -> '한계' 모든 타자 단계에서 '한계' 즉시 매칭!
+    function matchKoreanLiveQuery(textLower, choStr, token) {
+      if (!token) return true;
+      if (textLower.includes(token)) return true;
+      if (isPureChoseong(token)) {
+        return choStr.includes(token);
+      }
+      const prefix = token.slice(0, -1);
+      const lastChar = token[token.length - 1];
+      if (!prefix) {
+        for (let i = 0; i < textLower.length; i++) {
+          if (matchSingleCharIncremental(textLower[i], lastChar)) return true;
+        }
+        return false;
+      }
+      let pos = textLower.indexOf(prefix);
+      while (pos !== -1) {
+        const nextIdx = pos + prefix.length;
+        if (nextIdx < textLower.length && matchSingleCharIncremental(textLower[nextIdx], lastChar)) {
+          return true;
+        }
+        pos = textLower.indexOf(prefix, pos + 1);
+      }
+      return false;
+    }
 
     function extractVideoSrc(rawVids) {
       if (!rawVids) return '';
@@ -6241,6 +6389,7 @@
           const url = (typeof rawUrl === 'string' && rawUrl.trim()) ? rawUrl.trim() : '';
           const terms = parseWordTerms(text);
           const termsLower = terms.map(t => t.toLowerCase());
+          const textLower = text.toLowerCase();
           list.push({
             catKey,
             catTitle: cat.title || catKey,
@@ -6249,7 +6398,8 @@
             text,
             terms,
             termsLower,
-            textLower: text.toLowerCase(),
+            textLower,
+            choStr: getHangulChoseong(textLower),
             originalText: str,
             desc,
             comb,
@@ -6303,13 +6453,23 @@
       if (!q) return 0;
       if (q === `#${entry.id}` || q === String(entry.id)) return 1000;
       for (const t of entry.termsLower) {
-        if (t === q) return 900;
+        if (t === q) return 920;
       }
-      if (entry.termsLower[0] && entry.termsLower[0].startsWith(q)) return 750;
+      if (entry.termsLower[0] && entry.termsLower[0].startsWith(q)) return 820;
       for (const t of entry.termsLower) {
-        if (t.startsWith(q)) return 680;
+        if (t.startsWith(q)) return 740;
       }
-      if (entry.textLower.includes(q)) return 520;
+      if (entry.textLower.includes(q)) return 600;
+      if (isPureChoseong(q)) {
+        if (entry.choStr.startsWith(q)) return 560;
+        if (entry.choStr.includes(q)) return 460;
+      } else if (matchKoreanLiveQuery(entry.textLower, entry.choStr, q)) {
+        const prefix = q.slice(0, -1);
+        const firstTerm = entry.termsLower[0] || '';
+        if (prefix && firstTerm.startsWith(prefix)) return 700;
+        if (!prefix && firstTerm && matchSingleCharIncremental(firstTerm[0], q[0])) return 640;
+        return 520;
+      }
       if (entry.comb && entry.comb.toLowerCase().includes(q)) return 320;
       return 100;
     }
@@ -6338,7 +6498,9 @@
       let matched = scoped;
       if (q) {
         const tokens = q.split(/\s+/).filter(Boolean);
-        matched = scoped.filter(entry => tokens.every(tk => entry.searchBlob.includes(tk)));
+        matched = scoped.filter(entry => tokens.every(tk =>
+          entry.searchBlob.includes(tk) || matchKoreanLiveQuery(entry.textLower, entry.choStr, tk)
+        ));
         matched.sort((a, b) => scoreDictEntry(b, q) - scoreDictEntry(a, q));
       }
 
@@ -7271,6 +7433,143 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
     }
 
+    function serializeTabsState() {
+      saveCurrentTabState();
+      const activeIdx = Math.max(0, tabs.findIndex(t => t.id === activeTabId));
+      const serializedTabs = tabs
+        .filter(t => t && t.currentCatKey && CATEGORIES[t.currentCatKey])
+        .map(t => {
+          const curItem = (t.activeList && t.activeList[t.currentIndex]) || null;
+          return {
+            catKey: t.currentCatKey,
+            wordId: curItem ? Number(curItem.id) : null,
+            studyType: t.studyType || 'TEST',
+            isShuffled: !!t.isShuffled,
+            name: t.name || (CATEGORIES[t.currentCatKey] && CATEGORIES[t.currentCatKey].title) || '탭'
+          };
+        });
+      return {
+        activeIndex: Math.min(activeIdx, Math.max(0, serializedTabs.length - 1)),
+        tabs: serializedTabs,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function readLocalTabsMap() {
+      try {
+        const parsed = JSON.parse(safeStorage.get(STORAGE_TABS_KEY, '{}') || '{}');
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveOpenTabsState() {
+      if (!isStudyRoomActive || isRestoringLastSession) return;
+      if (!currentUserId || currentUserId === '게스트') return;
+      if (!tabs || tabs.length === 0) return;
+      const payload = serializeTabsState();
+      if (!payload.tabs || payload.tabs.length === 0) return;
+      const map = readLocalTabsMap();
+      map[currentUserId] = payload;
+      safeStorage.set(STORAGE_TABS_KEY, JSON.stringify(map));
+      if (currentUserId !== ADMIN_ROLE_ID) {
+        const prof = ensureProfile(currentUserId);
+        prof.savedTabs = payload;
+        saveAllProfiles();
+        scheduleCloudPush();
+      }
+    }
+
+    function getSavedTabsState(uid) {
+      if (!uid) return null;
+      const localMap = readLocalTabsMap();
+      const fromLocal = localMap[uid] || null;
+      const fromProf = (userProfiles[uid] && userProfiles[uid].savedTabs) || null;
+      if (!fromLocal && !fromProf) return null;
+      if (!fromLocal) return fromProf;
+      if (!fromProf) return fromLocal;
+      const tl = Date.parse(fromLocal.updatedAt || 0) || 0;
+      const tp = Date.parse(fromProf.updatedAt || 0) || 0;
+      return tp > tl ? fromProf : fromLocal;
+    }
+
+    function buildWordListForCategory(catKey) {
+      const cat = CATEGORIES[catKey] || { rawData: [], title: '과목' };
+      return (cat.rawData || []).map((item, idx) => {
+        const str = String(item).trim();
+        const m = str.match(/^(\d+)\s*(.*)/);
+        return m ? { id: parseInt(m[1], 10), text: m[2] || str, originalText: str }
+                 : { id: idx + 1, text: str, originalText: str };
+      });
+    }
+
+    function restoreSavedTabsForUser(uid) {
+      const saved = getSavedTabsState(uid);
+      if (!saved || !Array.isArray(saved.tabs) || saved.tabs.length === 0) return false;
+      const valid = saved.tabs.filter(t => t && t.catKey && CATEGORIES[t.catKey]);
+      if (valid.length === 0) return false;
+
+      tabs = [];
+      tabCounter = 0;
+      valid.forEach(st => {
+        tabCounter++;
+        const id = 'tab_' + tabCounter;
+        const wl = buildWordListForCategory(st.catKey);
+        const full = [...wl];
+        const act = [...full];
+        let idx = 0;
+        if (st.wordId !== null && st.wordId !== undefined) {
+          const foundIdx = act.findIndex(w => w.id === Number(st.wordId));
+          if (foundIdx !== -1) idx = foundIdx;
+        }
+        const stType = st.studyType || 'TEST';
+        tabs.push({
+          id,
+          name: (CATEGORIES[st.catKey] && CATEGORIES[st.catKey].title) || st.name || '탭',
+          currentCatKey: st.catKey,
+          wordList: wl,
+          fullActiveList: full,
+          activeList: act,
+          currentIndex: idx,
+          isRevealed: stType === 'VOCAB',
+          isShuffled: false,
+          currentMode: 'FULL',
+          studyType: stType,
+          selectedWords: new Set(),
+          hiddenWords: new Set(),
+          isGlobalHidden: false
+        });
+      });
+
+      const targetIdx = Math.min(Math.max(0, Number(saved.activeIndex) || 0), tabs.length - 1);
+      const targetTab = tabs[targetIdx];
+      activeTabId = targetTab.id;
+      currentCatKey = targetTab.currentCatKey;
+      wordList = [...targetTab.wordList];
+      fullActiveList = [...targetTab.fullActiveList];
+      activeList = [...targetTab.activeList];
+      currentIndex = targetTab.currentIndex;
+      isRevealed = targetTab.isRevealed;
+      isShuffled = targetTab.isShuffled;
+      currentMode = targetTab.currentMode;
+      studyType = targetTab.studyType;
+      selectedWords.clear();
+      hiddenWords.clear();
+      isGlobalHidden = false;
+
+      ensureCategoryOptionInSelect(currentCatKey);
+      const catSel = document.getElementById('catSelect');
+      if (catSel) catSel.value = currentCatKey;
+      updateCatPickerTrigger();
+      syncModeButtonsUI();
+      updateOrderButtonUI();
+      renderTabsUI();
+      renderSidebar();
+      updateCard();
+      return true;
+    }
+
     function createNewTab() {
       tabCounter++;
       const newTabId = 'tab_' + tabCounter;
@@ -7305,6 +7604,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         loadCategoryData();
       }
       renderTabsUI();
+      saveOpenTabsState();
     }
 
     function saveCurrentTabState() {
@@ -7357,6 +7657,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       renderTabsUI();
       renderSidebar();
       updateCard();
+      saveOpenTabsState();
       showToast('학습 탭을 전환했습니다.');
     }
 
@@ -7373,6 +7674,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         switchTab(nextTab.id);
       } else {
         renderTabsUI();
+        saveOpenTabsState();
       }
     }
 
@@ -7433,6 +7735,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
       renderSidebar();
       updateCard();
+      saveOpenTabsState();
     }
 
     /* =========================================================
@@ -7782,9 +8085,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         updatedAt: nowIso
       };
       writeLocalLastSession(currentUserId, sessionObj);
+      const tabPayload = (tabs && tabs.length > 0) ? serializeTabsState() : null;
+      if (tabPayload && tabPayload.tabs && tabPayload.tabs.length > 0) {
+        const tMap = readLocalTabsMap();
+        tMap[currentUserId] = tabPayload;
+        safeStorage.set(STORAGE_TABS_KEY, JSON.stringify(tMap));
+      }
       if (currentUserId !== ADMIN_ROLE_ID) {
         const prof = ensureProfile(currentUserId);
         prof.lastSession = sessionObj;
+        if (tabPayload && tabPayload.tabs && tabPayload.tabs.length > 0) {
+          prof.savedTabs = tabPayload;
+        }
         prof.updatedAt = nowIso;
         saveAllProfiles();
         scheduleCloudPush();
@@ -8001,7 +8313,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       if (query) {
-        displayList = displayList.filter(item => item.text.toLowerCase().includes(query) || String(item.id).includes(query));
+        displayList = displayList.filter(item => {
+          const tl = (item.text || '').toLowerCase();
+          return tl.includes(query) || String(item.id).includes(query) || matchKoreanLiveQuery(tl, getHangulChoseong(tl), query);
+        });
       }
 
       if (displayList.length === 0) {
@@ -8105,8 +8420,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         badge.className = `status-dot-badge badge-${st}`;
         badge.textContent = badgeText;
 
-        div.appendChild(cbWrap);
-        div.appendChild(label);
+        const metaWrap = document.createElement('div');
+        metaWrap.className = 'sidebar-item-meta';
+
+        const cntSlot = document.createElement('span');
+        cntSlot.className = 'chk-count-slot';
         if (chkInfo.count > 0) {
           const cntPill = document.createElement('button');
           cntPill.type = 'button';
@@ -8118,10 +8436,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             hideWordHistoryTooltip();
             openWordHistoryEditModal(key, tooltipTitle, itemCatKey, item.id);
           });
-          div.appendChild(cntPill);
+          cntSlot.appendChild(cntPill);
         }
-        div.appendChild(maskBtn);
-        div.appendChild(badge);
+
+        metaWrap.appendChild(cntSlot);
+        metaWrap.appendChild(maskBtn);
+        metaWrap.appendChild(badge);
+
+        div.appendChild(cbWrap);
+        div.appendChild(label);
+        div.appendChild(metaWrap);
         sbFrag.appendChild(div);
       });
       listEl.appendChild(sbFrag);
@@ -8644,7 +8968,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       const displayLabel = currentUserId === ADMIN_ROLE_ID ? '관리자' : currentUserId;
       let resumedLabel = '';
-      if (uiPrefs.autoResume !== false && savedLastSession && savedLastSession.catKey && CATEGORIES[savedLastSession.catKey]) {
+      let restoredTabs = false;
+      if (uiPrefs.autoResume !== false && currentUserId) {
+        restoredTabs = restoreSavedTabsForUser(currentUserId);
+      }
+      if (restoredTabs) {
+        const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || currentCatKey;
+        const curItem = activeList[currentIndex];
+        const tabSuffix = tabs.length > 1 ? ` · 탭 ${tabs.length}개 복원` : '';
+        resumedLabel = (curItem ? `${catTitle} #${curItem.id}` : catTitle) + tabSuffix;
+      } else if (uiPrefs.autoResume !== false && savedLastSession && savedLastSession.catKey && CATEGORIES[savedLastSession.catKey]) {
         currentCatKey = savedLastSession.catKey;
         const curTab = tabs.find(t => t.id === activeTabId);
         if (curTab) curTab.currentCatKey = currentCatKey;
@@ -8783,34 +9116,58 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           dictSearchDebounceTimer = setTimeout(() => renderGlobalDictResults(val), 90);
         }
       };
-      dictInputEl.addEventListener('compositionstart', () => { isDictComposing = true; });
-      dictInputEl.addEventListener('compositionend', e => {
-        isDictComposing = false;
-        triggerDictSearch(e.target.value, true);
-      });
       dictInputEl.addEventListener('input', e => {
         const clearBtn = document.getElementById('btnClearGlobalDictSearch');
         if (clearBtn) clearBtn.classList.toggle('visible', e.target.value.trim().length > 0);
-        if (isDictComposing) return;
         triggerDictSearch(e.target.value, false);
       });
-      dictInputEl.addEventListener('keydown', e => {
-        if (isDictComposing) return;
+      dictInputEl.addEventListener('compositionend', e => {
+        triggerDictSearch(e.target.value, true);
+      });
+
+      // 사전 모달이 열려 있을 때 포커스 위치와 상관없이 ↑ / ↓ / Enter 키보드 탐색 지원
+      document.addEventListener('keydown', e => {
+        const dictModal = document.getElementById('globalDictModal');
+        if (!dictModal || !dictModal.classList.contains('open')) return;
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
+
+        // Enter를 눌렀을 때 한글 조합 중이면 최신 검색어로 즉시 반영 후 처리
+        if (e.key === 'Enter' && e.target === dictInputEl) {
+          clearTimeout(dictSearchDebounceTimer);
+          renderGlobalDictResults(dictInputEl.value);
+        }
+
         const items = Array.from(document.querySelectorAll('#globalDictResults .dict-result-item'));
         if (items.length === 0) return;
         const curIdx = items.findIndex(b => b.classList.contains('active'));
+
         if (e.key === 'ArrowDown') {
           e.preventDefault();
-          const next = items[Math.min(items.length - 1, curIdx + 1)];
-          if (next) { next.click(); next.scrollIntoView({ block: 'nearest' }); }
+          const nextIdx = curIdx < 0 ? 0 : Math.min(items.length - 1, curIdx + 1);
+          const nextBtn = items[nextIdx];
+          if (nextBtn) {
+            nextBtn.click();
+            nextBtn.scrollIntoView({ block: 'nearest' });
+          }
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
-          const prev = items[Math.max(0, curIdx <= 0 ? 0 : curIdx - 1)];
-          if (prev) { prev.click(); prev.scrollIntoView({ block: 'nearest' }); }
+          const prevIdx = curIdx <= 0 ? 0 : curIdx - 1;
+          const prevBtn = items[prevIdx];
+          if (prevBtn) {
+            prevBtn.click();
+            prevBtn.scrollIntoView({ block: 'nearest' });
+          }
         } else if (e.key === 'Enter') {
+          // 미리보기 내 다른 버튼(복사/원문 등)에 포커스된 경우는 기본 동작 유지
+          if (e.target && e.target.closest('#globalDictPreview button, #globalDictPreview a')) return;
           e.preventDefault();
-          const target = curIdx >= 0 ? items[curIdx] : items[0];
-          if (target) target.click();
+          if (curIdx >= 0 && selectedDictEntry) {
+            closeGlobalDictModal();
+            jumpToCategoryWord(selectedDictEntry.catKey, selectedDictEntry.id);
+          } else if (items[0]) {
+            items[0].click();
+            items[0].scrollIntoView({ block: 'nearest' });
+          }
         }
       });
       document.getElementById('btnClearGlobalDictSearch').addEventListener('click', () => {
@@ -9176,6 +9533,39 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         renderSidebar();
         showToast('선택을 해제했습니다.');
       });
+      document.getElementById('btnMaskSelected').addEventListener('click', () => {
+        if (selectedWords.size === 0) { showToast('체크박스로 가릴 단어를 먼저 선택해주세요.'); return; }
+        selectedWords.forEach(id => hiddenWords.add(id));
+        renderSidebar();
+        showToast(`🙈 선택한 ${selectedWords.size}개 단어를 한 번에 가렸습니다.`);
+      });
+      document.getElementById('btnUnmaskSelected').addEventListener('click', () => {
+        if (selectedWords.size === 0) { showToast('체크박스로 보이게 할 단어를 먼저 선택해주세요.'); return; }
+        selectedWords.forEach(id => hiddenWords.delete(id));
+        renderSidebar();
+        showToast(`👁️ 선택한 ${selectedWords.size}개 단어의 마스킹을 해제했습니다.`);
+      });
+      const applyBulkStatusToSelected = (type, label) => {
+        if (selectedWords.size === 0) { showToast('체크박스로 단어를 먼저 선택해주세요.'); return; }
+        const targets = wordList.filter(w => selectedWords.has(w.id));
+        targets.forEach(w => {
+          const wk = getWordKey(w.id);
+          if (type === 'none') {
+            delete statusMap[wk];
+          } else {
+            statusMap[wk] = type;
+            recordTodayStudyHit(w, type, currentCatKey);
+          }
+        });
+        syncUserRecords();
+        updateStats();
+        renderSidebar();
+        updateCard();
+        showToast(`${label} (${targets.length}개 단어 일괄 적용)`);
+      };
+      document.getElementById('btnBulkMarkKnown').addEventListener('click', () => applyBulkStatusToSelected('known', '✅ 일괄 완료'));
+      document.getElementById('btnBulkMarkReview').addEventListener('click', () => applyBulkStatusToSelected('review', '⚠️ 일괄 재확인'));
+      document.getElementById('btnBulkMarkNone').addEventListener('click', () => applyBulkStatusToSelected('none', '⚪ 일괄 미체크'));
       document.getElementById('btnStudySelected').addEventListener('click', () => {
         if (selectedWords.size === 0) { showToast('선택된 단어가 없습니다.'); return; }
         clearAllTimers();
