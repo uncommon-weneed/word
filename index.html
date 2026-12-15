@@ -5492,6 +5492,43 @@
     html[data-layout="mobile"] .word-pair-row {
       margin-top: 3px;
     }
+
+    /* =========================================================
+       ROUND 12: 세션 스냅샷 보존 · 체크 횟수별 필터 · 인라인 횟수 수정
+       ========================================================= */
+    .count-filter-chips {
+      margin-top: -2px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+    .count-filter-chips .filter-chip {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+    }
+    .check-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .check-count-pill:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .check-count-pill.has-checks {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
   </style>
 </head>
 <body>
@@ -5499,7 +5536,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어교실 중급반 스마트 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 정효재 수어 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -5639,6 +5676,14 @@
             <button type="button" class="filter-chip" data-filter="none">미체크 <span id="fltCntNone">0</span></button>
             <button type="button" class="filter-chip" data-filter="bookmarked">⭐ <span id="fltCntBookmarked">0</span></button>
           </div>
+          <!-- 체크 횟수별 필터 칩 (현재 세션/과목 기준) -->
+          <div class="filter-chips count-filter-chips" id="sidebarCountFilter" aria-label="체크 횟수별 필터">
+            <button type="button" class="filter-chip active" data-count-filter="all">횟수 전체</button>
+            <button type="button" class="filter-chip" data-count-filter="0">0회 <span id="cntFlt0">0</span></button>
+            <button type="button" class="filter-chip" data-count-filter="1">1회 <span id="cntFlt1">0</span></button>
+            <button type="button" class="filter-chip" data-count-filter="2">2회 <span id="cntFlt2">0</span></button>
+            <button type="button" class="filter-chip" data-count-filter="3plus">3회+ <span id="cntFlt3p">0</span></button>
+          </div>
 
           <!-- 보조 도구 접이식 패널 (번잡함 제거) -->
           <button type="button" id="btnToggleSidebarTools" class="sidebar-tools-toggle">
@@ -5706,6 +5751,7 @@
                   <button type="button" class="pc-ly-btn" data-pc-layout="stack" title="1단 세로 배치 (전체 폭 영상)">1단</button>
                 </div>
                 <button type="button" id="btnOpenCmdPalette" class="mini-btn pc-cmd-btn" title="빠른 명령·검색 팔레트 (Ctrl+K)">⌘K</button>
+                <button type="button" id="btnResumePrevSession" class="mini-btn accent" style="display:none;" title="직전 학습 세션의 셔플 순서와 위치 그대로 이어하기">↩ 세션 이어하기</button>
                 <span class="mode-tag" id="modeName">전체 학습</span>
                 <button type="button" id="btnReturnFullInline" class="mini-btn" style="display:none;">전체로</button>
               </div>
@@ -5819,6 +5865,7 @@
                     <div class="word-meta-row">
                       <span class="word-num-badge" id="wordNumBadge">#1</span>
                       <span class="status-dot-badge badge-none" id="wordStatusBadge">미체크</span>
+                      <button type="button" id="wordCheckCountBadge" class="check-count-pill" title="클릭하여 이 단어의 체크 횟수(1회·2회 등) 이력 수정">체크 0회 ✎</button>
                     </div>
                     <div class="word-title-text" id="topWordTitle">단어를 불러오는 중...</div>
                 <div class="word-synonyms-wrap" id="wordSynonymsWrap" style="display:none;"></div>
@@ -11385,15 +11432,24 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
     function updateStats() {
+      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
       let known = 0, unknown = 0, review = 0, unchecked = 0, bookmarked = 0;
-      wordList.forEach(w => {
-        const key = getWordKey(w.id);
+      let c0 = 0, c1 = 0, c2 = 0, c3p = 0;
+
+      scopePool.forEach(w => {
+        const key = getWordKey(w.id, getItemCatKey(w));
         const st = statusMap[key];
         if (st === 'known') known++;
         else if (st === 'unknown') unknown++;
         else if (st === 'review') review++;
         else unchecked++;
         if (bookmarkSet.has(key)) bookmarked++;
+
+        const cnt = (typeof getWordCheckCountSafe === 'function') ? getWordCheckCountSafe(key) : 0;
+        if (cnt === 0) c0++;
+        else if (cnt === 1) c1++;
+        else if (cnt === 2) c2++;
+        else c3p++;
       });
 
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -11402,12 +11458,17 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       setTxt('cntReview', review);
       setTxt('sideUncheckedCnt', unchecked);
 
-      setTxt('fltCntAll', wordList.length);
+      setTxt('fltCntAll', scopePool.length);
       setTxt('fltCntUnknown', unknown);
       setTxt('fltCntReview', review);
       setTxt('fltCntKnown', known);
       setTxt('fltCntNone', unchecked);
       setTxt('fltCntBookmarked', bookmarked);
+
+      setTxt('cntFlt0', c0);
+      setTxt('cntFlt1', c1);
+      setTxt('cntFlt2', c2);
+      setTxt('cntFlt3p', c3p);
 
       setTxt('toolCntUnknown', unknown);
       setTxt('toolCntReview', review);
@@ -11420,12 +11481,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       setTxt('mainCntNone', unchecked);
       setTxt('mainCntBookmarked', bookmarked);
 
-      setTxt('mTotal', wordList.length);
-      setTxt('mChecked', wordList.length - unchecked);
+      setTxt('mTotal', scopePool.length);
+      setTxt('mChecked', scopePool.length - unchecked);
       setTxt('mKnown', known);
       setTxt('mUnknown', unknown);
 
-      const uncheckedNums = wordList.filter(w => !statusMap[getWordKey(w.id)]).map(w => `${w.id}번`);
+      const uncheckedNums = scopePool.filter(w => !statusMap[getWordKey(w.id, getItemCatKey(w))]).map(w => `${w.id}번`);
       setTxt('mUncheckedList', uncheckedNums.length ? uncheckedNums.join(', ') : '모든 단어 체크 완료!');
     }
 
@@ -11435,12 +11496,25 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       listEl.innerHTML = '';
       const query = (document.getElementById('searchInput').value || '').toLowerCase();
 
-      let displayList = (currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList];
+      let displayList = (typeof getCurrentScopePool === 'function')
+        ? [...getCurrentScopePool()]
+        : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]);
 
       if (currentSidebarFilter === 'bookmarked') {
         displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
       } else if (currentSidebarFilter !== 'all') {
         displayList = displayList.filter(item => (statusMap[getWordKey(item.id, getItemCatKey(item))] || 'none') === currentSidebarFilter);
+      }
+
+      if (typeof currentCountFilter !== 'undefined' && currentCountFilter !== 'all') {
+        displayList = displayList.filter(item => {
+          const cnt = getWordCheckCountSafe(getWordKey(item.id, getItemCatKey(item)));
+          if (currentCountFilter === '0') return cnt === 0;
+          if (currentCountFilter === '1') return cnt === 1;
+          if (currentCountFilter === '2') return cnt === 2;
+          if (currentCountFilter === '3plus') return cnt >= 3;
+          return true;
+        });
       }
 
       if (query) {
@@ -11647,42 +11721,44 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
     function startSpecificReviewMode(filterType) {
+      if (typeof archiveCurrentSessionBeforeSwitch === 'function') archiveCurrentSessionBeforeSwitch();
+      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
       let targets = [];
       let label = '';
       if (filterType === 'all_review') {
-        targets = wordList.filter(w => {
-          const st = statusMap[getWordKey(w.id)];
+        targets = scopePool.filter(w => {
+          const st = statusMap[getWordKey(w.id, getItemCatKey(w))];
           return st === 'unknown' || st === 'review';
         });
-        label = '✏️ 통합 오답노트';
+        label = '통합 오답노트';
       } else if (filterType === 'unknown') {
-        targets = wordList.filter(w => statusMap[getWordKey(w.id)] === 'unknown');
-        label = '❌ 모름 집중 복습';
+        targets = scopePool.filter(w => statusMap[getWordKey(w.id, getItemCatKey(w))] === 'unknown');
+        label = '모름 집중 복습';
       } else if (filterType === 'review') {
-        targets = wordList.filter(w => statusMap[getWordKey(w.id)] === 'review');
-        label = '⚠️ 재확인 집중 복습';
+        targets = scopePool.filter(w => statusMap[getWordKey(w.id, getItemCatKey(w))] === 'review');
+        label = '재확인 집중 복습';
       } else if (filterType === 'none') {
-        targets = wordList.filter(w => !statusMap[getWordKey(w.id)]);
-        label = '⚪ 미체크 학습';
+        targets = scopePool.filter(w => !statusMap[getWordKey(w.id, getItemCatKey(w))]);
+        label = '미체크 학습';
       } else if (filterType === 'bookmarked') {
-        targets = wordList.filter(w => bookmarkSet.has(getWordKey(w.id)));
-        label = '⭐ 즐겨찾기 복습';
+        targets = scopePool.filter(w => bookmarkSet.has(getWordKey(w.id, getItemCatKey(w))));
+        label = '즐겨찾기 복습';
       }
 
       if (targets.length === 0) {
-        showToast('해당 조건의 단어가 없습니다.');
+        showToast('현재 학습 범위 안에 해당 조건의 단어가 없습니다.');
         return;
       }
 
       clearAllTimers();
       currentMode = filterType === 'all_review' ? 'REVIEW' : 'REVIEW_' + filterType.toUpperCase();
       activeList = [...targets];
-      if (isShuffled) shuffleArray(activeList);
-      else activeList.sort((a, b) => a.id - b.id);
+      if (!isShuffled && currentMode !== 'DATE_LOG') activeList.sort((a, b) => a.id - b.id);
       currentIndex = 0;
       isRevealed = (studyType === 'VOCAB');
 
       updateModeBadge(`${label} (${activeList.length})`, currentMode);
+      updateStats();
       updateCard();
       renderSidebar();
       showToast(`${label} ${activeList.length}개 시작!`);
@@ -12643,7 +12719,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.getElementById('btnSmartShuffle').addEventListener('click', () => {
         clearAllTimers();
         const scored = activeList.map(item => {
-          const st = statusMap[getWordKey(item.id)] || 'none';
+          const st = statusMap[getWordKey(item.id, getItemCatKey(item))] || 'none';
           const w = st === 'unknown' ? 3.5 : st === 'review' ? 2.2 : st === 'known' ? 0.4 : 1.5;
           return { item, key: Math.random() / w };
         });
@@ -12741,24 +12817,40 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         showToast(`선택한 ${activeList.length}개 단어 학습 시작!`);
       });
       document.getElementById('btnStudyFiltered').addEventListener('click', () => {
+        if (typeof archiveCurrentSessionBeforeSwitch === 'function') archiveCurrentSessionBeforeSwitch();
+        const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
         const q = (document.getElementById('searchInput').value || '').toLowerCase();
-        const targets = wordList.filter(item => {
+        const targets = scopePool.filter(item => {
+          const wKey = getWordKey(item.id, getItemCatKey(item));
           if (q && !item.text.toLowerCase().includes(q)) return false;
-          if (currentSidebarFilter === 'bookmarked') return bookmarkSet.has(getWordKey(item.id));
-          if (currentSidebarFilter !== 'all') return (statusMap[getWordKey(item.id)] || 'none') === currentSidebarFilter;
+          if (currentSidebarFilter === 'bookmarked' && !bookmarkSet.has(wKey)) return false;
+          if (currentSidebarFilter !== 'all' && currentSidebarFilter !== 'bookmarked') {
+            if ((statusMap[wKey] || 'none') !== currentSidebarFilter) return false;
+          }
+          if (typeof currentCountFilter !== 'undefined' && currentCountFilter !== 'all') {
+            const cnt = getWordCheckCountSafe(wKey);
+            if (currentCountFilter === '0' && cnt !== 0) return false;
+            if (currentCountFilter === '1' && cnt !== 1) return false;
+            if (currentCountFilter === '2' && cnt !== 2) return false;
+            if (currentCountFilter === '3plus' && cnt < 3) return false;
+          }
           return true;
         });
-        if (targets.length === 0) { showToast('필터 조건에 맞는 단어가 없습니다.'); return; }
+        if (targets.length === 0) { showToast('현재 범위에서 필터 조건에 맞는 단어가 없습니다.'); return; }
         clearAllTimers();
         currentMode = 'FILTERED';
         activeList = [...targets];
-        if (isShuffled) shuffleArray(activeList);
         currentIndex = 0;
-        updateModeBadge(`🎯 필터 학습 (${activeList.length})`, 'FILTERED');
+        isRevealed = (studyType === 'VOCAB');
+        const cntSuffix = (typeof currentCountFilter !== 'undefined' && currentCountFilter !== 'all')
+          ? ` · ${currentCountFilter === '3plus' ? '3회+' : currentCountFilter + '회'}`
+          : '';
+        updateModeBadge(`필터 학습${cntSuffix} (${activeList.length})`, 'FILTERED');
+        updateStats();
         updateCard();
         renderSidebar();
         closeMobileDrawer();
-        showToast(`필터된 ${activeList.length}개 단어 학습 시작!`);
+        showToast(`현재 범위의 필터 단어 ${activeList.length}개 학습 시작!`);
       });
       document.getElementById('btnQuickQuiz').addEventListener('click', () => {
         closeMobileDrawer();
@@ -14607,6 +14699,335 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.addEventListener('DOMContentLoaded', () => setTimeout(initRound11Features, 20));
     } else {
       setTimeout(initRound11Features, 20);
+    }
+
+    /* =========================================================
+       ROUND 12: 세션 셔플 순서 보존 & 이어하기 · 특수 세션 범위 필터 ·
+       체크 횟수별(0/1/2/3회+) 필터 & 인라인 수정
+       ========================================================= */
+    const R12_SESSION_CUR_KEY = 'sign_active_session_snap_v1';
+    const R12_SESSION_PREV_KEY = 'sign_prev_session_snap_v1';
+
+    let sessionBaseList = null; // null이면 일반 과목(wordList), 배열이면 특수 세션의 전체 기준 목록
+    let currentCountFilter = 'all'; // 'all' | '0' | '1' | '2' | '3plus'
+    let isApplyingSessionRestore = false;
+
+    function getWordCheckCountSafe(wordKey) {
+      try {
+        if (typeof getWordCheckHistory === 'function') {
+          const hist = getWordCheckHistory(wordKey);
+          if (Array.isArray(hist)) return hist.length;
+        }
+      } catch (_) {}
+      return statusMap[wordKey] ? 1 : 0;
+    }
+
+    function isSpecialSessionMode(mode) {
+      return Boolean(mode && mode !== 'FULL' && !String(mode).startsWith('REVIEW') && mode !== 'FILTERED');
+    }
+
+    function getCurrentScopePool() {
+      if (Array.isArray(sessionBaseList) && sessionBaseList.length > 0) {
+        return sessionBaseList;
+      }
+      if (isSpecialSessionMode(currentMode) && Array.isArray(activeList) && activeList.length > 0) {
+        return activeList;
+      }
+      return wordList;
+    }
+
+    function serializeSessionSnapshot() {
+      if (!Array.isArray(activeList) || activeList.length === 0) return null;
+      const toKey = (it) => `${getItemCatKey(it)}_${it.id}`;
+      const modeLabelEl = document.getElementById('modeName');
+      const baseArr = (Array.isArray(sessionBaseList) && sessionBaseList.length > 0) ? sessionBaseList : null;
+      return {
+        mode: currentMode || 'FULL',
+        modeLabel: modeLabelEl ? modeLabelEl.textContent : '전체 학습',
+        catKey: currentCatKey,
+        studyType: studyType || 'TEST',
+        isShuffled: !!isShuffled,
+        currentIndex: Math.max(0, Math.min(currentIndex || 0, activeList.length - 1)),
+        activeKeys: activeList.map(toKey),
+        baseKeys: baseArr ? baseArr.map(toKey) : null,
+        savedAt: Date.now()
+      };
+    }
+
+    function saveActiveSessionSnapshot() {
+      if (isApplyingSessionRestore) return;
+      const snap = serializeSessionSnapshot();
+      if (!snap) return;
+      r11SaveJson(R12_SESSION_CUR_KEY, snap);
+    }
+
+    function archiveCurrentSessionBeforeSwitch() {
+      if (isApplyingSessionRestore) return;
+      const snap = serializeSessionSnapshot();
+      if (!snap || !snap.activeKeys || snap.activeKeys.length === 0) return;
+      // 셔플 중이거나 특수 세션(전날 학습/복습 등)이었다면 '이전 세션 이어하기'에 보관
+      if (snap.isShuffled || snap.mode !== 'FULL' || snap.currentIndex > 0) {
+        r11SaveJson(R12_SESSION_PREV_KEY, snap);
+        refreshResumeSessionBtnUI();
+      }
+    }
+
+    function resolveKeysToEntries(keys) {
+      if (!Array.isArray(keys) || keys.length === 0) return [];
+      const all = buildGlobalDictIndex();
+      const map = new Map();
+      all.forEach(e => map.set(`${e.catKey}_${e.id}`, e));
+      const out = [];
+      keys.forEach(k => {
+        const found = map.get(k);
+        if (found) {
+          out.push({ id: found.id, text: found.text, originalText: found.originalText || found.text, catKey: found.catKey });
+        }
+      });
+      return out;
+    }
+
+    function restoreSessionSnapshot(snap, toastPrefix = '이전 세션') {
+      if (!snap || !Array.isArray(snap.activeKeys) || snap.activeKeys.length === 0) {
+        showToast('이어할 세션 기록이 없습니다.');
+        return false;
+      }
+      const restoredActive = resolveKeysToEntries(snap.activeKeys);
+      if (restoredActive.length === 0) {
+        showToast('세션 단어를 불러오지 못했습니다.');
+        return false;
+      }
+      const restoredBase = Array.isArray(snap.baseKeys) && snap.baseKeys.length > 0
+        ? resolveKeysToEntries(snap.baseKeys)
+        : (isSpecialSessionMode(snap.mode) ? [...restoredActive] : null);
+
+      isApplyingSessionRestore = true;
+      try {
+        clearAllTimers();
+        if (snap.catKey && CATEGORIES[snap.catKey] && snap.catKey !== currentCatKey) {
+          currentCatKey = snap.catKey;
+          const sel = document.getElementById('catSelect');
+          if (sel) sel.value = snap.catKey;
+          if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
+        }
+        currentMode = snap.mode || 'FULL';
+        sessionBaseList = restoredBase;
+        activeList = restoredActive;
+        isShuffled = !!snap.isShuffled;
+        currentIndex = Math.max(0, Math.min(snap.currentIndex || 0, activeList.length - 1));
+        isRevealed = (studyType === 'VOCAB');
+        updateOrderButtonUI(isShuffled ? 'shuffle' : 'numeric');
+        updateModeBadge(snap.modeLabel || '이어하기 세션', currentMode === 'FULL' ? 'FULL' : 'CUSTOM');
+        updateStats();
+        updateCard();
+        renderSidebar();
+        showToast(`${toastPrefix}을(를) 원래 ${isShuffled ? '셔플 순서와 ' : ''}위치(${currentIndex + 1}/${activeList.length}) 그대로 복원했습니다.`);
+      } finally {
+        isApplyingSessionRestore = false;
+      }
+      saveActiveSessionSnapshot();
+      return true;
+    }
+
+    function refreshResumeSessionBtnUI() {
+      const btn = document.getElementById('btnResumePrevSession');
+      if (!btn) return;
+      const prev = r11LoadJson(R12_SESSION_PREV_KEY, null);
+      if (prev && Array.isArray(prev.activeKeys) && prev.activeKeys.length > 0) {
+        btn.style.display = 'inline-flex';
+        const shufMark = prev.isShuffled ? '·셔플' : '';
+        btn.textContent = `↩ 이어하기 (${prev.currentIndex + 1}/${prev.activeKeys.length}${shufMark})`;
+        btn.title = `${prev.modeLabel || '이전 세션'} — 클릭하면 셔플 순서와 진행 위치 그대로 복원`;
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+
+    function updateWordCheckCountBadgeUI() {
+      const badge = document.getElementById('wordCheckCountBadge');
+      if (!badge) return;
+      if (!activeList || activeList.length === 0 || !activeList[currentIndex]) {
+        badge.textContent = '체크 0회 ✎';
+        badge.classList.remove('has-checks');
+        return;
+      }
+      const cur = activeList[currentIndex];
+      const wKey = getWordKey(cur.id, getItemCatKey(cur));
+      const cnt = getWordCheckCountSafe(wKey);
+      badge.textContent = `체크 ${cnt}회 ✎`;
+      badge.classList.toggle('has-checks', cnt > 0);
+    }
+
+    function initRound12Features() {
+      // 1) 체크 횟수별 필터 칩 바인딩 (0회 / 1회 / 2회 / 3회+)
+      document.querySelectorAll('#sidebarCountFilter .filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCountFilter = btn.getAttribute('data-count-filter') || 'all';
+          document.querySelectorAll('#sidebarCountFilter .filter-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSidebar();
+        });
+      });
+
+      // 2) 단어 카드 체크 횟수 배지 클릭 -> 체크 횟수 이력 편집 모달 바로 열기
+      const cntBadge = document.getElementById('wordCheckCountBadge');
+      if (cntBadge) {
+        cntBadge.addEventListener('click', () => {
+          if (!activeList || !activeList[currentIndex]) return;
+          const cur = activeList[currentIndex];
+          const itemCatKey = getItemCatKey(cur);
+          if (typeof openWordHistoryEditModal === 'function') {
+            openWordHistoryEditModal(itemCatKey, cur.id, cur.text);
+          }
+        });
+      }
+
+      // 3) 이전 세션 이어하기 버튼 바인딩
+      const resumeBtn = document.getElementById('btnResumePrevSession');
+      if (resumeBtn) {
+        resumeBtn.addEventListener('click', () => {
+          const prev = r11LoadJson(R12_SESSION_PREV_KEY, null);
+          const curBefore = serializeSessionSnapshot();
+          if (restoreSessionSnapshot(prev, '이전 세션')) {
+            // 방금 보고 있던 세션도 다시 되돌아갈 수 있게 교체 보관
+            if (curBefore && curBefore.activeKeys && curBefore.activeKeys.length > 0) {
+              r11SaveJson(R12_SESSION_PREV_KEY, curBefore);
+              refreshResumeSessionBtnUI();
+            }
+          }
+        });
+      }
+
+      // 4) 특수 세션 진입 함수들을 래핑하여 sessionBaseList를 정확히 기록 & 이전 세션 자동 백업
+      if (typeof startDateLogStudy === 'function') {
+        const origDateLog = startDateLogStudy;
+        startDateLogStudy = function() {
+          archiveCurrentSessionBeforeSwitch();
+          origDateLog.apply(this, arguments);
+          sessionBaseList = [...activeList];
+          currentSidebarFilter = 'all';
+          currentCountFilter = 'all';
+          document.querySelectorAll('#sidebarStatusFilter .filter-chip, #sidebarCountFilter .filter-chip').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-filter') === 'all' || b.getAttribute('data-count-filter') === 'all');
+          });
+          updateStats();
+          renderSidebar();
+          saveActiveSessionSnapshot();
+        };
+      }
+
+      if (typeof startSrsReviewSession === 'function') {
+        const origSrs = startSrsReviewSession;
+        startSrsReviewSession = function() {
+          archiveCurrentSessionBeforeSwitch();
+          origSrs.apply(this, arguments);
+          if (currentMode === 'SRS_REVIEW') {
+            sessionBaseList = [...activeList];
+            updateStats();
+            renderSidebar();
+            saveActiveSessionSnapshot();
+          }
+        };
+      }
+
+      if (typeof startCustomDeckStudy === 'function') {
+        const origDeck = startCustomDeckStudy;
+        startCustomDeckStudy = function() {
+          archiveCurrentSessionBeforeSwitch();
+          origDeck.apply(this, arguments);
+          if (currentMode === 'CUSTOM_DECK') {
+            sessionBaseList = [...activeList];
+            updateStats();
+            renderSidebar();
+            saveActiveSessionSnapshot();
+          }
+        };
+      }
+
+      // 일반 과목 전체 모드로 돌아갈 때 sessionBaseList 해제 + 직전 세션 보관
+      const origStartLearning = (typeof startLearning === 'function') ? startLearning : null;
+      if (origStartLearning) {
+        startLearning = function() {
+          archiveCurrentSessionBeforeSwitch();
+          sessionBaseList = null;
+          origStartLearning.apply(this, arguments);
+          saveActiveSessionSnapshot();
+        };
+      }
+
+      // 카테고리 변경 시에도 직전 세션(셔플 포함) 자동 백업 + sessionBaseList 초기화
+      const catSel = document.getElementById('catSelect');
+      if (catSel) {
+        catSel.addEventListener('change', () => {
+          archiveCurrentSessionBeforeSwitch();
+          sessionBaseList = null;
+        }, true);
+      }
+
+      // 탭 전환 시에도 각 탭의 sessionBaseList 보존
+      if (typeof saveCurrentTabState === 'function') {
+        const origSaveTab = saveCurrentTabState;
+        saveCurrentTabState = function() {
+          origSaveTab.apply(this, arguments);
+          const tab = tabs.find(t => t.id === activeTabId);
+          if (tab) {
+            tab.sessionBaseList = Array.isArray(sessionBaseList) ? [...sessionBaseList] : null;
+            const mEl = document.getElementById('modeName');
+            tab.modeLabel = mEl ? mEl.textContent : '전체 학습';
+          }
+        };
+      }
+      if (typeof switchTab === 'function') {
+        const origSwitchTab = switchTab;
+        switchTab = function(tabId) {
+          archiveCurrentSessionBeforeSwitch();
+          const targetTab = tabs.find(t => t.id === tabId);
+          sessionBaseList = (targetTab && Array.isArray(targetTab.sessionBaseList)) ? [...targetTab.sessionBaseList] : null;
+          origSwitchTab.apply(this, arguments);
+          if (targetTab && targetTab.modeLabel) {
+            updateModeBadge(targetTab.modeLabel, currentMode === 'FULL' ? 'FULL' : 'CUSTOM');
+          }
+          updateStats();
+          renderSidebar();
+          saveActiveSessionSnapshot();
+        };
+      }
+
+      // 카드 업데이트·셔플·체크할 때마다 체크 횟수 배지 & 세션 스냅샷 자동 갱신
+      const origUpdateCardR12 = updateCard;
+      updateCard = function() {
+        origUpdateCardR12.apply(this, arguments);
+        updateWordCheckCountBadgeUI();
+        saveActiveSessionSnapshot();
+      };
+
+      const origUpdateStatsR12 = updateStats;
+      updateStats = function() {
+        origUpdateStatsR12.apply(this, arguments);
+        updateWordCheckCountBadgeUI();
+      };
+
+      // 셔플 버튼 클릭 후에도 즉시 스냅샷 저장
+      ['btnShuffle', 'btnSmartShuffle', 'btnNumeric'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => setTimeout(saveActiveSessionSnapshot, 20));
+      });
+
+      // 앱을 다시 열었을 때 직전에 진행하던 특수/셔플 세션이 있으면 '↩ 이어하기' 버튼에 자동 표시
+      const lastCur = r11LoadJson(R12_SESSION_CUR_KEY, null);
+      const prevExist = r11LoadJson(R12_SESSION_PREV_KEY, null);
+      if (!prevExist && lastCur && (lastCur.isShuffled || lastCur.mode !== 'FULL')) {
+        r11SaveJson(R12_SESSION_PREV_KEY, lastCur);
+      }
+      refreshResumeSessionBtnUI();
+      updateWordCheckCountBadgeUI();
+      updateStats();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(initRound12Features, 40));
+    } else {
+      setTimeout(initRound12Features, 40);
     }
   </script>
 
