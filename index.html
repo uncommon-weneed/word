@@ -5777,16 +5777,16 @@
               <input type="number" id="rangeEnd" placeholder="끝" min="1">
               <button type="button" id="btnRangeCheck" class="mini-btn accent" style="flex:1;">범위체크</button>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem; gap:4px; flex-wrap:wrap;">
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
-                <input type="checkbox" id="globalHideCheck"> 전체 마스킹
-              </label>
-              <div style="display:flex; align-items:center; gap:4px;">
-                <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
-                <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
-                <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
-              </div>
-            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem;">
+  <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
+    <input type="checkbox" id="globalHideCheck"> 전체 마스킹
+  </label>
+  <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
+</div>
+<div class="tool-btn-row">
+  <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
+  <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
+</div>
             <div class="tool-btn-row">
               <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">선택 가리기</button>
               <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">선택 보이기</button>
