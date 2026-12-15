@@ -5529,6 +5529,81 @@
       color: var(--accent);
       border-color: var(--accent-border);
     }
+
+    /* =========================================================
+       ROUND 13: 모바일 리사이저 복구(터치 드래그) · 세로 고정 ·
+       정교화된 선택 일괄 처리 UI
+       ========================================================= */
+    .viewport-resizer,
+    .desc-resizer {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html[data-layout="mobile"] .viewport-box {
+      aspect-ratio: auto !important;
+      height: var(--vp-height, 220px) !important;
+      max-height: 62dvh !important;
+      min-height: 150px !important;
+    }
+    html[data-layout="mobile"] .viewport-resizer {
+      display: flex !important;
+      height: 18px !important;
+      margin: 2px 0;
+      align-items: center;
+      justify-content: center;
+    }
+    html[data-layout="mobile"] .desc-body {
+      height: var(--desc-height, 96px) !important;
+      max-height: 55dvh !important;
+      min-height: 56px !important;
+    }
+    html[data-layout="mobile"] .desc-resizer {
+      display: flex !important;
+      height: 18px !important;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 760px) {
+      .viewport-box {
+        aspect-ratio: auto !important;
+        height: var(--vp-height, 220px) !important;
+        max-height: 62dvh !important;
+        min-height: 150px !important;
+      }
+      .viewport-resizer,
+      .desc-resizer {
+        display: flex !important;
+        height: 18px !important;
+        align-items: center;
+        justify-content: center;
+      }
+      .desc-body {
+        height: var(--desc-height, 96px) !important;
+        max-height: 55dvh !important;
+        min-height: 56px !important;
+      }
+    }
+    .sel-count-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bulk-status-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .mini-btn.danger {
+      background: var(--unknown-bg);
+      color: var(--unknown);
+      border-color: var(--unknown-border);
+    }
   </style>
 </head>
 <body>
@@ -5536,7 +5611,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 정효재 수어 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어교실 중급반 스마트 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -5702,23 +5777,29 @@
               <input type="number" id="rangeEnd" placeholder="끝" min="1">
               <button type="button" id="btnRangeCheck" class="mini-btn accent" style="flex:1;">범위체크</button>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.78rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem; gap:4px; flex-wrap:wrap;">
               <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
-                <input type="checkbox" id="globalHideCheck"> 🙈 전체 마스킹
+                <input type="checkbox" id="globalHideCheck"> 전체 마스킹
               </label>
-              <div style="display:flex; gap:4px;">
-                <button type="button" id="btnSelectAll" class="mini-btn">전체선택</button>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
+                <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
                 <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
               </div>
             </div>
             <div class="tool-btn-row">
-              <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">🙈 선택 가리기</button>
-              <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">👁️ 선택 보이기</button>
+              <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">선택 가리기</button>
+              <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">선택 보이기</button>
+            </div>
+            <div class="tool-btn-row bulk-status-grid">
+              <button type="button" id="btnBulkMarkKnown" class="mini-btn success" title="선택한 단어 일괄 완료 처리">완료</button>
+              <button type="button" id="btnBulkMarkUnknown" class="mini-btn danger" title="선택한 단어 일괄 모름 처리">모름</button>
+              <button type="button" id="btnBulkMarkReview" class="mini-btn warn" title="선택한 단어 일괄 재확인 처리">재확인</button>
+              <button type="button" id="btnBulkMarkNone" class="mini-btn" title="선택한 단어 일괄 미체크 처리">미체크</button>
             </div>
             <div class="tool-btn-row">
-              <button type="button" id="btnBulkMarkKnown" class="mini-btn success" title="선택한 단어 일괄 완료 처리">✅ 선택 완료</button>
-              <button type="button" id="btnBulkMarkReview" class="mini-btn warn" title="선택한 단어 일괄 재확인 처리">⚠️ 선택 재확인</button>
-              <button type="button" id="btnBulkMarkNone" class="mini-btn" title="선택한 단어 일괄 미체크 처리">⚪ 선택 미체크</button>
+              <button type="button" id="btnBulkUndoLastCheck" class="mini-btn accent" title="선택한 단어들의 가장 최근 체크 1회만 일괄 취소">↩ 선택 1회 취소</button>
+              <button type="button" id="btnBulkResetCount" class="mini-btn" title="선택한 단어들의 체크 횟수를 0회로 일괄 초기화">선택 횟수 0으로</button>
             </div>
             <div class="tool-btn-row">
               <button type="button" id="btnStudySelected" class="mini-btn accent">✨ 선택학습</button>
@@ -12070,13 +12151,26 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         document.addEventListener('mousemove', onDrag);
         document.addEventListener('mouseup', stop);
       });
+      const onTouchDrag = e => {
+        if (e.cancelable) e.preventDefault();
+        onDrag(e);
+      };
+      const stopTouch = () => {
+        document.removeEventListener('touchmove', onTouchDrag);
+        document.removeEventListener('touchend', stopTouch);
+        document.removeEventListener('touchcancel', stopTouch);
+        uiPrefs.vpHeight = lastH;
+        saveUiPrefs();
+      };
       resizer.addEventListener('touchstart', e => {
+        if (e.cancelable) e.preventDefault();
         startY = e.touches[0].clientY;
         startH = document.getElementById('dictViewport').getBoundingClientRect().height;
         lastH = Math.round(startH);
-        document.addEventListener('touchmove', onDrag, { passive: true });
-        document.addEventListener('touchend', stop);
-      }, { passive: true });
+        document.addEventListener('touchmove', onTouchDrag, { passive: false });
+        document.addEventListener('touchend', stopTouch);
+        document.addEventListener('touchcancel', stopTouch);
+      }, { passive: false });
       resizer.addEventListener('dblclick', () => {
         const defH = uiPrefs.layout === 'mobile' ? 240 : 360;
         uiPrefs.vpHeight = defH;
@@ -12116,14 +12210,28 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         document.addEventListener('mousemove', onDrag);
         document.addEventListener('mouseup', stop);
       });
+      const onDescTouchDrag = e => {
+        if (e.cancelable) e.preventDefault();
+        onDrag(e);
+      };
+      const stopDescTouch = () => {
+        resizer.classList.remove('dragging');
+        document.removeEventListener('touchmove', onDescTouchDrag);
+        document.removeEventListener('touchend', stopDescTouch);
+        document.removeEventListener('touchcancel', stopDescTouch);
+        uiPrefs.descHeight = lastH;
+        saveUiPrefs();
+      };
       resizer.addEventListener('touchstart', e => {
+        if (e.cancelable) e.preventDefault();
         resizer.classList.add('dragging');
         startY = e.touches[0].clientY;
         startH = bodyEl.getBoundingClientRect().height;
         lastH = Math.round(startH);
-        document.addEventListener('touchmove', onDrag, { passive: true });
-        document.addEventListener('touchend', stop);
-      }, { passive: true });
+        document.addEventListener('touchmove', onDescTouchDrag, { passive: false });
+        document.addEventListener('touchend', stopDescTouch);
+        document.addEventListener('touchcancel', stopDescTouch);
+      }, { passive: false });
       resizer.addEventListener('dblclick', () => {
         uiPrefs.descHeight = 150;
         document.documentElement.style.setProperty('--desc-height', '150px');
@@ -12761,37 +12869,44 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         renderSidebar();
       });
       document.getElementById('btnSelectAll').addEventListener('click', () => {
-        wordList.forEach(w => selectedWords.add(w.id));
+        const visible = (typeof getVisibleSidebarItems === 'function') ? getVisibleSidebarItems() : getCurrentScopePool();
+        selectedWords.clear();
+        visible.forEach(w => selectedWords.add(w.id));
         renderSidebar();
-        showToast('전체 단어를 선택했습니다.');
+        if (typeof updateSelectedCountBadgeUI === 'function') updateSelectedCountBadgeUI();
+        showToast(`현재 필터 목록 ${visible.length}개만 선택했습니다.`);
       });
       document.getElementById('btnDeselectAll').addEventListener('click', () => {
         selectedWords.clear();
         renderSidebar();
+        if (typeof updateSelectedCountBadgeUI === 'function') updateSelectedCountBadgeUI();
         showToast('선택을 해제했습니다.');
       });
       document.getElementById('btnMaskSelected').addEventListener('click', () => {
         if (selectedWords.size === 0) { showToast('체크박스로 가릴 단어를 먼저 선택해주세요.'); return; }
         selectedWords.forEach(id => hiddenWords.add(id));
         renderSidebar();
-        showToast(`🙈 선택한 ${selectedWords.size}개 단어를 한 번에 가렸습니다.`);
+        showToast(`선택한 ${selectedWords.size}개 단어를 한 번에 가렸습니다.`);
       });
       document.getElementById('btnUnmaskSelected').addEventListener('click', () => {
         if (selectedWords.size === 0) { showToast('체크박스로 보이게 할 단어를 먼저 선택해주세요.'); return; }
         selectedWords.forEach(id => hiddenWords.delete(id));
         renderSidebar();
-        showToast(`👁️ 선택한 ${selectedWords.size}개 단어의 마스킹을 해제했습니다.`);
+        showToast(`선택한 ${selectedWords.size}개 단어의 마스킹을 해제했습니다.`);
       });
       const applyBulkStatusToSelected = (type, label) => {
         if (selectedWords.size === 0) { showToast('체크박스로 단어를 먼저 선택해주세요.'); return; }
-        const targets = wordList.filter(w => selectedWords.has(w.id));
+        const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+        const targets = scopePool.filter(w => selectedWords.has(w.id));
+        if (targets.length === 0) { showToast('현재 목록에 선택된 단어가 없습니다.'); return; }
         targets.forEach(w => {
-          const wk = getWordKey(w.id);
+          const itemCat = getItemCatKey(w);
+          const wk = getWordKey(w.id, itemCat);
           if (type === 'none') {
             delete statusMap[wk];
           } else {
             statusMap[wk] = type;
-            recordTodayStudyHit(w, type, currentCatKey);
+            recordTodayStudyHit(w, type, itemCat);
           }
         });
         syncUserRecords();
@@ -12800,17 +12915,24 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         updateCard();
         showToast(`${label} (${targets.length}개 단어 일괄 적용)`);
       };
-      document.getElementById('btnBulkMarkKnown').addEventListener('click', () => applyBulkStatusToSelected('known', '✅ 일괄 완료'));
-      document.getElementById('btnBulkMarkReview').addEventListener('click', () => applyBulkStatusToSelected('review', '⚠️ 일괄 재확인'));
-      document.getElementById('btnBulkMarkNone').addEventListener('click', () => applyBulkStatusToSelected('none', '⚪ 일괄 미체크'));
+      document.getElementById('btnBulkMarkKnown').addEventListener('click', () => applyBulkStatusToSelected('known', '일괄 완료'));
+      document.getElementById('btnBulkMarkUnknown').addEventListener('click', () => applyBulkStatusToSelected('unknown', '일괄 모름'));
+      document.getElementById('btnBulkMarkReview').addEventListener('click', () => applyBulkStatusToSelected('review', '일괄 재확인'));
+      document.getElementById('btnBulkMarkNone').addEventListener('click', () => applyBulkStatusToSelected('none', '일괄 미체크'));
       document.getElementById('btnStudySelected').addEventListener('click', () => {
         if (selectedWords.size === 0) { showToast('선택된 단어가 없습니다.'); return; }
+        if (typeof archiveCurrentSessionBeforeSwitch === 'function') archiveCurrentSessionBeforeSwitch();
+        const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+        const targets = scopePool.filter(w => selectedWords.has(w.id));
+        if (targets.length === 0) { showToast('현재 목록에 선택된 단어가 없습니다.'); return; }
         clearAllTimers();
         currentMode = 'CUSTOM';
-        activeList = wordList.filter(w => selectedWords.has(w.id));
+        activeList = [...targets];
         if (isShuffled) shuffleArray(activeList);
         currentIndex = 0;
-        updateModeBadge(`✨ 선택 학습 (${activeList.length})`, 'CUSTOM');
+        isRevealed = (studyType === 'VOCAB');
+        updateModeBadge(`선택 학습 (${activeList.length})`, 'CUSTOM');
+        updateStats();
         updateCard();
         renderSidebar();
         closeMobileDrawer();
@@ -15028,6 +15150,265 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.addEventListener('DOMContentLoaded', () => setTimeout(initRound12Features, 40));
     } else {
       setTimeout(initRound12Features, 40);
+    }
+
+    /* =========================================================
+       ROUND 13: 날짜별 개별 탭 분리 · 필터 범위 전체선택 ·
+       선택 일괄 직전 1회 취소/초기화 · 모바일 세로 고정
+       ========================================================= */
+    function getVisibleSidebarItems() {
+      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+      const query = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase();
+      let list = [...scopePool];
+
+      if (currentSidebarFilter === 'bookmarked') {
+        list = list.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
+      } else if (currentSidebarFilter !== 'all') {
+        list = list.filter(item => (statusMap[getWordKey(item.id, getItemCatKey(item))] || 'none') === currentSidebarFilter);
+      }
+
+      if (typeof currentCountFilter !== 'undefined' && currentCountFilter !== 'all') {
+        list = list.filter(item => {
+          const cnt = getWordCheckCountSafe(getWordKey(item.id, getItemCatKey(item)));
+          if (currentCountFilter === '0') return cnt === 0;
+          if (currentCountFilter === '1') return cnt === 1;
+          if (currentCountFilter === '2') return cnt === 2;
+          if (currentCountFilter === '3plus') return cnt >= 3;
+          return true;
+        });
+      }
+
+      if (query) {
+        list = list.filter(item => {
+          const tl = (item.text || '').toLowerCase();
+          return tl.includes(query) || String(item.id).includes(query) || matchKoreanLiveQuery(tl, getHangulChoseong(tl), query);
+        });
+      }
+      return list;
+    }
+
+    function updateSelectedCountBadgeUI() {
+      const el = document.getElementById('sidebarSelectedCountBadge');
+      if (!el) return;
+      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+      const validCnt = scopePool.filter(w => selectedWords.has(w.id)).length;
+      el.textContent = `선택 ${validCnt}`;
+    }
+
+    function bulkUndoLastCheckForSelected() {
+      if (selectedWords.size === 0) {
+        showToast('직전 체크를 취소할 단어를 먼저 선택해주세요.');
+        return;
+      }
+      const prof = getCurrentUserProfile();
+      if (!prof) { showToast('사용자 프로필을 찾을 수 없습니다.'); return; }
+      if (!prof.wordHistory) prof.wordHistory = {};
+
+      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+      const targets = scopePool.filter(w => selectedWords.has(w.id));
+      let undoneCount = 0;
+
+      targets.forEach(w => {
+        const itemCat = getItemCatKey(w);
+        const wk = getWordKey(w.id, itemCat);
+        const hist = Array.isArray(prof.wordHistory[wk]) ? prof.wordHistory[wk] : [];
+        if (hist.length > 0) {
+          const popped = hist.pop();
+          if (popped && popped.t && typeof decrementTodayLogIfSameDay === 'function') {
+            decrementTodayLogIfSameDay(prof, popped.t, itemCat, w.id);
+          }
+          if (hist.length > 0) {
+            statusMap[wk] = hist[hist.length - 1].s;
+          } else {
+            delete statusMap[wk];
+          }
+          undoneCount++;
+        } else if (statusMap[wk]) {
+          delete statusMap[wk];
+          undoneCount++;
+        }
+      });
+
+      if (undoneCount === 0) {
+        showToast('선택된 단어 중 취소할 체크 기록이 없습니다.');
+        return;
+      }
+      syncUserRecords();
+      if (typeof renderTodayWordLog === 'function') renderTodayWordLog();
+      updateStats();
+      renderSidebar();
+      updateCard();
+      showToast(`선택한 ${undoneCount}개 단어의 직전 체크 1회를 취소했습니다.`);
+    }
+
+    function bulkResetCheckCountForSelected() {
+      if (selectedWords.size === 0) {
+        showToast('초기화할 단어를 먼저 선택해주세요.');
+        return;
+      }
+      const prof = getCurrentUserProfile();
+      if (!prof) return;
+      if (!prof.wordHistory) prof.wordHistory = {};
+
+      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+      const targets = scopePool.filter(w => selectedWords.has(w.id));
+      let resetCnt = 0;
+
+      targets.forEach(w => {
+        const itemCat = getItemCatKey(w);
+        const wk = getWordKey(w.id, itemCat);
+        const hist = Array.isArray(prof.wordHistory[wk]) ? prof.wordHistory[wk] : [];
+        if (hist.length > 0 || statusMap[wk]) {
+          hist.forEach(entry => {
+            if (entry && entry.t && typeof decrementTodayLogIfSameDay === 'function') {
+              decrementTodayLogIfSameDay(prof, entry.t, itemCat, w.id);
+            }
+          });
+          prof.wordHistory[wk] = [];
+          delete statusMap[wk];
+          resetCnt++;
+        }
+      });
+
+      if (resetCnt === 0) {
+        showToast('선택된 단어 중 초기화할 기록이 없습니다.');
+        return;
+      }
+      syncUserRecords();
+      if (typeof renderTodayWordLog === 'function') renderTodayWordLog();
+      updateStats();
+      renderSidebar();
+      updateCard();
+      showToast(`선택한 ${resetCnt}개 단어의 체크 횟수를 0회로 초기화했습니다.`);
+    }
+
+    function openDateLogAsDedicatedTab(dateStr, options = {}) {
+      const targetDate = dateStr || getTodayDateStr();
+      const { shuffle = false, filterCatKey = null } = options;
+      const items = collectDateLogWords(targetDate, filterCatKey);
+      if (items.length === 0) {
+        showToast(`${targetDate}에 다시 학습할 단어가 없습니다.`);
+        return;
+      }
+
+      const shortDate = targetDate === getTodayDateStr() ? '오늘' : targetDate.slice(5);
+      const catSuffix = filterCatKey && CATEGORIES[filterCatKey] ? `·${CATEGORIES[filterCatKey].title}` : '';
+      const tabKey = `date_tab_${targetDate}_${filterCatKey || 'all'}`;
+      const tabTitle = `📅 ${shortDate}${catSuffix} (${items.length})`;
+
+      // 기존에 보고 있던 탭 상태를 먼저 저장해 절대 겹치지 않게 보호!
+      if (typeof saveCurrentTabState === 'function') saveCurrentTabState();
+
+      // 이미 같은 날짜 탭이 열려 있으면 그 탭으로 이동, 없으면 새 개별 탭 생성
+      let existingTab = tabs.find(t => t.virtualDateKey === tabKey);
+      const preparedList = [...items];
+      if (shuffle) shuffleArray(preparedList);
+
+      if (!existingTab) {
+        const newId = 'tab_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        existingTab = {
+          id: newId,
+          virtualDateKey: tabKey,
+          name: tabTitle,
+          currentCatKey: currentCatKey,
+          wordList: [...preparedList],
+          fullActiveList: [...preparedList],
+          activeList: [...preparedList],
+          sessionBaseList: [...preparedList],
+          currentIndex: 0,
+          isRevealed: (studyType === 'VOCAB'),
+          isShuffled: !!shuffle,
+          currentMode: 'DATE_LOG',
+          modeLabel: `📅 ${shortDate}${catSuffix} 복습 (${preparedList.length})`,
+          studyType: studyType || 'TEST',
+          selectedWords: new Set(),
+          hiddenWords: new Set(),
+          isGlobalHidden: false
+        };
+        tabs.push(existingTab);
+      } else {
+        existingTab.name = tabTitle;
+        existingTab.wordList = [...preparedList];
+        existingTab.fullActiveList = [...preparedList];
+        existingTab.sessionBaseList = [...preparedList];
+        // 이미 열려있던 탭의 셔플 순서가 있다면 유지하되, 비어있으면 갱신
+        if (!existingTab.activeList || existingTab.activeList.length === 0) {
+          existingTab.activeList = [...preparedList];
+          existingTab.currentIndex = 0;
+        }
+      }
+
+      activeTabId = existingTab.id;
+      wordList = [...existingTab.wordList];
+      fullActiveList = [...existingTab.fullActiveList];
+      activeList = [...existingTab.activeList];
+      sessionBaseList = [...existingTab.sessionBaseList];
+      currentIndex = Math.max(0, Math.min(existingTab.currentIndex || 0, activeList.length - 1));
+      isRevealed = (studyType === 'VOCAB');
+      isShuffled = !!existingTab.isShuffled;
+      currentMode = 'DATE_LOG';
+      selectedWords.clear();
+      currentSidebarFilter = 'all';
+      currentCountFilter = 'all';
+
+      document.querySelectorAll('#sidebarStatusFilter .filter-chip, #sidebarCountFilter .filter-chip').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === 'all' || b.getAttribute('data-count-filter') === 'all');
+      });
+
+      clearAllTimers();
+      updateOrderButtonUI(isShuffled ? 'shuffle' : 'numeric');
+      updateModeBadge(existingTab.modeLabel, 'CUSTOM');
+      renderTabsUI();
+      updateStats();
+      updateCard();
+      renderSidebar();
+      closeMobileDrawer();
+      if (typeof saveActiveSessionSnapshot === 'function') saveActiveSessionSnapshot();
+      showToast(`${tabTitle} 개별 탭으로 열었습니다. 기존 과목 탭은 그대로 유지됩니다.`);
+    }
+
+    function lockMobilePortraitIfPossible() {
+      const isMobileLike = document.documentElement.getAttribute('data-layout') === 'mobile' || window.innerWidth <= 760;
+      if (!isMobileLike) return;
+      try {
+        if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+          screen.orientation.lock('portrait-primary').catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function initRound13Features() {
+      // 1) 날짜별 학습 시작을 개별 탭 생성 방식으로 교체 (이전 카테고리와 완전 분리)
+      startDateLogStudy = openDateLogAsDedicatedTab;
+
+      // 2) 선택 일괄 직전 1회 취소 & 선택 횟수 0 초기화 바인딩
+      const bUndo = document.getElementById('btnBulkUndoLastCheck');
+      if (bUndo) bUndo.addEventListener('click', bulkUndoLastCheckForSelected);
+      const bReset = document.getElementById('btnBulkResetCount');
+      if (bReset) bReset.addEventListener('click', bulkResetCheckCountForSelected);
+
+      // 3) 사이드바 체크박스 변경 시 선택 개수 배지 실시간 갱신
+      const sbList = document.getElementById('sidebarList');
+      if (sbList) {
+        sbList.addEventListener('change', () => setTimeout(updateSelectedCountBadgeUI, 0));
+      }
+      const origRenderSb13 = renderSidebar;
+      renderSidebar = function() {
+        origRenderSb13.apply(this, arguments);
+        updateSelectedCountBadgeUI();
+      };
+
+      // 4) 모바일 세로 고정 시도 (첫 터치 시 브라우저 정책 충족)
+      lockMobilePortraitIfPossible();
+      document.addEventListener('touchstart', lockMobilePortraitIfPossible, { once: true, passive: true });
+
+      updateSelectedCountBadgeUI();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(initRound13Features, 60));
+    } else {
+      setTimeout(initRound13Features, 60);
     }
   </script>
 
