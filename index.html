@@ -6453,6 +6453,84 @@
       display: none !important;
     }
 
+  
+    /* =========================================================
+       ROUND 19: 영상 크기 조절바 1:1 정상화 · 단어 헤더 오버플로우 완전 차단
+       ========================================================= */
+
+    /* 1) 영상 뷰포트 높이가 모든 모드(일반/영상확대/집중/모바일)에서 --vp-height를 1:1 정확히 추종 */
+    html:not([data-cover-screen="true"]) .viewport-box,
+    html:not([data-cover-screen="true"])[data-pc-layout="cinema"] .viewport-box,
+    html:not([data-cover-screen="true"]) body.zen-mode .viewport-box {
+      aspect-ratio: auto !important;
+      height: var(--vp-height, 360px) !important;
+      min-height: 150px !important;
+      max-height: 78vh !important;
+    }
+    html[data-layout="mobile"]:not([data-cover-screen="true"]) .viewport-box {
+      height: var(--vp-height, 240px) !important;
+      min-height: 140px !important;
+      max-height: 68dvh !important;
+    }
+    body.r19-resizing-vp {
+      user-select: none !important;
+      cursor: row-resize !important;
+    }
+    body.r19-resizing-vp .viewport-box video,
+    body.r19-resizing-vp iframe {
+      pointer-events: none !important;
+    }
+    .viewport-resizer.dragging {
+      background: var(--accent-soft) !important;
+    }
+
+    /* 2) 단어 헤더 카드 내부 오버플로우 완전 차단 & 5개 퀵 아이콘 컴팩트 정렬 */
+    .word-header-card {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .word-header-main {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .word-quick-icons {
+      display: inline-flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+      flex-shrink: 0 !important;
+      align-self: flex-start !important;
+      margin-top: 2px;
+    }
+    .word-quick-icons .circle-icon-btn {
+      width: 31px !important;
+      height: 31px !important;
+      border-radius: 9px !important;
+      font-size: 0.86rem !important;
+      flex-shrink: 0 !important;
+    }
+    .circle-icon-btn.has-tip-active {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+    }
+    @media (max-width: 520px) {
+      .word-quick-icons .circle-icon-btn {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.8rem !important;
+        border-radius: 8px !important;
+      }
+      .word-quick-icons {
+        gap: 3px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -6819,16 +6897,13 @@
                   <div class="word-pair-actions">
                     <button type="button" id="btnAddConfusablePair" class="pair-mini-btn" title="현재 단어와 헷갈리는 짝꿍 단어 영구 연결">+ 헷갈리는 짝</button>
                     <button type="button" id="btnAddToDeckCurrent" class="pair-mini-btn" title="현재 단어를 나만의 커스텀 단어장에 담기">+ 내 단어장</button>
-                    <button type="button" id="btnPopoutCurrentWord" class="pair-mini-btn" title="현재 단어를 독립 팝업 카드로 띄워 비교">🪟 팝업</button>
-                  </div>
-                  <div class="word-tip-inline" id="wordTipRow" title="클릭하여 나만의 암기 팁 입력/수정">
-                    <span class="word-tip-icon">📝</span>
-                    <span id="wordTipText" class="word-tip-text">암기 팁 입력...</span>
                   </div>
                 </div>
                 <div class="word-pair-chips-bar" id="wordPairChips"></div>
               </div>
                   <div class="word-quick-icons">
+                    <button type="button" id="btnPopoutCurrentWord" class="circle-icon-btn" title="현재 단어를 독립 팝업 창으로 띄워 비교">🪟</button>
+                    <button type="button" id="btnEditWordTip" class="circle-icon-btn" title="암기 팁 메모 작성/보기">📝</button>
                     <button type="button" id="btnCompareCurrentWord" class="circle-icon-btn" title="이 단어를 비교함에 담기 / 빼기">⚖️</button>
                     <button type="button" id="btnBookmarkWord" class="circle-icon-btn" title="즐겨찾기">☆</button>
                     <button type="button" id="btnQuickTts" class="circle-icon-btn" title="발음 듣기">🔊</button>
@@ -13098,26 +13173,35 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const resizer = document.getElementById('vpResizer');
       if (!resizer) return;
       let startY = 0, startH = 0, lastH = 360;
+      const isMobView = () => (uiPrefs.layout === 'mobile' || window.innerWidth <= 760);
+      const setDragState = (active) => {
+        resizer.classList.toggle('dragging', active);
+        document.body.classList.toggle('r19-resizing-vp', active);
+      };
       const onDrag = e => {
-        const y = e.touches ? e.touches[0].clientY : e.clientY;
-        const maxH = Math.round(window.innerHeight * (uiPrefs.layout === 'mobile' ? 0.62 : 0.78));
-        const h = Math.round(Math.max(170, Math.min(maxH, startH + (y - startY))));
+        const pt = e.touches ? e.touches[0] : e;
+        if (!pt) return;
+        const y = pt.clientY;
+        const minH = isMobView() ? 140 : 170;
+        const maxH = Math.round(window.innerHeight * (isMobView() ? 0.68 : 0.78));
+        const h = Math.round(Math.max(minH, Math.min(maxH, startH + (y - startY))));
         lastH = h;
         document.documentElement.style.setProperty('--vp-height', `${h}px`);
       };
       const stop = () => {
+        setDragState(false);
         document.removeEventListener('mousemove', onDrag);
         document.removeEventListener('mouseup', stop);
-        document.removeEventListener('touchmove', onDrag);
-        document.removeEventListener('touchend', stop);
         uiPrefs.vpHeight = lastH;
         saveUiPrefs();
       };
       resizer.addEventListener('mousedown', e => {
         e.preventDefault();
+        const vpEl = document.getElementById('dictViewport');
         startY = e.clientY;
-        startH = document.getElementById('dictViewport').getBoundingClientRect().height;
+        startH = vpEl ? vpEl.getBoundingClientRect().height : (uiPrefs.vpHeight || 360);
         lastH = Math.round(startH);
+        setDragState(true);
         document.addEventListener('mousemove', onDrag);
         document.addEventListener('mouseup', stop);
       });
@@ -13126,6 +13210,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         onDrag(e);
       };
       const stopTouch = () => {
+        setDragState(false);
         document.removeEventListener('touchmove', onTouchDrag);
         document.removeEventListener('touchend', stopTouch);
         document.removeEventListener('touchcancel', stopTouch);
@@ -13134,15 +13219,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       };
       resizer.addEventListener('touchstart', e => {
         if (e.cancelable) e.preventDefault();
+        if (!e.touches || !e.touches[0]) return;
+        const vpEl = document.getElementById('dictViewport');
         startY = e.touches[0].clientY;
-        startH = document.getElementById('dictViewport').getBoundingClientRect().height;
+        startH = vpEl ? vpEl.getBoundingClientRect().height : (uiPrefs.vpHeight || 240);
         lastH = Math.round(startH);
+        setDragState(true);
         document.addEventListener('touchmove', onTouchDrag, { passive: false });
         document.addEventListener('touchend', stopTouch);
         document.addEventListener('touchcancel', stopTouch);
       }, { passive: false });
       resizer.addEventListener('dblclick', () => {
-        const defH = uiPrefs.layout === 'mobile' ? 240 : 360;
+        const defH = isMobView() ? 240 : 360;
         uiPrefs.vpHeight = defH;
         document.documentElement.style.setProperty('--vp-height', `${defH}px`);
         saveUiPrefs();
@@ -17059,20 +17147,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     // 3) 카드 한 줄 암기 팁 메모
     function renderCurrentWordTip() {
-      const row = document.getElementById('wordTipRow');
-      const txt = document.getElementById('wordTipText');
-      if (!row || !txt || !activeList || !activeList[currentIndex]) return;
+      const btn = document.getElementById('btnEditWordTip');
+      if (!btn || !activeList || !activeList[currentIndex]) return;
       const cur = activeList[currentIndex];
       const wKey = `${getItemCatKey(cur)}_${cur.id}`;
       const tips = getWordTipsMap();
       const tip = (tips[wKey] || '').trim();
-      if (tip) {
-        row.classList.add('has-tip');
-        txt.textContent = tip;
-      } else {
-        row.classList.remove('has-tip');
-        txt.textContent = '나만의 암기 팁을 입력해 보세요 (클릭하여 편집)';
-      }
+      btn.classList.toggle('has-tip-active', !!tip);
+      btn.title = tip ? `📝 암기 팁: ${tip} (클릭하여 수정)` : '암기 팁 메모 작성/보기';
     }
 
     function editWordTipForKey(wKey, displayLabel) {
@@ -17334,8 +17416,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const label = parseWordTerms(cur.text)[0] || cur.text;
         editWordTipForKey(`${getItemCatKey(cur)}_${cur.id}`, label);
       };
-      const tipRowEl = document.getElementById('wordTipRow');
-      if (tipRowEl) tipRowEl.addEventListener('click', openTipEditor);
+      const tipBtnEl = document.getElementById('btnEditWordTip');
+      if (tipBtnEl) tipBtnEl.addEventListener('click', openTipEditor);
 
       // 기존 헤더 dailyGoalPill(진도·잔디 달력) 클릭 동작 보존
 
@@ -17350,7 +17432,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           return;
         }
         // 2) 메인 학습 카드 영역 우클릭
-        const cardHit = e.target.closest && e.target.closest('.word-header-block, .card-title-row, #dictMediaTarget');
+        const cardHit = e.target.closest && e.target.closest('.word-header-card, #dictViewport, #dictMediaTarget');
         if (cardHit && activeList && activeList[currentIndex]) {
           e.preventDefault();
           const cur = activeList[currentIndex];
