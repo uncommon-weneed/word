@@ -7416,6 +7416,233 @@
       white-space: nowrap;
     }
 
+  
+    /* =========================================================
+       ROUND 27: 관리자 버튼 숨김 · PIN 입력 박스 · 유사수형 칩/전체 디자인 통일 · 박스 고정
+       ========================================================= */
+    /* 1) 일반 사용자에게 관리자 인증 버튼 완전 숨김 (홈에서 '관리자' 입력 또는 Ctrl+Shift+A로 진입) */
+    #btnToggleAdminLogin,
+    #btnToggleModalAdminLogin {
+      display: none !important;
+    }
+
+    /* 2) 수강생 비밀번호(PIN) 입력 박스 */
+    .welcome-pin-box {
+      margin: 6px 0 4px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft, rgba(59,130,246,0.06));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .welcome-pin-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* 3) PC 인사이트 패널 (헷갈리는 짝 · 유사 수형 추천 · 최근 본 단어) 디자인 통일 및 높이 고정 */
+    .pc-insight-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .pc-insight-block {
+      background: var(--bg-subtle) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      padding: 10px 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 7px !important;
+      min-height: 76px !important;
+      max-height: 112px !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      min-width: 0 !important;
+    }
+    .pc-insight-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      font-size: 0.76rem !important;
+      font-weight: 800 !important;
+      color: var(--text-secondary) !important;
+      line-height: 1.2 !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    .pc-insight-chips {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: flex-start !important;
+      align-content: flex-start !important;
+      gap: 6px !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding-right: 2px !important;
+      scrollbar-width: thin !important;
+    }
+    .pc-insight-chips::-webkit-scrollbar { width: 4px; }
+    .pc-insight-chips::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+    .pc-insight-chip,
+    .pc-suggest-chip,
+    .pc-insight-chips .word-pair-chip,
+    .pc-insight-chips .mini-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      height: 28px !important;
+      max-width: 100% !important;
+      padding: 0 10px !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: var(--bg-surface) !important;
+      color: var(--text-primary) !important;
+      font-size: 0.75rem !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      cursor: pointer !important;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+      box-sizing: border-box !important;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease !important;
+    }
+    .pc-insight-chip:hover,
+    .pc-suggest-chip:hover,
+    .pc-insight-chips .word-pair-chip:hover {
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+      background: var(--accent-soft, rgba(59,130,246,0.08)) !important;
+      transform: translateY(-1px);
+    }
+
+    /* 4) 전반적 디자인 통일성 & 칸 넘침/줄바꿈/박스 크기 변동 방지 */
+    .mini-btn,
+    .filter-chip,
+    .mark-btn,
+    .nav-btn,
+    .admin-flt-btn,
+    .admin-group-chip,
+    .btn-primary,
+    .btn-secondary {
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+    .filter-chips {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .filter-chip {
+      height: 27px;
+      padding: 0 8px;
+      font-size: 0.73rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 8px;
+    }
+    .study-left-col,
+    .study-right-col,
+    .sidebar-panel,
+    .desc-card {
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .desc-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .admin-pin-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .admin-pin-badge.has-pin {
+      color: var(--known);
+      border-color: rgba(16,185,129,0.28);
+    }
+
+  
+    /* =========================================================
+       ROUND 29: 신규/복습 구분 배지 + 오늘 학습(신규·복습) 세분화 카운트
+       ========================================================= */
+    .word-meta-row .word-stage-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 58px !important;
+      min-width: 58px !important;
+      max-width: 58px !important;
+      height: 24px !important;
+      min-height: 24px !important;
+      padding: 0 6px !important;
+      border-radius: 999px !important;
+      font-size: 0.7rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .word-stage-badge.stage-new {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--known);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .word-stage-badge.stage-review {
+      background: rgba(99, 102, 241, 0.14);
+      color: #6366f1;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    .today-breakdown-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.88;
+      margin-left: 2px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .today-breakdown-chip .tb-new { color: var(--known); }
+    .today-breakdown-chip .tb-rev { color: #6366f1; }
+    .r29-log-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    @media (max-width: 560px) {
+      .today-breakdown-chip { font-size: 0.67rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -7431,6 +7658,13 @@
         <div class="welcome-id-row">
           <input type="text" id="inputUserId" class="welcome-input" placeholder="승인된 아이디 입력 (예: 홍길동)" autocomplete="off">
           <button type="button" id="btnWelcomeLogin" class="btn-primary">확인</button>
+        </div>
+        <div id="welcomePinBox" class="welcome-pin-box" style="display:none;">
+          <div id="welcomePinLabel" class="welcome-pin-label">🔑 비밀번호를 입력해 주세요</div>
+          <div class="welcome-id-row" style="margin-bottom:0;">
+            <input type="password" id="inputUserPin" class="welcome-input" placeholder="비밀번호 (4자리 이상)" autocomplete="current-password">
+            <button type="button" id="btnWelcomePinSubmit" class="btn-primary">입장 확인</button>
+          </div>
         </div>
         <div id="userStatusMsg" style="font-size:0.76rem; color:var(--text-muted); line-height:1.45;">
           관리자 승인을 받은 아이디만 학습 화면에 입장할 수 있습니다.
@@ -7465,12 +7699,12 @@
           <div id="adminKpiWelcome" class="admin-kpi-strip"></div>
           <div id="adminPendingList"></div>
           <div class="preapprove-row">
-            <input type="text" id="preapproveInputWelcome" placeholder="수강생 아이디 등록 (쉼표로 여러 명 일괄 가능: 홍길동, 김철수)...">
+            <input type="text" id="preapproveInputWelcome" placeholder="수강생 아이디 등록 (쉼표로 여러 명 일괄 가능: 홍길동, 김철수)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             <button type="button" id="btnPreapproveWelcome" class="mini-btn accent">➕ 사전 승인</button>
           </div>
           <div id="adminGroupBarWelcome" class="admin-group-bar"></div>
           <div class="admin-filter-toolbar">
-            <input type="text" id="adminSearchWelcome" class="admin-search-input" placeholder="🔍 수강생 아이디 검색...">
+            <input type="text" id="adminSearchWelcome" class="admin-search-input" placeholder="🔍 수강생 아이디 검색..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             <div class="admin-filter-pills" data-target="welcome">
               <button type="button" class="admin-flt-btn active" data-flt="all">전체</button>
               <button type="button" class="admin-flt-btn" data-flt="active">수강중</button>
@@ -7512,7 +7746,7 @@
             </div>
             <div class="admin-batch-field" style="margin-top:6px;">
               <span>📢 공통 공지 문구 (선택)</span>
-              <input type="text" id="batchNoticeWelcome" class="admin-search-input" placeholder="예: 1기 수어 과정 (종강일: 12/31) — 비우면 기존 유지">
+              <input type="text" id="batchNoticeWelcome" class="admin-search-input" placeholder="예: 1기 수어 과정 (종강일: 12/31) — 비우면 기존 유지" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
               <div style="display:flex; gap:4px;">
@@ -7576,8 +7810,8 @@
           <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">사전</button>
           <button type="button" id="btnOpenCompareModal" class="icon-btn header-compare-btn" title="담아둔 수어 단어들 나란히 비교 보기 (최대 4개)">비교<span id="headerCompareCount" class="compare-count-badge">0</span></button>
           <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">진도</button>
-          <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 체크한 단어 로그 보기">
-            오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span>
+          <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 신규/복습 학습 로그 보기">
+            오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span><span id="todayBreakdownText" class="today-breakdown-chip"> (신규 0 · 복습 0)</span>
           </button>
           <button type="button" id="btnToggleZenMode" class="icon-btn zen-trigger-btn" title="집중 모드 켜기/끄기 (단축키 Z)">집중</button>
           <button type="button" id="btnOpenSettings" class="icon-btn primary" title="설정 및 도구 팝업 열기">설정</button>
@@ -7617,7 +7851,7 @@
           </div>
 
           <div class="search-row">
-            <input type="text" id="searchInput" class="search-input" placeholder="🔍 검색 또는 #번호 입력 후 Enter">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 검색 또는 #번호 입력 후 Enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             <button type="button" id="btnJumpNextUnchecked" class="mini-btn" title="다음 미체크 단어로 바로 이동" style="white-space:nowrap; padding:0 9px; flex-shrink:0;">⏭️ 미체크</button>
           </div>
 
@@ -7831,6 +8065,7 @@
                   <div class="word-header-main">
                     <div class="word-meta-row">
                       <span class="word-num-badge" id="wordNumBadge">#1</span>
+                      <span class="word-stage-badge stage-new" id="wordStageBadge" title="처음 보는 신규 단어">🌱 신규</span>
                       <span class="status-dot-badge badge-none" id="wordStatusBadge">미체크</span>
                       <button type="button" id="wordCheckCountBadge" class="check-count-pill" title="클릭하여 이 단어의 체크 횟수(1회·2회 등) 이력 수정">체크 0회 ✎</button>
                     </div>
@@ -8247,7 +8482,14 @@
         <p style="margin:0; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
           전환할 <b>승인된 아이디</b>를 입력하세요.
         </p>
-        <input type="text" id="modalNicknameInput" class="welcome-input" placeholder="승인된 아이디 입력...">
+        <input type="text" id="modalNicknameInput" class="welcome-input" placeholder="승인된 아이디 입력..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div id="modalPinBox" class="welcome-pin-box" style="display:none; margin-top:6px;">
+          <div id="modalPinLabel" class="welcome-pin-label">🔑 비밀번호를 입력해 주세요</div>
+          <div class="welcome-id-row" style="margin-bottom:0;">
+            <input type="password" id="inputModalUserPin" class="welcome-input" placeholder="비밀번호 (4자리 이상)" autocomplete="current-password">
+            <button type="button" id="btnModalPinSubmit" class="btn-primary">확인</button>
+          </div>
+        </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <button type="button" id="btnExplicitLogout" class="mini-btn danger" title="현재 기기에서 자동 로그인을 해제하고 첫 화면으로 이동">로그아웃</button>
           <button type="button" id="btnToggleModalAdminLogin" class="admin-toggle-link">🔐 관리자 인증</button>
@@ -8271,12 +8513,12 @@
           <div id="adminKpiModal" class="admin-kpi-strip"></div>
           <div id="modalAdminPendingList"></div>
           <div class="preapprove-row">
-            <input type="text" id="preapproveInputModal" placeholder="수강생 아이디 등록 (쉼표로 여러 명 일괄 가능)...">
+            <input type="text" id="preapproveInputModal" placeholder="수강생 아이디 등록 (쉼표로 여러 명 일괄 가능)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             <button type="button" id="btnPreapproveModal" class="mini-btn accent">➕ 사전 승인</button>
           </div>
           <div id="adminGroupBarModal" class="admin-group-bar"></div>
           <div class="admin-filter-toolbar">
-            <input type="text" id="adminSearchModal" class="admin-search-input" placeholder="🔍 수강생 아이디 검색...">
+            <input type="text" id="adminSearchModal" class="admin-search-input" placeholder="🔍 수강생 아이디 검색..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             <div class="admin-filter-pills" data-target="modal">
               <button type="button" class="admin-flt-btn active" data-flt="all">전체</button>
               <button type="button" class="admin-flt-btn" data-flt="active">수강중</button>
@@ -8318,7 +8560,7 @@
             </div>
             <div class="admin-batch-field" style="margin-top:6px;">
               <span>📢 공통 공지 문구 (선택)</span>
-              <input type="text" id="batchNoticeModal" class="admin-search-input" placeholder="예: 1기 수어 과정 (종강일: 12/31) — 비우면 기존 유지">
+              <input type="text" id="batchNoticeModal" class="admin-search-input" placeholder="예: 1기 수어 과정 (종강일: 12/31) — 비우면 기존 유지" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
               <div style="display:flex; gap:4px;">
@@ -8510,7 +8752,7 @@
         <button type="button" class="modal-close-btn" id="btnCloseCatTreeX">✕</button>
       </div>
       <div class="cat-tree-toolbar">
-        <input type="text" id="catTreeSearchInput" class="cat-tree-search" placeholder="🔍 과목·분야명 검색 (예: 의학, 법률, 기타, 음식)...">
+        <input type="text" id="catTreeSearchInput" class="cat-tree-search" placeholder="🔍 과목·분야명 검색 (예: 의학, 법률, 기타, 음식)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <label class="cat-tree-hidden-toggle" title="sign_data.js에서 hidden: true로 숨겨둔 과목도 함께 표시합니다">
           <input type="checkbox" id="chkShowHiddenCats">
           <span>🔒 숨김 과목 표시</span>
@@ -9495,7 +9737,12 @@
       if (wordItem && wordItem.id !== undefined) {
         const wKey = `${targetCatKey}_${wordItem.id}`;
         if (!Array.isArray(prof.wordHistory[wKey])) prof.wordHistory[wKey] = [];
-        prof.wordHistory[wKey].push({ s: statusType, t: nowIso });
+        const isFirstEver = prof.wordHistory[wKey].length === 0;
+        prof.wordHistory[wKey].push({ s: statusType, t: nowIso, isNew: isFirstEver });
+        if (!prof.dailyBreakdown || typeof prof.dailyBreakdown !== 'object') prof.dailyBreakdown = {};
+        if (!prof.dailyBreakdown[todayKey]) prof.dailyBreakdown[todayKey] = { newCnt: 0, reviewCnt: 0 };
+        if (isFirstEver) prof.dailyBreakdown[todayKey].newCnt++;
+        else prof.dailyBreakdown[todayKey].reviewCnt++;
 
         if (!prof.dailyWordLog[todayKey]) prof.dailyWordLog[todayKey] = {};
         if (!prof.dailyWordLog[todayKey][targetCatKey]) {
@@ -9515,6 +9762,7 @@
             text: wordItem.text || '',
             status: statusType,
             count: 1,
+            isNew: isFirstEver,
             lastAt: nowIso
           });
         }
@@ -15945,21 +16193,34 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
               });
             }
           }
-          // 최근 본 단어 갱신
+          // 최근 본 단어 갱신 (window.__r22RecentWords 정확히 동기화)
           const recBox = document.getElementById('pcRecentWordsChips');
-          if (recBox && typeof renderPcRecentWordsChips === 'function') {
-            renderPcRecentWordsChips();
-          } else if (recBox && Array.isArray(window._r20RecentWords)) {
+          if (recBox) {
+            if (!Array.isArray(window.__r22RecentWords)) window.__r22RecentWords = [];
+            if (activeList && activeList[currentIndex]) {
+              const cur = activeList[currentIndex];
+              const ck = getItemCatKey(cur);
+              const lbl = parseWordTerms(cur.text)[0] || cur.text;
+              const wk = `${ck}_${cur.id}`;
+              window.__r22RecentWords = [
+                { catKey: ck, id: cur.id, label: lbl, wKey: wk },
+                ...window.__r22RecentWords.filter(x => x.wKey !== wk)
+              ].slice(0, 8);
+            }
+            const curWk = (activeList && activeList[currentIndex])
+              ? `${getItemCatKey(activeList[currentIndex])}_${activeList[currentIndex].id}`
+              : '';
+            const others = window.__r22RecentWords.filter(x => x.wKey !== curWk).slice(0, 6);
             recBox.innerHTML = '';
-            const items = window._r20RecentWords.slice(0, 8);
-            if (items.length === 0) {
+            if (others.length === 0) {
               recBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">최근 본 단어 없음</span>';
             } else {
-              items.forEach(it => {
+              others.forEach(it => {
                 const chip = document.createElement('button');
                 chip.type = 'button';
                 chip.className = 'pc-insight-chip';
                 chip.textContent = it.label || `#${it.id}`;
+                chip.title = `${it.label || '#' + it.id} 독립 팝업 비교`;
                 chip.addEventListener('click', () => openFloatingWordPopup(it.catKey, it.id));
                 recBox.appendChild(chip);
               });
@@ -16833,15 +17094,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
               r26State.groups.push({ id: 'grp_' + Date.now(), name: gVal });
               r26SaveGroupsToCloud();
             }
-            // Also persist group field to Worker right after existing save
-            const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
-            if (base && isAdminAuthenticated()) {
-              fetch(`${base}/admin/access`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
-                body: JSON.stringify({ uid: editingAccessUid, group: gVal })
-              }).catch(() => {});
-            }
+            // group 필드는 saveStudentAccessPolicy 단일 요청에 통합 전송됨
           }
         });
       }
@@ -16883,10 +17136,497 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
 
+    
+    /* =========================================================
+       ROUND 27: 숨겨진 관리자 진입('관리자' 입력 / Ctrl+Shift+A) + 수강생 PIN 인증 + 관리자 초기화
+       ========================================================= */
+    const r27PinState = {
+      pendingUid: '',
+      mode: '' // 'verify' | 'setup'
+    };
+
+    function r27HideWelcomePinBox() {
+      ['welcomePinBox', 'modalPinBox'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      ['inputUserPin', 'inputModalUserPin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      r27PinState.pendingUid = '';
+      r27PinState.mode = '';
+    }
+
+    function r27ShowWelcomePinBox(uid, mode, customMsg) {
+      const inNickModal = Boolean(document.getElementById('nicknameModal')?.classList.contains('open'));
+      const box = document.getElementById(inNickModal ? 'modalPinBox' : 'welcomePinBox');
+      const lbl = document.getElementById(inNickModal ? 'modalPinLabel' : 'welcomePinLabel');
+      const inp = document.getElementById(inNickModal ? 'inputModalUserPin' : 'inputUserPin');
+      const btn = document.getElementById(inNickModal ? 'btnModalPinSubmit' : 'btnWelcomePinSubmit');
+      if (!box || !inp) return;
+      r27PinState.pendingUid = uid;
+      r27PinState.mode = mode;
+      box.style.display = 'flex';
+      if (mode === 'setup') {
+        if (lbl) lbl.textContent = `🆕 [${uid}] 최초 로그인입니다. 사용할 비밀번호(4자리 이상)를 설정해 주세요.`;
+        inp.placeholder = '새 비밀번호 설정 (4자리 이상)';
+        inp.autocomplete = 'new-password';
+        if (btn) btn.textContent = '비밀번호 설정';
+      } else {
+        if (lbl) lbl.textContent = customMsg || `🔑 [${uid}] 비밀번호를 입력해 주세요.`;
+        inp.placeholder = '비밀번호 입력';
+        inp.autocomplete = 'current-password';
+        if (btn) btn.textContent = '입장 확인';
+      }
+      inp.value = '';
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    function r27OpenHiddenAdminLogin(inModal = false) {
+      r27HideWelcomePinBox();
+      if (inModal) {
+        const nickModal = document.getElementById('nicknameModal');
+        if (nickModal) nickModal.classList.add('open');
+        const box = document.getElementById('modalAdminLoginBox');
+        if (box) box.classList.add('open');
+        setTimeout(() => document.getElementById('modalAdminPasswordInput')?.focus(), 50);
+      } else {
+        const box = document.getElementById('adminLoginBox');
+        if (box) box.classList.add('open');
+        const msg = document.getElementById('userStatusMsg');
+        if (msg) msg.innerHTML = '<span style="color:var(--accent); font-weight:700;">🔐 관리자 인증 창이 열렸습니다. 관리자 비밀번호를 입력하세요.</span>';
+        setTimeout(() => document.getElementById('adminPasswordInput')?.focus(), 50);
+      }
+    }
+
+    // Override verifyLearnerApproval to support '관리자' stealth entry + PIN verify/setup + lockout
+    if (typeof verifyLearnerApproval === 'function') {
+      verifyLearnerApproval = async function(userId, silent = false, pinOpts = null) {
+        const cleanId = String(userId || '').trim();
+        if (cleanId === '관리자' || cleanId.toLowerCase() === 'admin') {
+          const inNickModal = Boolean(document.getElementById('nicknameModal')?.classList.contains('open'));
+          r27OpenHiddenAdminLogin(inNickModal);
+          return false;
+        }
+
+        const base = (typeof getCloudBaseUrl === 'function') ? getCloudBaseUrl() : '';
+        const statusMsg = document.getElementById('userStatusMsg');
+        const reqArea = document.getElementById('approvalRequestArea');
+        const adminPanel = document.getElementById('adminPanel');
+        if (reqArea) { reqArea.style.display = 'none'; reqArea.innerHTML = ''; }
+        if (!base) {
+          if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--unknown);">❌ 서버 주소가 설정되지 않아 승인 확인을 할 수 없습니다.</span>';
+          return false;
+        }
+        updateCloudStatusBadge('syncing', '☁️ 확인중…');
+        try {
+          const reqBody = { uid: cleanId };
+          if (pinOpts && pinOpts.pin) reqBody.pin = pinOpts.pin;
+          if (pinOpts && pinOpts.setupPin) reqBody.setupPin = pinOpts.setupPin;
+
+          const res = await fetch(`${base}/auth/check`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reqBody)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || '승인 확인 실패');
+
+          if (data.status === 'revoked') {
+            r27HideWelcomePinBox();
+            approvedUserId = '';
+            learnerSessionToken = '';
+            if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--unknown);">⛔ ${escapeHtml(data.reason || '수강 권한이 회수되었거나 만료되었습니다.')}</span>`;
+            updateCloudStatusBadge('error', '⛔ 권한 회수됨');
+            return false;
+          }
+
+          if (data.status === 'locked') {
+            r27ShowWelcomePinBox(cleanId, 'verify', `🔒 ${data.error || '5분간 잠금 상태입니다.'}`);
+            if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--unknown); font-weight:700;">🔒 ${escapeHtml(data.error || '5회 오입력으로 잠시 잠겼습니다.')}</span>`;
+            updateCloudStatusBadge('error', '🔒 잠김');
+            if (!silent) showToast('🔒 비밀번호 5회 오입력으로 5분간 잠겼습니다.');
+            return false;
+          }
+
+          if (data.status === 'need_pin_setup') {
+            r27ShowWelcomePinBox(cleanId, 'setup');
+            if (statusMsg) {
+              statusMsg.innerHTML = data.error
+                ? `<span style="color:var(--unknown);">${escapeHtml(data.error)}</span>`
+                : `<span style="color:var(--accent); font-weight:700;">🆕 [${escapeHtml(cleanId)}] 승인된 아이디입니다. 첫 로그인 비밀번호(4자리 이상)를 설정해 주세요.</span>`;
+            }
+            updateCloudStatusBadge('synced', '🔑 비번 설정 필요');
+            return false;
+          }
+
+          if (data.status === 'need_pin' || data.status === 'wrong_pin') {
+            const msgTxt = data.status === 'wrong_pin'
+              ? `❌ ${data.error || '비밀번호가 일치하지 않습니다.'}`
+              : `🔑 [${cleanId}] 비밀번호를 입력해 주세요.`;
+            r27ShowWelcomePinBox(cleanId, 'verify', msgTxt);
+            if (statusMsg) {
+              statusMsg.innerHTML = data.status === 'wrong_pin'
+                ? `<span style="color:var(--unknown); font-weight:700;">${escapeHtml(msgTxt)}</span>`
+                : `<span style="color:var(--accent); font-weight:700;">🔑 [${escapeHtml(cleanId)}] 승인 확인됨 — 아래에 비밀번호를 입력해 입장하세요.</span>`;
+            }
+            updateCloudStatusBadge('synced', '🔑 비번 입력');
+            if (!silent && data.status === 'wrong_pin') showToast(msgTxt);
+            return false;
+          }
+
+          if (data.status === 'approved') {
+            r27HideWelcomePinBox();
+            if (adminPanel && !isAdminAuthenticated()) adminPanel.style.display = 'none';
+            if (data.token) learnerSessionToken = data.token;
+            approvedUserId = cleanId;
+            currentUserId = cleanId;
+            safeStorage.set(STORAGE_CURRENT_KEY, uiPrefs.rememberUserId ? cleanId : '');
+            const prevLocalLast = getSavedLastSession(cleanId);
+            if (data.profile) {
+              const bestLast = pickNewerLastSession(prevLocalLast, data.profile.lastSession || null);
+              userProfiles[cleanId] = data.profile;
+              if (bestLast) {
+                userProfiles[cleanId].lastSession = bestLast;
+                writeLocalLastSession(cleanId, bestLast);
+              }
+            }
+            ensureProfile(cleanId);
+            saveAllProfiles();
+            updateTopNicknameDisplay();
+            loadCurrentUserRecords();
+            updateCloudStatusBadge('synced', '☁️ 승인됨');
+            if (statusMsg) {
+              statusMsg.innerHTML = `<span style="color:var(--known); font-weight:700;">✅ [${escapeHtml(cleanId)}] 인증 완료! 아래 [단어장 시작하기]를 눌러 입장하세요.</span>`;
+            }
+            if (!silent) showToast(`✅ [${cleanId}] 인증 완료!`);
+            if (typeof fetchProtectedSignDataAndVerify === 'function') {
+              await fetchProtectedSignDataAndVerify();
+            }
+            return true;
+          }
+
+          if (data.status === 'pending') {
+            r27HideWelcomePinBox();
+            if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--review); font-weight:700;">⏳ [${escapeHtml(cleanId)}] 관리자 승인 대기 중입니다.</span>`;
+            updateCloudStatusBadge('synced', '⏳ 승인대기');
+            if (!silent) showToast('⏳ 관리자 승인 대기 중인 아이디입니다.');
+            return false;
+          }
+
+          // not_found -> 승인 요청 UI (원하는 비밀번호 사전 입력 포함)
+          r27HideWelcomePinBox();
+          if (statusMsg) {
+            statusMsg.innerHTML = `<span style="color:var(--unknown);">🔒 [${escapeHtml(cleanId)}]은(는) 미승인 아이디입니다. 아래에서 비밀번호를 정해 승인 요청할 수 있습니다.</span>`;
+          }
+          if (reqArea) {
+            reqArea.style.display = 'block';
+            reqArea.innerHTML = `
+              <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+                <input type="password" id="inputRequestPin" class="welcome-input" placeholder="사용할 비밀번호 설정 (4자리 이상, 선택)" autocomplete="new-password">
+                <button type="button" id="btnSendApprovalRequest" class="request-approve-btn">📩 [${escapeHtml(cleanId)}] 가입 승인 요청하기</button>
+              </div>`;
+            document.getElementById('btnSendApprovalRequest').addEventListener('click', async () => {
+              const reqPinVal = (document.getElementById('inputRequestPin')?.value || '').trim();
+              if (reqPinVal && reqPinVal.length < 4) {
+                showToast('⚠️ 비밀번호는 4자리 이상 입력하거나 비워 두세요.');
+                return;
+              }
+              try {
+                const r = await fetch(`${base}/auth/request`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ uid: cleanId, pin: reqPinVal })
+                });
+                const rd = await r.json();
+                if (!r.ok || !rd.ok) throw new Error(rd.error || '요청 실패');
+                reqArea.style.display = 'none';
+                if (statusMsg) {
+                  statusMsg.innerHTML = `<span style="color:var(--review); font-weight:700;">📩 [${escapeHtml(cleanId)}] 가입 승인 요청이 접수되었습니다. 관리자 승인 후 다시 확인을 눌러주세요.</span>`;
+                }
+                showToast('📩 가입 승인 요청이 전송되었습니다!');
+              } catch (e) {
+                showToast(`❌ 요청 실패: ${e.message || ''}`);
+              }
+            });
+          }
+          if (!silent) showToast('🔒 미승인 아이디입니다. 승인 요청 후 입장할 수 있습니다.');
+          return false;
+        } catch (err) {
+          updateCloudStatusBadge('error', '⚠️ 연결오류');
+          if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--unknown);">❌ 서버 연결 오류: ${escapeHtml(err.message || '')}</span>`;
+          return false;
+        }
+      };
+    }
+
+    // 관리자: 수강생 비밀번호 원클릭 초기화
+    async function adminResetStudentPin(uid) {
+      const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+      if (!base || !isAdminAuthenticated()) {
+        showToast('⚠️ 관리자 서버 인증이 필요합니다.');
+        return;
+      }
+      if (!window.confirm(`[${uid}] 수강생의 비밀번호를 초기화할까요?\n다음 로그인 시 학생이 새 비밀번호를 직접 설정하게 됩니다.`)) {
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/admin/reset-pin`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+          body: JSON.stringify({ uid })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '초기화 실패');
+        if (userProfiles[uid]) userProfiles[uid].hasPin = false;
+        renderAdminUserList();
+        showToast(`🔑 [${uid}] 비밀번호가 초기화되었습니다.`);
+      } catch (err) {
+        showToast(`❌ 초기화 실패: ${err.message}`);
+      }
+    }
+
+    // 관리자 학생 행에 비밀번호 상태 배지 + 🔑 초기화 버튼 추가
+    const _r27OrigRenderListInto = renderAdminUserListInto;
+    renderAdminUserListInto = function(container, closeModalOnSelect = false) {
+      _r27OrigRenderListInto(container, closeModalOnSelect);
+      if (!container) return;
+      container.querySelectorAll('.admin-user-row').forEach(row => {
+        const nameEl = row.querySelector('.admin-user-name');
+        if (!nameEl) return;
+        const uid = nameEl.textContent.trim();
+        const prof = userProfiles[uid] || {};
+        const topEl = row.querySelector('.admin-user-top');
+        if (topEl && !topEl.querySelector('.admin-pin-badge')) {
+          const b = document.createElement('span');
+          b.className = 'admin-pin-badge' + (prof.hasPin ? ' has-pin' : '');
+          b.textContent = prof.hasPin ? '🔐 비번설정' : '🔓 비번미설정';
+          topEl.appendChild(b);
+        }
+        const actions = row.querySelector('.admin-row-actions');
+        if (actions && !actions.querySelector('.r27-reset-pin-btn')) {
+          const resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'admin-user-action r27-reset-pin-btn';
+          resetBtn.textContent = '🔑';
+          resetBtn.title = '비밀번호 초기화 (다음 로그인 시 재설정)';
+          resetBtn.addEventListener('click', () => adminResetStudentPin(uid));
+          actions.insertBefore(resetBtn, actions.children[2] || null);
+        }
+      });
+    };
+
+    function initRound27Upgrades() {
+      // 홈 PIN 입력 제출 바인딩
+      const pinBtn = document.getElementById('btnWelcomePinSubmit');
+      const pinInp = document.getElementById('inputUserPin');
+      const submitPin = () => {
+        const uid = r27PinState.pendingUid || (document.getElementById('inputUserId')?.value || '').trim();
+        const val = (pinInp?.value || '').trim();
+        if (!uid) return;
+        if (val.length < 4) {
+          showToast('⚠️ 비밀번호는 4자리 이상 입력해 주세요.');
+          pinInp?.focus();
+          return;
+        }
+        if (r27PinState.mode === 'setup') {
+          verifyLearnerApproval(uid, false, { setupPin: val });
+        } else {
+          verifyLearnerApproval(uid, false, { pin: val });
+        }
+      };
+      pinBtn?.addEventListener('click', submitPin);
+      pinInp?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); submitPin(); }
+      });
+
+      // 아이디 변경 시 이전 PIN 박스 숨김
+      document.getElementById('inputUserId')?.addEventListener('input', () => {
+        if (r27PinState.pendingUid) r27HideWelcomePinBox();
+      });
+      const mPinBtn = document.getElementById('btnModalPinSubmit');
+      const mPinInp = document.getElementById('inputModalUserPin');
+      const submitModalPin = async () => {
+        const uid = r27PinState.pendingUid || (document.getElementById('modalNicknameInput')?.value || '').trim();
+        const val = (mPinInp?.value || '').trim();
+        if (!uid) return;
+        if (val.length < 4) { showToast('⚠️ 비밀번호는 4자리 이상 입력해 주세요.'); mPinInp?.focus(); return; }
+        const ok = await verifyLearnerApproval(uid, false, r27PinState.mode === 'setup' ? { setupPin: val } : { pin: val });
+        if (ok) document.getElementById('nicknameModal')?.classList.remove('open');
+      };
+      mPinBtn?.addEventListener('click', submitModalPin);
+      mPinInp?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitModalPin(); } });
+      document.getElementById('modalNicknameInput')?.addEventListener('input', () => {
+        if (r27PinState.pendingUid) r27HideWelcomePinBox();
+      });
+
+      // 계정 전환 모달에서도 '관리자' 입력 시 숨겨진 관리자 인증창 열기
+      const nickSubmit = document.getElementById('btnSubmitNick');
+      if (nickSubmit) {
+        nickSubmit.addEventListener('click', e => {
+          const inp = document.getElementById('modalNicknameInput') || document.querySelector('#nicknameModal input[type="text"]');
+          const v = (inp?.value || '').trim();
+          if (v === '관리자' || v.toLowerCase() === 'admin') {
+            e.stopImmediatePropagation();
+            r27OpenHiddenAdminLogin(true);
+          }
+        }, true);
+      }
+
+      // 검색기록/브라우저 자동완성 드롭다운 완전 차단
+      if (typeof saveDictRecentQuery === 'function') {
+        saveDictRecentQuery = function() {};
+      }
+      if (typeof renderDictRecentBar === 'function') {
+        renderDictRecentBar = function() {
+          const bar = document.getElementById('dictRecentBar');
+          if (bar) { bar.classList.remove('visible'); bar.innerHTML = ''; bar.style.display = 'none'; }
+        };
+        renderDictRecentBar();
+      }
+      document.querySelectorAll('input[type="text"], input[type="search"]').forEach((inp, idx) => {
+        inp.setAttribute('autocomplete', 'off');
+        inp.setAttribute('autocorrect', 'off');
+        inp.setAttribute('autocapitalize', 'off');
+        inp.setAttribute('spellcheck', 'false');
+        if (!inp.name) inp.name = `nh_${inp.id || idx}_${Date.now().toString(36)}`;
+      });
+
+      // 시크릿 단축키: Ctrl+Shift+A로 앱 내 어디서든 관리자 인증창 열기
+      document.addEventListener('keydown', e => {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          const welcomeEl = document.getElementById('welcomeOverlay');
+          const onWelcome = welcomeEl && welcomeEl.style.display !== 'none';
+          r27OpenHiddenAdminLogin(!onWelcome);
+        }
+      });
+    }
+
+
+    
+    /* =========================================================
+       ROUND 29: 신규(처음 보는 단어) vs 복습(본 단어 재학습) 구분 & 진도 세분화
+       ========================================================= */
+    function r29ComputeDayBreakdown(prof, dateKey) {
+      const p = prof || {};
+      const dk = dateKey || (typeof getTodayDateStr === 'function' ? getTodayDateStr() : new Date().toISOString().slice(0, 10));
+      let newCnt = 0;
+      let reviewCnt = 0;
+
+      // 1) wordHistory에서 정확히 계산 (과거 데이터 포함 100% 정확)
+      if (p.wordHistory && typeof p.wordHistory === 'object') {
+        Object.values(p.wordHistory).forEach(arr => {
+          if (!Array.isArray(arr) || arr.length === 0) return;
+          for (let i = 0; i < arr.length; i++) {
+            const entry = arr[i];
+            const ts = (typeof entry === 'string') ? entry : (entry && (entry.t || entry.at || entry.ts));
+            if (!ts || String(ts).slice(0, 10) !== dk) continue;
+            const isFirst = (typeof entry === 'object' && typeof entry.isNew === 'boolean')
+              ? entry.isNew
+              : (i === 0);
+            if (isFirst) newCnt++;
+            else reviewCnt++;
+          }
+        });
+      }
+
+      // 2) wordHistory가 비어있고 dailyBreakdown만 있는 경우 fallback
+      if (newCnt === 0 && reviewCnt === 0 && p.dailyBreakdown && p.dailyBreakdown[dk]) {
+        newCnt = p.dailyBreakdown[dk].newCnt || 0;
+        reviewCnt = p.dailyBreakdown[dk].reviewCnt || 0;
+      }
+
+      return { newCnt, reviewCnt, total: newCnt + reviewCnt };
+    }
+
+    function r29UpdateWordStageBadge() {
+      const el = document.getElementById('wordStageBadge');
+      if (!el) return;
+      if (!activeList || activeList.length === 0 || !activeList[currentIndex]) {
+        el.textContent = '🌱 신규';
+        el.className = 'word-stage-badge stage-new';
+        el.title = '처음 보는 신규 단어';
+        return;
+      }
+      const cur = activeList[currentIndex];
+      const wKey = getWordKey(cur.id, getItemCatKey(cur));
+      const cnt = getWordCheckCountSafe(wKey);
+      if (cnt <= 0) {
+        el.textContent = '🌱 신규';
+        el.className = 'word-stage-badge stage-new';
+        el.title = '아직 한 번도 체크하지 않은 처음 보는 단어입니다.';
+      } else {
+        el.textContent = '🔁 복습';
+        el.className = 'word-stage-badge stage-review';
+        el.title = `이전에 ${cnt}회 학습한 복습 단어입니다.`;
+      }
+    }
+
+    function r29UpdateDailyBreakdownUI() {
+      const uid = currentUserId || '게스트';
+      const prof = userProfiles[uid] || {};
+      const todayKey = (typeof getTodayDateStr === 'function') ? getTodayDateStr() : new Date().toISOString().slice(0, 10);
+      const bd = r29ComputeDayBreakdown(prof, todayKey);
+      const span = document.getElementById('todayBreakdownText');
+      if (span) {
+        const isCompact = window.innerWidth <= 560;
+        span.innerHTML = isCompact
+          ? ` <span class="tb-new">신${bd.newCnt}</span>·<span class="tb-rev">복${bd.reviewCnt}</span>`
+          : ` (<span class="tb-new">신규 ${bd.newCnt}</span> · <span class="tb-rev">복습 ${bd.reviewCnt}</span>)`;
+      }
+      const pill = document.getElementById('dailyGoalPill');
+      if (pill) {
+        pill.title = `오늘 총 ${bd.total}회 학습 (처음 본 신규 단어 ${bd.newCnt}개 · 다시 본 복습 ${bd.reviewCnt}회) — 클릭하여 잔디 달력·상세 로그 보기`;
+      }
+
+      // 오늘 로그 영역 상단에도 신규/복습 요약 바 표시
+      const logBox = document.getElementById('todayWordLogContainer') || document.getElementById('todayLogList');
+      if (logBox) {
+        let bar = logBox.parentElement?.querySelector('.r29-log-summary-bar');
+        if (!bar && logBox.parentElement) {
+          bar = document.createElement('div');
+          bar.className = 'r29-log-summary-bar';
+          logBox.parentElement.insertBefore(bar, logBox);
+        }
+        if (bar) {
+          const targetDate = (typeof selectedLogDate === 'string' && selectedLogDate) ? selectedLogDate : todayKey;
+          const selBd = r29ComputeDayBreakdown(prof, targetDate);
+          bar.innerHTML = `
+            <span>📅 ${escapeHtml(targetDate)} 학습 요약</span>
+            <span><span style="color:var(--known);">🌱 신규 ${selBd.newCnt}</span> · <span style="color:#6366f1;">🔁 복습 ${selBd.reviewCnt}</span> · 총 ${selBd.total}회</span>
+          `;
+        }
+      }
+    }
+
+    function initRound29Upgrades() {
+      if (typeof updateWordCheckCountBadgeUI === 'function') {
+        const _r29OrigBadge = updateWordCheckCountBadgeUI;
+        updateWordCheckCountBadgeUI = function() {
+          _r29OrigBadge.apply(this, arguments);
+          r29UpdateWordStageBadge();
+        };
+      }
+      if (typeof updateDailyGoalDisplay === 'function') {
+        const _r29OrigDaily = updateDailyGoalDisplay;
+        updateDailyGoalDisplay = function() {
+          _r29OrigDaily.apply(this, arguments);
+          r29UpdateDailyBreakdownUI();
+        };
+      }
+      r29UpdateWordStageBadge();
+      r29UpdateDailyBreakdownUI();
+    }
+
+
     function bootApplication() {
       if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
       if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
       if (typeof initRound26Upgrades === 'function') initRound26Upgrades();
+      if (typeof initRound27Upgrades === 'function') initRound27Upgrades();
+      if (typeof initRound29Upgrades === 'function') initRound29Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
@@ -20409,7 +21149,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const res = await fetch(`${base}/admin/access`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
-          body: JSON.stringify({ uid: editingAccessUid, suspended, expiresAt, accessPolicy })
+          body: JSON.stringify({ uid: editingAccessUid, suspended, expiresAt, group: (document.getElementById('saGroupInput')?.value || '').trim().slice(0, 40), accessPolicy })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || '권한 저장 실패');
@@ -20519,7 +21259,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           <div class="pair-connected-label">현재 연결된 짝 (클릭 시 해제 · 모든 짝에 상호 자동 추가)</div>
           <div id="pairConnectedStrip" class="pair-connected-strip"></div>
         </div>
-        <input type="text" id="pairSearchInput" class="search-input" placeholder="초성 또는 단어명 검색 (예: ㄱㅅ, 감사, 고맙다)">
+        <input type="text" id="pairSearchInput" class="search-input" placeholder="초성 또는 단어명 검색 (예: ㄱㅅ, 감사, 고맙다)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700; flex-shrink:0;">추천 유사 수형 · 검색 결과 (여러 개 연속 선택 가능 · 창 유지)</div>
         <div id="pairSearchResults" class="r11-scroll-list pair-results-fixed"></div>
       </div>
@@ -20535,7 +21275,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       </div>
       <div class="modal-body" style="gap:12px;">
         <div style="display:flex; gap:6px;">
-          <input type="text" id="newDeckNameInput" class="search-input" placeholder="새 단어장 이름 (예: 시험 빈출, 헷갈리는 수형)" style="flex:1;">
+          <input type="text" id="newDeckNameInput" class="search-input" placeholder="새 단어장 이름 (예: 시험 빈출, 헷갈리는 수형)" style="flex:1;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <button type="button" id="btnCreateCustomDeck" class="icon-btn primary">만들기</button>
         </div>
         <div id="deckCurrentWordBox" style="font-size:0.82rem; color:var(--text-secondary); background:var(--bg-subtle); border:1px solid var(--border); padding:8px 10px; border-radius:10px;"></div>
@@ -20574,7 +21314,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         </div>
         <div class="sentence-chain-wrap" id="sentenceChainWrap"></div>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="sentenceWordSearchInput" class="search-input" placeholder="문장에 추가할 단어 검색..." style="flex:1;">
+          <input type="text" id="sentenceWordSearchInput" class="search-input" placeholder="문장에 추가할 단어 검색..." style="flex:1;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         </div>
         <div id="sentenceWordSearchResults" class="r11-scroll-list" style="max-height:150px;"></div>
       </div>
@@ -20660,7 +21400,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       <div class="modal-body" style="gap:10px;">
         <label class="r11-field">
           <span>목표 시험 / 일정 이름</span>
-          <input type="text" id="ddayTitleInput" class="search-input" placeholder="예: 수어통역사 필기 / 중급반 평가">
+          <input type="text" id="ddayTitleInput" class="search-input" placeholder="예: 수어통역사 필기 / 중급반 평가" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         </label>
         <label class="r11-field">
           <span>목표 날짜</span>
@@ -20756,7 +21496,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <label style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">📢 학생 화면 상단 공지 (선택)</label>
-          <input type="text" id="saNoticeInput" class="search-input" placeholder="예: 이번 주 1~5과 집중 복습하세요">
+          <input type="text" id="saNoticeInput" class="search-input" placeholder="예: 이번 주 1~5과 집중 복습하세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         </div>
         <div style="display:flex; flex-direction:column; gap:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
