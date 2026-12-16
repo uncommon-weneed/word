@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>수어 단어 암기장</title>
+  <title>수어 단어 암기장 — 스마트 리모델링 에디션</title>
   <meta name="theme-color" content="#4f46e5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -5674,6 +5674,72 @@
     body.zen-mode .zen-exit-fab {
       display: none !important;
     }
+
+    /* =========================================================
+       ROUND 15: 집중 모드 시어터 대폭 강화 + 선택 배지 폭 고정
+       ========================================================= */
+    .sel-count-badge {
+      min-width: 60px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* 집중 모드: 불필요한 목록/레이아웃 버튼 숨김 + 시어터 몰입 화면 */
+    .zen-focus-hud {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .zen-hud-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    body.zen-mode {
+      background: #0f172a !important;
+    }
+    body.zen-mode .zen-focus-hud {
+      display: inline-flex;
+    }
+    body.zen-mode .stage-nav-left,
+    body.zen-mode .stage-wordlist-btn,
+    body.zen-mode .cat-history-nav,
+    body.zen-mode .pc-layout-pills,
+    body.zen-mode .pc-cmd-btn,
+    body.zen-mode .dday-pill,
+    body.zen-mode .word-pair-actions {
+      display: none !important;
+    }
+    body.zen-mode .workspace {
+      max-width: min(1480px, 96vw) !important;
+      padding: 16px 20px !important;
+      min-height: 100dvh;
+      align-items: center;
+    }
+    body.zen-mode .study-card {
+      padding: 18px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent-border);
+    }
+    @media (min-width: 1180px) {
+      body.zen-mode .study-split-grid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.65fr) !important;
+        gap: 22px;
+      }
+      body.zen-mode .viewport-box {
+        height: max(var(--vp-height, 480px), 54vh) !important;
+      }
+      body.zen-mode .word-title-text {
+        font-size: calc(2.1rem * var(--word-font-scale, 1));
+      }
+    }
   </style>
 </head>
 <body>
@@ -5853,15 +5919,15 @@
               <input type="number" id="rangeEnd" placeholder="끝" min="1">
               <button type="button" id="btnRangeCheck" class="mini-btn accent" style="flex:1;">범위체크</button>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem; gap:4px; flex-wrap:wrap;">
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem; gap:6px; flex-wrap:nowrap;">
+              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700; white-space:nowrap;">
                 <input type="checkbox" id="globalHideCheck"> 전체 마스킹
               </label>
-              <div style="display:flex; align-items:center; gap:4px;">
-                <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
-                <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
-                <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
-              </div>
+              <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
+              <button type="button" id="btnDeselectAll" class="mini-btn">선택 해제</button>
             </div>
             <div class="tool-btn-row">
               <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">선택 가리기</button>
@@ -5916,7 +5982,11 @@
                 <button type="button" id="btnResumePrevSession" class="mini-btn accent" style="display:none;" title="직전 학습 세션의 셔플 순서와 위치 그대로 이어하기">↩ 세션 이어하기</button>
                 <span class="mode-tag" id="modeName">전체 학습</span>
                 <button type="button" id="btnReturnFullInline" class="mini-btn" style="display:none;">전체로</button>
-                <button type="button" id="btnExitZenMode" class="mini-btn zen-inline-exit" title="집중 모드 종료 (Z 또는 ESC)">집중 해제</button>
+                <div id="zenFocusHud" class="zen-focus-hud" aria-label="집중 세션 현황">
+                  <span class="zen-hud-pill">⏱ <b id="zenTimerText">00:00</b></span>
+                  <span class="zen-hud-pill">처리 <b id="zenDoneCount">0</b></span>
+                </div>
+                <button type="button" id="btnExitZenMode" class="mini-btn zen-inline-exit" title="집중 모드 종료 (Z 또는 ESC)">집중 해제 [Z]</button>
               </div>
             </div>
 
@@ -6307,10 +6377,31 @@
         <!-- 탭 3: 음성(TTS) & 단축키 -->
         <div class="settings-pane" id="paneVoice">
           <div class="setting-group">
-            <div class="setting-group-title">🗣️ 한국어 음성 (TTS)</div>
+            <div class="setting-group-title">🗣️ 한국어 음성 (멀티 TTS)</div>
             <div class="setting-row">
-              <span>음성 선택</span>
-              <select id="ttsVoiceSelect" style="max-width:190px;"></select>
+              <span>TTS 엔진</span>
+              <select id="ttsEngineSelect" style="max-width:210px;">
+                <option value="google_web">Google 웹 자연음 (추천 · 온라인)</option>
+                <option value="browser_auto">브라우저 고음질 자동 (Natural/Google)</option>
+                <option value="browser_manual">기기 설치 음성 직접 선택</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span>말투 프리셋</span>
+              <select id="ttsTonePreset" style="max-width:210px;">
+                <option value="natural">자연 표준 (부드럽게)</option>
+                <option value="clear">또박또박 천천히</option>
+                <option value="calm">차분한 저음</option>
+                <option value="bright">밝고 또렷하게</option>
+                <option value="fast">빠른 암기용</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span>기기 음성</span>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <select id="ttsVoiceSelect" style="max-width:155px;"></select>
+                <button type="button" id="btnTestTtsVoice" class="mini-btn accent" title="현재 선택한 TTS로 샘플 문장 듣기">▶ 테스트</button>
+              </div>
             </div>
             <div class="setting-row">
               <span>발음 속도</span>
@@ -15803,6 +15894,345 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.addEventListener('DOMContentLoaded', () => setTimeout(initRound14Features, 80));
     } else {
       setTimeout(initRound14Features, 80);
+    }
+
+    /* =========================================================
+       ROUND 15: 브라우저 History API(마우스 옆버튼 뒤로/앞으로) ·
+       집중 모드 시어터 타이머/HUD · 이전학습 이어하기 복구 · 멀티 TTS
+       ========================================================= */
+    const R15_TTS_PREFS_KEY = 'sign_tts_multi_prefs_v1';
+    let r15TtsAudio = null;
+    let isHandlingPopState = false;
+    let zenTimerInterval = null;
+    let zenElapsedSec = 0;
+    let zenProcessedCount = 0;
+
+    // ---------- 1) 브라우저 History API 연동 (마우스 옆버튼 뒤로/앞으로) ----------
+    function pushBrowserNavState(payload) {
+      if (isHandlingPopState || !window.history || !window.history.pushState) return;
+      try {
+        const curState = window.history.state;
+        if (curState && curState.r15Nav && curState.catKey === payload.catKey && curState.mode === payload.mode && curState.tabId === payload.tabId) {
+          return;
+        }
+        window.history.pushState({ r15Nav: true, ...payload }, '');
+      } catch (_) {}
+    }
+
+    function applyBrowserPopState(state) {
+      if (!state || !state.r15Nav) return;
+      isHandlingPopState = true;
+      isNavigatingCatHistory = true;
+      try {
+        // 해당 탭이 존재하면 탭 전환 우선
+        if (state.tabId && tabs.some(t => t.id === state.tabId) && activeTabId !== state.tabId) {
+          switchTab(state.tabId);
+        } else if (state.catKey && CATEGORIES[state.catKey] && (currentCatKey !== state.catKey || currentMode !== 'FULL')) {
+          currentCatKey = state.catKey;
+          const curTab = tabs.find(t => t.id === activeTabId);
+          if (curTab) {
+            curTab.currentCatKey = currentCatKey;
+            delete curTab.virtualDateKey;
+          }
+          sessionBaseList = null;
+          ensureCategoryOptionInSelect(currentCatKey);
+          const sel = document.getElementById('catSelect');
+          if (sel) sel.value = currentCatKey;
+          if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
+          loadCategoryData();
+        }
+        const title = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || currentCatKey;
+        showToast(`이전/다음 화면 이동: ${title}`);
+      } finally {
+        isHandlingPopState = false;
+        isNavigatingCatHistory = false;
+        updateCatNavButtonsUI();
+      }
+    }
+
+    // ---------- 2) 집중 모드 시어터 타이머 & 처리 카운트 ----------
+    function formatZenTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startZenHudTimer() {
+      zenElapsedSec = 0;
+      zenProcessedCount = 0;
+      const tEl = document.getElementById('zenTimerText');
+      const cEl = document.getElementById('zenDoneCount');
+      if (tEl) tEl.textContent = '00:00';
+      if (cEl) cEl.textContent = '0';
+      clearInterval(zenTimerInterval);
+      zenTimerInterval = setInterval(() => {
+        if (!document.body.classList.contains('zen-mode')) {
+          clearInterval(zenTimerInterval);
+          return;
+        }
+        zenElapsedSec++;
+        const el = document.getElementById('zenTimerText');
+        if (el) el.textContent = formatZenTime(zenElapsedSec);
+      }, 1000);
+    }
+
+    function stopZenHudTimer() {
+      clearInterval(zenTimerInterval);
+      zenTimerInterval = null;
+    }
+
+    // ---------- 3) 멀티 한국어 TTS (Google 웹 자연음 + 말투 프리셋 + 기기 음성) ----------
+    const TONE_PRESET_MAP = {
+      natural: { rate: 0.96, pitch: 1.0 },
+      clear:   { rate: 0.82, pitch: 0.98 },
+      calm:    { rate: 0.92, pitch: 0.88 },
+      bright:  { rate: 1.05, pitch: 1.08 },
+      fast:    { rate: 1.20, pitch: 1.0 }
+    };
+
+    function getTtsMultiPrefs() {
+      return r11LoadJson(R15_TTS_PREFS_KEY, { engine: 'google_web', tone: 'natural' });
+    }
+    function saveTtsMultiPrefs(p) {
+      r11SaveJson(R15_TTS_PREFS_KEY, p);
+    }
+
+    function stopAllTtsAudio() {
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+      if (r15TtsAudio) {
+        try { r15TtsAudio.pause(); r15TtsAudio.src = ''; } catch (_) {}
+        r15TtsAudio = null;
+      }
+      clearTimeout(ttsSafetyTimer);
+      isSpeaking = false;
+    }
+
+    function splitKoreanChunks(text, maxLen = 140) {
+      const clean = cleanTextForKoreanTts(text);
+      if (clean.length <= maxLen) return [clean];
+      const parts = clean.split(/(?<=[.,!?])\s+/);
+      const chunks = [];
+      let buf = '';
+      for (const p of parts) {
+        if ((buf + ' ' + p).trim().length > maxLen) {
+          if (buf) chunks.push(buf.trim());
+          buf = p;
+        } else {
+          buf = (buf + ' ' + p).trim();
+        }
+      }
+      if (buf) chunks.push(buf.trim());
+      return chunks.length ? chunks : [clean.slice(0, maxLen)];
+    }
+
+    function playGoogleWebTts(text, rate, repeat, onSuccessEnd, onFallback) {
+      const chunks = splitKoreanChunks(text, 140);
+      let rep = 0;
+      let idx = 0;
+      let failed = false;
+
+      function playNextChunk() {
+        if (failed || !isSpeaking) return;
+        if (idx >= chunks.length) {
+          rep++;
+          if (rep < repeat) {
+            idx = 0;
+            setTimeout(playNextChunk, 260);
+          } else {
+            isSpeaking = false;
+            if (onSuccessEnd) onSuccessEnd();
+          }
+          return;
+        }
+        const chunk = chunks[idx++];
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ko&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+        const audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.crossOrigin = 'anonymous';
+        audio.src = url;
+        audio.playbackRate = Math.max(0.65, Math.min(1.6, rate || 1.0));
+        r15TtsAudio = audio;
+
+        audio.onended = () => playNextChunk();
+        audio.onerror = () => {
+          if (failed) return;
+          failed = true;
+          r15TtsAudio = null;
+          if (onFallback) onFallback();
+        };
+        audio.play().catch(() => {
+          if (failed) return;
+          failed = true;
+          r15TtsAudio = null;
+          if (onFallback) onFallback();
+        });
+      }
+      playNextChunk();
+    }
+
+    function speakNaturalKoreanMulti(textToSpeak, options = {}) {
+      const { repeat = 1, onEndCb = null } = options;
+      const clean = cleanTextForKoreanTts(textToSpeak);
+      if (!clean) { if (onEndCb) onEndCb(); return; }
+
+      stopAllTtsAudio();
+      isSpeaking = true;
+
+      const prefs = getTtsMultiPrefs();
+      const toneCfg = TONE_PRESET_MAP[prefs.tone] || TONE_PRESET_MAP.natural;
+      const rateEl = document.getElementById('ttsRateSelect');
+      const userRate = rateEl ? parseFloat(rateEl.value) : 1.0;
+      const finalRate = +(toneCfg.rate * (Number.isFinite(userRate) ? userRate : 1.0)).toFixed(2);
+
+      const fallbackBrowserSpeak = () => {
+        if (!('speechSynthesis' in window)) {
+          isSpeaking = false;
+          if (onEndCb) onEndCb();
+          return;
+        }
+        if (rankedKoVoices.length === 0) loadVoices();
+        let cnt = 0;
+        function runBrowser() {
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'ko-KR';
+          u.rate = Math.max(0.6, Math.min(1.8, finalRate));
+          u.pitch = toneCfg.pitch;
+          if (prefs.engine === 'browser_manual') {
+            const sel = document.getElementById('ttsVoiceSelect');
+            const vIdx = sel ? parseInt(sel.value, 10) : 0;
+            if (rankedKoVoices[vIdx]) u.voice = rankedKoVoices[vIdx];
+          } else if (rankedKoVoices[0]) {
+            u.voice = rankedKoVoices[0];
+          }
+          u.onend = () => {
+            cnt++;
+            if (cnt < repeat) setTimeout(runBrowser, 250);
+            else { isSpeaking = false; clearTimeout(ttsSafetyTimer); if (onEndCb) onEndCb(); }
+          };
+          u.onerror = () => { isSpeaking = false; clearTimeout(ttsSafetyTimer); if (onEndCb) onEndCb(); };
+          clearTimeout(ttsSafetyTimer);
+          ttsSafetyTimer = setTimeout(() => { isSpeaking = false; }, Math.max(4500, clean.length * 260 + 2500));
+          window.speechSynthesis.speak(u);
+        }
+        runBrowser();
+      };
+
+      if (prefs.engine === 'google_web' && navigator.onLine !== false) {
+        playGoogleWebTts(clean, finalRate, repeat, onEndCb, fallbackBrowserSpeak);
+      } else {
+        fallbackBrowserSpeak();
+      }
+    }
+
+    function initRound15Features() {
+      // 0) 시작 시점의 이전 세션 스냅샷을 enterStudyRoom 덮어쓰기 전에 안전 백업!
+      const preSavedCur = r11LoadJson(R12_SESSION_CUR_KEY, null);
+      const preSavedPrev = r11LoadJson(R12_SESSION_PREV_KEY, null);
+      if (preSavedCur && preSavedCur.activeKeys && preSavedCur.activeKeys.length > 0 && !preSavedPrev) {
+        r11SaveJson(R12_SESSION_PREV_KEY, preSavedCur);
+      }
+
+      // 1) 브라우저 History API popstate (마우스 옆버튼 뒤로/앞으로) 리스너 등록
+      window.addEventListener('popstate', e => {
+        if (e.state && e.state.r15Nav) {
+          applyBrowserPopState(e.state);
+        }
+      });
+
+      // 초기 히스토리 replaceState
+      if (currentCatKey && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState({ r15Nav: true, catKey: currentCatKey, tabId: activeTabId, mode: currentMode }, '');
+        } catch (_) {}
+      }
+
+      // loadCategoryData 및 switchTab 래핑하여 브라우저 History 스택에도 자동 pushState
+      if (typeof loadCategoryData === 'function') {
+        const origLoad15 = loadCategoryData;
+        loadCategoryData = function() {
+          origLoad15.apply(this, arguments);
+          pushBrowserNavState({ catKey: currentCatKey, tabId: activeTabId, mode: currentMode });
+          refreshResumeSessionBtnUI();
+        };
+      }
+      if (typeof switchTab === 'function') {
+        const origSwitch15 = switchTab;
+        switchTab = function() {
+          origSwitch15.apply(this, arguments);
+          pushBrowserNavState({ catKey: currentCatKey, tabId: activeTabId, mode: currentMode });
+          refreshResumeSessionBtnUI();
+        };
+      }
+      if (typeof enterStudyRoom === 'function') {
+        const origEnter15 = enterStudyRoom;
+        enterStudyRoom = function() {
+          origEnter15.apply(this, arguments);
+          setTimeout(refreshResumeSessionBtnUI, 120);
+        };
+      }
+
+      // 2) 집중 모드 토글 래핑 (타이머 + 처리 카운터 연동)
+      if (typeof toggleZenMode === 'function') {
+        const origZen = toggleZenMode;
+        toggleZenMode = function(forceState) {
+          origZen.apply(this, arguments);
+          if (document.body.classList.contains('zen-mode')) {
+            startZenHudTimer();
+          } else {
+            stopZenHudTimer();
+          }
+        };
+      }
+      if (typeof markCurrent === 'function') {
+        const origMark15 = markCurrent;
+        markCurrent = function() {
+          origMark15.apply(this, arguments);
+          if (document.body.classList.contains('zen-mode')) {
+            zenProcessedCount++;
+            const cEl = document.getElementById('zenDoneCount');
+            if (cEl) cEl.textContent = String(zenProcessedCount);
+          }
+        };
+      }
+
+      // 3) 멀티 TTS 함수 교체 및 설정 UI 바인딩
+      speakNaturalKorean = speakNaturalKoreanMulti;
+
+      const prefs = getTtsMultiPrefs();
+      const engSel = document.getElementById('ttsEngineSelect');
+      const toneSel = document.getElementById('ttsTonePreset');
+      if (engSel) {
+        engSel.value = prefs.engine || 'google_web';
+        engSel.addEventListener('change', () => {
+          const p = getTtsMultiPrefs();
+          p.engine = engSel.value;
+          saveTtsMultiPrefs(p);
+          showToast(`TTS 엔진 변경: ${engSel.options[engSel.selectedIndex].text}`);
+        });
+      }
+      if (toneSel) {
+        toneSel.value = prefs.tone || 'natural';
+        toneSel.addEventListener('change', () => {
+          const p = getTtsMultiPrefs();
+          p.tone = toneSel.value;
+          saveTtsMultiPrefs(p);
+          showToast(`말투 프리셋: ${toneSel.options[toneSel.selectedIndex].text}`);
+        });
+      }
+      const testBtn = document.getElementById('btnTestTtsVoice');
+      if (testBtn) {
+        testBtn.addEventListener('click', () => {
+          speakNaturalKoreanMulti('안녕하세요. 수어 단어 암기장 음성 테스트입니다.', { repeat: 1 });
+        });
+      }
+
+      refreshResumeSessionBtnUI();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(initRound15Features, 30));
+    } else {
+      setTimeout(initRound15Features, 30);
     }
   </script>
 
