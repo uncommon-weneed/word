@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>수어 단어 암기장 — 스마트 리모델링 에디션</title>
+  <title>수어 단어 암기장</title>
   <meta name="theme-color" content="#4f46e5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -5604,6 +5604,76 @@
       color: var(--unknown);
       border-color: var(--unknown-border);
     }
+
+    /* =========================================================
+       ROUND 14: 헷갈리는 짝 고정 높이 · 자연스러운 집중 해제 ·
+       과목 뒤로/앞으로 이동 버튼
+       ========================================================= */
+    #pairSearchResults {
+      height: 300px;
+      min-height: 300px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .stage-nav-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .cat-picker-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+    }
+    .cat-history-nav {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .cat-hist-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cat-hist-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .cat-hist-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+    .zen-inline-exit {
+      display: none !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: var(--accent-border) !important;
+      font-weight: 800;
+    }
+    body.zen-mode .zen-inline-exit {
+      display: inline-flex !important;
+    }
+    body.zen-mode .zen-exit-fab {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -5611,7 +5681,7 @@
   <!-- 1. 독립 시작 화면 -->
   <div id="welcomeScreen">
     <div class="welcome-card">
-      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어교실 중급반 스마트 암기장</div>
+      <div class="welcome-badge" style="display:inline-flex; align-items:center; gap:7px;"><span class="brand-j-badge sm" aria-hidden="true">J</span> 수어 단어 암기장</div>
       <h1 class="welcome-title">오늘의 수어 학습을 시작합니다</h1>
 
       <div class="welcome-box">
@@ -5729,13 +5799,19 @@
           </div>
 
           <select id="catSelect" class="select-cat" aria-label="학습 과목 선택"></select>
-          <button type="button" id="catPickerTrigger" class="cat-picker-trigger" aria-label="3단계 학습 과목 선택 열기" title="클릭하여 대분류 · 중분류 · 분할 묶음 선택">
-            <span class="cat-picker-trigger-main">
-              <span class="cat-picker-l1-badge" id="catPickerL1Badge">일반</span>
-              <span class="cat-picker-title" id="catPickerTitle">과목 불러오는 중...</span>
-            </span>
-            <span class="cat-picker-caret">▾</span>
-          </button>
+          <div class="cat-picker-nav-row">
+            <button type="button" id="catPickerTrigger" class="cat-picker-trigger" style="flex:1; min-width:0;" aria-label="3단계 학습 과목 선택 열기" title="클릭하여 대분류 · 중분류 · 분할 묶음 선택">
+              <span class="cat-picker-trigger-main">
+                <span class="cat-picker-l1-badge" id="catPickerL1Badge">일반</span>
+                <span class="cat-picker-title" id="catPickerTitle">과목 불러오는 중...</span>
+              </span>
+              <span class="cat-picker-caret">▾</span>
+            </button>
+            <div class="cat-history-nav" role="group" aria-label="사이드바 과목 뒤로/앞으로">
+              <button type="button" id="btnSideCatBack" class="cat-hist-btn" disabled title="이전 과목 (뒤로가기)">‹</button>
+              <button type="button" id="btnSideCatFwd" class="cat-hist-btn" disabled title="다음 과목 (앞으로가기)">›</button>
+            </div>
+          </div>
 
           <div class="search-row">
             <input type="text" id="searchInput" class="search-input" placeholder="🔍 검색 또는 #번호 입력 후 Enter">
@@ -5777,16 +5853,16 @@
               <input type="number" id="rangeEnd" placeholder="끝" min="1">
               <button type="button" id="btnRangeCheck" class="mini-btn accent" style="flex:1;">범위체크</button>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem;">
-  <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
-    <input type="checkbox" id="globalHideCheck"> 전체 마스킹
-  </label>
-  <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
-</div>
-<div class="tool-btn-row">
-  <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
-  <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
-</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.76rem; gap:4px; flex-wrap:wrap;">
+              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
+                <input type="checkbox" id="globalHideCheck"> 전체 마스킹
+              </label>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span id="sidebarSelectedCountBadge" class="sel-count-badge">선택 0</span>
+                <button type="button" id="btnSelectAll" class="mini-btn" title="현재 필터에 보이는 단어만 전체 선택">필터 전체선택</button>
+                <button type="button" id="btnDeselectAll" class="mini-btn">해제</button>
+              </div>
+            </div>
             <div class="tool-btn-row">
               <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">선택 가리기</button>
               <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">선택 보이기</button>
@@ -5815,10 +5891,15 @@
         <!-- 우측 메인 학습 스테이지 -->
         <main class="main-stage">
           <section class="study-card" id="studyCardArea">
-            <button type="button" id="btnExitZenMode" class="zen-exit-fab" title="집중 모드 종료 (Z 또는 ESC)">집중 모드 종료 [Z]</button>
             <!-- 모드 전환 & 현재 모드 배지 -->
             <div class="stage-top-bar">
-              <button type="button" id="btnToggleWordList" class="stage-wordlist-btn" title="단어 목록 열기/접기">단어목록</button>
+              <div class="stage-nav-left">
+                <button type="button" id="btnToggleWordList" class="stage-wordlist-btn" title="단어 목록 열기/접기">단어목록</button>
+                <div class="cat-history-nav" role="group" aria-label="이전/다음 과목 이동">
+                  <button type="button" id="btnCatNavBack" class="cat-hist-btn" disabled title="이전 과목으로 뒤로가기 (Alt+←)">‹</button>
+                  <button type="button" id="btnCatNavFwd" class="cat-hist-btn" disabled title="다음 과목으로 앞으로가기 (Alt+→)">›</button>
+                </div>
+              </div>
               <div class="mode-pills" role="tablist">
                 <button type="button" id="btnSwitchTest" class="mode-pill-btn active" data-study="TEST">단어→수어</button>
                 <button type="button" id="btnSwitchReverse" class="mode-pill-btn" data-study="REVERSE">수어→단어</button>
@@ -5835,6 +5916,7 @@
                 <button type="button" id="btnResumePrevSession" class="mini-btn accent" style="display:none;" title="직전 학습 세션의 셔플 순서와 위치 그대로 이어하기">↩ 세션 이어하기</button>
                 <span class="mode-tag" id="modeName">전체 학습</span>
                 <button type="button" id="btnReturnFullInline" class="mini-btn" style="display:none;">전체로</button>
+                <button type="button" id="btnExitZenMode" class="mini-btn zen-inline-exit" title="집중 모드 종료 (Z 또는 ESC)">집중 해제</button>
               </div>
             </div>
 
@@ -5982,6 +6064,7 @@
                   <div class="desc-header">
                     <div class="desc-header-title">수형 및 동작 설명</div>
                     <div class="desc-header-actions">
+                      <button type="button" id="btnSpeakDescTts" class="mini-btn" title="수형 및 동작 설명을 자연스러운 음성으로 듣기">🔊 설명</button>
                       <button type="button" id="btnHandHint" class="hint-chip">수형 힌트</button>
                       <button type="button" id="btnToggleMemoPanel" class="mini-btn">메모</button>
                     </div>
@@ -6329,7 +6412,8 @@
           전환할 <b>승인된 아이디</b>를 입력하세요.
         </p>
         <input type="text" id="modalNicknameInput" class="welcome-input" placeholder="승인된 아이디 입력...">
-        <div style="display:flex; justify-content:flex-end;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <button type="button" id="btnExplicitLogout" class="mini-btn danger" title="현재 기기에서 자동 로그인을 해제하고 첫 화면으로 이동">로그아웃</button>
           <button type="button" id="btnToggleModalAdminLogin" class="admin-toggle-link">🔐 관리자 인증</button>
         </div>
         <div id="modalAdminLoginBox" class="admin-login-box">
@@ -8671,7 +8755,7 @@
       modal.classList.add('open');
       const input = document.getElementById('globalDictSearchInput');
       renderGlobalDictResults(input ? input.value : '');
-      if (input) setTimeout(() => { input.focus(); input.select(); }, 50);
+      if (input && !(typeof isMobileTouchDevice === 'function' && isMobileTouchDevice())) setTimeout(() => { input.focus(); input.select(); }, 50);
     }
 
     function closeGlobalDictModal() {
@@ -10483,7 +10567,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       renderCatTreeModal();
       document.getElementById('catTreeModal').classList.add('open');
       const inp = document.getElementById('catTreeSearchInput');
-      if (inp) setTimeout(() => inp.focus(), 50);
+      if (inp && !(typeof isMobileTouchDevice === 'function' && isMobileTouchDevice())) setTimeout(() => inp.focus(), 50);
     }
 
     function closeCatTreeModal() {
@@ -11903,60 +11987,141 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }, 1000);
     }
 
-    // TTS
+    // TTS (자연스러운 한국어 음성 우선 선택 + 텍스트 정제 + 설명 읽기 지원)
+    const TTS_VOICE_STORAGE_KEY = 'sign_tts_voice_name_v1';
+    let rankedKoVoices = [];
+    let ttsSafetyTimer = null;
+
+    function scoreKoreanVoice(v) {
+      const name = String((v && v.name) || '').toLowerCase();
+      let score = 0;
+      if (name.includes('natural') || name.includes('neural') || name.includes('wavenet')) score += 100;
+      if (name.includes('sunhi') || name.includes('injoon')) score += 90;
+      if (name.includes('google')) score += 80;
+      if (name.includes('yuna') || name.includes('sora')) score += 70;
+      if (name.includes('samsung') || name.includes('korean')) score += 50;
+      if (v && v.localService === false) score += 25;
+      if (name.includes('heami')) score -= 10;
+      return score;
+    }
+
+    function cleanTextForKoreanTts(raw) {
+      return String(raw || '')
+        .replace(/^\d+\s*/, '')
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/\[[^\]]*\]/g, ' ')
+        .replace(/[·\/]+/g, ', ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function loadVoices() {
       if (!('speechSynthesis' in window)) return;
-      ttsVoices = window.speechSynthesis.getVoices();
+      ttsVoices = window.speechSynthesis.getVoices() || [];
       const select = document.getElementById('ttsVoiceSelect');
       if (!select) return;
-      const ko = ttsVoices.filter(v => v.lang.includes('ko') || v.lang.includes('KR'));
+      rankedKoVoices = ttsVoices
+        .filter(v => (v.lang || '').toLowerCase().includes('ko'))
+        .sort((a, b) => scoreKoreanVoice(b) - scoreKoreanVoice(a));
+
       select.innerHTML = '';
-      if (ko.length === 0) {
+      if (rankedKoVoices.length === 0) {
         const opt = document.createElement('option');
+        opt.value = '';
         opt.textContent = '기본 한국어 음성';
         select.appendChild(opt);
         return;
       }
-      ko.forEach((v, i) => {
+
+      let savedName = '';
+      try { savedName = localStorage.getItem(TTS_VOICE_STORAGE_KEY) || ''; } catch (_) {}
+      let selectedIdx = 0;
+
+      rankedKoVoices.forEach((v, i) => {
         const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = v.name;
+        opt.value = String(i);
+        const isBest = i === 0 && scoreKoreanVoice(v) >= 70;
+        opt.textContent = isBest ? `★ ${v.name} (추천)` : v.name;
         select.appendChild(opt);
+        if (savedName && v.name === savedName) selectedIdx = i;
       });
+      select.value = String(selectedIdx);
+
+      if (!select._r14Bound) {
+        select._r14Bound = true;
+        select.addEventListener('change', () => {
+          const chosen = rankedKoVoices[parseInt(select.value, 10)];
+          if (chosen) {
+            try { localStorage.setItem(TTS_VOICE_STORAGE_KEY, chosen.name); } catch (_) {}
+          }
+        });
+      }
     }
     if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
 
+    function speakNaturalKorean(textToSpeak, options = {}) {
+      const { repeat = 1, onEndCb = null } = options;
+      if (!('speechSynthesis' in window)) {
+        if (onEndCb) onEndCb();
+        return;
+      }
+      const clean = cleanTextForKoreanTts(textToSpeak);
+      if (!clean) {
+        if (onEndCb) onEndCb();
+        return;
+      }
+      if (rankedKoVoices.length === 0) loadVoices();
+
+      window.speechSynthesis.cancel();
+      clearTimeout(ttsSafetyTimer);
+      isSpeaking = true;
+      let cnt = 0;
+
+      function finish() {
+        clearTimeout(ttsSafetyTimer);
+        isSpeaking = false;
+        if (onEndCb) onEndCb();
+      }
+
+      function run() {
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'ko-KR';
+        const rateEl = document.getElementById('ttsRateSelect');
+        const userRate = rateEl ? parseFloat(rateEl.value) : 1.0;
+        u.rate = Number.isFinite(userRate) ? userRate : 0.96;
+        u.pitch = 1.0;
+
+        const sel = document.getElementById('ttsVoiceSelect');
+        const vIdx = sel ? parseInt(sel.value, 10) : 0;
+        if (rankedKoVoices[vIdx]) u.voice = rankedKoVoices[vIdx];
+        else if (rankedKoVoices[0]) u.voice = rankedKoVoices[0];
+
+        u.onend = () => {
+          cnt++;
+          if (cnt < repeat) setTimeout(run, 260);
+          else finish();
+        };
+        u.onerror = () => finish();
+
+        // 브라우저 speechSynthesis onend 누락 방지 안전 타이머
+        const estMs = Math.max(4000, clean.length * 260 + 2500);
+        clearTimeout(ttsSafetyTimer);
+        ttsSafetyTimer = setTimeout(() => { isSpeaking = false; }, estMs);
+        window.speechSynthesis.speak(u);
+      }
+      run();
+    }
+
     function speakCurrentWord(onEndCb) {
-      if (!('speechSynthesis' in window) || activeList.length === 0) {
+      if (activeList.length === 0) {
         if (onEndCb) onEndCb();
         return;
       }
       const cur = activeList[currentIndex];
       if (!cur) { if (onEndCb) onEndCb(); return; }
-      const word = cur.text.replace(/^\d+\s*/, '').split(',')[0].trim();
-      const total = parseInt(document.getElementById('ttsRepeatCountSelect').value, 10) || 1;
-      let cnt = 0;
-
-      window.speechSynthesis.cancel();
-      isSpeaking = true;
-
-      function run() {
-        const u = new SpeechSynthesisUtterance(word);
-        u.lang = 'ko-KR';
-        u.rate = parseFloat(document.getElementById('ttsRateSelect').value) || 1.0;
-        const vIdx = document.getElementById('ttsVoiceSelect').value;
-        const ko = ttsVoices.filter(v => v.lang.includes('ko') || v.lang.includes('KR'));
-        if (vIdx !== '' && ko[vIdx]) u.voice = ko[vIdx];
-
-        u.onend = () => {
-          cnt++;
-          if (cnt < total) setTimeout(run, 250);
-          else { isSpeaking = false; if (onEndCb) onEndCb(); }
-        };
-        u.onerror = () => { isSpeaking = false; if (onEndCb) onEndCb(); };
-        window.speechSynthesis.speak(u);
-      }
-      run();
+      const firstTerm = cur.text.replace(/^\d+\s*/, '').split(',')[0].trim();
+      const total = parseInt((document.getElementById('ttsRepeatCountSelect') || {}).value, 10) || 1;
+      speakNaturalKorean(firstTerm, { repeat: total, onEndCb });
     }
 
     // 웹캠
@@ -12488,7 +12653,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.getElementById('btnClearGlobalDictSearch').addEventListener('click', () => {
         dictInputEl.value = '';
         triggerDictSearch('', true);
-        dictInputEl.focus();
+        if (!(typeof isMobileTouchDevice === 'function' && isMobileTouchDevice())) dictInputEl.focus();
       });
       document.querySelectorAll('#dictScopeTabs .dict-scope-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -12524,7 +12689,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           if (!parts.includes(kw)) parts.push(kw);
           dictInputEl.value = parts.join(' ');
           triggerDictSearch(dictInputEl.value, true);
-          dictInputEl.focus();
+          if (!(typeof isMobileTouchDevice === 'function' && isMobileTouchDevice())) dictInputEl.focus();
         });
       });
 
@@ -13833,7 +13998,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (inp) inp.value = '';
       renderPairSearchResults('');
       openR11Modal('confusablePairModal');
-      if (inp) setTimeout(() => inp.focus(), 60);
+      if (inp && !(typeof isMobileTouchDevice === 'function' && isMobileTouchDevice())) setTimeout(() => inp.focus(), 60);
     }
 
     function renderPairSearchResults(query) {
@@ -13852,10 +14017,17 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           items = findRichRelatedEntries(baseEntry, { limit: 14 }) || [];
         }
       } else {
-        items = all.filter(e =>
-          !(e.catKey === curCatKey && e.id === cur.id) &&
-          (e.text.toLowerCase().includes(q) || (e.desc || '').toLowerCase().includes(q))
-        ).slice(0, 20);
+        const qNoSpace = q.replace(/\s+/g, '');
+        items = all.filter(e => {
+          if (e.catKey === curCatKey && e.id === cur.id) return false;
+          const tl = (e.text || '').toLowerCase();
+          const dl = (e.desc || '').toLowerCase();
+          if (tl.includes(q) || dl.includes(q)) return true;
+          const cho = (typeof getHangulChoseong === 'function') ? getHangulChoseong(tl) : '';
+          if (cho && cho.includes(qNoSpace)) return true;
+          if (typeof matchKoreanLiveQuery === 'function' && matchKoreanLiveQuery(tl, cho, q)) return true;
+          return false;
+        }).slice(0, 25);
       }
 
       if (items.length === 0) {
@@ -15409,6 +15581,228 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.addEventListener('DOMContentLoaded', () => setTimeout(initRound13Features, 60));
     } else {
       setTimeout(initRound13Features, 60);
+    }
+
+    /* =========================================================
+       ROUND 14: 로그인 영구 유지(새로고침·플립 펼침 방어) & 로그아웃 ·
+       모바일 자동 포커스 차단 · 과목 뒤로/앞으로 히스토리 · 설명 TTS
+       ========================================================= */
+    const R14_PERSIST_LOGIN_KEY = 'sign_persisted_login_v1';
+    const R14_PERSIST_ADMIN_TOKEN_KEY = 'sign_persisted_admin_token_v1';
+
+    function isMobileTouchDevice() {
+      if (document.documentElement.getAttribute('data-layout') === 'mobile') return true;
+      if (window.innerWidth <= 760) return true;
+      return ('ontouchstart' in window && navigator.maxTouchPoints > 0 && window.innerWidth <= 900);
+    }
+
+    // ---------- 1) 로그인 영구 유지 & 명시적 로그아웃 ----------
+    function savePersistedLoginSession() {
+      if (!currentUserId || currentUserId === '게스트') return;
+      const isAdm = (typeof isAdminAuthenticated === 'function') && isAdminAuthenticated();
+      r11SaveJson(R14_PERSIST_LOGIN_KEY, {
+        userId: currentUserId,
+        isAdmin: isAdm,
+        studyType: studyType || 'TEST',
+        savedAt: Date.now()
+      });
+      safeStorage.set(STORAGE_CURRENT_KEY, currentUserId);
+      if (isAdm && adminSessionToken) {
+        try { localStorage.setItem(R14_PERSIST_ADMIN_TOKEN_KEY, adminSessionToken); } catch (_) {}
+      }
+    }
+
+    function clearPersistedLoginSession() {
+      try {
+        localStorage.removeItem(R14_PERSIST_LOGIN_KEY);
+        localStorage.removeItem(R14_PERSIST_ADMIN_TOKEN_KEY);
+        sessionStorage.removeItem(STORAGE_ADMIN_TOKEN_KEY);
+      } catch (_) {}
+      safeStorage.set(STORAGE_CURRENT_KEY, '');
+      approvedUserId = '';
+      adminSessionToken = '';
+      currentUserId = '';
+      isStudyRoomActive = false;
+      const nickM = document.getElementById('nicknameModal');
+      if (nickM) nickM.classList.remove('open');
+      const mainApp = document.getElementById('mainApp');
+      const welcome = document.getElementById('welcomeScreen');
+      if (mainApp) mainApp.style.display = 'none';
+      if (welcome) welcome.style.display = 'flex';
+      showToast('로그아웃되었습니다. 다시 로그인해 주세요.');
+    }
+
+    function tryAutoRestorePersistedLogin() {
+      if (isStudyRoomActive) return;
+      const saved = r11LoadJson(R14_PERSIST_LOGIN_KEY, null);
+      if (!saved || !saved.userId || saved.userId === '게스트') return;
+
+      if (saved.isAdmin) {
+        let tok = '';
+        try { tok = localStorage.getItem(R14_PERSIST_ADMIN_TOKEN_KEY) || ''; } catch (_) {}
+        if (tok) {
+          adminSessionToken = tok;
+          try { sessionStorage.setItem(STORAGE_ADMIN_TOKEN_KEY, tok); } catch (_) {}
+        }
+      }
+      currentUserId = saved.userId;
+      approvedUserId = saved.userId;
+      if (saved.studyType) studyType = saved.studyType;
+
+      // 시작 화면 거치지 않고 바로 학습실 자동 입장
+      enterStudyRoom();
+
+      // 백그라운드로 클라우드 최신 기록 동기화 (UI 블로킹 없음)
+      if (currentUserId !== ADMIN_ROLE_ID && typeof pullUserProfileFromCloud === 'function') {
+        try { pullUserProfileFromCloud(currentUserId, true); } catch (_) {}
+      }
+    }
+
+    // ---------- 5) 과목 이동 히스토리 (뒤로가기 ‹ / 앞으로가기 ›) ----------
+    let catNavHistory = [];
+    let catNavIdx = -1;
+    let isNavigatingCatHistory = false;
+
+    function updateCatNavButtonsUI() {
+      const canBack = catNavIdx > 0;
+      const canFwd = catNavIdx >= 0 && catNavIdx < catNavHistory.length - 1;
+      const prevTitle = canBack ? catNavHistory[catNavIdx - 1].title : '';
+      const nextTitle = canFwd ? catNavHistory[catNavIdx + 1].title : '';
+
+      ['btnCatNavBack', 'btnSideCatBack'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.disabled = !canBack;
+        b.title = canBack ? `뒤로: ${prevTitle} (Alt+←)` : '이전 과목 없음';
+      });
+      ['btnCatNavFwd', 'btnSideCatFwd'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.disabled = !canFwd;
+        b.title = canFwd ? `앞으로: ${nextTitle} (Alt+→)` : '다음 과목 없음';
+      });
+    }
+
+    function pushCatNavHistory(catKey) {
+      if (isNavigatingCatHistory || !catKey || !CATEGORIES[catKey]) return;
+      const title = (CATEGORIES[catKey] && CATEGORIES[catKey].title) || catKey;
+      if (catNavIdx >= 0 && catNavHistory[catNavIdx] && catNavHistory[catNavIdx].catKey === catKey) {
+        updateCatNavButtonsUI();
+        return;
+      }
+      // 중간에서 새 과목으로 이동 시 앞으로가기 스택 정리
+      if (catNavIdx < catNavHistory.length - 1) {
+        catNavHistory = catNavHistory.slice(0, catNavIdx + 1);
+      }
+      catNavHistory.push({ catKey, title });
+      if (catNavHistory.length > 40) catNavHistory.shift();
+      catNavIdx = catNavHistory.length - 1;
+      updateCatNavButtonsUI();
+    }
+
+    function navigateCatHistory(delta) {
+      const nextIdx = catNavIdx + delta;
+      if (nextIdx < 0 || nextIdx >= catNavHistory.length) return;
+      const target = catNavHistory[nextIdx];
+      if (!target || !CATEGORIES[target.catKey]) return;
+
+      isNavigatingCatHistory = true;
+      catNavIdx = nextIdx;
+      try {
+        currentCatKey = target.catKey;
+        const curTab = tabs.find(t => t.id === activeTabId);
+        if (curTab) {
+          curTab.currentCatKey = currentCatKey;
+          delete curTab.virtualDateKey;
+        }
+        sessionBaseList = null;
+        ensureCategoryOptionInSelect(currentCatKey);
+        const sel = document.getElementById('catSelect');
+        if (sel) sel.value = currentCatKey;
+        if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
+        loadCategoryData();
+        showToast(`${delta < 0 ? '← 뒤로' : '앞으로 →'}: ${target.title}`);
+      } finally {
+        isNavigatingCatHistory = false;
+        updateCatNavButtonsUI();
+      }
+    }
+
+    function initRound14Features() {
+      // enterStudyRoom 래핑: 입장 성공 시 영구 로그인 저장 + 초기 과목 히스토리 기록
+      if (typeof enterStudyRoom === 'function') {
+        const origEnter = enterStudyRoom;
+        enterStudyRoom = function() {
+          origEnter.apply(this, arguments);
+          if (isStudyRoomActive) {
+            savePersistedLoginSession();
+            if (currentCatKey) pushCatNavHistory(currentCatKey);
+          }
+        };
+      }
+
+      // loadCategoryData 래핑: 과목 이동할 때마다 히스토리 스택에 자동 기록
+      if (typeof loadCategoryData === 'function') {
+        const origLoadCat = loadCategoryData;
+        loadCategoryData = function() {
+          origLoadCat.apply(this, arguments);
+          if (currentCatKey) pushCatNavHistory(currentCatKey);
+        };
+      }
+
+      // 로그아웃 버튼 바인딩
+      const logoutBtn = document.getElementById('btnExplicitLogout');
+      if (logoutBtn) logoutBtn.addEventListener('click', clearPersistedLoginSession);
+
+      // 뒤로/앞으로 버튼 바인딩 (상단 바 + 사이드바)
+      ['btnCatNavBack', 'btnSideCatBack'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => navigateCatHistory(-1));
+      });
+      ['btnCatNavFwd', 'btnSideCatFwd'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => navigateCatHistory(1));
+      });
+
+      // PC Alt+← / Alt+→ 단축키
+      document.addEventListener('keydown', e => {
+        if (e.altKey && e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navigateCatHistory(-1);
+        } else if (e.altKey && e.key === 'ArrowRight') {
+          e.preventDefault();
+          navigateCatHistory(1);
+        }
+      });
+
+      // 수형 설명 자연스러운 TTS 듣기 버튼
+      const speakDescBtn = document.getElementById('btnSpeakDescTts');
+      if (speakDescBtn) {
+        speakDescBtn.addEventListener('click', () => {
+          if (window.speechSynthesis && window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+            showToast('음성 읽기를 정지했습니다.');
+            return;
+          }
+          const el = document.getElementById('detailContent');
+          const txt = el ? (el.innerText || el.textContent || '').trim() : '';
+          if (!txt || txt.includes('학습할 단어를 선택하세요')) {
+            showToast('읽을 수형 설명이 없습니다.');
+            return;
+          }
+          speakNaturalKorean(txt, { repeat: 1 });
+        });
+      }
+
+      // 페이지 로드 시 저장된 로그인 세션 자동 복원 (새로고침·플립 펼침 시 첫 화면 튕김 방지)
+      setTimeout(tryAutoRestorePersistedLogin, 80);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(initRound14Features, 80));
+    } else {
+      setTimeout(initRound14Features, 80);
     }
   </script>
 
