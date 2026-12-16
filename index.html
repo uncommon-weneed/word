@@ -8078,6 +8078,96 @@
     }
     .me-hist-pill b { color: var(--accent); }
 
+  
+    /* =========================================================
+       ROUND 35: 모바일 한손 인체공학 (원위치 2단계 · 제스처 · 좌우반전 · 핸즈프리 · 바텀시트)
+       ========================================================= */
+    /* 1) 영상 제스처 피드백 배지 */
+    .vp-gesture-toast {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      animation: popIn 0.16s ease-out;
+    }
+
+    /* 2) 핸즈프리 활성 버튼 강조 */
+    #btnToggleHandsFree.hf-active {
+      background: var(--accent) !important;
+      color: #fff !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* 3) 왼손/오른손 체크 버튼 좌우 반전 */
+    html[data-layout="mobile"][data-mob-swap-marks="true"] .mark-btn-bar {
+      direction: rtl;
+    }
+    html[data-layout="mobile"][data-mob-swap-marks="true"] .mark-btn-bar > * {
+      direction: ltr;
+    }
+
+    /* 4) 시험모드 원위치 2단계 정답확인 오버레이 버튼 */
+    .mob-onetap-reveal-btn {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 5) 모바일 바텀 시트(Bottom Sheet) 모달 스타일 */
+    html[data-layout="mobile"] .modal-overlay {
+      align-items: flex-end !important;
+      padding: 0 !important;
+    }
+    html[data-layout="mobile"] .modal-overlay .modal-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      border-radius: 22px 22px 0 0 !important;
+      max-height: 86dvh !important;
+      margin: 0 !important;
+      animation: r35SheetUp 0.2s ease-out !important;
+    }
+    html[data-layout="mobile"] .modal-overlay .modal-header::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+    html[data-layout="mobile"] .modal-overlay .modal-header {
+      position: relative;
+      padding-top: 16px !important;
+    }
+    @keyframes r35SheetUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
   </style>
 </head>
 <body>
@@ -8424,6 +8514,7 @@
                       <span id="learnerWatermark" class="learner-watermark" style="display:none;"></span>
                       <span class="vp-speed-badge" id="vpSpeedBadge">1.0x</span>
                       <span class="vp-slow-badge" id="vpSlowBadge" style="display:none;">0.5x 슬로우</span>
+                      <span class="vp-gesture-toast" id="vpGestureToast" style="display:none;"></span>
                       <div id="dictMediaTarget" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
                     </div>
 
@@ -8455,6 +8546,8 @@
                     <button type="button" id="btnQuickStepBack" class="vq-btn" title="0.2초 이전 프레임">◀0.2</button>
                     <button type="button" id="btnQuickStepFwd" class="vq-btn" title="0.2초 다음 프레임">0.2▶</button>
                   </div>
+                
+                  <button type="button" id="btnToggleHandsFree" class="vq-btn" title="영상 재생 횟수 기반 핸즈프리 자동 넘김 켜기/끄기">🎧 자동</button>
                 </div>
                 <!-- 영상 확장 도구 바 (A-B 구간반복 · 캠 겹침 · 문장 담기) -->
                 <div class="video-sub-bar" id="videoSubBar">
@@ -8724,6 +8817,36 @@
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <span style="font-size:0.78rem;">모바일 설명창 기본 접기</span>
                 <label class="switch"><input type="checkbox" id="setMobileCollapseDesc"><span class="slider"></span></label>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">🤚 오른손/왼손잡이 체크 버튼 좌우 반전</span>
+                <label class="switch"><input type="checkbox" id="setMobileSwapMarks"><span class="slider"></span></label>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">👆 시험모드 원위치 2단계 하단 바 (정답확인→체크)</span>
+                <label class="switch"><input type="checkbox" id="setMobileOneTapStage" checked><span class="slider"></span></label>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px dashed var(--border);">
+                <span style="font-size:0.78rem; font-weight:700;">🎧 핸즈프리 영상 반복 횟수</span>
+                <select id="setHandsFreeRepeats" style="height:30px; border-radius:8px; padding:0 8px; font-size:0.76rem;">
+                  <option value="1">1회 재생 후</option>
+                  <option value="2" selected>2회 재생 후</option>
+                  <option value="3">3회 재생 후</option>
+                  <option value="4">4회 재생 후</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">⏱️ 정답 전 생각 시간 (초)</span>
+                <select id="setHandsFreeThinkSec" style="height:30px; border-radius:8px; padding:0 8px; font-size:0.76rem;">
+                  <option value="1">1초</option>
+                  <option value="2" selected>2초</option>
+                  <option value="3">3초</option>
+                  <option value="4">4초</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">🔊 핸즈프리 정답 시 음성(TTS) 읽기</span>
+                <label class="switch"><input type="checkbox" id="setHandsFreeTts" checked><span class="slider"></span></label>
               </div>
             </div>
             <div class="setting-row">
@@ -18877,6 +19000,294 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
 
+    
+    /* =========================================================
+       ROUND 35: 모바일 원위치 2단계 바 · 영상 제스처 · 좌우 반전 · 재생횟수 기반 핸즈프리
+       ========================================================= */
+    const R35_ERG_KEY = 'signStudyMobErgonomics_v1';
+    const r35State = {
+      swapMarks: false,
+      oneTapStage: true,
+      hfActive: false,
+      hfRepeats: 2,
+      hfThinkSec: 2,
+      hfTts: true,
+      hfPlayCount: 0,
+      hfTimer: null,
+      hfBoundVideo: null,
+      gestureTimer: null,
+      lastTapTime: 0,
+      lastTapZone: '',
+      touchStartX: 0,
+      touchStartY: 0
+    };
+
+    function r35LoadPrefs() {
+      try {
+        const obj = JSON.parse(safeStorage.get(R35_ERG_KEY, '{}') || '{}');
+        r35State.swapMarks = Boolean(obj.swapMarks);
+        r35State.oneTapStage = (obj.oneTapStage !== false);
+        r35State.hfRepeats = Math.max(1, Math.min(4, parseInt(obj.hfRepeats || '2', 10) || 2));
+        r35State.hfThinkSec = Math.max(1, Math.min(4, parseInt(obj.hfThinkSec || '2', 10) || 2));
+        r35State.hfTts = (obj.hfTts !== false);
+      } catch (_) {}
+    }
+
+    function r35SaveAndApplyPrefs() {
+      document.documentElement.setAttribute('data-mob-swap-marks', r35State.swapMarks ? 'true' : 'false');
+      const sw = document.getElementById('setMobileSwapMarks');
+      const ot = document.getElementById('setMobileOneTapStage');
+      const rp = document.getElementById('setHandsFreeRepeats');
+      const th = document.getElementById('setHandsFreeThinkSec');
+      const tt = document.getElementById('setHandsFreeTts');
+      if (sw) sw.checked = r35State.swapMarks;
+      if (ot) ot.checked = r35State.oneTapStage;
+      if (rp) rp.value = String(r35State.hfRepeats);
+      if (th) th.value = String(r35State.hfThinkSec);
+      if (tt) tt.checked = r35State.hfTts;
+      try {
+        safeStorage.set(R35_ERG_KEY, JSON.stringify({
+          swapMarks: r35State.swapMarks,
+          oneTapStage: r35State.oneTapStage,
+          hfRepeats: r35State.hfRepeats,
+          hfThinkSec: r35State.hfThinkSec,
+          hfTts: r35State.hfTts
+        }));
+      } catch (_) {}
+      r35SyncMobileOneTapBar();
+    }
+
+    function r35ShowVpGestureToast(msg) {
+      const el = document.getElementById('vpGestureToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'inline-block';
+      clearTimeout(r35State.gestureTimer);
+      r35State.gestureTimer = setTimeout(() => { el.style.display = 'none'; }, 750);
+    }
+
+    // 1) 시험 모드 원위치 2단계 하단 바 (정답 전에는 큰 '정답 확인' 버튼, 탭하면 같은 자리에 모름/앎)
+    function r35SyncMobileOneTapBar() {
+      const bar = document.querySelector('.mark-btn-bar');
+      if (!bar) return;
+      const isMobile = document.documentElement.getAttribute('data-layout') === 'mobile';
+      const shouldShowOneTap = isMobile && r35State.oneTapStage && (studyType === 'TEST' || studyType === 'REVERSE') && !isRevealed;
+      let revBtn = document.getElementById('btnMobOneTapReveal');
+
+      if (shouldShowOneTap) {
+        Array.from(bar.children).forEach(ch => {
+          if (ch.id !== 'btnMobOneTapReveal') ch.style.display = 'none';
+        });
+        if (!revBtn) {
+          revBtn = document.createElement('button');
+          revBtn.type = 'button';
+          revBtn.id = 'btnMobOneTapReveal';
+          revBtn.className = 'mob-onetap-reveal-btn';
+          revBtn.textContent = '👁️ 정답 확인 (탭하면 바로 체크)';
+          revBtn.addEventListener('click', () => {
+            if (typeof revealAnswer === 'function') revealAnswer();
+            else {
+              isRevealed = true;
+              updateCard();
+            }
+            r35SyncMobileOneTapBar();
+          });
+          bar.appendChild(revBtn);
+        }
+        revBtn.style.display = 'inline-flex';
+      } else {
+        if (revBtn) revBtn.style.display = 'none';
+        Array.from(bar.children).forEach(ch => {
+          if (ch.id !== 'btnMobOneTapReveal') ch.style.display = '';
+        });
+      }
+    }
+
+    // 2) 영상 재생 횟수 기반 핸즈프리 자동 넘김
+    function r35ClearHandsFreeTimer() {
+      if (r35State.hfTimer) { clearTimeout(r35State.hfTimer); r35State.hfTimer = null; }
+    }
+
+    function r35BindHandsFreeToCurrentVideo() {
+      r35ClearHandsFreeTimer();
+      const btn = document.getElementById('btnToggleHandsFree');
+      if (btn) {
+        btn.classList.toggle('hf-active', r35State.hfActive);
+        btn.textContent = r35State.hfActive ? `🎧 ${r35State.hfRepeats}회 ON` : '🎧 자동';
+      }
+      const vid = document.querySelector('#dictMediaTarget video');
+      if (!vid) return;
+
+      if (!r35State.hfActive) {
+        vid.loop = true;
+        return;
+      }
+
+      // 핸즈프리 모드에서는 loop를 끄고 실제 ended 횟수를 세어 정확히 N회 재생 후 전환
+      vid.loop = false;
+      r35State.hfPlayCount = 0;
+      if (r35State.hfBoundVideo !== vid) {
+        r35State.hfBoundVideo = vid;
+        vid.addEventListener('ended', () => {
+          if (!r35State.hfActive) return;
+          r35State.hfPlayCount++;
+          if (r35State.hfPlayCount < r35State.hfRepeats) {
+            vid.currentTime = 0;
+            vid.play().catch(() => {});
+            return;
+          }
+          // 목표 재생 횟수 도달 -> 생각 시간 후 정답 공개(+TTS) -> 다음 단어 자동 이동
+          r35ClearHandsFreeTimer();
+          r35ShowVpGestureToast(`🎧 ${r35State.hfRepeats}회 완료 · 정답 확인`);
+          r35State.hfTimer = setTimeout(() => {
+            if (!r35State.hfActive) return;
+            if (!isRevealed) {
+              if (typeof revealAnswer === 'function') revealAnswer();
+              else { isRevealed = true; updateCard(); }
+            }
+            if (r35State.hfTts && typeof speakWord === 'function' && activeList && activeList[currentIndex]) {
+              const nm = parseWordTerms(activeList[currentIndex].text || '')[0] || '';
+              if (nm) speakWord(nm);
+            }
+            r35State.hfTimer = setTimeout(() => {
+              if (!r35State.hfActive) return;
+              if (activeList && currentIndex < activeList.length - 1) {
+                currentIndex++;
+                isRevealed = (studyType === 'VOCAB');
+                updateCard();
+              } else {
+                r35State.hfActive = false;
+                r35BindHandsFreeToCurrentVideo();
+                showToast('🎉 핸즈프리 학습이 마지막 단어까지 완료되었습니다!');
+              }
+            }, Math.max(1200, r35State.hfThinkSec * 1000));
+          }, Math.max(800, r35State.hfThinkSec * 600));
+        });
+      }
+      if (vid.paused) vid.play().catch(() => {});
+    }
+
+    // 3) 영상 화면 직접 제스처 (좌/중/우 3분할 탭 + 좌우 스와이프)
+    function r35BindViewportGestures() {
+      const vp = document.getElementById('dictViewport');
+      if (!vp) return;
+
+      vp.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        r35State.touchStartX = e.touches[0].clientX;
+        r35State.touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      vp.addEventListener('touchend', e => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - r35State.touchStartX;
+        const dy = e.changedTouches[0].clientY - r35State.touchStartY;
+
+        // 좌우 스와이프 (이전/다음 단어)
+        if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && activeList && currentIndex < activeList.length - 1) {
+            currentIndex++;
+            isRevealed = (studyType === 'VOCAB');
+            updateCard();
+            r35ShowVpGestureToast('다음 단어 ▶');
+          } else if (dx > 0 && currentIndex > 0) {
+            currentIndex--;
+            isRevealed = (studyType === 'VOCAB');
+            updateCard();
+            r35ShowVpGestureToast('◀ 이전 단어');
+          }
+          return;
+        }
+
+        // 탭 제스처 (이동 거리 18px 미만)
+        if (Math.abs(dx) < 18 && Math.abs(dy) < 18) {
+          const rect = vp.getBoundingClientRect();
+          const relX = (e.changedTouches[0].clientX - rect.left) / (rect.width || 1);
+          const zone = relX < 0.33 ? 'left' : (relX > 0.67 ? 'right' : 'center');
+          const now = Date.now();
+          const vid = vp.querySelector('video');
+          if (!vid) return;
+
+          if (zone === 'left' && r35State.lastTapZone === 'left' && (now - r35State.lastTapTime) < 340) {
+            vid.currentTime = 0;
+            vid.play().catch(() => {});
+            r35ShowVpGestureToast('⏮️ 처음부터 다시');
+            r35State.lastTapTime = 0;
+            return;
+          }
+          if (zone === 'right' && r35State.lastTapZone === 'right' && (now - r35State.lastTapTime) < 340) {
+            const nextRate = (vid.playbackRate < 0.9) ? 1.0 : 0.7;
+            vid.playbackRate = nextRate;
+            const sb = document.getElementById('vpSpeedBadge');
+            if (sb) sb.textContent = `${nextRate}x`;
+            r35ShowVpGestureToast(nextRate < 1 ? '🐢 0.7x 슬로우' : '⚡ 1.0x 보통');
+            r35State.lastTapTime = 0;
+            return;
+          }
+          if (zone === 'center') {
+            if (vid.paused) { vid.play().catch(() => {}); r35ShowVpGestureToast('▶️ 재생'); }
+            else { vid.pause(); r35ShowVpGestureToast('⏸️ 일시정지'); }
+          }
+          r35State.lastTapZone = zone;
+          r35State.lastTapTime = now;
+        }
+      }, { passive: true });
+    }
+
+    function initRound35Upgrades() {
+      r35LoadPrefs();
+      r35SaveAndApplyPrefs();
+      r35BindViewportGestures();
+
+      document.getElementById('setMobileSwapMarks')?.addEventListener('change', e => {
+        r35State.swapMarks = Boolean(e.target.checked);
+        r35SaveAndApplyPrefs();
+      });
+      document.getElementById('setMobileOneTapStage')?.addEventListener('change', e => {
+        r35State.oneTapStage = Boolean(e.target.checked);
+        r35SaveAndApplyPrefs();
+      });
+      document.getElementById('setHandsFreeRepeats')?.addEventListener('change', e => {
+        r35State.hfRepeats = parseInt(e.target.value || '2', 10) || 2;
+        r35SaveAndApplyPrefs();
+        if (r35State.hfActive) r35BindHandsFreeToCurrentVideo();
+      });
+      document.getElementById('setHandsFreeThinkSec')?.addEventListener('change', e => {
+        r35State.hfThinkSec = parseInt(e.target.value || '2', 10) || 2;
+        r35SaveAndApplyPrefs();
+      });
+      document.getElementById('setHandsFreeTts')?.addEventListener('change', e => {
+        r35State.hfTts = Boolean(e.target.checked);
+        r35SaveAndApplyPrefs();
+      });
+
+      document.getElementById('btnToggleHandsFree')?.addEventListener('click', () => {
+        r35State.hfActive = !r35State.hfActive;
+        r35BindHandsFreeToCurrentVideo();
+        showToast(r35State.hfActive
+          ? `🎧 핸즈프리 시작: 영상 ${r35State.hfRepeats}회 재생 후 자동 넘어갑니다.`
+          : '⏹️ 핸즈프리 자동 넘김을 중지했습니다.');
+      });
+
+      if (typeof updateCard === 'function') {
+        const _r35OrigUpdateCard = updateCard;
+        updateCard = function() {
+          _r35OrigUpdateCard.apply(this, arguments);
+          r35SyncMobileOneTapBar();
+          setTimeout(r35BindHandsFreeToCurrentVideo, 60);
+        };
+      }
+      if (typeof setLayoutMode === 'function') {
+        const _r35OrigLayout = setLayoutMode;
+        setLayoutMode = function() {
+          _r35OrigLayout.apply(this, arguments);
+          r35SyncMobileOneTapBar();
+        };
+      }
+      r35SyncMobileOneTapBar();
+    }
+
+
     function bootApplication() {
       if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
       if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
@@ -18886,6 +19297,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (typeof initRound30Upgrades === 'function') initRound30Upgrades();
       if (typeof initRound31Upgrades === 'function') initRound31Upgrades();
       if (typeof initRound34Upgrades === 'function') initRound34Upgrades();
+      if (typeof initRound35Upgrades === 'function') initRound35Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
