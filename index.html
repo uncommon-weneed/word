@@ -10014,6 +10014,7 @@
        Cloudflare Workers + KV 온라인 실시간 동기화
        ========================================================= */
     let cloudPushTimer = null;
+    let cloudPushDirty = false;
 
     function getCloudBaseUrl() {
       const raw = (uiPrefs.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL || '').trim();
@@ -10108,17 +10109,21 @@
     async function pushUserProfileToCloud(uid, silent = false, useKeepalive = false) {
       const base = getCloudBaseUrl();
       if (!base || !uid || uid === ADMIN_ROLE_ID || uid === '게스트') return false;
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = null;
+      cloudPushDirty = false;
       const prof = ensureProfile(uid);
       const bestLast = getSavedLastSession(uid);
       if (bestLast) prof.lastSession = bestLast;
       prof.updatedAt = new Date().toISOString();
+      const payloadStr = JSON.stringify({ profile: prof });
       updateCloudStatusBadge('syncing');
       try {
         const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          keepalive: !!useKeepalive,
-          body: JSON.stringify({ profile: prof })
+          keepalive: Boolean(useKeepalive && payloadStr.length < 60000),
+          body: payloadStr
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || '저장 실패');
@@ -10126,20 +10131,44 @@
         if (!silent) showToast(`☁️ [${uid}] 클라우드에 저장 완료!`);
         return true;
       } catch (err) {
+        cloudPushDirty = true;
         updateCloudStatusBadge('error');
         if (!silent) showToast(`❌ 클라우드 저장 실패: ${err.message || ''}`);
         return false;
       }
     }
 
+    const CLOUD_PUSH_DEBOUNCE_MS = 45000;
+
     function scheduleCloudPush() {
       const base = getCloudBaseUrl();
       if (!base || uiPrefs.cloudAutoSync === false) return;
       if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
+      cloudPushDirty = true;
+      updateCloudStatusBadge('ready', '☁️ 저장대기');
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
-        pushUserProfileToCloud(currentUserId, true);
-      }, 900);
+        cloudPushTimer = null;
+        if (cloudPushDirty) pushUserProfileToCloud(currentUserId, true);
+      }, CLOUD_PUSH_DEBOUNCE_MS);
+    }
+
+    function flushPendingCloudPushOnLeave() {
+      if (!cloudPushDirty) return;
+      const base = getCloudBaseUrl();
+      if (!base || uiPrefs.cloudAutoSync === false) return;
+      if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
+      pushUserProfileToCloud(currentUserId, true, true);
+    }
+
+    if (!window.__r36CloudFlushBound) {
+      window.__r36CloudFlushBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingCloudPushOnLeave();
+      });
+      window.addEventListener('pagehide', () => {
+        flushPendingCloudPushOnLeave();
+      });
     }
 
     function getAdminAuthHeaders() {
@@ -13534,7 +13563,6 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const prof = ensureProfile(currentUserId);
         prof.savedTabs = payload;
         saveAllProfiles();
-        scheduleCloudPush();
       }
     }
 
@@ -14159,7 +14187,6 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         }
         prof.updatedAt = nowIso;
         saveAllProfiles();
-        scheduleCloudPush();
       }
     }
 
