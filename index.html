@@ -6808,6 +6808,46 @@
       }
     }
 
+  
+    /* =========================================================
+       ROUND 22: 상태 배지 고정 폭 (글자 수에 따른 박스 크기 변동 완전 차단)
+       ========================================================= */
+    .status-dot-badge,
+    #wordStatusBadge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 54px !important;
+      min-width: 54px !important;
+      max-width: 54px !important;
+      padding: 2px 4px !important;
+      text-align: center !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+    }
+    #wordCheckCountBadge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 78px !important;
+      font-variant-numeric: tabular-nums !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+    }
+    .word-meta-row {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      min-height: 24px !important;
+    }
+    .word-num-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 34px !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
   </style>
 </head>
 <body>
@@ -7216,13 +7256,11 @@
                     </div>
                     <div id="pcRelatedSuggestChips" class="pc-insight-chips"></div>
                   </div>
-                  <div class="pc-insight-block pc-insight-stats-block">
+                  <div class="pc-insight-block">
                     <div class="pc-insight-head">
-                      <span>📊 현재 과목 진행 현황</span>
-                      <span id="pcInsightPctText" style="font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;">0%</span>
+                      <span>⚡ 최근 본 단어 (클릭 시 팝업 비교)</span>
                     </div>
-                    <div class="pc-insight-meter"><div id="pcInsightMeterFill" class="pc-insight-meter-fill"></div></div>
-                    <div id="pcInsightSummaryRow" class="pc-insight-summary-row"></div>
+                    <div id="pcRecentWordsChips" class="pc-insight-chips"></div>
                   </div>
                 </div>
 
@@ -12930,7 +12968,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         label.className = 'word-label' + (isHidden ? ' blurred' : '');
         const sideTerms = parseWordTerms(item.text);
         const synExtra = sideTerms.length > 1 ? ` (+${sideTerms.length - 1})` : '';
-        const catPrefix = item.catKey ? `[${item.catTitle || itemCatKey}] ` : '';
+        const catPrefix = '';
         label.textContent = `${catPrefix}${item.id}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
         if (!isHidden) label.title = `${catPrefix}${item.id}. ${item.text}`;
         label.addEventListener('click', () => {
@@ -15215,7 +15253,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (!q) {
         const baseEntry = all.find(e => e.catKey === curCatKey && e.id === cur.id);
         if (baseEntry && typeof findRichRelatedEntries === 'function') {
-          items = findRichRelatedEntries(baseEntry, { limit: 14 }) || [];
+          items = (findRichRelatedEntries(baseEntry, { limit: 14 }) || []).map(r => (r && r.entry) ? r.entry : r).filter(Boolean);
         }
       } else {
         const qNoSpace = q.replace(/\s+/g, '');
@@ -17955,43 +17993,57 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const curCatKey = getItemCatKey(cur);
         const all = buildGlobalDictIndex();
         const base = all.find(e => e.catKey === curCatKey && e.id === cur.id);
-        const rel = (base && typeof findRichRelatedEntries === 'function')
-          ? (findRichRelatedEntries(base, { limit: 4 }) || [])
+        const rawRel = (base && typeof findRichRelatedEntries === 'function')
+          ? (findRichRelatedEntries(base, { limit: 6 }) || [])
           : [];
+        const rel = rawRel.map(r => (r && r.entry) ? { ...r.entry, _reason: r.primaryLabel || '' } : r).filter(e => e && e.id && e.catKey);
         if (rel.length === 0) {
           sugBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">추천 유사 수형 없음</span>';
         } else {
-          rel.forEach(item => {
+          rel.slice(0, 5).forEach(item => {
             const label = parseWordTerms(item.text)[0] || item.text;
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'pc-suggest-chip';
-            btn.textContent = label;
-            btn.title = '클릭하여 독립 팝업 창으로 나란히 비교';
-            btn.addEventListener('click', () => openFloatingWordPopup(item.catKey, item.id));
+            btn.textContent = item._reason ? `${label} · ${item._reason}` : label;
+            btn.title = '클릭하여 현재 단어와 나란히 비교';
+            btn.addEventListener('click', () => openCompareWithPair(curCatKey, cur.id, item.catKey, item.id));
             sugBox.appendChild(btn);
           });
         }
       }
 
-      const pctEl = document.getElementById('pcInsightPctText');
-      const fillEl = document.getElementById('pcInsightMeterFill');
-      const sumEl = document.getElementById('pcInsightSummaryRow');
-      if (pctEl && fillEl && sumEl) {
-        const pool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
-        const total = Array.isArray(pool) ? pool.length : 0;
-        let known = 0, unchecked = 0;
-        if (Array.isArray(pool)) {
-          pool.forEach(w => {
-            const st = statusMap[getWordKey(w.id, getItemCatKey(w))];
-            if (st === 'known') known++;
-            else if (!st) unchecked++;
+      const recBox = document.getElementById('pcRecentWordsChips');
+      if (recBox) {
+        if (!Array.isArray(window.__r22RecentWords)) window.__r22RecentWords = [];
+        if (activeList && activeList[currentIndex]) {
+          const cur = activeList[currentIndex];
+          const ck = getItemCatKey(cur);
+          const lbl = parseWordTerms(cur.text)[0] || cur.text;
+          const wk = `${ck}_${cur.id}`;
+          window.__r22RecentWords = [
+            { catKey: ck, id: cur.id, label: lbl, wKey: wk },
+            ...window.__r22RecentWords.filter(x => x.wKey !== wk)
+          ].slice(0, 7);
+        }
+        const curWk = (activeList && activeList[currentIndex])
+          ? `${getItemCatKey(activeList[currentIndex])}_${activeList[currentIndex].id}`
+          : '';
+        const list = window.__r22RecentWords.filter(x => x.wKey !== curWk).slice(0, 6);
+        recBox.innerHTML = '';
+        if (list.length === 0) {
+          recBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">카드를 넘기면 최근 본 단어가 쌓입니다</span>';
+        } else {
+          list.forEach(item => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pc-suggest-chip';
+            b.textContent = item.label;
+            b.title = '클릭하여 독립 팝업 창으로 비교';
+            b.addEventListener('click', () => openFloatingWordPopup(item.catKey, item.id));
+            recBox.appendChild(b);
           });
         }
-        const pct = total > 0 ? Math.round((known / total) * 100) : 0;
-        pctEl.textContent = `${pct}%`;
-        fillEl.style.width = `${pct}%`;
-        sumEl.innerHTML = `<span>알아요 ${known}/${total}</span><span>미체크 ${unchecked}개</span>`;
       }
     }
 
