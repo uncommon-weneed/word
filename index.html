@@ -6904,6 +6904,518 @@
       text-overflow: ellipsis;
     }
 
+  
+    /* =========================================================
+       ROUND 24: UI 정밀 고정 · 동의어 내부스크롤 · 사이드바 팝업 · 관리자 콘솔 확장
+       ========================================================= */
+    /* 1) 검색창 + ⏭️ 미체크 버튼 크기/스타일 완벽 통일 */
+    .search-row #searchInput {
+      height: 34px !important;
+      padding: 0 10px !important;
+      font-size: 0.8rem !important;
+      border-radius: 8px !important;
+      box-sizing: border-box !important;
+    }
+    .search-row #btnJumpNextUnchecked {
+      height: 34px !important;
+      min-height: 34px !important;
+      padding: 0 10px !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: var(--bg-subtle) !important;
+      color: var(--text-secondary) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      box-sizing: border-box !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      transition: border-color 0.16s, background 0.16s, color 0.16s !important;
+    }
+    .search-row #btnJumpNextUnchecked:hover {
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+      background: var(--accent-soft, rgba(59,130,246,0.08)) !important;
+    }
+
+    /* 2) 단어 헤더 배지 (#번호 · 상태 · 체크횟수) 높이/폭 완전 고정 */
+    .word-meta-row {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+      height: 24px !important;
+      min-height: 24px !important;
+      flex-shrink: 0 !important;
+      overflow: hidden !important;
+    }
+    .word-meta-row .word-num-badge,
+    .word-meta-row .status-dot-badge,
+    .word-meta-row .check-count-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 24px !important;
+      min-height: 24px !important;
+      line-height: 1 !important;
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      border-radius: 999px !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    .word-meta-row .word-num-badge {
+      min-width: 48px !important;
+      padding: 0 8px !important;
+    }
+    .word-meta-row .status-dot-badge,
+    #wordStatusBadge {
+      width: 76px !important;
+      min-width: 76px !important;
+      max-width: 76px !important;
+      padding: 0 6px !important;
+      text-align: center !important;
+    }
+    .word-meta-row .check-count-pill,
+    #wordCheckCountBadge {
+      min-width: 82px !important;
+      padding: 0 8px !important;
+      margin: 0 !important;
+    }
+
+    /* 3) 단어 헤더 카드 고정 높이 + 1번 대표어 + 아래 3개 동의어 수납/내부스크롤 */
+    .word-header-card {
+      height: 126px !important;
+      min-height: 126px !important;
+      max-height: 126px !important;
+      padding: 11px 15px !important;
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    html[data-layout="mobile"] .word-header-card {
+      height: 114px !important;
+      min-height: 114px !important;
+      max-height: 114px !important;
+      padding: 9px 11px !important;
+    }
+    .word-header-main {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .word-title-text {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      line-height: 1.24 !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+    }
+    .word-synonyms-wrap {
+      display: flex;
+      flex-wrap: wrap !important;
+      align-items: flex-start !important;
+      align-content: flex-start !important;
+      gap: 4px !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      max-height: 44px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 1px 4px 2px 0 !important;
+      margin-top: 0 !important;
+      scrollbar-width: thin !important;
+    }
+    .word-synonyms-wrap::-webkit-scrollbar { width: 4px; }
+    .word-synonyms-wrap::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+    .word-synonyms-wrap .synonym-chip {
+      padding: 2px 7px !important;
+      font-size: 0.72rem !important;
+      line-height: 1.25 !important;
+    }
+    .word-synonyms-wrap .synonym-more-btn {
+      padding: 2px 7px !important;
+      font-size: 0.71rem !important;
+      line-height: 1.25 !important;
+      border-radius: 999px !important;
+    }
+
+    /* 4) 사이드바 단어목록 내 팝업(🪟) 버튼 */
+    .sidebar-popout-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.52;
+      transition: opacity 0.15s, background 0.15s, transform 0.12s;
+    }
+    .sidebar-item:hover .sidebar-popout-btn,
+    .sidebar-popout-btn:focus-visible {
+      opacity: 1;
+    }
+    .sidebar-popout-btn:hover {
+      background: var(--accent-soft, rgba(59,130,246,0.12));
+      transform: scale(1.06);
+    }
+
+    /* 5) 관리자 콘솔 대폭 확장 (넓은 박스 + KPI + 검색/필터 + 풍부한 학생 행) */
+    .welcome-card.r24-admin-wide {
+      max-width: min(740px, 95vw) !important;
+      width: min(740px, 95vw) !important;
+      transition: max-width 0.22s ease;
+    }
+    #nicknameModal .modal-card.r24-admin-wide {
+      max-width: min(780px, 95vw) !important;
+      width: min(780px, 95vw) !important;
+      transition: max-width 0.22s ease;
+    }
+    #nicknameModal .modal-card.r24-admin-wide .modal-body {
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .admin-console-panel {
+      text-align: left;
+    }
+    .admin-console-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .admin-console-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--unknown);
+    }
+    .admin-console-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .admin-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .admin-kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .admin-kpi-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .admin-kpi-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-kpi-card.kpi-active .admin-kpi-val { color: var(--known); }
+    .admin-kpi-card.kpi-pending .admin-kpi-val { color: var(--review); }
+    .admin-kpi-card.kpi-blocked .admin-kpi-val { color: var(--unknown); }
+
+    .admin-filter-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 7px 0;
+      flex-wrap: wrap;
+    }
+    .admin-search-input {
+      flex: 1 1 160px;
+      min-width: 0;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .admin-search-input:focus { border-color: var(--accent); }
+    .admin-filter-pills {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .admin-flt-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-flt-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .admin-user-list {
+      max-height: 320px !important;
+      gap: 7px !important;
+      padding-right: 4px !important;
+    }
+    .admin-user-row {
+      padding: 8px 10px !important;
+      border-radius: 11px !important;
+      gap: 8px !important;
+      flex-wrap: wrap;
+    }
+    .admin-user-info {
+      flex: 1 1 200px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text-primary);
+    }
+    .admin-user-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .admin-user-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .admin-status-pill {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .admin-status-pill.st-active { background: rgba(16,185,129,0.14); color: var(--known); }
+    .admin-status-pill.st-suspended { background: rgba(239,68,68,0.14); color: var(--unknown); }
+    .admin-status-pill.st-expired { background: rgba(245,158,11,0.16); color: var(--review); }
+    .admin-user-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .admin-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .admin-row-actions .admin-user-action {
+      height: 28px;
+      padding: 0 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .admin-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+  
+    /* =========================================================
+       ROUND 25: 가상 스크롤 사이드바 · 관리자 학습 리포트 · 기수 일괄 프리셋
+       ========================================================= */
+    #sidebarList {
+      contain: layout style;
+    }
+    .sidebar-vlist-spacer {
+      width: 100%;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .sidebar-item {
+      min-height: 36px;
+      box-sizing: border-box;
+    }
+    .admin-row-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .admin-report-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+    .admin-rep-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-rep-chip.rep-today { color: var(--accent); border-color: rgba(59,130,246,0.28); font-weight: 700; }
+    .admin-rep-chip.rep-weak { color: var(--unknown); border-color: rgba(239,68,68,0.25); }
+    .admin-batch-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 6px 0 8px;
+      text-align: left;
+    }
+    .admin-batch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .admin-batch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .admin-batch-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .admin-batch-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 92px;
+      overflow-y: auto;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .admin-batch-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+  
+    /* =========================================================
+       ROUND 26: 렌더링 최적화 + 수강생 그룹(기수/반) UI
+       ========================================================= */
+    .sidebar-item {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 38px;
+    }
+    .admin-group-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin: 6px 0 4px;
+    }
+    .admin-group-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .admin-group-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .admin-group-chip .grp-del {
+      margin-left: 2px;
+      font-size: 0.68rem;
+      opacity: 0.7;
+      padding: 0 2px;
+    }
+    .admin-group-chip .grp-del:hover { opacity: 1; }
+    .admin-group-badge {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(99,102,241,0.14);
+      color: #6366f1;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -6939,19 +7451,76 @@
           </div>
         </div>
 
-        <div id="adminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-            <span style="font-size:0.78rem; font-weight:800; color:var(--unknown);">👑 관리자 모드: 승인 · 보안 · 명단 관리</span>
-            <div style="display:flex; gap:5px; align-items:center;">
-              <button type="button" id="btnUploadSignDataCloud" class="mini-btn accent" style="font-size:0.71rem;" title="sign_data.js를 Cloudflare 서버에 암호화 업로드(Ctrl+S 저장 차단용)">☁️ 데이터 서버 업로드</button>
+        <div id="adminPanel" class="admin-console-panel" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+          <div class="admin-console-head">
+            <span class="admin-console-title">👑 관리자 콘솔 · 승인 · 보안 · 명단 관리</span>
+            <div class="admin-console-actions">
+              <button type="button" id="btnUploadSignDataCloud" class="mini-btn accent" style="font-size:0.73rem;" title="sign_data.js를 Cloudflare 서버에 암호화 업로드(Ctrl+S 저장 차단용)">☁️ 데이터 서버 업로드</button>
               <input type="file" id="signDataFileInput" accept=".js,.json" style="display:none;">
-              <button type="button" id="btnAdminRefreshWelcome" class="mini-btn" style="font-size:0.72rem;">🔄 새로고침</button>
+              <button type="button" id="btnToggleBatchWelcome" class="mini-btn" style="font-size:0.73rem;">📦 그룹·일괄 설정</button>
+              <button type="button" id="btnExportCsvWelcome" class="mini-btn" style="font-size:0.73rem;" title="수강생 명단 및 학습 리포트 CSV(엑셀) 다운로드">📥 CSV</button>
+              <button type="button" id="btnAdminRefreshWelcome" class="mini-btn" style="font-size:0.73rem;">🔄 새로고침</button>
             </div>
           </div>
+          <div id="adminKpiWelcome" class="admin-kpi-strip"></div>
           <div id="adminPendingList"></div>
           <div class="preapprove-row">
-            <input type="text" id="preapproveInputWelcome" placeholder="수강생 아이디 사전 등록...">
+            <input type="text" id="preapproveInputWelcome" placeholder="수강생 아이디 등록 (쉼표로 여러 명 일괄 가능: 홍길동, 김철수)...">
             <button type="button" id="btnPreapproveWelcome" class="mini-btn accent">➕ 사전 승인</button>
+          </div>
+          <div id="adminGroupBarWelcome" class="admin-group-bar"></div>
+          <div class="admin-filter-toolbar">
+            <input type="text" id="adminSearchWelcome" class="admin-search-input" placeholder="🔍 수강생 아이디 검색...">
+            <div class="admin-filter-pills" data-target="welcome">
+              <button type="button" class="admin-flt-btn active" data-flt="all">전체</button>
+              <button type="button" class="admin-flt-btn" data-flt="active">수강중</button>
+              <button type="button" class="admin-flt-btn" data-flt="blocked">정지·만료</button>
+            </div>
+          </div>
+                    <div id="adminBatchPanelWelcome" class="admin-batch-panel" style="display:none;">
+            <div class="admin-batch-head">
+              <span>📦 기수(반) 일괄 권한·만료일 프리셋 (<b id="batchSelCountWelcome">0</b>명 선택)</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="mini-btn" id="btnBatchSelAllWelcome" style="font-size:0.7rem; height:24px;">전체 선택</button>
+                <button type="button" class="mini-btn" id="btnBatchSelNoneWelcome" style="font-size:0.7rem; height:24px;">선택 해제</button>
+              </div>
+            </div>
+            <div class="admin-batch-grid">
+              <label class="admin-batch-field">
+                <span>🏷️ 소속 그룹 배정</span>
+                <div style="display:flex; gap:4px;">
+                  <select id="batchGroupSelectWelcome" class="admin-search-input" style="flex:1;"></select>
+                  <button type="button" id="btnAddGroupWelcome" class="mini-btn" style="height:32px; white-space:nowrap; font-size:0.71rem;">+ 새 그룹</button>
+                </div>
+              </label>
+              <label class="admin-batch-field">
+                <span>📅 공통 만료일 (비우면 기존 유지)</span>
+                <input type="date" id="batchExpiresWelcome" class="admin-search-input">
+              </label>
+              <label class="admin-batch-field">
+                <span>📖 전체 사전 허용</span>
+                <select id="batchAllowDictWelcome" class="admin-search-input">
+                  <option value="keep">기존 유지</option>
+                  <option value="allow">허용</option>
+                  <option value="block">잠금</option>
+                </select>
+              </label>
+            </div>
+            <div class="admin-batch-field" style="margin-top:6px;">
+              <span>📚 허용 과목 지정 (체크 안 하면 전체 과목 허용)</span>
+              <div id="batchCatsGridWelcome" class="admin-batch-cats"></div>
+            </div>
+            <div class="admin-batch-field" style="margin-top:6px;">
+              <span>📢 공통 공지 문구 (선택)</span>
+              <input type="text" id="batchNoticeWelcome" class="admin-search-input" placeholder="예: 1기 수어 과정 (종강일: 12/31) — 비우면 기존 유지">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <div style="display:flex; gap:4px;">
+                <button type="button" id="btnBatchSuspendWelcome" class="mini-btn danger" style="height:30px; font-size:0.72rem;">⛔ 선택 일괄 정지</button>
+                <button type="button" id="btnBatchResumeWelcome" class="mini-btn" style="height:30px; font-size:0.72rem;">▶️ 선택 일괄 재개</button>
+              </div>
+              <button type="button" id="btnApplyBatchWelcome" class="btn-primary" style="height:32px; padding:0 14px; font-size:0.76rem;">🚀 선택 수강생 일괄 적용</button>
+            </div>
           </div>
           <div id="adminUserList" class="admin-user-list"></div>
         </div>
@@ -7270,7 +7839,6 @@
               </div>
                   <div class="word-quick-icons">
                     <button type="button" id="btnOpenWordToolsPopup" class="circle-icon-btn word-tools-trigger" title="헷갈리는 짝 · 내 단어장 관리 팝업 열기">🔗<span id="wordPairBadgeDot" class="pair-dot-badge" style="display:none;">0</span></button>
-                    <button type="button" id="btnPopoutCurrentWord" class="circle-icon-btn" title="현재 단어를 독립 팝업 창으로 띄워 비교">🪟</button>
                     <button type="button" id="btnCompareCurrentWord" class="circle-icon-btn" title="이 단어를 비교함에 담기 / 빼기">⚖️</button>
                     <button type="button" id="btnBookmarkWord" class="circle-icon-btn" title="즐겨찾기">☆</button>
                     <button type="button" id="btnQuickTts" class="circle-icon-btn" title="발음 듣기">🔊</button>
@@ -7690,15 +8258,75 @@
             <button type="button" id="btnModalAdminLoginSubmit" class="btn-primary">인증</button>
           </div>
         </div>
-        <div id="modalAdminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-size:0.78rem; font-weight:800; color:var(--unknown);">👑 관리자 모드: 승인 · 명단 관리</span>
-            <button type="button" id="btnAdminRefreshModal" class="mini-btn" style="font-size:0.72rem;">🔄 새로고침</button>
+        <div id="modalAdminPanel" class="admin-console-panel" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+          <div class="admin-console-head">
+            <span class="admin-console-title">👑 관리자 콘솔 · 승인 · 보안 · 명단 관리</span>
+            <div class="admin-console-actions">
+              <button type="button" id="btnUploadSignDataCloudModal" class="mini-btn accent" style="font-size:0.73rem;" title="sign_data.js를 Cloudflare 서버에 암호화 업로드">☁️ 데이터 서버 업로드</button>
+              <button type="button" id="btnToggleBatchModal" class="mini-btn" style="font-size:0.73rem;">📦 그룹·일괄 설정</button>
+              <button type="button" id="btnExportCsvModal" class="mini-btn" style="font-size:0.73rem;" title="수강생 명단 및 학습 리포트 CSV(엑셀) 다운로드">📥 CSV</button>
+              <button type="button" id="btnAdminRefreshModal" class="mini-btn" style="font-size:0.73rem;">🔄 새로고침</button>
+            </div>
           </div>
+          <div id="adminKpiModal" class="admin-kpi-strip"></div>
           <div id="modalAdminPendingList"></div>
           <div class="preapprove-row">
-            <input type="text" id="preapproveInputModal" placeholder="수강생 아이디 사전 등록...">
+            <input type="text" id="preapproveInputModal" placeholder="수강생 아이디 등록 (쉼표로 여러 명 일괄 가능)...">
             <button type="button" id="btnPreapproveModal" class="mini-btn accent">➕ 사전 승인</button>
+          </div>
+          <div id="adminGroupBarModal" class="admin-group-bar"></div>
+          <div class="admin-filter-toolbar">
+            <input type="text" id="adminSearchModal" class="admin-search-input" placeholder="🔍 수강생 아이디 검색...">
+            <div class="admin-filter-pills" data-target="modal">
+              <button type="button" class="admin-flt-btn active" data-flt="all">전체</button>
+              <button type="button" class="admin-flt-btn" data-flt="active">수강중</button>
+              <button type="button" class="admin-flt-btn" data-flt="blocked">정지·만료</button>
+            </div>
+          </div>
+                    <div id="adminBatchPanelModal" class="admin-batch-panel" style="display:none;">
+            <div class="admin-batch-head">
+              <span>📦 기수(반) 일괄 권한·만료일 프리셋 (<b id="batchSelCountModal">0</b>명 선택)</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="mini-btn" id="btnBatchSelAllModal" style="font-size:0.7rem; height:24px;">전체 선택</button>
+                <button type="button" class="mini-btn" id="btnBatchSelNoneModal" style="font-size:0.7rem; height:24px;">선택 해제</button>
+              </div>
+            </div>
+            <div class="admin-batch-grid">
+              <label class="admin-batch-field">
+                <span>🏷️ 소속 그룹 배정</span>
+                <div style="display:flex; gap:4px;">
+                  <select id="batchGroupSelectModal" class="admin-search-input" style="flex:1;"></select>
+                  <button type="button" id="btnAddGroupModal" class="mini-btn" style="height:32px; white-space:nowrap; font-size:0.71rem;">+ 새 그룹</button>
+                </div>
+              </label>
+              <label class="admin-batch-field">
+                <span>📅 공통 만료일 (비우면 기존 유지)</span>
+                <input type="date" id="batchExpiresModal" class="admin-search-input">
+              </label>
+              <label class="admin-batch-field">
+                <span>📖 전체 사전 허용</span>
+                <select id="batchAllowDictModal" class="admin-search-input">
+                  <option value="keep">기존 유지</option>
+                  <option value="allow">허용</option>
+                  <option value="block">잠금</option>
+                </select>
+              </label>
+            </div>
+            <div class="admin-batch-field" style="margin-top:6px;">
+              <span>📚 허용 과목 지정 (체크 안 하면 전체 과목 허용)</span>
+              <div id="batchCatsGridModal" class="admin-batch-cats"></div>
+            </div>
+            <div class="admin-batch-field" style="margin-top:6px;">
+              <span>📢 공통 공지 문구 (선택)</span>
+              <input type="text" id="batchNoticeModal" class="admin-search-input" placeholder="예: 1기 수어 과정 (종강일: 12/31) — 비우면 기존 유지">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <div style="display:flex; gap:4px;">
+                <button type="button" id="btnBatchSuspendModal" class="mini-btn danger" style="height:30px; font-size:0.72rem;">⛔ 선택 일괄 정지</button>
+                <button type="button" id="btnBatchResumeModal" class="mini-btn" style="height:30px; font-size:0.72rem;">▶️ 선택 일괄 재개</button>
+              </div>
+              <button type="button" id="btnApplyBatchModal" class="btn-primary" style="height:32px; padding:0 14px; font-size:0.76rem;">🚀 선택 수강생 일괄 적용</button>
+            </div>
           </div>
           <div id="modalAdminUserList" class="admin-user-list"></div>
         </div>
@@ -12372,7 +13000,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       titleEl.textContent = terms[0];
       const synonyms = terms.slice(1);
-      const maxVisible = uiPrefs.layout === 'mobile' ? 4 : 6;
+      const maxVisible = 3;
+      titleEl.title = terms[0] || current.text;
       const showAll = isSynonymsExpanded || synonyms.length <= maxVisible;
       const visibleSyns = showAll ? synonyms : synonyms.slice(0, maxVisible);
 
@@ -13071,6 +13700,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           renderSidebar();
         });
 
+        const popoutBtn = document.createElement('button');
+        popoutBtn.type = 'button';
+        popoutBtn.className = 'sidebar-popout-btn';
+        popoutBtn.textContent = '🪟';
+        popoutBtn.title = '독립 팝업 창으로 띄워 비교 (우클릭 메뉴도 지원)';
+        popoutBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (typeof openFloatingWordPopup === 'function') {
+            openFloatingWordPopup(itemCatKey, item.id);
+          }
+        });
+
         const chkInfo = applyCheckVisual(div, key);
         const tooltipTitle = isHidden ? `${item.id}. 🙈 (가려진 단어)` : `${item.id}. ${sideTerms[0] || item.text}`;
         div.addEventListener('mouseenter', e => showWordHistoryTooltip(e, key, tooltipTitle));
@@ -13101,6 +13742,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         }
 
         metaWrap.appendChild(cntSlot);
+        metaWrap.appendChild(popoutBtn);
         metaWrap.appendChild(maskBtn);
         metaWrap.appendChild(badge);
 
@@ -14849,7 +15491,1402 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
     }
 
+    
+    /* =========================================================
+       ROUND 24: 관리자 콘솔 업그레이드 (확장 박스 · KPI · 검색/필터 · 일괄승인 · 원클릭 정지/재개)
+       ========================================================= */
+    const r24AdminState = {
+      welcome: { query: '', filter: 'all' },
+      modal: { query: '', filter: 'all' }
+    };
+
+    function r24IsProfileExpired(prof) {
+      if (!prof || !prof.expiresAt) return false;
+      const ms = Date.parse(prof.expiresAt);
+      return Number.isFinite(ms) && Date.now() > ms;
+    }
+
+    function r24SyncAdminWideBoxes() {
+      const welcomeAdmin = document.getElementById('adminPanel');
+      const welcomeCard = document.querySelector('#welcomeOverlay .welcome-card');
+      if (welcomeCard && welcomeAdmin) {
+        welcomeCard.classList.toggle('r24-admin-wide', welcomeAdmin.style.display !== 'none');
+      }
+      const modalAdmin = document.getElementById('modalAdminPanel');
+      const nickCard = document.querySelector('#nicknameModal .modal-card');
+      if (nickCard && modalAdmin) {
+        nickCard.classList.toggle('r24-admin-wide', modalAdmin.style.display !== 'none');
+      }
+    }
+
+    function r24RenderAdminKpi(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const users = Object.keys(userProfiles || {});
+      let activeCnt = 0;
+      let blockedCnt = 0;
+      users.forEach(u => {
+        const p = userProfiles[u] || {};
+        if (p.suspended || r24IsProfileExpired(p)) blockedCnt++;
+        else activeCnt++;
+      });
+      const pendingCnt = Array.isArray(pendingApprovalList) ? pendingApprovalList.length : 0;
+      el.innerHTML = `
+        <div class="admin-kpi-card"><span class="admin-kpi-label">전체 수강생</span><span class="admin-kpi-val">${users.length}명</span></div>
+        <div class="admin-kpi-card kpi-active"><span class="admin-kpi-label">수강중</span><span class="admin-kpi-val">${activeCnt}명</span></div>
+        <div class="admin-kpi-card kpi-pending"><span class="admin-kpi-label">승인 대기</span><span class="admin-kpi-val">${pendingCnt}명</span></div>
+        <div class="admin-kpi-card kpi-blocked"><span class="admin-kpi-label">정지·만료</span><span class="admin-kpi-val">${blockedCnt}명</span></div>
+      `;
+    }
+
+    async function adminQuickToggleSuspend(uid) {
+      const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+      if (!base || !isAdminAuthenticated()) {
+        showToast('⚠️ 관리자 서버 인증이 필요합니다.');
+        return;
+      }
+      const prof = userProfiles[uid] || {};
+      const nextSuspended = !Boolean(prof.suspended);
+      const policy = prof.accessPolicy || { allowedCats: [], allowDict: true, notice: '' };
+      try {
+        const res = await fetch(`${base}/admin/access`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+          body: JSON.stringify({
+            uid,
+            suspended: nextSuspended,
+            expiresAt: prof.expiresAt || '',
+            accessPolicy: policy
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '상태 변경 실패');
+        if (!userProfiles[uid]) userProfiles[uid] = {};
+        userProfiles[uid].suspended = nextSuspended;
+        saveAllProfiles();
+        renderAdminUserList();
+        showToast(nextSuspended ? `⛔ [${uid}] 수강 정지(즉시 회수) 완료` : `▶️ [${uid}] 수강 재개 완료`);
+      } catch (err) {
+        showToast(`❌ 상태 변경 실패: ${err.message}`);
+      }
+    }
+
+    async function r24BatchPreapprove(rawText) {
+      const ids = String(rawText || '')
+        .split(/[,\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (ids.length === 0) return;
+      for (const id of ids) {
+        await adminApproveUid(id, true);
+      }
+      if (ids.length > 1) {
+        showToast(`✅ ${ids.length}명 일괄 사전 승인 처리 완료`);
+      }
+    }
+
+    // Override renderAdminUserListInto with rich cards + search/filter + quick toggle
+    const _r24OrigRenderAdminUserList = renderAdminUserList;
+    renderAdminUserListInto = function(container, closeModalOnSelect = false) {
+      if (!container) return;
+      const scope = closeModalOnSelect ? 'modal' : 'welcome';
+      const st = r24AdminState[scope] || { query: '', filter: 'all' };
+      const q = (st.query || '').trim().toLowerCase();
+      const flt = st.filter || 'all';
+
+      container.innerHTML = '';
+      const allUsers = Object.keys(userProfiles || {});
+      const filtered = allUsers.filter(u => {
+        const prof = userProfiles[u] || {};
+        const isBlocked = Boolean(prof.suspended) || r24IsProfileExpired(prof);
+        if (flt === 'active' && isBlocked) return false;
+        if (flt === 'blocked' && !isBlocked) return false;
+        if (q && !u.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (allUsers.length === 0) {
+        container.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); padding:14px 8px; text-align:center;">등록된 수강생이 없습니다. 위에서 아이디를 사전 승인해 보세요.</div>';
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); padding:14px 8px; text-align:center;">검색/필터 조건에 맞는 수강생이 없습니다.</div>';
+        return;
+      }
+
+      filtered.forEach(u => {
+        const row = document.createElement('div');
+        row.className = 'admin-user-row';
+
+        const renderNormalRow = () => {
+          row.innerHTML = '';
+          const prof = userProfiles[u] || {};
+          const cnt = Object.keys(prof.statusMap || {}).length;
+          const isSusp = Boolean(prof.suspended);
+          const isExp = !isSusp && r24IsProfileExpired(prof);
+          const stClass = isSusp ? 'st-suspended' : (isExp ? 'st-expired' : 'st-active');
+          const stLabel = isSusp ? '정지됨' : (isExp ? '기간만료' : '수강중');
+          const expStr = prof.expiresAt ? `📅 ~${String(prof.expiresAt).slice(0, 10)}` : '∞ 무기한';
+          const allowedCats = (prof.accessPolicy && Array.isArray(prof.accessPolicy.allowedCats)) ? prof.accessPolicy.allowedCats : [];
+          const catStr = allowedCats.length > 0 ? `📚 ${allowedCats.length}과목` : '📚 전체과목';
+          const dictStr = (prof.accessPolicy && prof.accessPolicy.allowDict === false) ? ' · 🔒사전잠금' : '';
+
+          const infoBtn = document.createElement('button');
+          infoBtn.type = 'button';
+          infoBtn.className = 'admin-user-info';
+          infoBtn.title = `[${u}] 학습 기록 미리보기`;
+          infoBtn.innerHTML = `
+            <div class="admin-user-top">
+              <span class="admin-user-name">${escapeHtml(u)}</span>
+              <span class="admin-status-pill ${stClass}">${stLabel}</span>
+            </div>
+            <div class="admin-user-meta">
+              <span>✅ ${cnt}개 기록</span>
+              <span>${catStr}${dictStr}</span>
+              <span>${expStr}</span>
+            </div>
+          `;
+          infoBtn.addEventListener('click', () => {
+            approvedUserId = u;
+            currentUserId = u;
+            safeStorage.set(STORAGE_CURRENT_KEY, u);
+            loadCurrentUserRecords();
+            updateTopNicknameDisplay();
+            if (closeModalOnSelect) document.getElementById('nicknameModal').classList.remove('open');
+            showToast(`[${u}] 학습자 기록을 불러왔습니다.`);
+          });
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-row-actions';
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'admin-user-action' + (isSusp ? '' : ' danger');
+          toggleBtn.textContent = isSusp ? '▶️ 재개' : '⏸️ 정지';
+          toggleBtn.title = isSusp ? '수강 정지 해제(재개)' : '즉시 수강 정지(권한 회수)';
+          toggleBtn.addEventListener('click', () => adminQuickToggleSuspend(u));
+
+          const accessBtn = document.createElement('button');
+          accessBtn.type = 'button';
+          accessBtn.className = 'admin-user-action';
+          accessBtn.textContent = '🎛️ 설정';
+          accessBtn.title = '학생별 과목 · 사전 · 만료일 · 공지 설정';
+          accessBtn.addEventListener('click', () => {
+            if (typeof openStudentAccessModal === 'function') openStudentAccessModal(u);
+          });
+
+          const renameBtn = document.createElement('button');
+          renameBtn.type = 'button';
+          renameBtn.className = 'admin-user-action';
+          renameBtn.textContent = '✏️';
+          renameBtn.title = '이름 변경';
+          renameBtn.addEventListener('click', () => renderRenameRow());
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'admin-user-action danger';
+          delBtn.textContent = '🗑️';
+          delBtn.title = '계정 삭제';
+          delBtn.addEventListener('click', () => deleteUserProfile(u));
+
+          actions.appendChild(toggleBtn);
+          actions.appendChild(accessBtn);
+          actions.appendChild(renameBtn);
+          actions.appendChild(delBtn);
+
+          row.appendChild(infoBtn);
+          row.appendChild(actions);
+        };
+
+        const renderRenameRow = () => {
+          row.innerHTML = '';
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'admin-rename-input';
+          input.value = u;
+          input.placeholder = '새 아이디 입력';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'admin-user-action';
+          saveBtn.textContent = '저장';
+          const doSave = () => {
+            if (!renameUserProfile(u, input.value)) input.focus();
+          };
+          saveBtn.addEventListener('click', doSave);
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'admin-user-action';
+          cancelBtn.textContent = '취소';
+          cancelBtn.addEventListener('click', renderNormalRow);
+
+          input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') doSave();
+            else if (e.key === 'Escape') renderNormalRow();
+          });
+
+          row.appendChild(input);
+          row.appendChild(saveBtn);
+          row.appendChild(cancelBtn);
+          setTimeout(() => input.focus(), 20);
+        };
+
+        renderNormalRow();
+        container.appendChild(row);
+      });
+    };
+
+    renderAdminUserList = function() {
+      _r24OrigRenderAdminUserList();
+      r24RenderAdminKpi('adminKpiWelcome');
+      r24RenderAdminKpi('adminKpiModal');
+      r24SyncAdminWideBoxes();
+    };
+
+    function initRound24Upgrades() {
+      // 모달 내 데이터 서버 업로드 버튼 -> 기존 파일 인풋 연결
+      const modalUpBtn = document.getElementById('btnUploadSignDataCloudModal');
+      if (modalUpBtn) {
+        modalUpBtn.addEventListener('click', () => {
+          const inp = document.getElementById('signDataFileInput');
+          if (inp) inp.click();
+        });
+      }
+
+      // 검색 입력 바인딩
+      const sw = document.getElementById('adminSearchWelcome');
+      if (sw) {
+        sw.addEventListener('input', () => {
+          r24AdminState.welcome.query = sw.value || '';
+          renderAdminUserListInto(document.getElementById('adminUserList'), false);
+        });
+      }
+      const sm = document.getElementById('adminSearchModal');
+      if (sm) {
+        sm.addEventListener('input', () => {
+          r24AdminState.modal.query = sm.value || '';
+          renderAdminUserListInto(document.getElementById('modalAdminUserList'), true);
+        });
+      }
+
+      // 상태 필터 버튼 바인딩
+      document.querySelectorAll('.admin-filter-pills').forEach(group => {
+        const target = group.dataset.target || 'welcome';
+        group.querySelectorAll('.admin-flt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('.admin-flt-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            r24AdminState[target].filter = btn.dataset.flt || 'all';
+            renderAdminUserListInto(
+              document.getElementById(target === 'modal' ? 'modalAdminUserList' : 'adminUserList'),
+              target === 'modal'
+            );
+          });
+        });
+      });
+
+      // 일괄 사전 승인 지원 (기존 단일 등록 버튼 교체)
+      ['Welcome', 'Modal'].forEach(suffix => {
+        const oldBtn = document.getElementById(`btnPreapprove${suffix}`);
+        const inp = document.getElementById(`preapproveInput${suffix}`);
+        if (oldBtn && inp) {
+          const cloned = oldBtn.cloneNode(true);
+          oldBtn.parentNode.replaceChild(cloned, oldBtn);
+          const trigger = () => {
+            const v = inp.value.trim();
+            if (!v) return;
+            inp.value = '';
+            r24BatchPreapprove(v);
+          };
+          cloned.addEventListener('click', trigger);
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); trigger(); }
+          });
+        }
+      });
+
+      // 관리자 패널 display 변화 감지해서 박스 자동 확장
+      ['adminPanel', 'modalAdminPanel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && typeof MutationObserver !== 'undefined') {
+          new MutationObserver(() => r24SyncAdminWideBoxes())
+            .observe(el, { attributes: true, attributeFilter: ['style'] });
+        }
+      });
+      r24SyncAdminWideBoxes();
+    }
+
+
+    
+    /* =========================================================
+       ROUND 25: 체감 속도 최적화(가상 스크롤 · 유사수형 캐시/비동기 · 저장/프리로드 디바운스)
+                 + 관리자 학습 현황 리포트 & 기수(반) 일괄 권한 프리셋
+       ========================================================= */
+    const r25PerfState = {
+      relatedCache: new Map(),
+      dictEntryMap: null,
+      dictEntryMapSize: -1,
+      insightTimer: null,
+      lastInsightKey: '',
+      preloadTimer: null,
+      saveTimer: null,
+      sbItems: [],
+      sbRowHeight: 38,
+      sbScrollBound: false,
+      sbRafPending: false,
+      sbLastRange: ''
+    };
+
+    const r25BatchSelected = {
+      welcome: new Set(),
+      modal: new Set()
+    };
+
+    // 1) saveAllProfiles 디바운스 (클릭마다 전체 JSON 직렬화 블로킹 제거)
+    const _r25OrigSaveAllProfiles = saveAllProfiles;
+    function saveAllProfilesImmediate() {
+      if (r25PerfState.saveTimer) {
+        clearTimeout(r25PerfState.saveTimer);
+        r25PerfState.saveTimer = null;
+      }
+      _r25OrigSaveAllProfiles();
+    }
+    saveAllProfiles = function() {
+      if (r25PerfState.saveTimer) clearTimeout(r25PerfState.saveTimer);
+      r25PerfState.saveTimer = setTimeout(() => {
+        r25PerfState.saveTimer = null;
+        _r25OrigSaveAllProfiles();
+      }, 240);
+    };
+
+    // 2) preloadUpcomingSignVideos 디바운스 (빠른 다음/이전 연타 시 네트워크 폭주 방지)
+    if (typeof preloadUpcomingSignVideos === 'function') {
+      const _r25OrigPreload = preloadUpcomingSignVideos;
+      preloadUpcomingSignVideos = function() {
+        if (r25PerfState.preloadTimer) clearTimeout(r25PerfState.preloadTimer);
+        r25PerfState.preloadTimer = setTimeout(() => {
+          r25PerfState.preloadTimer = null;
+          _r25OrigPreload();
+        }, 350);
+      };
+    }
+
+    // 3) O(1) 사전 엔트리 맵 + 유사수형 추천 캐시 & 비동기 지연 실행
+    function r25GetDictEntryFast(catKey, id) {
+      const all = (typeof buildGlobalDictIndex === 'function') ? buildGlobalDictIndex() : [];
+      if (!r25PerfState.dictEntryMap || r25PerfState.dictEntryMapSize !== all.length) {
+        const mp = new Map();
+        for (let i = 0; i < all.length; i++) {
+          const e = all[i];
+          mp.set(`${e.catKey}::${e.id}`, e);
+        }
+        r25PerfState.dictEntryMap = mp;
+        r25PerfState.dictEntryMapSize = all.length;
+        r25PerfState.relatedCache.clear();
+      }
+      return r25PerfState.dictEntryMap.get(`${catKey}::${id}`) || null;
+    }
+
+    function r25GetRelatedCached(catKey, id) {
+      const k = `${catKey}::${id}`;
+      if (r25PerfState.relatedCache.has(k)) {
+        return r25PerfState.relatedCache.get(k);
+      }
+      const base = r25GetDictEntryFast(catKey, id);
+      const rawRel = (base && typeof findRichRelatedEntries === 'function')
+        ? (findRichRelatedEntries(base, { limit: 6 }) || [])
+        : [];
+      const rel = rawRel
+        .map(r => (r && r.entry) ? { ...r.entry, _reason: r.primaryLabel || '' } : r)
+        .filter(e => e && e.id && e.catKey);
+      if (r25PerfState.relatedCache.size > 300) {
+        const firstKey = r25PerfState.relatedCache.keys().next().value;
+        r25PerfState.relatedCache.delete(firstKey);
+      }
+      r25PerfState.relatedCache.set(k, rel);
+      return rel;
+    }
+
+    if (typeof updatePcInsightPanel === 'function') {
+      const _r25OrigUpdatePcInsight = updatePcInsightPanel;
+      updatePcInsightPanel = function() {
+        // 헷갈리는 짝은 가벼우므로 즉시 갱신
+        if (typeof renderWordToolsPopupPairs === 'function') renderWordToolsPopupPairs();
+        const pairBox = document.getElementById('wordPairChips');
+        if (pairBox && pairBox.children.length === 0) {
+          pairBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">연결된 짝 없음</span>';
+        }
+        // PC 인사이트 패널이 화면에 보이지 않으면(모바일 등) 무거운 유사수형 계산 완전 생략
+        const panel = document.getElementById('pcInsightPanel');
+        if (!panel || panel.offsetParent === null) return;
+
+        if (r25PerfState.insightTimer) clearTimeout(r25PerfState.insightTimer);
+        r25PerfState.insightTimer = setTimeout(() => {
+          r25PerfState.insightTimer = null;
+          const sugBox = document.getElementById('pcRelatedSuggestChips');
+          if (sugBox && activeList && activeList[currentIndex]) {
+            const cur = activeList[currentIndex];
+            const curCatKey = getItemCatKey(cur);
+            const rel = r25GetRelatedCached(curCatKey, cur.id);
+            sugBox.innerHTML = '';
+            if (rel.length === 0) {
+              sugBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">유사 수형 추천 없음</span>';
+            } else {
+              rel.slice(0, 5).forEach(entry => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'pc-insight-chip';
+                const nm = parseWordTerms(entry.text || '')[0] || entry.text || `#${entry.id}`;
+                chip.textContent = entry._reason ? `${nm} · ${entry._reason}` : nm;
+                chip.title = `${nm} (#${entry.id}) 독립 팝업 비교`;
+                chip.addEventListener('click', () => openFloatingWordPopup(entry.catKey, entry.id));
+                sugBox.appendChild(chip);
+              });
+            }
+          }
+          // 최근 본 단어 갱신
+          const recBox = document.getElementById('pcRecentWordsChips');
+          if (recBox && typeof renderPcRecentWordsChips === 'function') {
+            renderPcRecentWordsChips();
+          } else if (recBox && Array.isArray(window._r20RecentWords)) {
+            recBox.innerHTML = '';
+            const items = window._r20RecentWords.slice(0, 8);
+            if (items.length === 0) {
+              recBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">최근 본 단어 없음</span>';
+            } else {
+              items.forEach(it => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'pc-insight-chip';
+                chip.textContent = it.label || `#${it.id}`;
+                chip.addEventListener('click', () => openFloatingWordPopup(it.catKey, it.id));
+                recBox.appendChild(chip);
+              });
+            }
+          }
+        }, 45);
+      };
+    }
+
+    // 4) 사이드바 가상 스크롤(Virtual List): 14,000+ 단어에서도 DOM 35개 안팎 유지
+    function r25BuildSidebarRowEl(item, curActive) {
+      const div = document.createElement('div');
+      const itemCatKey = getItemCatKey(item);
+      div.dataset.id = String(item.id);
+      div.dataset.catKey = itemCatKey;
+      const isActive = Boolean(curActive && curActive.id === item.id && getItemCatKey(curActive) === itemCatKey);
+      div.className = 'sidebar-item' + (isActive ? ' active' : '');
+      div.id = item.catKey ? `side-item-${itemCatKey}-${item.id}` : `side-item-${item.id}`;
+
+      const key = getWordKey(item.id, itemCatKey);
+      const st = statusMap[key] || 'none';
+      const badgeText = st === 'known' ? '완료' : st === 'unknown' ? '모름' : st === 'review' ? '재확인' : '미체크';
+      const isHidden = hiddenWords.has(item.id);
+      const isBm = bookmarkSet.has(key);
+
+      const cbWrap = document.createElement('div');
+      cbWrap.className = 'cb-hit';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = `cb-${item.id}`;
+      cb.checked = selectedWords.has(item.id);
+      cb.style.pointerEvents = 'none';
+      cbWrap.appendChild(cb);
+      cbWrap.addEventListener('mousedown', e => {
+        e.preventDefault();
+        isSelectingDrag = !cb.checked;
+        cb.checked = isSelectingDrag;
+        if (isSelectingDrag) selectedWords.add(item.id);
+        else selectedWords.delete(item.id);
+      });
+      cbWrap.addEventListener('mouseenter', e => {
+        if (e.buttons === 1 && isSelectingDrag !== null) {
+          cb.checked = isSelectingDrag;
+          if (isSelectingDrag) selectedWords.add(item.id);
+          else selectedWords.delete(item.id);
+        }
+      });
+
+      const label = document.createElement('div');
+      label.className = 'word-label' + (isHidden ? ' blurred' : '');
+      const sideTerms = parseWordTerms(item.text);
+      const synExtra = sideTerms.length > 1 ? ` (+${sideTerms.length - 1})` : '';
+      label.textContent = `${item.id}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
+      if (!isHidden) label.title = `${item.id}. ${item.text}`;
+      label.addEventListener('click', () => {
+        jumpToWord(item.id, item.catKey || null);
+        if (uiPrefs.layout === 'mobile') closeMobileDrawer();
+      });
+
+      const popoutBtn = document.createElement('button');
+      popoutBtn.type = 'button';
+      popoutBtn.className = 'sidebar-popout-btn';
+      popoutBtn.textContent = '🪟';
+      popoutBtn.title = '독립 팝업 창으로 띄워 비교 (우클릭 메뉴도 지원)';
+      popoutBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (typeof openFloatingWordPopup === 'function') openFloatingWordPopup(itemCatKey, item.id);
+      });
+
+      const maskBtn = document.createElement('button');
+      maskBtn.type = 'button';
+      maskBtn.className = 'mask-mini-btn';
+      maskBtn.textContent = isHidden ? '🙈' : '👁️';
+      maskBtn.title = isHidden ? '보이기' : '가리기';
+      maskBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (hiddenWords.has(item.id)) hiddenWords.delete(item.id);
+        else hiddenWords.add(item.id);
+        r25RenderVirtualSidebarWindow(true);
+      });
+
+      const chkInfo = applyCheckVisual(div, key);
+      const tooltipTitle = isHidden ? `${item.id}. 🙈 (가려진 단어)` : `${item.id}. ${sideTerms[0] || item.text}`;
+      div.addEventListener('mouseenter', e => showWordHistoryTooltip(e, key, tooltipTitle));
+      div.addEventListener('mousemove', e => positionHistoryTooltip(e));
+      div.addEventListener('mouseleave', hideWordHistoryTooltip);
+
+      const badge = document.createElement('span');
+      badge.className = `status-dot-badge badge-${st}`;
+      badge.textContent = badgeText;
+
+      const metaWrap = document.createElement('div');
+      metaWrap.className = 'sidebar-item-meta';
+
+      const cntSlot = document.createElement('span');
+      cntSlot.className = 'chk-count-slot';
+      if (chkInfo.count > 0) {
+        const cntPill = document.createElement('button');
+        cntPill.type = 'button';
+        cntPill.className = 'chk-count-pill editable';
+        cntPill.textContent = `${chkInfo.count}회`;
+        cntPill.title = '클릭하여 체크 횟수 수정·초기화';
+        cntPill.addEventListener('click', e => {
+          e.stopPropagation();
+          hideWordHistoryTooltip();
+          openWordHistoryEditModal(key, tooltipTitle, itemCatKey, item.id);
+        });
+        cntSlot.appendChild(cntPill);
+      }
+
+      metaWrap.appendChild(cntSlot);
+      metaWrap.appendChild(popoutBtn);
+      metaWrap.appendChild(maskBtn);
+      metaWrap.appendChild(badge);
+
+      div.appendChild(cbWrap);
+      div.appendChild(label);
+      div.appendChild(metaWrap);
+      return div;
+    }
+
+    function r25RenderVirtualSidebarWindow(force = false) {
+      const listEl = document.getElementById('sidebarList');
+      if (!listEl) return;
+      const items = r25PerfState.sbItems;
+      const total = items.length;
+      if (total === 0) return;
+
+      const rowH = uiPrefs.layout === 'mobile' ? 36 : 38;
+      r25PerfState.sbRowHeight = rowH;
+      const viewH = listEl.clientHeight || 560;
+      const scrollTop = listEl.scrollTop || 0;
+      const buffer = 10;
+      const start = Math.max(0, Math.floor(scrollTop / rowH) - buffer);
+      const visibleCount = Math.ceil(viewH / rowH) + buffer * 2;
+      const end = Math.min(total, start + visibleCount);
+      const rangeKey = `${start}:${end}:${total}:${activeList[currentIndex]?.id || ''}`;
+
+      if (!force && r25PerfState.sbLastRange === rangeKey) return;
+      r25PerfState.sbLastRange = rangeKey;
+
+      const curActive = activeList.length > 0 ? activeList[currentIndex] : null;
+      const frag = document.createDocumentFragment();
+
+      if (start > 0) {
+        const topSp = document.createElement('div');
+        topSp.className = 'sidebar-vlist-spacer';
+        topSp.style.height = `${start * rowH}px`;
+        frag.appendChild(topSp);
+      }
+      for (let i = start; i < end; i++) {
+        frag.appendChild(r25BuildSidebarRowEl(items[i], curActive));
+      }
+      if (end < total) {
+        const botSp = document.createElement('div');
+        botSp.className = 'sidebar-vlist-spacer';
+        botSp.style.height = `${(total - end) * rowH}px`;
+        frag.appendChild(botSp);
+      }
+
+      listEl.innerHTML = '';
+      listEl.appendChild(frag);
+    }
+
+    renderSidebar = function() {
+      const listEl = document.getElementById('sidebarList');
+      if (!listEl) return;
+
+      if (!r25PerfState.sbScrollBound) {
+        r25PerfState.sbScrollBound = true;
+        listEl.addEventListener('scroll', () => {
+          if (r25PerfState.sbRafPending) return;
+          r25PerfState.sbRafPending = true;
+          requestAnimationFrame(() => {
+            r25PerfState.sbRafPending = false;
+            r25RenderVirtualSidebarWindow(false);
+          });
+        }, { passive: true });
+      }
+
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      let displayList = (typeof getCurrentScopePool === 'function')
+        ? [...getCurrentScopePool()]
+        : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]);
+
+      if (currentSidebarFilter === 'bookmarked') {
+        displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
+      } else if (currentSidebarFilter !== 'all') {
+        displayList = displayList.filter(item => (statusMap[getWordKey(item.id, getItemCatKey(item))] || 'none') === currentSidebarFilter);
+      }
+
+      if (typeof currentCountFilter !== 'undefined' && currentCountFilter !== 'all') {
+        displayList = displayList.filter(item => {
+          const cnt = getWordCheckCountSafe(getWordKey(item.id, getItemCatKey(item)));
+          if (currentCountFilter === '0') return cnt === 0;
+          if (currentCountFilter === '1') return cnt === 1;
+          if (currentCountFilter === '2') return cnt === 2;
+          if (currentCountFilter === '3plus') return cnt >= 3;
+          return true;
+        });
+      }
+
+      if (query) {
+        displayList = displayList.filter(item => {
+          const tl = (item.text || '').toLowerCase();
+          return tl.includes(query) || String(item.id).includes(query) || matchKoreanLiveQuery(tl, getHangulChoseong(tl), query);
+        });
+      }
+
+      r25PerfState.sbItems = displayList;
+      r25PerfState.sbLastRange = '';
+
+      if (displayList.length === 0) {
+        listEl.innerHTML = '';
+        if (query) {
+          const rawQ = (document.getElementById('searchInput').value || '').trim();
+          const extUrl = buildSldictSearchUrl(rawQ);
+          listEl.innerHTML = `
+            <div class="hybrid-empty-card" style="margin:8px 4px;">
+              <div style="font-size:0.8rem; color:var(--text-muted);">현재 과목에 '${escapeHtml(rawQ)}' 단어가 없습니다.</div>
+              <div class="hybrid-empty-links">
+                <button type="button" id="btnSideSearchGlobal" class="mini-btn">📖 전체 과목 검색</button>
+                <a class="dict-ext-btn" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 9px; font-size:0.74rem;">🌐 수어사전 ↗</a>
+              </div>
+            </div>`;
+          const gBtn = document.getElementById('btnSideSearchGlobal');
+          if (gBtn) {
+            gBtn.addEventListener('click', () => {
+              openGlobalDictModal();
+              const inp = document.getElementById('globalDictSearchInput');
+              if (inp) { inp.value = rawQ; renderGlobalDictResults(rawQ); }
+            });
+          }
+        } else {
+          listEl.innerHTML = '<div style="text-align:center; padding:24px 8px; color:var(--text-muted); font-size:0.82rem;">해당하는 단어가 없습니다.</div>';
+        }
+        return;
+      }
+
+      r25RenderVirtualSidebarWindow(true);
+    };
+
+    // 5) 관리자 학습 현황 리포트 계산 + 기수 일괄 프리셋 지원
+    function r25ComputeStudentReport(prof) {
+      const p = prof || {};
+      const stMap = p.statusMap || {};
+      let known = 0, unknown = 0, review = 0;
+      Object.values(stMap).forEach(v => {
+        if (v === 'known') known++;
+        else if (v === 'unknown') unknown++;
+        else if (v === 'review') review++;
+      });
+      const todayKey = new Date().toISOString().slice(0, 10);
+      let todayCnt = 0;
+      if (p.dailyLog && typeof p.dailyLog === 'object' && typeof p.dailyLog[todayKey] === 'number') {
+        todayCnt = p.dailyLog[todayKey];
+      } else if (p.wordHistory && typeof p.wordHistory === 'object') {
+        Object.values(p.wordHistory).forEach(h => {
+          const logs = Array.isArray(h && h.logs) ? h.logs : (Array.isArray(h) ? h : []);
+          logs.forEach(entry => {
+            const ts = (typeof entry === 'string') ? entry : (entry && (entry.at || entry.ts || entry.date));
+            if (ts && String(ts).slice(0, 10) === todayKey) todayCnt++;
+          });
+        });
+      }
+      let lastSeenStr = '기록없음';
+      if (p.updatedAt) {
+        const dStr = String(p.updatedAt).slice(0, 10);
+        if (dStr === todayKey) lastSeenStr = '오늘 접속';
+        else lastSeenStr = `최근 ${dStr.slice(5)}`;
+      }
+      return { known, unknown, review, total: known + unknown + review, todayCnt, lastSeenStr };
+    }
+
+    function r25PopulateBatchCats(scope) {
+      const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+      const grid = document.getElementById(`batchCatsGrid${cap}`);
+      if (!grid) return;
+      const keys = Object.keys(CATEGORIES || {});
+      grid.innerHTML = '';
+      if (keys.length === 0) {
+        grid.innerHTML = '<span style="font-size:0.71rem; color:var(--text-muted);">과목 데이터 로딩 전</span>';
+        return;
+      }
+      keys.forEach(ck => {
+        const lbl = document.createElement('label');
+        lbl.className = 'admin-batch-cat-pill';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = ck;
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(CATEGORIES[ck]?.title || ck));
+        grid.appendChild(lbl);
+      });
+    }
+
+    function r25UpdateBatchSelectedCount(scope) {
+      const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+      const el = document.getElementById(`batchSelCount${cap}`);
+      if (el) el.textContent = String(r25BatchSelected[scope].size);
+    }
+
+    async function r25ApplyBatchPolicy(scope) {
+      const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+      const uids = Array.from(r25BatchSelected[scope]);
+      if (uids.length === 0) {
+        showToast('⚠️ 일괄 적용할 수강생을 체크박스로 먼저 선택해 주세요.');
+        return;
+      }
+      const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+      if (!base || !isAdminAuthenticated()) {
+        showToast('⚠️ 관리자 서버 인증이 필요합니다.');
+        return;
+      }
+      const expVal = (document.getElementById(`batchExpires${cap}`)?.value || '').trim();
+      const dictMode = document.getElementById(`batchAllowDict${cap}`)?.value || 'keep';
+      const noticeVal = (document.getElementById(`batchNotice${cap}`)?.value || '').trim();
+      const selectedCats = [];
+      document.querySelectorAll(`#batchCatsGrid${cap} input[type="checkbox"]:checked`).forEach(c => selectedCats.push(c.value));
+
+      let okCnt = 0;
+      for (const uid of uids) {
+        const prof = userProfiles[uid] || {};
+        const prevPol = prof.accessPolicy || { allowedCats: [], allowDict: true, notice: '' };
+        const nextPolicy = {
+          allowedCats: selectedCats.length > 0 ? selectedCats : (prevPol.allowedCats || []),
+          allowDict: dictMode === 'keep' ? (prevPol.allowDict !== false) : (dictMode === 'allow'),
+          notice: noticeVal ? noticeVal : (prevPol.notice || '')
+        };
+        const nextExp = expVal !== '' ? expVal : (prof.expiresAt || '');
+        try {
+          const res = await fetch(`${base}/admin/access`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+            body: JSON.stringify({
+              uid,
+              suspended: Boolean(prof.suspended),
+              expiresAt: nextExp,
+              accessPolicy: nextPolicy
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            if (!userProfiles[uid]) userProfiles[uid] = {};
+            userProfiles[uid].expiresAt = nextExp;
+            userProfiles[uid].accessPolicy = nextPolicy;
+            okCnt++;
+          }
+        } catch (_) {}
+      }
+      saveAllProfilesImmediate();
+      renderAdminUserList();
+      showToast(`🚀 ${okCnt}/${uids.length}명에게 기수·권한 프리셋을 일괄 적용했습니다.`);
+    }
+
+    // Enhance Round 24 renderAdminUserListInto to include batch checkbox + student learning report chips
+    const _r25OrigRenderAdminListInto = renderAdminUserListInto;
+    renderAdminUserListInto = function(container, closeModalOnSelect = false) {
+      _r25OrigRenderAdminListInto(container, closeModalOnSelect);
+      if (!container) return;
+      const scope = closeModalOnSelect ? 'modal' : 'welcome';
+      const rows = container.querySelectorAll('.admin-user-row');
+      rows.forEach(row => {
+        const nameEl = row.querySelector('.admin-user-name');
+        if (!nameEl) return;
+        const uid = nameEl.textContent.trim();
+        const prof = userProfiles[uid] || {};
+        const rep = r25ComputeStudentReport(prof);
+
+        // Batch selection checkbox
+        if (!row.querySelector('.admin-row-check')) {
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'admin-row-check';
+          cb.checked = r25BatchSelected[scope].has(uid);
+          cb.title = '기수 일괄 설정 대상 선택';
+          cb.addEventListener('change', () => {
+            if (cb.checked) r25BatchSelected[scope].add(uid);
+            else r25BatchSelected[scope].delete(uid);
+            r25UpdateBatchSelectedCount(scope);
+          });
+          row.insertBefore(cb, row.firstChild);
+        }
+
+        // Student learning report chips (오늘 학습 · 아는/모르는 · 최근 접속)
+        const infoBtn = row.querySelector('.admin-user-info');
+        if (infoBtn && !infoBtn.querySelector('.admin-report-chips')) {
+          const repDiv = document.createElement('div');
+          repDiv.className = 'admin-report-chips';
+          repDiv.innerHTML = `
+            <span class="admin-rep-chip rep-today">🔥 오늘 ${rep.todayCnt}개</span>
+            <span class="admin-rep-chip">✅ 아는 ${rep.known}</span>
+            <span class="admin-rep-chip rep-weak">❌ 취약 ${rep.unknown}</span>
+            <span class="admin-rep-chip">🕒 ${rep.lastSeenStr}</span>
+          `;
+          infoBtn.appendChild(repDiv);
+        }
+      });
+      r25UpdateBatchSelectedCount(scope);
+    };
+
+    function r25SyncVirtualSidebarActive() {
+      const listEl = document.getElementById('sidebarList');
+      if (!listEl || !r25PerfState.sbItems.length || !activeList || !activeList[currentIndex]) return;
+      const cur = activeList[currentIndex];
+      const curCk = getItemCatKey(cur);
+      const idx = r25PerfState.sbItems.findIndex(it => it.id === cur.id && getItemCatKey(it) === curCk);
+      if (idx === -1) return;
+      const rowH = r25PerfState.sbRowHeight || 38;
+      const itemTop = idx * rowH;
+      const viewH = listEl.clientHeight || 560;
+      if (itemTop < listEl.scrollTop || itemTop + rowH > listEl.scrollTop + viewH) {
+        listEl.scrollTop = Math.max(0, itemTop - Math.floor(viewH * 0.35));
+      }
+      r25RenderVirtualSidebarWindow(true);
+    }
+
+    function initRound25Upgrades() {
+      if (typeof updateCard === 'function') {
+        const _r25OrigUpdateCard = updateCard;
+        updateCard = function() {
+          _r25OrigUpdateCard.apply(this, arguments);
+          r25SyncVirtualSidebarActive();
+        };
+      }
+
+      window.addEventListener('pagehide', saveAllProfilesImmediate);
+      window.addEventListener('beforeunload', saveAllProfilesImmediate);
+
+      ['welcome', 'modal'].forEach(scope => {
+        const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+        const toggleBtn = document.getElementById(`btnToggleBatch${cap}`);
+        const panel = document.getElementById(`adminBatchPanel${cap}`);
+        if (toggleBtn && panel) {
+          toggleBtn.addEventListener('click', () => {
+            const isOpen = panel.style.display !== 'none';
+            panel.style.display = isOpen ? 'none' : 'block';
+            if (!isOpen) r25PopulateBatchCats(scope);
+          });
+        }
+        const selAll = document.getElementById(`btnBatchSelAll${cap}`);
+        if (selAll) {
+          selAll.addEventListener('click', () => {
+            const listEl = document.getElementById(scope === 'modal' ? 'modalAdminUserList' : 'adminUserList');
+            if (!listEl) return;
+            listEl.querySelectorAll('.admin-row-check').forEach(cb => {
+              cb.checked = true;
+              const nm = cb.parentElement.querySelector('.admin-user-name')?.textContent?.trim();
+              if (nm) r25BatchSelected[scope].add(nm);
+            });
+            r25UpdateBatchSelectedCount(scope);
+          });
+        }
+        const selNone = document.getElementById(`btnBatchSelNone${cap}`);
+        if (selNone) {
+          selNone.addEventListener('click', () => {
+            r25BatchSelected[scope].clear();
+            const listEl = document.getElementById(scope === 'modal' ? 'modalAdminUserList' : 'adminUserList');
+            if (listEl) listEl.querySelectorAll('.admin-row-check').forEach(cb => { cb.checked = false; });
+            r25UpdateBatchSelectedCount(scope);
+          });
+        }
+        const applyBtn = document.getElementById(`btnApplyBatch${cap}`);
+        if (applyBtn) {
+          applyBtn.addEventListener('click', () => r25ApplyBatchPolicy(scope));
+        }
+      });
+    }
+
+
+    
+    /* =========================================================
+       ROUND 26: 최우선 성능 최적화(ETag 번들 · 초성 캐시 · 스냅샷 지연)
+                 + 수강생 그룹 관리 · 서버 병렬 배치 API · 리포트 CSV 내보내기
+       ========================================================= */
+    const r26State = {
+      loadedBundleEtag: '',
+      choseongCache: new Map(),
+      snapTimer: null,
+      groups: [],
+      selectedGroup: { welcome: '__ALL__', modal: '__ALL__' }
+    };
+
+    const R26_GROUPS_LOCAL_KEY = 'signStudyAdminGroups_v1';
+
+    function r26LoadLocalGroups() {
+      try {
+        const raw = safeStorage.get(R26_GROUPS_LOCAL_KEY, '[]');
+        const arr = JSON.parse(raw || '[]');
+        if (Array.isArray(arr)) r26State.groups = arr;
+      } catch (_) {}
+      r26MergeGroupsFromProfiles();
+    }
+
+    function r26MergeGroupsFromProfiles() {
+      const existing = new Set(r26State.groups.map(g => g.name));
+      Object.values(userProfiles || {}).forEach(p => {
+        const gn = (p && p.group) ? String(p.group).trim() : '';
+        if (gn && !existing.has(gn)) {
+          existing.add(gn);
+          r26State.groups.push({ id: 'grp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: gn });
+        }
+      });
+    }
+
+    async function r26SaveGroupsToCloud() {
+      try { safeStorage.set(R26_GROUPS_LOCAL_KEY, JSON.stringify(r26State.groups)); } catch (_) {}
+      const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+      if (!base || !isAdminAuthenticated()) return;
+      try {
+        await fetch(`${base}/admin/groups`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+          body: JSON.stringify({ groups: r26State.groups })
+        });
+      } catch (_) {}
+    }
+
+    // 1) 초성 캐시로 사이드바 검색 속도 대폭 향상
+    if (typeof getHangulChoseong === 'function') {
+      const _r26OrigChoseong = getHangulChoseong;
+      getHangulChoseong = function(str) {
+        const key = String(str || '');
+        if (r26State.choseongCache.has(key)) return r26State.choseongCache.get(key);
+        const res = _r26OrigChoseong(key);
+        if (r26State.choseongCache.size > 20000) r26State.choseongCache.clear();
+        r26State.choseongCache.set(key, res);
+        return res;
+      };
+    }
+
+    // 2) saveActiveSessionSnapshot 디바운스 (단어 넘길 때마다 localStorage 쓰기 방지)
+    if (typeof saveActiveSessionSnapshot === 'function') {
+      const _r26OrigSnap = saveActiveSessionSnapshot;
+      saveActiveSessionSnapshot = function() {
+        if (r26State.snapTimer) clearTimeout(r26State.snapTimer);
+        r26State.snapTimer = setTimeout(() => {
+          r26State.snapTimer = null;
+          _r26OrigSnap();
+        }, 320);
+      };
+    }
+
+    // 3) ETag / 버전 고속 검증이 적용된 보호 번들 로더 (변경 없으면 120바이트 응답으로 즉시 종료)
+    if (typeof fetchProtectedSignDataAndVerify === 'function') {
+      fetchProtectedSignDataAndVerify = async function() {
+        const base = (typeof getCloudBaseUrl === 'function') ? getCloudBaseUrl() : ((typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '');
+        if (!base) return true;
+        const tok = (currentUserId === ADMIN_ROLE_ID ? adminSessionToken : learnerSessionToken) || '';
+        if (!tok) return true;
+
+        try {
+          const hasData = CATEGORIES && Object.keys(CATEGORIES).length > 0;
+          const vParam = (hasData && r26State.loadedBundleEtag)
+            ? `?v=${encodeURIComponent(r26State.loadedBundleEtag)}`
+            : '';
+          const res = await fetch(`${base}/data/bundle${vParam}`, {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${tok}` }
+          });
+          const data = await res.json();
+          if (res.status === 403 || data.revoked) {
+            r26State.loadedBundleEtag = '';
+            forceRevokeAndLockApp(data.error || '수강 권한이 회수되었거나 만료되었습니다.');
+            return false;
+          }
+          if (res.ok && data.ok && data.unchanged) {
+            if (data.accessPolicy) applyStudentAccessPolicy(data.accessPolicy);
+            return true;
+          }
+          if (res.ok && data.ok && data.categories && Object.keys(data.categories).length > 0) {
+            r26State.loadedBundleEtag = data.etag || '';
+            CATEGORIES = data.categories;
+            globalDictIndexCache = null;
+            if (r25PerfState) {
+              r25PerfState.dictEntryMap = null;
+              r25PerfState.relatedCache.clear();
+            }
+            if (data.accessPolicy) applyStudentAccessPolicy(data.accessPolicy);
+            if (typeof initCategorySelector === 'function') initCategorySelector();
+            if (!CATEGORIES[currentCatKey]) {
+              const firstKey = Object.keys(CATEGORIES)[0];
+              if (firstKey) currentCatKey = firstKey;
+            }
+            if (typeof loadCategoryData === 'function') loadCategoryData();
+            if (typeof updateStats === 'function') updateStats();
+            return true;
+          }
+          if (data.accessPolicy) applyStudentAccessPolicy(data.accessPolicy);
+        } catch (_) {}
+        return true;
+      };
+    }
+
+    // 4) 수강생 그룹 UI 렌더링 & 관리
+    function r26RenderGroupBars() {
+      r26MergeGroupsFromProfiles();
+      const users = Object.keys(userProfiles || {});
+      const groupCounts = {};
+      let unassignedCnt = 0;
+      users.forEach(u => {
+        const g = (userProfiles[u]?.group || '').trim();
+        if (!g) unassignedCnt++;
+        else groupCounts[g] = (groupCounts[g] || 0) + 1;
+      });
+
+      ['welcome', 'modal'].forEach(scope => {
+        const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+        const bar = document.getElementById(`adminGroupBar${cap}`);
+        const sel = document.getElementById(`batchGroupSelect${cap}`);
+        const curSel = r26State.selectedGroup[scope] || '__ALL__';
+
+        if (bar) {
+          bar.innerHTML = '';
+          const addChip = (val, label, deletable = false) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'admin-group-chip' + (curSel === val ? ' active' : '');
+            btn.textContent = label;
+            btn.addEventListener('click', () => {
+              r26State.selectedGroup[scope] = val;
+              r26RenderGroupBars();
+              renderAdminUserListInto(
+                document.getElementById(scope === 'modal' ? 'modalAdminUserList' : 'adminUserList'),
+                scope === 'modal'
+              );
+            });
+            if (deletable) {
+              const x = document.createElement('span');
+              x.className = 'grp-del';
+              x.textContent = '✕';
+              x.title = '그룹 삭제 (소속 학생은 미지정으로 유지)';
+              x.addEventListener('click', e => {
+                e.stopPropagation();
+                r26State.groups = r26State.groups.filter(g => g.name !== val);
+                if (r26State.selectedGroup[scope] === val) r26State.selectedGroup[scope] = '__ALL__';
+                r26SaveGroupsToCloud();
+                r26RenderGroupBars();
+                renderAdminUserList();
+                showToast(`🗑️ [${val}] 그룹을 목록에서 제거했습니다.`);
+              });
+              btn.appendChild(x);
+            }
+            bar.appendChild(btn);
+          };
+
+          addChip('__ALL__', `전체 (${users.length})`);
+          if (unassignedCnt > 0) addChip('__NONE__', `미지정 (${unassignedCnt})`);
+          r26State.groups.forEach(g => {
+            addChip(g.name, `🏷️ ${g.name} (${groupCounts[g.name] || 0})`, true);
+          });
+        }
+
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = '<option value="__KEEP__">기존 그룹 유지</option><option value="">그룹 해제 (미지정)</option>';
+          r26State.groups.forEach(g => {
+            const opt = document.createElement('option');
+            opt.value = g.name;
+            opt.textContent = `🏷️ ${g.name}`;
+            sel.appendChild(opt);
+          });
+          if (prev) sel.value = prev;
+        }
+      });
+
+      const dl = document.getElementById('saGroupDatalist');
+      if (dl) {
+        dl.innerHTML = '';
+        r26State.groups.forEach(g => {
+          const o = document.createElement('option');
+          o.value = g.name;
+          dl.appendChild(o);
+        });
+      }
+    }
+
+    function r26CreateNewGroupPrompt(scope) {
+      const name = window.prompt('새 그룹(기수/반) 이름을 입력하세요.\n예: 1기 기초반, 주말 특강반');
+      const clean = String(name || '').trim().slice(0, 40);
+      if (!clean) return;
+      if (r26State.groups.some(g => g.name === clean)) {
+        showToast(`이미 [${clean}] 그룹이 존재합니다.`);
+        return;
+      }
+      r26State.groups.push({ id: 'grp_' + Date.now(), name: clean });
+      r26SaveGroupsToCloud();
+      r26RenderGroupBars();
+      const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+      const sel = document.getElementById(`batchGroupSelect${cap}`);
+      if (sel) sel.value = clean;
+      showToast(`🏷️ [${clean}] 그룹을 생성했습니다.`);
+    }
+
+    // 5) 서버 병렬 배치 API (POST /admin/access/batch) 사용하도록 일괄 적용 업그레이드
+    async function r26CallBatchApi(uids, payload, successMsg) {
+      const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+      if (!base || !isAdminAuthenticated()) {
+        showToast('⚠️ 관리자 서버 인증이 필요합니다.');
+        return;
+      }
+      if (!uids || uids.length === 0) {
+        showToast('⚠️ 적용할 수강생을 체크박스로 먼저 선택해 주세요.');
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/admin/access/batch`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+          body: JSON.stringify({ uids, ...payload })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '일괄 적용 실패');
+
+        uids.forEach(uid => {
+          if (!userProfiles[uid]) userProfiles[uid] = {};
+          const p = userProfiles[uid];
+          if (typeof payload.suspended === 'boolean') p.suspended = payload.suspended;
+          if (payload.expiresAt !== undefined && payload.expiresAt !== '__KEEP__') p.expiresAt = payload.expiresAt;
+          if (payload.group !== undefined && payload.group !== '__KEEP__') p.group = payload.group;
+          if (payload.accessPolicy) {
+            const prev = p.accessPolicy || { allowedCats: [], allowDict: true, notice: '' };
+            p.accessPolicy = {
+              allowedCats: Array.isArray(payload.accessPolicy.allowedCats) ? payload.accessPolicy.allowedCats : (prev.allowedCats || []),
+              allowDict: payload.accessPolicy.allowDict === '__KEEP__' ? (prev.allowDict !== false) : (payload.accessPolicy.allowDict !== false),
+              notice: payload.accessPolicy.notice === '__KEEP__' ? (prev.notice || '') : payload.accessPolicy.notice
+            };
+          }
+        });
+        saveAllProfilesImmediate();
+        r26RenderGroupBars();
+        renderAdminUserList();
+        showToast(successMsg || `🚀 ${data.count}명 일괄 적용 완료`);
+      } catch (err) {
+        showToast(`❌ 일괄 적용 실패: ${err.message}`);
+      }
+    }
+
+    r25ApplyBatchPolicy = async function(scope) {
+      const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+      const uids = Array.from(r25BatchSelected[scope] || []);
+      const groupVal = document.getElementById(`batchGroupSelect${cap}`)?.value ?? '__KEEP__';
+      const expVal = (document.getElementById(`batchExpires${cap}`)?.value || '').trim();
+      const dictMode = document.getElementById(`batchAllowDict${cap}`)?.value || 'keep';
+      const noticeVal = (document.getElementById(`batchNotice${cap}`)?.value || '').trim();
+      const selectedCats = [];
+      document.querySelectorAll(`#batchCatsGrid${cap} input[type="checkbox"]:checked`).forEach(c => selectedCats.push(c.value));
+
+      const payload = {
+        group: groupVal,
+        expiresAt: expVal !== '' ? expVal : '__KEEP__',
+        accessPolicy: {
+          allowedCats: selectedCats.length > 0 ? selectedCats : null,
+          allowDict: dictMode === 'keep' ? '__KEEP__' : (dictMode === 'allow'),
+          notice: noticeVal !== '' ? noticeVal : '__KEEP__'
+        }
+      };
+      await r26CallBatchApi(uids, payload, `🚀 ${uids.length}명에게 그룹·권한 프리셋을 병렬 일괄 적용했습니다.`);
+    };
+
+    // 6) 수강생 명단 & 학습 리포트 CSV(엑셀) 다운로드
+    function r26ExportStudentsCsv(scope) {
+      const grp = r26State.selectedGroup[scope] || '__ALL__';
+      const users = Object.keys(userProfiles || {}).filter(u => {
+        const g = (userProfiles[u]?.group || '').trim();
+        if (grp === '__NONE__') return !g;
+        if (grp !== '__ALL__') return g === grp;
+        return true;
+      });
+      if (users.length === 0) {
+        showToast('내보낼 수강생 데이터가 없습니다.');
+        return;
+      }
+      const header = ['아이디', '그룹', '상태', '만료일', '오늘학습량', '아는단어', '취약단어', '전체기록', '최근접속일'];
+      const rows = [header];
+      users.forEach(u => {
+        const p = userProfiles[u] || {};
+        const rep = r25ComputeStudentReport(p);
+        const st = p.suspended ? '정지' : (r24IsProfileExpired(p) ? '만료' : '수강중');
+        rows.push([
+          u,
+          p.group || '미지정',
+          st,
+          p.expiresAt ? String(p.expiresAt).slice(0, 10) : '무기한',
+          rep.todayCnt,
+          rep.known,
+          rep.unknown,
+          rep.total,
+          p.updatedAt ? String(p.updatedAt).slice(0, 10) : ''
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const tag = grp === '__ALL__' ? '전체' : (grp === '__NONE__' ? '미지정' : grp);
+      a.download = `수어수강생_리포트_${tag}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast(`📥 ${users.length}명 학습 리포트 CSV를 다운로드했습니다.`);
+    }
+
+    // 7) 그룹 필터링 + 학생 행에 그룹 배지 추가
+    const _r26OrigRenderListInto = renderAdminUserListInto;
+    renderAdminUserListInto = function(container, closeModalOnSelect = false) {
+      _r26OrigRenderListInto(container, closeModalOnSelect);
+      if (!container) return;
+      const scope = closeModalOnSelect ? 'modal' : 'welcome';
+      const selGrp = r26State.selectedGroup[scope] || '__ALL__';
+      let visibleCount = 0;
+
+      container.querySelectorAll('.admin-user-row').forEach(row => {
+        const nameEl = row.querySelector('.admin-user-name');
+        if (!nameEl) return;
+        const uid = nameEl.textContent.trim();
+        const grp = (userProfiles[uid]?.group || '').trim();
+
+        // Filter by selected group
+        if (selGrp === '__NONE__' && grp) { row.remove(); return; }
+        if (selGrp !== '__ALL__' && selGrp !== '__NONE__' && grp !== selGrp) { row.remove(); return; }
+        visibleCount++;
+
+        // Add group badge pill next to student name
+        if (grp && !row.querySelector('.admin-group-badge')) {
+          const topEl = row.querySelector('.admin-user-top');
+          if (topEl) {
+            const b = document.createElement('span');
+            b.className = 'admin-group-badge';
+            b.textContent = `🏷️ ${grp}`;
+            topEl.appendChild(b);
+          }
+        }
+      });
+
+      if (visibleCount === 0 && Object.keys(userProfiles || {}).length > 0 && !container.querySelector('.r26-empty-grp')) {
+        container.innerHTML = '<div class="r26-empty-grp" style="font-size:0.78rem; color:var(--text-muted); padding:14px 8px; text-align:center;">이 그룹에 해당하는 수강생이 없습니다.</div>';
+      }
+    };
+
+    const _r26OrigRenderAdminList = renderAdminUserList;
+    renderAdminUserList = function() {
+      r26RenderGroupBars();
+      _r26OrigRenderAdminList();
+    };
+
+    // Hook studentAccessModal open/save for `saGroupInput`
+    if (typeof openStudentAccessModal === 'function') {
+      const _r26OrigOpenSa = openStudentAccessModal;
+      openStudentAccessModal = function(uid) {
+        _r26OrigOpenSa(uid);
+        const inp = document.getElementById('saGroupInput');
+        if (inp) inp.value = (userProfiles[uid] && userProfiles[uid].group) ? userProfiles[uid].group : '';
+        r26RenderGroupBars();
+      };
+    }
+
+    function initRound26Upgrades() {
+      r26LoadLocalGroups();
+      r26RenderGroupBars();
+
+      // Sync group from studentAccessModal save button
+      const saveSaBtn = document.getElementById('btnSaveStudentAccess');
+      if (saveSaBtn) {
+        saveSaBtn.addEventListener('click', () => {
+          const inp = document.getElementById('saGroupInput');
+          if (inp && typeof editingAccessUid === 'string' && editingAccessUid) {
+            const gVal = inp.value.trim().slice(0, 40);
+            if (!userProfiles[editingAccessUid]) userProfiles[editingAccessUid] = {};
+            userProfiles[editingAccessUid].group = gVal;
+            if (gVal && !r26State.groups.some(g => g.name === gVal)) {
+              r26State.groups.push({ id: 'grp_' + Date.now(), name: gVal });
+              r26SaveGroupsToCloud();
+            }
+            // Also persist group field to Worker right after existing save
+            const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+            if (base && isAdminAuthenticated()) {
+              fetch(`${base}/admin/access`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+                body: JSON.stringify({ uid: editingAccessUid, group: gVal })
+              }).catch(() => {});
+            }
+          }
+        });
+      }
+
+      ['welcome', 'modal'].forEach(scope => {
+        const cap = scope === 'modal' ? 'Modal' : 'Welcome';
+        document.getElementById(`btnAddGroup${cap}`)?.addEventListener('click', () => r26CreateNewGroupPrompt(scope));
+        document.getElementById(`btnExportCsv${cap}`)?.addEventListener('click', () => r26ExportStudentsCsv(scope));
+        document.getElementById(`btnBatchSuspend${cap}`)?.addEventListener('click', () => {
+          const uids = Array.from(r25BatchSelected[scope] || []);
+          r26CallBatchApi(uids, { suspended: true }, `⛔ 선택된 ${uids.length}명 수강 일괄 정지 완료`);
+        });
+        document.getElementById(`btnBatchResume${cap}`)?.addEventListener('click', () => {
+          const uids = Array.from(r25BatchSelected[scope] || []);
+          r26CallBatchApi(uids, { suspended: false }, `▶️ 선택된 ${uids.length}명 수강 일괄 재개 완료`);
+        });
+      });
+
+      // Load groups from cloud when admin authenticates or refreshes
+      if (typeof fetchAllCloudProfilesForAdmin === 'function') {
+        const _r26OrigFetchAdmin = fetchAllCloudProfilesForAdmin;
+        fetchAllCloudProfilesForAdmin = async function() {
+          await _r26OrigFetchAdmin.apply(this, arguments);
+          const base = (typeof getCloudSyncBaseUrl === 'function') ? getCloudSyncBaseUrl() : '';
+          if (base && isAdminAuthenticated()) {
+            try {
+              const res = await fetch(`${base}/admin/groups`, { headers: getAdminAuthHeaders() });
+              const data = await res.json();
+              if (res.ok && data.ok && Array.isArray(data.groups)) {
+                r26State.groups = data.groups;
+                r26MergeGroupsFromProfiles();
+                try { safeStorage.set(R26_GROUPS_LOCAL_KEY, JSON.stringify(r26State.groups)); } catch (_) {}
+                r26RenderGroupBars();
+              }
+            } catch (_) {}
+          }
+        };
+      }
+    }
+
+
     function bootApplication() {
+      if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
+      if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
+      if (typeof initRound26Upgrades === 'function') initRound26Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
@@ -17851,7 +19888,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           return;
         }
         // 2) 메인 학습 카드 영역 우클릭
-        const cardHit = e.target.closest && e.target.closest('.word-header-card, #dictViewport, #dictMediaTarget');
+        const cardHit = e.target.closest && e.target.closest('#dictViewport, #dictMediaTarget');
         if (cardHit && activeList && activeList[currentIndex]) {
           e.preventDefault();
           const cur = activeList[currentIndex];
@@ -18699,7 +20736,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
   <!-- ROUND 23: 학생별 화면·과목·수강 권한(회수/만료) 설정 모달 -->
   <div class="modal-overlay" id="studentAccessModal">
-    <div class="modal-card" style="width:min(480px, 94vw); max-width:480px;">
+    <div class="modal-card" style="width:min(620px, 94vw); max-width:620px;">
       <div class="modal-header">
         <h3 id="saModalTitle">🎛️ 학생 화면·권한 설정</h3>
         <button type="button" class="modal-close-btn" id="btnCloseStudentAccess">✕</button>
