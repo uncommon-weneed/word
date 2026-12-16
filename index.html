@@ -6938,7 +6938,7 @@
     .search-row #btnJumpNextUnchecked:hover {
       border-color: var(--accent) !important;
       color: var(--accent) !important;
-      background: var(--accent-soft, rgba(59,130,246,0.08)) !important;
+      background: var(--accent-soft, var(--accent-soft)) !important;
     }
 
     /* 2) 단어 헤더 배지 (#번호 · 상태 · 체크횟수) 높이/폭 완전 고정 */
@@ -7080,7 +7080,7 @@
       opacity: 1;
     }
     .sidebar-popout-btn:hover {
-      background: var(--accent-soft, rgba(59,130,246,0.12));
+      background: var(--accent-soft, var(--accent-soft));
       transform: scale(1.06);
     }
 
@@ -7305,7 +7305,7 @@
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
-    .admin-rep-chip.rep-today { color: var(--accent); border-color: rgba(59,130,246,0.28); font-weight: 700; }
+    .admin-rep-chip.rep-today { color: var(--accent); border-color: var(--accent-border); font-weight: 700; }
     .admin-rep-chip.rep-weak { color: var(--unknown); border-color: rgba(239,68,68,0.25); }
     .admin-batch-panel {
       background: var(--bg-subtle);
@@ -7411,8 +7411,8 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(99,102,241,0.14);
-      color: #6366f1;
+      background: var(--accent-soft);
+      color: var(--accent);
       white-space: nowrap;
     }
 
@@ -7432,7 +7432,7 @@
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--accent);
-      background: var(--accent-soft, rgba(59,130,246,0.06));
+      background: var(--accent-soft, var(--accent-soft));
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -7527,7 +7527,7 @@
     .pc-insight-chips .word-pair-chip:hover {
       border-color: var(--accent) !important;
       color: var(--accent) !important;
-      background: var(--accent-soft, rgba(59,130,246,0.08)) !important;
+      background: var(--accent-soft, var(--accent-soft)) !important;
       transform: translateY(-1px);
     }
 
@@ -7611,9 +7611,9 @@
       border: 1px solid rgba(16, 185, 129, 0.3);
     }
     .word-stage-badge.stage-review {
-      background: rgba(99, 102, 241, 0.14);
-      color: #6366f1;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
     .today-breakdown-chip {
       font-size: 0.72rem;
@@ -7624,7 +7624,7 @@
       font-variant-numeric: tabular-nums;
     }
     .today-breakdown-chip .tb-new { color: var(--known); }
-    .today-breakdown-chip .tb-rev { color: #6366f1; }
+    .today-breakdown-chip .tb-rev { color: var(--accent); }
     .r29-log-summary-bar {
       display: flex;
       align-items: center;
@@ -7713,7 +7713,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--accent-soft, rgba(59,130,246,0.12));
+      background: var(--accent-soft, var(--accent-soft));
       color: var(--accent);
     }
     .me-radio-grid {
@@ -7778,8 +7778,8 @@
     .me-type-tag {
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(99,102,241,0.14);
-      color: #6366f1;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 0.73rem;
     }
     .me-timer-text { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.78rem; }
@@ -7848,7 +7848,7 @@
     }
     .me-choice-btn.selected {
       border-color: var(--accent);
-      background: var(--accent-soft, rgba(59,130,246,0.12));
+      background: var(--accent-soft, var(--accent-soft));
       color: var(--accent);
     }
     .me-text-input {
@@ -8037,6 +8037,46 @@
     html[data-layout="mobile"] .nav-btn {
       min-height: 38px !important;
     }
+
+  
+    /* =========================================================
+       ROUND 34: 전체 디자인 토큰 통일(라이트/다크 완벽 호환) + 모의고사 성적 히스토리
+       ========================================================= */
+    .pc-insight-block,
+    .me-section,
+    .admin-batch-panel,
+    .welcome-pin-box {
+      border-radius: var(--radius-md) !important;
+      box-shadow: var(--shadow-sm);
+    }
+    .me-opt-btn,
+    .me-cnt-btn,
+    .me-choice-btn,
+    .me-text-input,
+    .admin-flt-btn,
+    .pc-insight-chip,
+    .pc-suggest-chip {
+      border-radius: var(--radius-sm) !important;
+    }
+    .me-history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .me-hist-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .me-hist-pill b { color: var(--accent); }
 
   </style>
 </head>
@@ -12877,6 +12917,24 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       Object.keys(statusMap).forEach(k => delete statusMap[k]);
       Object.assign(statusMap, prof.statusMap || {});
+      // wordHistory에는 체크 이력이 있는데 statusMap이 비어 '미체크'로 어긋난 항목 자동 복구
+      if (prof.wordHistory && typeof prof.wordHistory === 'object') {
+        let repaired = false;
+        Object.entries(prof.wordHistory).forEach(([wk, arr]) => {
+          if (!Array.isArray(arr) || arr.length === 0) return;
+          if (!statusMap[wk] || statusMap[wk] === 'none') {
+            const last = arr[arr.length - 1];
+            const lastSt = (last && typeof last === 'object' && last.s) ? last.s : '';
+            if (lastSt === 'known' || lastSt === 'unknown' || lastSt === 'review') {
+              statusMap[wk] = lastSt;
+              repaired = true;
+            }
+          }
+        });
+        if (repaired) {
+          prof.statusMap = { ...statusMap };
+        }
+      }
 
       bookmarkSet.clear();
       (prof.bookmarks || []).forEach(k => bookmarkSet.add(k));
@@ -16659,7 +16717,17 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       div.id = item.catKey ? `side-item-${itemCatKey}-${item.id}` : `side-item-${item.id}`;
 
       const key = getWordKey(item.id, itemCatKey);
-      const st = statusMap[key] || 'none';
+      let st = statusMap[key] || 'none';
+      if (st === 'none' && typeof getWordCheckHistory === 'function') {
+        const hist = getWordCheckHistory(key);
+        if (Array.isArray(hist) && hist.length > 0) {
+          const last = hist[hist.length - 1];
+          if (last && (last.s === 'known' || last.s === 'unknown' || last.s === 'review')) {
+            st = last.s;
+            statusMap[key] = st;
+          }
+        }
+      }
       const badgeText = st === 'known' ? '완료' : st === 'unknown' ? '모름' : st === 'review' ? '재확인' : '미체크';
       const isHidden = hiddenWords.has(item.id);
       const isBm = bookmarkSet.has(key);
@@ -18023,7 +18091,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           const selBd = r29ComputeDayBreakdown(prof, targetDate);
           bar.innerHTML = `
             <span>📅 ${escapeHtml(targetDate)} 학습 요약</span>
-            <span><span style="color:var(--known);">🌱 신규 ${selBd.newCnt}</span> · <span style="color:#6366f1;">🔁 복습 ${selBd.reviewCnt}</span> · 총 ${selBd.total}회</span>
+            <span><span style="color:var(--known);">🌱 신규 ${selBd.newCnt}</span> · <span style="color:var(--accent);">🔁 복습 ${selBd.reviewCnt}</span> · 총 ${selBd.total}회</span>
           `;
         }
       }
@@ -18167,6 +18235,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       count: 20,
       questions: [],
       index: 0,
+      maxVisitedIndex: 0,
+      originalTotal: 0,
+      earlyStopped: false,
       startedAt: 0,
       timerHandle: null
     };
@@ -18222,15 +18293,35 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         let choices = [];
         if (qType === 'choice_v2w') {
           const distractors = [];
-          const used = new Set([primary.toLowerCase()]);
-          const shuffledAll = meShuffle(allPool);
-          for (let i = 0; i < shuffledAll.length && distractors.length < 3; i++) {
-            const dLbl = parseWordTerms(shuffledAll[i].text || '')[0] || shuffledAll[i].text;
-            if (dLbl && !used.has(dLbl.toLowerCase())) {
+          const used = new Set(terms.map(t => t.trim().toLowerCase()).filter(Boolean));
+          used.add(primary.toLowerCase());
+
+          const tryAddFromList = (list, maxAdd) => {
+            let added = 0;
+            const sh = meShuffle(list);
+            for (let i = 0; i < sh.length && distractors.length < 3 && added < maxAdd; i++) {
+              const cand = sh[i];
+              if (!cand) continue;
+              const candTerms = parseWordTerms(cand.text || '').map(t => t.trim().toLowerCase());
+              const dLbl = parseWordTerms(cand.text || '')[0] || cand.text;
+              if (!dLbl) continue;
+              // 정답의 동의어와 겹치는 단어는 오답 보기에서 완전 제외
+              if (candTerms.some(ct => used.has(ct))) continue;
               used.add(dLbl.toLowerCase());
+              candTerms.forEach(ct => used.add(ct));
               distractors.push(dLbl);
+              added++;
             }
-          }
+          };
+
+          // 1순위: 같은 과목(주제 유사) 단어에서 2개 추출
+          const sameCat = allPool.filter(e => e.catKey === entry.catKey && e.id !== entry.id);
+          tryAddFromList(sameCat, 2);
+          // 2순위: 현재 출제 풀에서 보충
+          if (distractors.length < 3) tryAddFromList(poolEntries, 3 - distractors.length);
+          // 3순위: 전체 과목 풀에서 보충
+          if (distractors.length < 3) tryAddFromList(allPool, 3 - distractors.length);
+
           choices = meShuffle([primary, ...distractors]);
         }
         return {
@@ -18268,6 +18359,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     function meRenderQuestion() {
       const q = meState.questions[meState.index];
       if (!q) return;
+      if (meState.index > (meState.maxVisitedIndex || 0)) meState.maxVisitedIndex = meState.index;
       const total = meState.questions.length;
       document.getElementById('meProgressText').textContent = `${meState.index + 1} / ${total}`;
       document.getElementById('meProgressFill').style.width = `${Math.round(((meState.index + 1) / total) * 100)}%`;
@@ -18367,6 +18459,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const isLast = (meState.index === total - 1);
       document.getElementById('btnMeNext').style.display = isLast ? 'none' : '';
       document.getElementById('btnMeSubmit').style.display = isLast ? '' : 'none';
+      const earlyBtn = document.getElementById('btnMeFinishEarly');
+      if (earlyBtn) earlyBtn.style.display = isLast ? 'none' : '';
     }
 
     function meGradeQuestion(q) {
@@ -18398,7 +18492,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const ss = String(elapsedSec % 60).padStart(2, '0');
 
       document.getElementById('meResultSummary').innerHTML = `
-        <div class="me-sum-box"><small>정답률</small><b style="color:var(--accent);">${pct}%</b></div>
+        <div class="me-sum-box"><small>정답률${meState.earlyStopped ? ` (${qs.length}/${meState.originalTotal}문항)` : ''}</small><b style="color:var(--accent);">${pct}%</b></div>
         <div class="me-sum-box"><small>정답</small><b style="color:var(--known);">${correctCnt}개</b></div>
         <div class="me-sum-box"><small>오답</small><b style="color:var(--unknown);">${wrongCnt}개</b></div>
         <div class="me-sum-box"><small>소요 시간</small><b>${mm}:${ss}</b></div>
@@ -18412,10 +18506,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const myAnsLabel = q.qType === 'sign_w2v'
           ? (q.userAnswer === 'confident' ? '표현 완료' : (q.userAnswer === 'unsure' ? '기억 안 남' : '미응답'))
           : (q.userAnswer ? q.userAnswer : '미응답');
+        const synListStr = (q.allTerms && q.allTerms.length > 1) ? ` (${q.allTerms.slice(1, 4).join(', ')})` : '';
+        const needsReview = (!q.isCorrect && q.selfGrade === null && q.qType === 'input_v2w' && String(q.userAnswer || '').trim().length > 0);
+        const resColor = q.isCorrect ? 'var(--known)' : (needsReview ? 'var(--review)' : 'var(--unknown)');
+        const resLabel = q.isCorrect ? '⭕ 정답' : (needsReview ? '🟡 오답 (유사어면 우측에서 정답처리)' : '❌ 오답');
+        const descSnip = String(q.entry.desc || '').replace(/\s+/g, ' ').trim().slice(0, 68);
         row.innerHTML = `
           <div class="me-res-main">
-            <div><b>${idx + 1}. ${escapeHtml(q.primary)}</b> <span style="font-size:0.7rem; color:var(--text-muted);">(${escapeHtml(CATEGORIES[q.entry.catKey]?.title || q.entry.catKey)})</span></div>
-            <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">내 답: <b>${escapeHtml(myAnsLabel)}</b> · 결과: <b style="color:${q.isCorrect ? 'var(--known)' : 'var(--unknown)'};">${q.isCorrect ? '⭕ 정답' : '❌ 오답'}</b></div>
+            <div><b>${idx + 1}. ${escapeHtml(q.primary)}</b><span style="font-size:0.71rem; color:var(--text-muted);">${escapeHtml(synListStr)} · ${escapeHtml(CATEGORIES[q.entry.catKey]?.title || q.entry.catKey)}</span></div>
+            <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">내 답: <b>${escapeHtml(myAnsLabel)}</b> · 결과: <b style="color:${resColor};">${resLabel}</b></div>
+            ${descSnip ? `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">💡 ${escapeHtml(descSnip)}${descSnip.length >= 68 ? '…' : ''}</div>` : ''}
           </div>
           <div class="me-res-btns">
             <button type="button" class="mini-btn me-res-pop" title="정답 수어 영상 팝업 확인">🪟 영상</button>
@@ -18433,11 +18533,36 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
     }
 
-    function meSubmitAndGrade() {
+    function meSubmitAndGrade(isEarly = false) {
       meStopTimer();
+      if (isEarly && Array.isArray(meState.questions) && meState.questions.length > 0) {
+        let lastAnswered = -1;
+        meState.questions.forEach((q, idx) => {
+          if (String(q.userAnswer || '').trim() !== '') lastAnswered = idx;
+        });
+        const cutoff = Math.max(0, lastAnswered >= 0 ? Math.max(lastAnswered, meState.index) : meState.maxVisitedIndex);
+        meState.originalTotal = meState.originalTotal || meState.questions.length;
+        if (cutoff + 1 < meState.questions.length) {
+          meState.questions = meState.questions.slice(0, cutoff + 1);
+          meState.earlyStopped = true;
+        }
+      }
       document.getElementById('meRunView').style.display = 'none';
       document.getElementById('meResultView').style.display = 'flex';
       meRenderResultView();
+    }
+
+    function meTryCloseOrGrade() {
+      const runVisible = document.getElementById('meRunView')?.style.display !== 'none';
+      if (runVisible && meState.questions.length > 0) {
+        const answeredCnt = meState.questions.filter(q => String(q.userAnswer || '').trim() !== '').length;
+        if (answeredCnt > 0 && window.confirm(`시험을 중단하시겠습니까?\n[확인] 지금까지 푼 문제까지 바로 채점 보기\n[취소] 채점 없이 시험창 닫기`)) {
+          meSubmitAndGrade(true);
+          return;
+        }
+      }
+      meStopTimer();
+      document.getElementById('mockExamModal')?.classList.remove('open');
     }
 
     function openMockExamModal() {
@@ -18453,10 +18578,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.getElementById('btnMigrateKeysWelcome')?.addEventListener('click', r30RunCategoryMigrationForAll);
       document.getElementById('btnMigrateKeysModal')?.addEventListener('click', r30RunCategoryMigrationForAll);
       document.getElementById('btnOpenMockExam')?.addEventListener('click', openMockExamModal);
-      document.getElementById('btnCloseMockExam')?.addEventListener('click', () => {
-        meStopTimer();
-        document.getElementById('mockExamModal')?.classList.remove('open');
-      });
+      document.getElementById('btnCloseMockExam')?.addEventListener('click', meTryCloseOrGrade);
+      document.getElementById('btnMeFinishEarly')?.addEventListener('click', () => meSubmitAndGrade(true));
 
       document.querySelectorAll('#mePoolGroup .me-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -18500,6 +18623,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const cnt = Math.max(1, Math.min(pool.length, meState.count || 20));
         meState.questions = meBuildQuestions(pool, cnt, meState.type);
         meState.index = 0;
+        meState.maxVisitedIndex = 0;
+        meState.originalTotal = meState.questions.length;
+        meState.earlyStopped = false;
         document.getElementById('meSetupView').style.display = 'none';
         document.getElementById('meResultView').style.display = 'none';
         document.getElementById('meRunView').style.display = 'flex';
@@ -18521,11 +18647,68 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         if (wrongEntries.length === 0) { showToast('🎉 틀린 문제가 없습니다!'); return; }
         meState.questions = meBuildQuestions(wrongEntries, wrongEntries.length, meState.type);
         meState.index = 0;
+        meState.maxVisitedIndex = 0;
+        meState.originalTotal = meState.questions.length;
+        meState.earlyStopped = false;
         document.getElementById('meResultView').style.display = 'none';
         document.getElementById('meRunView').style.display = 'flex';
         meStartTimer();
         meRenderQuestion();
       });
+      // 모의고사 모달이 열려 있을 때 뒷 단어장 단축키 완전 차단 + 모의고사 전용 키보드 지원
+      document.addEventListener('keydown', e => {
+        const modal = document.getElementById('mockExamModal');
+        if (!modal || !modal.classList.contains('open')) return;
+
+        // ESC: 모의고사 닫기
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          meTryCloseOrGrade();
+          return;
+        }
+
+        const isTyping = e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName);
+        if (isTyping) {
+          // 입력 중에는 뒷 단어장 단축키만 차단하고 입력 동작은 그대로 허용
+          e.stopPropagation();
+          return;
+        }
+
+        // 시험 진행 중 전용 단축키 (1~4 보기 선택, ←/→ 이동, Enter 다음/제출)
+        const runVisible = document.getElementById('meRunView')?.style.display !== 'none';
+        if (runVisible && meState.questions.length > 0) {
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            const idx = parseInt(e.key, 10) - 1;
+            const btns = document.querySelectorAll('#meAnswerArea .me-choice-btn');
+            if (btns[idx]) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              btns[idx].click();
+              return;
+            }
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (meState.index > 0) { meState.index--; meRenderQuestion(); }
+            return;
+          } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (meState.index < meState.questions.length - 1) {
+              meState.index++;
+              meRenderQuestion();
+            } else if (e.key === 'Enter') {
+              meSubmitAndGrade();
+            }
+            return;
+          }
+        }
+
+        // 그 외 모든 키도 뒷 단어장으로 새어나가지 않도록 차단
+        e.stopImmediatePropagation();
+      }, true);
+
       document.getElementById('btnMeMarkWrongUnknown')?.addEventListener('click', () => {
         const wrongs = meState.questions.filter(q => !q.isCorrect);
         if (wrongs.length === 0) { showToast('틀린 문제가 없습니다.'); return; }
@@ -18608,6 +18791,92 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
 
+    
+    /* =========================================================
+       ROUND 34: 모의고사 최근 성적 기록(클라우드 동기화) + 맞힌 문제 '아는단어' 반영
+       ========================================================= */
+    function r34SaveExamHistoryRecord(correctCnt, totalCnt, pct, elapsedSec) {
+      if (currentUserId === ADMIN_ROLE_ID || totalCnt <= 0) return;
+      const uid = currentUserId || '게스트';
+      const prof = ensureProfile(uid);
+      if (!Array.isArray(prof.examHistory)) prof.examHistory = [];
+      const rec = {
+        at: new Date().toISOString(),
+        date: (typeof getTodayDateStr === 'function') ? getTodayDateStr() : new Date().toISOString().slice(0, 10),
+        pool: meState.pool,
+        type: meState.type,
+        correct: correctCnt,
+        total: totalCnt,
+        pct,
+        sec: elapsedSec
+      };
+      prof.examHistory.unshift(rec);
+      if (prof.examHistory.length > 20) prof.examHistory = prof.examHistory.slice(0, 20);
+      saveAllProfiles();
+      if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
+    }
+
+    function r34RenderExamHistory() {
+      const box = document.getElementById('meHistoryBox');
+      const listEl = document.getElementById('meHistoryList');
+      const avgEl = document.getElementById('meHistoryAvg');
+      if (!box || !listEl) return;
+      const uid = currentUserId || '게스트';
+      const hist = (userProfiles[uid] && Array.isArray(userProfiles[uid].examHistory))
+        ? userProfiles[uid].examHistory
+        : [];
+      if (hist.length === 0) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'flex';
+      const avgPct = Math.round(hist.reduce((acc, r) => acc + (Number(r.pct) || 0), 0) / hist.length);
+      if (avgEl) avgEl.textContent = `최근 ${hist.length}회 평균 ${avgPct}%`;
+      listEl.innerHTML = '';
+      hist.slice(0, 6).forEach(r => {
+        const pill = document.createElement('span');
+        pill.className = 'me-hist-pill';
+        const dt = String(r.date || '').slice(5);
+        pill.innerHTML = `<span>${escapeHtml(dt)}</span><b>${r.pct}%</b><span>(${r.correct}/${r.total})</span>`;
+        listEl.appendChild(pill);
+      });
+    }
+
+    function initRound34Upgrades() {
+      if (typeof openMockExamModal === 'function') {
+        const _r34OrigOpen = openMockExamModal;
+        openMockExamModal = function() {
+          _r34OrigOpen.apply(this, arguments);
+          r34RenderExamHistory();
+        };
+      }
+      if (typeof meSubmitAndGrade === 'function') {
+        const _r34OrigSubmit = meSubmitAndGrade;
+        meSubmitAndGrade = function(isEarly = false) {
+          _r34OrigSubmit(isEarly);
+          const qs = meState.questions || [];
+          const cor = qs.filter(q => q.isCorrect).length;
+          const pct = qs.length > 0 ? Math.round((cor / qs.length) * 100) : 0;
+          const sec = Math.max(1, Math.floor((Date.now() - (meState.startedAt || Date.now())) / 1000));
+          r34SaveExamHistoryRecord(cor, qs.length, pct, sec);
+        };
+      }
+      document.getElementById('btnMeMarkCorrectKnown')?.addEventListener('click', () => {
+        const rights = (meState.questions || []).filter(q => q.isCorrect);
+        if (rights.length === 0) { showToast('맞힌 문제가 없습니다.'); return; }
+        rights.forEach(q => {
+          const k = `${q.entry.catKey}_${q.entry.id}`;
+          statusMap[k] = 'known';
+          if (typeof recordTodayStudyHit === 'function') recordTodayStudyHit(q.entry, 'known', q.entry.catKey);
+        });
+        syncUserRecords();
+        updateStats();
+        renderSidebar();
+        showToast(`✅ 맞힌 ${rights.length}개 단어를 '아는 문제'로 반영했습니다.`);
+      });
+    }
+
+
     function bootApplication() {
       if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
       if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
@@ -18616,6 +18885,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (typeof initRound29Upgrades === 'function') initRound29Upgrades();
       if (typeof initRound30Upgrades === 'function') initRound30Upgrades();
       if (typeof initRound31Upgrades === 'function') initRound31Upgrades();
+      if (typeof initRound34Upgrades === 'function') initRound34Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
@@ -22544,6 +22814,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             </div>
           </div>
 
+          <div id="meHistoryBox" class="me-section" style="display:none;">
+            <div class="me-label">
+              <span>📊 최근 모의고사 성적 기록</span>
+              <span id="meHistoryAvg" class="me-pool-badge">평균 0%</span>
+            </div>
+            <div id="meHistoryList" class="me-history-list"></div>
+          </div>
+
           <div class="me-setup-foot">
             <span class="me-hint">시험 중에는 정답이 공개되지 않으며, 제출 후 전체 채점과 오답노트를 확인할 수 있습니다.</span>
             <button type="button" id="btnStartMockExam" class="btn-primary" style="height:38px; padding:0 20px;">🚀 시험 시작하기</button>
@@ -22563,7 +22841,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           <div id="meAnswerArea" class="me-answer-area"></div>
 
           <div class="me-run-nav">
-            <button type="button" id="btnMePrev" class="btn-secondary">◀ 이전</button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" id="btnMePrev" class="btn-secondary">◀ 이전</button>
+              <button type="button" id="btnMeFinishEarly" class="mini-btn" style="height:34px; padding:0 10px; font-size:0.76rem;" title="여기까지 푼 문제만 바로 채점하고 끝내기">⏹️ 여기까지 채점</button>
+            </div>
             <div style="display:flex; gap:6px;">
               <button type="button" id="btnMeNext" class="btn-primary">다음 ▶</button>
               <button type="button" id="btnMeSubmit" class="btn-primary me-submit-btn" style="display:none;">✅ 최종 제출 및 채점</button>
@@ -22575,6 +22856,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         <div id="meResultView" class="me-view" style="display:none;">
           <div id="meResultSummary" class="me-result-summary"></div>
           <div class="me-result-actions">
+            <button type="button" id="btnMeMarkCorrectKnown" class="mini-btn" style="color:var(--known); border-color:var(--known-border);">✅ 맞힌 문제 '아는단어' 반영</button>
             <button type="button" id="btnMeMarkWrongUnknown" class="mini-btn danger">❌ 틀린 문제 '모름' 일괄 반영</button>
             <button type="button" id="btnMeRetryWrong" class="mini-btn accent">🔁 틀린 문제만 재시험</button>
             <button type="button" id="btnMeBackSetup" class="mini-btn">⚙️ 새 시험 설정</button>
