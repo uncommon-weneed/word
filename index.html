@@ -6848,6 +6848,62 @@
       font-variant-numeric: tabular-nums !important;
     }
 
+  
+    /* =========================================================
+       ROUND 23: 보안 워터마크 · 학생 공지 배너 · 과목 권한 그리드
+       ========================================================= */
+    .student-notice-bar {
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(79, 70, 229, 0.08);
+      border: 1px solid rgba(79, 70, 229, 0.25);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .learner-watermark {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      z-index: 4;
+      pointer-events: none;
+      user-select: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.34);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.02em;
+    }
+    .sa-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+    }
+    .sa-cat-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
   </style>
 </head>
 <body>
@@ -6884,9 +6940,13 @@
         </div>
 
         <div id="adminPanel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-size:0.78rem; font-weight:800; color:var(--unknown);">👑 관리자 모드: 승인 · 명단 관리</span>
-            <button type="button" id="btnAdminRefreshWelcome" class="mini-btn" style="font-size:0.72rem;">🔄 새로고침</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--unknown);">👑 관리자 모드: 승인 · 보안 · 명단 관리</span>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button type="button" id="btnUploadSignDataCloud" class="mini-btn accent" style="font-size:0.71rem;" title="sign_data.js를 Cloudflare 서버에 암호화 업로드(Ctrl+S 저장 차단용)">☁️ 데이터 서버 업로드</button>
+              <input type="file" id="signDataFileInput" accept=".js,.json" style="display:none;">
+              <button type="button" id="btnAdminRefreshWelcome" class="mini-btn" style="font-size:0.72rem;">🔄 새로고침</button>
+            </div>
           </div>
           <div id="adminPendingList"></div>
           <div class="preapprove-row">
@@ -7093,6 +7153,7 @@
               </div>
             </div>
 
+            <div id="adminStudentNoticeBar" class="student-notice-bar" style="display:none;"></div>
             <!-- 진도율 & 요약 통계 -->
             <div class="progress-section">
               <div class="progress-meta">
@@ -7120,6 +7181,7 @@
                   <div class="dual-viewport-grid" id="dualGrid">
                     <div class="viewport-box" id="dictViewport" title="모바일: 길게 누르면 0.5x 슬로우 재생">
                       <span class="vp-label">표준 수어 영상</span>
+                      <span id="learnerWatermark" class="learner-watermark" style="display:none;"></span>
                       <span class="vp-speed-badge" id="vpSpeedBadge">1.0x</span>
                       <span class="vp-slow-badge" id="vpSlowBadge" style="display:none;">0.5x 슬로우</span>
                       <div id="dictMediaTarget" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
@@ -8000,6 +8062,8 @@
     let currentUserId = safeStorage.get(STORAGE_CURRENT_KEY, '') || '';
     let approvedUserId = '';
     let adminSessionToken = '';
+    let learnerSessionToken = '';
+    let currentAccessPolicy = { allowedCats: [], allowDict: true, notice: '' };
     try { adminSessionToken = sessionStorage.getItem(STORAGE_ADMIN_TOKEN_KEY) || ''; } catch (_) {}
     let pendingApprovalList = [];
     const recentlyHandledPending = {}; // KV list() 전파 지연(최대 60초) 동안 거절/승인 항목 재노출 방지
@@ -11230,8 +11294,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || '승인 확인 실패');
 
+        if (data.status === 'revoked') {
+          approvedUserId = '';
+          learnerSessionToken = '';
+          if (statusMsg) statusMsg.innerHTML = `<span style="color:var(--unknown);">⛔ ${escapeHtml(data.reason || '수강 권한이 회수되었거나 만료되었습니다.')}</span>`;
+          updateCloudStatusBadge('error', '⛔ 권한 회수됨');
+          return false;
+        }
         if (data.status === 'approved') {
           if (adminPanel && !isAdminAuthenticated()) adminPanel.style.display = 'none';
+          if (data.token) learnerSessionToken = data.token;
           approvedUserId = userId;
           currentUserId = userId;
           safeStorage.set(STORAGE_CURRENT_KEY, uiPrefs.rememberUserId ? userId : '');
@@ -11396,6 +11468,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             showToast(`[${u}] 학습자 기록을 불러왔습니다.`);
           });
 
+          const accessBtn = document.createElement('button');
+          accessBtn.type = 'button';
+          accessBtn.className = 'admin-user-action';
+          const profObj = userProfiles[u] || {};
+          accessBtn.textContent = profObj.suspended ? '⛔' : '🎛️';
+          accessBtn.title = '학생별 화면·과목·수강 회수/만료일 설정';
+          accessBtn.addEventListener('click', () => {
+            if (typeof openStudentAccessModal === 'function') openStudentAccessModal(u);
+          });
+
           const renameBtn = document.createElement('button');
           renameBtn.type = 'button';
           renameBtn.className = 'admin-user-action';
@@ -11411,6 +11493,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           delBtn.addEventListener('click', () => deleteUserProfile(u));
 
           row.appendChild(selectBtn);
+          row.appendChild(accessBtn);
           row.appendChild(renameBtn);
           row.appendChild(delBtn);
         };
@@ -14790,6 +14873,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (typeof initRound16Features === 'function') initRound16Features();
       if (typeof initRound17Features === 'function') initRound17Features();
       if (typeof initRound20Features === 'function') initRound20Features();
+      if (typeof initRound23SecurityFeatures === 'function') initRound23SecurityFeatures();
       if (typeof tryAutoRestorePersistedLogin === 'function') tryAutoRestorePersistedLogin();
     }
 
@@ -16883,6 +16967,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       r11SaveJson(R14_PERSIST_LOGIN_KEY, {
         userId: currentUserId,
         isAdmin: isAdm,
+        learnerToken: learnerSessionToken || '',
         studyType: studyType || 'TEST',
         savedAt: Date.now()
       });
@@ -16901,6 +16986,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       safeStorage.set(STORAGE_CURRENT_KEY, '');
       approvedUserId = '';
       adminSessionToken = '';
+      learnerSessionToken = '';
+      currentAccessPolicy = { allowedCats: [], allowDict: true, notice: '' };
       currentUserId = '';
       isStudyRoomActive = false;
       const nickM = document.getElementById('nicknameModal');
@@ -16927,6 +17014,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
       currentUserId = saved.userId;
       approvedUserId = saved.userId;
+      if (saved.learnerToken) learnerSessionToken = saved.learnerToken;
       if (saved.studyType) studyType = saved.studyType;
 
       // 시작 화면 거치지 않고 바로 학습실 자동 입장
@@ -18102,6 +18190,283 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     }
 
+  
+    /* =========================================================
+       ROUND 23: 서버 기반 데이터 보호 · 실시간 권한 회수 ·
+       학생별 화면/과목 권한 관리
+       ========================================================= */
+    let editingAccessUid = '';
+
+    function forceRevokeAndLockApp(reason) {
+      CATEGORIES = {};
+      wordList = [];
+      activeList = [];
+      fullActiveList = [];
+      sessionBaseList = null;
+      learnerSessionToken = '';
+      approvedUserId = '';
+      currentAccessPolicy = { allowedCats: [], allowDict: true, notice: '' };
+      if (typeof clearPersistedLoginSession === 'function') {
+        clearPersistedLoginSession();
+      }
+      const msgEl = document.getElementById('userStatusMsg');
+      if (msgEl) {
+        msgEl.innerHTML = `<span style="color:var(--unknown);">⛔ ${escapeHtml(reason || '수강 권한이 회수되었거나 만료되었습니다.')}</span>`;
+      }
+      showToast(`⛔ ${reason || '수강 권한이 회수되어 앱이 잠겼습니다.'}`);
+    }
+
+    function applyStudentAccessPolicy(policy) {
+      currentAccessPolicy = policy || { allowedCats: [], allowDict: true, notice: '' };
+      const isAdm = (currentUserId === ADMIN_ROLE_ID) && isAdminAuthenticated();
+
+      // 1) 사전 버튼 잠금/해제
+      const dictBtn = document.getElementById('btnOpenGlobalDict');
+      if (dictBtn) {
+        const allowD = isAdm || currentAccessPolicy.allowDict !== false;
+        dictBtn.style.display = allowD ? '' : 'none';
+      }
+
+      // 2) 학생 공지 배너
+      const noticeEl = document.getElementById('adminStudentNoticeBar');
+      if (noticeEl) {
+        const txt = (!isAdm && currentAccessPolicy.notice) ? String(currentAccessPolicy.notice).trim() : '';
+        if (txt) {
+          noticeEl.textContent = `📢 ${txt}`;
+          noticeEl.style.display = 'flex';
+        } else {
+          noticeEl.style.display = 'none';
+        }
+      }
+
+      // 3) 미세 워터마크
+      const wm = document.getElementById('learnerWatermark');
+      if (wm) {
+        if (!isAdm && currentUserId && currentUserId !== '게스트') {
+          wm.textContent = `학습자: ${currentUserId}`;
+          wm.style.display = 'block';
+        } else {
+          wm.style.display = 'none';
+        }
+      }
+    }
+
+    async function fetchProtectedSignDataAndVerify() {
+      const base = getCloudBaseUrl();
+      if (!base) return true;
+      const tok = (currentUserId === ADMIN_ROLE_ID ? adminSessionToken : learnerSessionToken) || '';
+      if (!tok) return true;
+
+      try {
+        const res = await fetch(`${base}/data/bundle`, {
+          method: 'GET',
+          headers: { 'Authorization': `Bearer ${tok}` }
+        });
+        const data = await res.json();
+        if (res.status === 403 || data.revoked) {
+          forceRevokeAndLockApp(data.error || '수강 권한이 회수되었거나 만료되었습니다.');
+          return false;
+        }
+        if (res.ok && data.ok && data.categories && Object.keys(data.categories).length > 0) {
+          // 메모리에만 수어 데이터 적재 (localStorage에 절대 저장하지 않음)
+          CATEGORIES = data.categories;
+          if (data.accessPolicy) applyStudentAccessPolicy(data.accessPolicy);
+          if (typeof initCategorySelector === 'function') initCategorySelector();
+          if (!CATEGORIES[currentCatKey]) {
+            const firstKey = Object.keys(CATEGORIES)[0];
+            if (firstKey) currentCatKey = firstKey;
+          }
+          if (typeof loadCategoryData === 'function') loadCategoryData();
+          if (typeof updateStats === 'function') updateStats();
+          return true;
+        }
+        if (data.accessPolicy) applyStudentAccessPolicy(data.accessPolicy);
+      } catch (_) {
+        // 일시적 오프라인 시 기존 로드된 데이터 유지
+      }
+      return true;
+    }
+
+    async function uploadCategoriesToCloudWorker(catsObj) {
+      const base = getCloudBaseUrl();
+      if (!base || !isAdminAuthenticated()) {
+        showToast('먼저 관리자 로그인을 해주세요.');
+        return;
+      }
+      if (!catsObj || Object.keys(catsObj).length === 0) {
+        showToast('업로드할 수어 데이터가 비어 있습니다.');
+        return;
+      }
+      showToast('☁️ 수어 데이터를 서버에 업로드하는 중...');
+      try {
+        const res = await fetch(`${base}/admin/data/bundle`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+          body: JSON.stringify({ categories: catsObj })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '업로드 실패');
+        showToast(`✅ ${data.categoryCount}개 과목 데이터를 서버에 안전하게 저장했습니다!`);
+      } catch (err) {
+        showToast(`❌ 데이터 업로드 실패: ${err.message}`);
+      }
+    }
+
+    function openStudentAccessModal(uid) {
+      editingAccessUid = uid;
+      const prof = userProfiles[uid] || {};
+      const policy = prof.accessPolicy || { allowedCats: [], allowDict: true, notice: '' };
+      const titleEl = document.getElementById('saModalTitle');
+      if (titleEl) titleEl.textContent = `🎛️ [${uid}] 화면·수강 권한 설정`;
+
+      const suspEl = document.getElementById('saSuspendedCheck');
+      const expEl = document.getElementById('saExpiresInput');
+      const dictEl = document.getElementById('saAllowDictCheck');
+      const noticeEl = document.getElementById('saNoticeInput');
+      if (suspEl) suspEl.checked = Boolean(prof.suspended);
+      if (expEl) expEl.value = prof.expiresAt ? String(prof.expiresAt).slice(0, 10) : '';
+      if (dictEl) dictEl.checked = policy.allowDict !== false;
+      if (noticeEl) noticeEl.value = policy.notice || '';
+
+      const grid = document.getElementById('saAllowedCatsGrid');
+      if (grid) {
+        grid.innerHTML = '';
+        const allowSet = new Set(Array.isArray(policy.allowedCats) ? policy.allowedCats : []);
+        const keys = Object.keys(CATEGORIES);
+        if (keys.length === 0) {
+          grid.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted); grid-column:1/-1;">과목 데이터를 불러온 뒤 선택할 수 있습니다.</span>';
+        } else {
+          keys.forEach(k => {
+            const lbl = document.createElement('label');
+            lbl.className = 'sa-cat-chip';
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.value = k;
+            chk.checked = allowSet.has(k);
+            const span = document.createElement('span');
+            span.textContent = (CATEGORIES[k] && CATEGORIES[k].title) || k;
+            lbl.appendChild(chk);
+            lbl.appendChild(span);
+            grid.appendChild(lbl);
+          });
+        }
+      }
+      const m = document.getElementById('studentAccessModal');
+      if (m) m.classList.add('open');
+    }
+
+    async function saveStudentAccessSettings() {
+      const base = getCloudBaseUrl();
+      if (!base || !isAdminAuthenticated() || !editingAccessUid) return;
+      const suspended = Boolean(document.getElementById('saSuspendedCheck')?.checked);
+      const expiresAt = (document.getElementById('saExpiresInput')?.value || '').trim();
+      const allowDict = document.getElementById('saAllowDictCheck')?.checked !== false;
+      const notice = (document.getElementById('saNoticeInput')?.value || '').trim();
+      const allowedCats = [];
+      document.querySelectorAll('#saAllowedCatsGrid input[type="checkbox"]:checked').forEach(c => {
+        allowedCats.push(c.value);
+      });
+      const accessPolicy = { allowedCats, allowDict, notice };
+
+      try {
+        const res = await fetch(`${base}/admin/access`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
+          body: JSON.stringify({ uid: editingAccessUid, suspended, expiresAt, accessPolicy })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '권한 저장 실패');
+
+        if (!userProfiles[editingAccessUid]) userProfiles[editingAccessUid] = {};
+        userProfiles[editingAccessUid].suspended = suspended;
+        userProfiles[editingAccessUid].expiresAt = expiresAt;
+        userProfiles[editingAccessUid].accessPolicy = accessPolicy;
+        saveAllProfiles();
+        renderAdminUserList();
+        const m = document.getElementById('studentAccessModal');
+        if (m) m.classList.remove('open');
+        showToast(`✅ [${editingAccessUid}] 권한 설정을 저장했습니다.${suspended ? ' (즉시 회수됨)' : ''}`);
+      } catch (err) {
+        showToast(`❌ 권한 저장 실패: ${err.message}`);
+      }
+    }
+
+    function initRound23SecurityFeatures() {
+      // 1) 관리자 데이터 서버 업로드 버튼
+      const upBtn = document.getElementById('btnUploadSignDataCloud');
+      const fileInp = document.getElementById('signDataFileInput');
+      if (upBtn && fileInp) {
+        upBtn.addEventListener('click', () => {
+          if (Object.keys(CATEGORIES).length > 0) {
+            if (confirm(`현재 로드된 ${Object.keys(CATEGORIES).length}개 과목 수어 데이터를 Cloudflare 서버로 업로드할까요?\n([취소]를 누르면 PC에서 sign_data.js 파일을 직접 선택합니다)`)) {
+              uploadCategoriesToCloudWorker(CATEGORIES);
+              return;
+            }
+          }
+          fileInp.click();
+        });
+        fileInp.addEventListener('change', async e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            const text = await f.text();
+            let parsed = null;
+            if (f.name.endsWith('.json')) {
+              parsed = JSON.parse(text);
+            } else {
+              // sign_data.js의 SIGN_CATEGORIES 객체 안전 파싱
+              const fn = new Function(text + '; return (typeof SIGN_CATEGORIES !== "undefined") ? SIGN_CATEGORIES : null;');
+              parsed = fn();
+            }
+            if (!parsed || typeof parsed !== 'object') throw new Error('SIGN_CATEGORIES 형식을 읽지 못했습니다.');
+            await uploadCategoriesToCloudWorker(parsed);
+          } catch (err) {
+            showToast(`❌ 파일 파싱 오류: ${err.message}`);
+          } finally {
+            fileInp.value = '';
+          }
+        });
+      }
+
+      // 2) 학생 권한 설정 모달 바인딩
+      const saModal = document.getElementById('studentAccessModal');
+      const closeBtn = document.getElementById('btnCloseStudentAccess');
+      const saveBtn = document.getElementById('btnSaveStudentAccess');
+      const clearCatsBtn = document.getElementById('saClearCatsBtn');
+      if (closeBtn && saModal) closeBtn.addEventListener('click', () => saModal.classList.remove('open'));
+      if (saModal) saModal.addEventListener('click', e => { if (e.target === saModal) saModal.classList.remove('open'); });
+      if (saveBtn) saveBtn.addEventListener('click', saveStudentAccessSettings);
+      if (clearCatsBtn) {
+        clearCatsBtn.addEventListener('click', () => {
+          document.querySelectorAll('#saAllowedCatsGrid input[type="checkbox"]').forEach(c => { c.checked = false; });
+        });
+      }
+
+      // 3) 사전 검색 차단 정책 단축키 보호
+      if (typeof openGlobalDictModal === 'function') {
+        const origOpenDict23 = openGlobalDictModal;
+        openGlobalDictModal = function() {
+          const isAdm = (currentUserId === ADMIN_ROLE_ID) && isAdminAuthenticated();
+          if (!isAdm && currentAccessPolicy && currentAccessPolicy.allowDict === false) {
+            showToast('🔒 현재 수강 설정에서는 전체 수어 사전 검색이 제한되어 있습니다.');
+            return;
+          }
+          origOpenDict23.apply(this, arguments);
+        };
+      }
+
+      // 4) 학습실 입장 시 서버 보호 데이터 로드 & 권한 실시간 검증
+      if (typeof enterStudyRoom === 'function') {
+        const origEnter23 = enterStudyRoom;
+        enterStudyRoom = function() {
+          origEnter23.apply(this, arguments);
+          if (isStudyRoomActive) {
+            fetchProtectedSignDataAndVerify();
+          }
+        };
+      }
+    }
+
   </script>
 
   <!-- F1: 헷갈리는 짝 등록 모달 -->
@@ -18327,6 +18692,43 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           <div class="wt-section-label">현재 연결된 헷갈리는 짝 (클릭 시 나란히 비교)</div>
           <div id="wordToolsPairList" class="wt-pairs-list"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ROUND 23: 학생별 화면·과목·수강 권한(회수/만료) 설정 모달 -->
+  <div class="modal-overlay" id="studentAccessModal">
+    <div class="modal-card" style="width:min(480px, 94vw); max-width:480px;">
+      <div class="modal-header">
+        <h3 id="saModalTitle">🎛️ 학생 화면·권한 설정</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseStudentAccess">✕</button>
+      </div>
+      <div class="modal-body" style="gap:10px; max-height:74vh; overflow-y:auto;">
+        <div class="setting-row">
+          <span>⛔ 수강 정지 (즉시 회수)</span>
+          <label class="switch"><input type="checkbox" id="saSuspendedCheck"><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span>📅 수강 만료일 (이후 자동 차단)</span>
+          <input type="date" id="saExpiresInput" class="search-input" style="max-width:170px;">
+        </div>
+        <div class="setting-row">
+          <span>📖 전체 수어 사전(/) 허용</span>
+          <label class="switch"><input type="checkbox" id="saAllowDictCheck" checked><span class="slider"></span></label>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">📢 학생 화면 상단 공지 (선택)</label>
+          <input type="text" id="saNoticeInput" class="search-input" placeholder="예: 이번 주 1~5과 집중 복습하세요">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">📚 허용 과목 (미선택 시 전체 과목 허용)</span>
+            <button type="button" id="saClearCatsBtn" class="mini-btn" style="font-size:0.71rem; height:24px;">전체 허용으로 초기화</button>
+          </div>
+          <div id="saAllowedCatsGrid" class="sa-cats-grid"></div>
+        </div>
+        <button type="button" id="btnSaveStudentAccess" class="btn-start-app" style="height:40px; font-size:0.86rem; margin-top:4px;">💾 권한 설정 저장</button>
       </div>
     </div>
   </div>

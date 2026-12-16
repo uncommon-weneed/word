@@ -1,8 +1,7 @@
-const CACHE_NAME = 'sign-vocab-pwa-v1';
+const CACHE_NAME = 'sign-vocab-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './js/sign_data.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -28,10 +27,9 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // 외부 수어 영상 스트림·API(Cloudflare Workers 등)는 캐시하지 않고 바로 네트워크 사용
-  if (url.origin !== self.location.origin) return;
+  // 외부 API(Cloudflare Workers 데이터/인증 등) 및 sign_data.js는 절대 캐시하지 않음
+  if (url.origin !== self.location.origin || url.pathname.includes('sign_data.js')) return;
 
-  // 아이콘은 캐시 우선
   if (url.pathname.endsWith('.png')) {
     event.respondWith(
       caches.match(req).then(cached => cached || fetch(req).then(res => {
@@ -45,7 +43,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML / JS / JSON은 네트워크 우선 (최신 업데이트 즉시 반영, 오프라인 시 캐시 사용)
+  // HTML / JSON은 네트워크 우선
   event.respondWith(
     fetch(req).then(res => {
       if (res && res.ok) {
