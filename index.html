@@ -45,7 +45,7 @@
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --vp-height: 360px;
+      --vp-height: 490px;
       --word-font-scale: 1;
     }
 
@@ -6531,6 +6531,283 @@
       }
     }
 
+  
+    /* =========================================================
+       ROUND 20: 채점 버튼 슬림화 · PC 영상 확대 & 빈 공간 활용 ·
+       명령어 팔레트 크기 고정 · 단어 도구 팝업
+       ========================================================= */
+
+    /* 1) 아는/모르는/재확인/미체크 버튼 크기 슬림화 */
+    .mark-btn-bar {
+      gap: 6px !important;
+    }
+    .mark-btn {
+      padding: 7px 6px !important;
+      min-height: 38px !important;
+      border-radius: 10px !important;
+      font-size: 0.79rem !important;
+      flex-direction: row !important;
+      gap: 5px !important;
+      white-space: nowrap !important;
+    }
+    .mark-btn .kbd-hint {
+      font-size: 0.68rem !important;
+      opacity: 0.7 !important;
+    }
+    .nav-btn {
+      padding: 9px 8px !important;
+      font-size: 0.84rem !important;
+    }
+
+    /* 2) PC 화면 영상 더 크게 + 1단/2단/확장 빈 공간 최소화 */
+    @media (min-width: 1024px) {
+      html:not([data-layout="mobile"]) .main-stage {
+        padding: 12px 16px !important;
+      }
+      html:not([data-layout="mobile"]) .study-card {
+        max-width: 100% !important;
+        padding: 14px 18px !important;
+      }
+      html:not([data-layout="mobile"]) .study-split-grid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr) !important;
+        gap: 16px !important;
+        align-items: stretch !important;
+      }
+      html:not([data-layout="mobile"])[data-pc-layout="cinema"] .study-split-grid {
+        grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.72fr) !important;
+      }
+      html:not([data-layout="mobile"])[data-pc-layout="stack"] .study-split-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        max-width: 1240px !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+      }
+      html:not([data-layout="mobile"])[data-pc-layout="stack"] .pc-insight-panel {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      html:not([data-layout="mobile"]) .study-right-col {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        min-width: 0 !important;
+      }
+    }
+
+    html:not([data-cover-screen="true"]):not([data-layout="mobile"]) .viewport-box {
+      height: var(--vp-height, 470px) !important;
+    }
+
+    /* 3) 명령어 검색창 (Ctrl+K) 크기 완전 고정 (검색할 때마다 크기 변동 방지) */
+    #cmdPaletteModal .cmd-palette-card {
+      width: min(520px, 92vw) !important;
+      max-width: 520px !important;
+      height: min(460px, 78vh) !important;
+      max-height: 78vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    #cmdPaletteModal .cmd-input-row {
+      flex: 0 0 auto !important;
+      height: 46px !important;
+      box-sizing: border-box !important;
+    }
+    #cmdPaletteModal .cmd-list {
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      scrollbar-gutter: stable;
+    }
+
+    /* 4) 단어 도구 팝업 트리거 배지 & 팝업 모달 */
+    .word-tools-trigger {
+      position: relative;
+    }
+    .pair-dot-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--accent, #4f46e5);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .word-tools-popup-card {
+      width: min(400px, 92vw) !important;
+      max-width: 400px !important;
+    }
+    .wt-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .wt-big-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .wt-big-btn.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .wt-big-btn:hover { transform: translateY(-1px); }
+    .wt-pairs-section {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .wt-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .wt-pairs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 36px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    /* 5) PC 전용 우측 빈 공간 채움 인사이트 패널 */
+    .pc-insight-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    html[data-layout="mobile"] .pc-insight-panel,
+    html[data-cover-screen="true"] .pc-insight-panel {
+      display: none !important;
+    }
+    @media (max-width: 1023px) {
+      .pc-insight-panel { display: none !important; }
+    }
+    .pc-insight-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pc-insight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+    .pc-insight-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 24px;
+      align-items: center;
+    }
+    .pc-suggest-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .pc-suggest-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pc-insight-meter {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pc-insight-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent, #4f46e5);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .pc-insight-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+  
+    /* =========================================================
+       ROUND 21: PC 전용 광폭 2단 레이아웃 단일화 (여백 낭비 제거)
+       ========================================================= */
+    .pc-layout-pills { display: none !important; }
+    @media (min-width: 1024px) {
+      html:not([data-layout="mobile"]) .app-shell {
+        max-width: 100vw !important;
+      }
+      html:not([data-layout="mobile"]) .main-stage {
+        padding: 10px 14px !important;
+      }
+      html:not([data-layout="mobile"]) .study-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 12px 16px !important;
+      }
+      html:not([data-layout="mobile"]) .study-split-grid,
+      html:not([data-layout="mobile"])[data-pc-layout] .study-split-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.95fr) !important;
+        gap: 16px !important;
+        align-items: stretch !important;
+        max-width: 100% !important;
+      }
+      html:not([data-layout="mobile"]) .study-left-col,
+      html:not([data-layout="mobile"]) .study-right-col {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        min-width: 0 !important;
+      }
+      html:not([data-layout="mobile"]):not([data-cover-screen="true"]) .viewport-box {
+        height: var(--vp-height, 490px) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -6764,11 +7041,6 @@
                 <button type="button" id="btnSwitchVocab" class="mode-pill-btn" data-study="VOCAB">단어장</button>
               </div>
               <div class="mode-status-group">
-                <div class="pc-layout-pills" id="pcLayoutPills" role="group" aria-label="PC 화면 배치 전환">
-                  <button type="button" class="pc-ly-btn active" data-pc-layout="split" title="2단 분할 (여백 활용)">2단</button>
-                  <button type="button" class="pc-ly-btn" data-pc-layout="cinema" title="영상 크게 보기 (좌측 영상 확대)">영상확대</button>
-                  <button type="button" class="pc-ly-btn" data-pc-layout="stack" title="1단 세로 배치 (전체 폭 영상)">1단</button>
-                </div>
                 <button type="button" id="btnOpenCmdPalette" class="mini-btn pc-cmd-btn" title="빠른 명령·검색 팔레트 (Ctrl+K)">⌘K</button>
                 <button type="button" id="btnResumePrevSession" class="mini-btn accent" style="display:none;" title="직전 학습 세션의 셔플 순서와 위치 그대로 이어하기">↩ 세션 이어하기</button>
                 <span class="mode-tag" id="modeName">전체 학습</span>
@@ -6893,17 +7165,10 @@
                     </div>
                     <div class="word-title-text" id="topWordTitle">단어를 불러오는 중...</div>
                 <div class="word-synonyms-wrap" id="wordSynonymsWrap" style="display:none;"></div>
-                <div class="word-tools-unified-row" id="wordPairRow">
-                  <div class="word-pair-actions">
-                    <button type="button" id="btnAddConfusablePair" class="pair-mini-btn" title="현재 단어와 헷갈리는 짝꿍 단어 영구 연결">+ 헷갈리는 짝</button>
-                    <button type="button" id="btnAddToDeckCurrent" class="pair-mini-btn" title="현재 단어를 나만의 커스텀 단어장에 담기">+ 내 단어장</button>
-                  </div>
-                </div>
-                <div class="word-pair-chips-bar" id="wordPairChips"></div>
               </div>
                   <div class="word-quick-icons">
+                    <button type="button" id="btnOpenWordToolsPopup" class="circle-icon-btn word-tools-trigger" title="헷갈리는 짝 · 내 단어장 관리 팝업 열기">🔗<span id="wordPairBadgeDot" class="pair-dot-badge" style="display:none;">0</span></button>
                     <button type="button" id="btnPopoutCurrentWord" class="circle-icon-btn" title="현재 단어를 독립 팝업 창으로 띄워 비교">🪟</button>
-                    <button type="button" id="btnEditWordTip" class="circle-icon-btn" title="암기 팁 메모 작성/보기">📝</button>
                     <button type="button" id="btnCompareCurrentWord" class="circle-icon-btn" title="이 단어를 비교함에 담기 / 빼기">⚖️</button>
                     <button type="button" id="btnBookmarkWord" class="circle-icon-btn" title="즐겨찾기">☆</button>
                     <button type="button" id="btnQuickTts" class="circle-icon-btn" title="발음 듣기">🔊</button>
@@ -6935,6 +7200,31 @@
                   <div id="hintPreviewText" style="display:none; font-size:0.82rem; color:var(--review); font-weight:600; background:var(--review-bg); padding:8px 10px; border-radius:8px;"></div>
                   <div class="desc-body" id="detailContent">학습할 단어를 선택하세요.</div>
                   <div class="desc-resizer" id="descResizer" title="드래그하여 수형 설명 높이 조절 (더블클릭: 기본값)"></div>
+
+                <!-- PC 전용 빈 공간 활용: 연결된 짝 · 유사 수형 추천 · 과목 요약 패널 -->
+                <div class="pc-insight-panel" id="pcInsightPanel">
+                  <div class="pc-insight-block">
+                    <div class="pc-insight-head">
+                      <span>🔗 헷갈리는 짝</span>
+                      <button type="button" id="btnInsightAddPair" class="mini-btn" style="height:24px; padding:0 7px; font-size:0.72rem;">+ 연결</button>
+                    </div>
+                    <div id="wordPairChips" class="pc-insight-chips"></div>
+                  </div>
+                  <div class="pc-insight-block">
+                    <div class="pc-insight-head">
+                      <span>✨ 유사 수형 추천 (클릭 시 팝업 비교)</span>
+                    </div>
+                    <div id="pcRelatedSuggestChips" class="pc-insight-chips"></div>
+                  </div>
+                  <div class="pc-insight-block pc-insight-stats-block">
+                    <div class="pc-insight-head">
+                      <span>📊 현재 과목 진행 현황</span>
+                      <span id="pcInsightPctText" style="font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;">0%</span>
+                    </div>
+                    <div class="pc-insight-meter"><div id="pcInsightMeterFill" class="pc-insight-meter-fill"></div></div>
+                    <div id="pcInsightSummaryRow" class="pc-insight-summary-row"></div>
+                  </div>
+                </div>
 
                   <!-- 메모 패널 (접이식) -->
                   <div class="memo-panel" id="memoPanel">
@@ -13230,7 +13520,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         document.addEventListener('touchcancel', stopTouch);
       }, { passive: false });
       resizer.addEventListener('dblclick', () => {
-        const defH = isMobView() ? 240 : 360;
+        const defH = isMobView() ? 240 : 490;
         uiPrefs.vpHeight = defH;
         document.documentElement.style.setProperty('--vp-height', `${defH}px`);
         saveUiPrefs();
@@ -14461,6 +14751,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (typeof initRound15Features === 'function') initRound15Features();
       if (typeof initRound16Features === 'function') initRound16Features();
       if (typeof initRound17Features === 'function') initRound17Features();
+      if (typeof initRound20Features === 'function') initRound20Features();
       if (typeof tryAutoRestorePersistedLogin === 'function') tryAutoRestorePersistedLogin();
     }
 
@@ -16132,7 +16423,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           const cur = activeList[currentIndex];
           const itemCatKey = getItemCatKey(cur);
           if (typeof openWordHistoryEditModal === 'function') {
-            openWordHistoryEditModal(itemCatKey, cur.id, cur.text);
+            const wKey = getWordKey(cur.id, itemCatKey);
+            const wTitle = (typeof parseWordTerms === 'function' ? parseWordTerms(cur.text)[0] : '') || cur.text;
+            openWordHistoryEditModal(wKey, wTitle, itemCatKey, cur.id);
           }
         });
       }
@@ -17524,7 +17817,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
        ========================================================= */
     function resetAllWindowSizes() {
       const isMob = (uiPrefs && uiPrefs.layout === 'mobile') || (document.documentElement.getAttribute('data-layout') === 'mobile');
-      const defVpH = isMob ? 240 : 360;
+      const defVpH = isMob ? 240 : 490;
       const defDescH = 150;
       const defSideW = 310;
 
@@ -17581,6 +17874,178 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             }
           }
           origLoadCat17.apply(this, arguments);
+        };
+      }
+    }
+
+  
+    /* =========================================================
+       ROUND 20: 단어 도구 팝업 · PC 빈 공간 인사이트 패널 연동
+       ========================================================= */
+    function renderWordToolsPopupPairs() {
+      const list = document.getElementById('wordToolsPairList');
+      const dot = document.getElementById('wordPairBadgeDot');
+      if (!activeList || !activeList[currentIndex]) {
+        if (dot) dot.style.display = 'none';
+        return;
+      }
+      const cur = activeList[currentIndex];
+      const curCatKey = getItemCatKey(cur);
+      const curKey = `${curCatKey}_${cur.id}`;
+      const map = getConfusablePairsMap();
+      const linked = Array.isArray(map[curKey]) ? map[curKey] : [];
+
+      if (dot) {
+        if (linked.length > 0) {
+          dot.textContent = String(linked.length);
+          dot.style.display = 'inline-flex';
+        } else {
+          dot.style.display = 'none';
+        }
+      }
+
+      if (!list) return;
+      list.innerHTML = '';
+      if (linked.length === 0) {
+        list.innerHTML = '<span style="font-size:0.76rem; color:var(--text-muted);">연결된 헷갈리는 짝이 없습니다. 위 버튼으로 추가해 보세요.</span>';
+        return;
+      }
+      const all = buildGlobalDictIndex();
+      linked.forEach(pk => {
+        const parsed = parseWordCompositeKey(pk);
+        if (!parsed) return;
+        const entry = all.find(e => e.catKey === parsed.catKey && e.id === parsed.id);
+        if (!entry) return;
+        const label = parseWordTerms(entry.text)[0] || entry.text;
+        const chip = document.createElement('span');
+        chip.className = 'pair-chip';
+        chip.style.cursor = 'pointer';
+        chip.innerHTML = `<span>비교: ${escapeHtml(label)}</span>`;
+        chip.addEventListener('click', () => {
+          const m = document.getElementById('wordToolsPopupModal');
+          if (m) m.classList.remove('open');
+          openCompareWithPair(curCatKey, cur.id, entry.catKey, entry.id);
+        });
+        const xBtn = document.createElement('button');
+        xBtn.type = 'button';
+        xBtn.className = 'pair-chip-x';
+        xBtn.textContent = '×';
+        xBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          unlinkConfusablePair(curKey, pk);
+          renderWordToolsPopupPairs();
+        });
+        chip.appendChild(xBtn);
+        list.appendChild(chip);
+      });
+    }
+
+    function updatePcInsightPanel() {
+      renderWordToolsPopupPairs();
+      // PC 인사이트 패널: 빈 짝 안내, 유사 수형 추천 4개, 과목 정복률
+      const pairBox = document.getElementById('wordPairChips');
+      if (pairBox && pairBox.children.length === 0) {
+        pairBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">연결된 짝 없음</span>';
+      }
+
+      const sugBox = document.getElementById('pcRelatedSuggestChips');
+      if (sugBox && activeList && activeList[currentIndex]) {
+        sugBox.innerHTML = '';
+        const cur = activeList[currentIndex];
+        const curCatKey = getItemCatKey(cur);
+        const all = buildGlobalDictIndex();
+        const base = all.find(e => e.catKey === curCatKey && e.id === cur.id);
+        const rel = (base && typeof findRichRelatedEntries === 'function')
+          ? (findRichRelatedEntries(base, { limit: 4 }) || [])
+          : [];
+        if (rel.length === 0) {
+          sugBox.innerHTML = '<span style="font-size:0.74rem; color:var(--text-muted);">추천 유사 수형 없음</span>';
+        } else {
+          rel.forEach(item => {
+            const label = parseWordTerms(item.text)[0] || item.text;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pc-suggest-chip';
+            btn.textContent = label;
+            btn.title = '클릭하여 독립 팝업 창으로 나란히 비교';
+            btn.addEventListener('click', () => openFloatingWordPopup(item.catKey, item.id));
+            sugBox.appendChild(btn);
+          });
+        }
+      }
+
+      const pctEl = document.getElementById('pcInsightPctText');
+      const fillEl = document.getElementById('pcInsightMeterFill');
+      const sumEl = document.getElementById('pcInsightSummaryRow');
+      if (pctEl && fillEl && sumEl) {
+        const pool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+        const total = Array.isArray(pool) ? pool.length : 0;
+        let known = 0, unchecked = 0;
+        if (Array.isArray(pool)) {
+          pool.forEach(w => {
+            const st = statusMap[getWordKey(w.id, getItemCatKey(w))];
+            if (st === 'known') known++;
+            else if (!st) unchecked++;
+          });
+        }
+        const pct = total > 0 ? Math.round((known / total) * 100) : 0;
+        pctEl.textContent = `${pct}%`;
+        fillEl.style.width = `${pct}%`;
+        sumEl.innerHTML = `<span>알아요 ${known}/${total}</span><span>미체크 ${unchecked}개</span>`;
+      }
+    }
+
+    function initRound20Features() {
+      // PC는 항상 광폭 2단 레이아웃으로 고정
+      document.documentElement.removeAttribute('data-pc-layout');
+      const openBtn = document.getElementById('btnOpenWordToolsPopup');
+      const closeBtn = document.getElementById('btnCloseWordToolsPopup');
+      const modal = document.getElementById('wordToolsPopupModal');
+
+      const closeToolsModal = () => { if (modal) modal.classList.remove('open'); };
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', () => {
+          if (!activeList || !activeList[currentIndex]) return;
+          const cur = activeList[currentIndex];
+          const label = parseWordTerms(cur.text)[0] || cur.text;
+          const tEl = document.getElementById('wordToolsPopupTitle');
+          if (tEl) tEl.textContent = `🔗 ${label} (#${cur.id})`;
+          renderWordToolsPopupPairs();
+          modal.classList.add('open');
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeToolsModal);
+      if (modal) {
+        modal.addEventListener('click', e => { if (e.target === modal) closeToolsModal(); });
+      }
+      // 팝업 안의 [+ 헷갈리는 짝 연결] / [+ 내 단어장] 누르면 도구 팝업 닫고 해당 모달 열기
+      const pairBtn = document.getElementById('btnAddConfusablePair');
+      const deckBtn = document.getElementById('btnAddToDeckCurrent');
+      if (pairBtn) pairBtn.addEventListener('click', closeToolsModal, true);
+      if (deckBtn) deckBtn.addEventListener('click', closeToolsModal, true);
+
+      const insightAddPair = document.getElementById('btnInsightAddPair');
+      if (insightAddPair) insightAddPair.addEventListener('click', () => openConfusablePairModal());
+
+      if (typeof renderCurrentWordPairs === 'function') {
+        const origPairs20 = renderCurrentWordPairs;
+        renderCurrentWordPairs = function() {
+          origPairs20.apply(this, arguments);
+          renderWordToolsPopupPairs();
+        };
+      }
+      if (typeof updateCard === 'function') {
+        const origUpdCard20 = updateCard;
+        updateCard = function() {
+          origUpdCard20.apply(this, arguments);
+          updatePcInsightPanel();
+        };
+      }
+      if (typeof updateStats === 'function') {
+        const origUpdStats20 = updateStats;
+        updateStats = function() {
+          origUpdStats20.apply(this, arguments);
+          updatePcInsightPanel();
         };
       }
     }
@@ -17780,7 +18245,6 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     <div id="ctxMenuHeader" class="word-ctx-header">단어 메뉴</div>
     <button type="button" class="word-ctx-item" data-ctx-action="popup">🪟 팝업 창으로 띄우기 (고정 비교)</button>
     <button type="button" class="word-ctx-item" data-ctx-action="pair">🔗 현재 단어와 헷갈리는 짝 연결</button>
-    <button type="button" class="word-ctx-item" data-ctx-action="tip">📝 암기 팁 메모 작성/수정</button>
     <button type="button" class="word-ctx-item" data-ctx-action="dict">🔍 사전에서 유사 수어 찾기</button>
     <button type="button" class="word-ctx-item" data-ctx-action="copy">📋 단어명 복사</button>
     <div class="word-ctx-sep"></div>
@@ -17793,6 +18257,27 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
   </div>
   <div id="floatingWordPopups" class="floating-popups-layer"></div>
   <div id="r16VideoPreloadPool" style="display:none;" aria-hidden="true"></div>
+
+
+  <!-- ROUND 20: 단어 도구 팝업 (헷갈리는 짝 · 내 단어장 통합 관리) -->
+  <div class="modal-overlay" id="wordToolsPopupModal">
+    <div class="modal-card word-tools-popup-card">
+      <div class="modal-header">
+        <h3 id="wordToolsPopupTitle">🔗 단어 도구</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseWordToolsPopup">✕</button>
+      </div>
+      <div class="modal-body" style="gap:10px;">
+        <div class="wt-action-grid">
+          <button type="button" id="btnAddConfusablePair" class="wt-big-btn accent">🔗 헷갈리는 짝 연결</button>
+          <button type="button" id="btnAddToDeckCurrent" class="wt-big-btn">📁 내 단어장에 담기</button>
+        </div>
+        <div class="wt-pairs-section">
+          <div class="wt-section-label">현재 연결된 헷갈리는 짝 (클릭 시 나란히 비교)</div>
+          <div id="wordToolsPairList" class="wt-pairs-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
