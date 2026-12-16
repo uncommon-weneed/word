@@ -7643,6 +7643,401 @@
       .today-breakdown-chip { font-size: 0.67rem; }
     }
 
+  
+    /* =========================================================
+       ROUND 30: 관리자 드롭다운 높이/크기 정상화 + 전체 통합 모의고사 모달
+       ========================================================= */
+    /* 1) 관리자 배치 패널 및 권한 모달 내 select/input 세로 늘어남(160px) 완전 수정 */
+    .admin-batch-field .admin-search-input,
+    .admin-batch-field select,
+    .admin-batch-field input,
+    #studentAccessModal .admin-search-input,
+    #studentAccessModal select,
+    #studentAccessModal input[type="text"],
+    #studentAccessModal input[type="date"] {
+      flex: 0 0 auto !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      max-height: 32px !important;
+      line-height: 30px !important;
+      padding: 0 9px !important;
+      font-size: 0.76rem !important;
+      border-radius: 8px !important;
+      box-sizing: border-box !important;
+    }
+    .admin-batch-field > div {
+      align-items: center;
+    }
+    .admin-batch-field > div > select {
+      flex: 1 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+
+    /* 2) 전체 통합 모의고사 모달 */
+    .mock-exam-card {
+      width: min(720px, 95vw) !important;
+      max-width: 720px !important;
+      max-height: 90vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    .mock-exam-body {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .me-view { display: flex; flex-direction: column; gap: 12px; }
+    .me-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .me-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .me-pool-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft, rgba(59,130,246,0.12));
+      color: var(--accent);
+    }
+    .me-radio-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .me-opt-btn, .me-cnt-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .me-opt-btn.active, .me-cnt-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .me-count-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .me-num-input {
+      width: 74px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .me-setup-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .me-hint { font-size: 0.74rem; color: var(--text-muted); }
+
+    .me-run-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .me-type-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(99,102,241,0.14);
+      color: #6366f1;
+      font-size: 0.73rem;
+    }
+    .me-timer-text { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.78rem; }
+    .me-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .me-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .me-prompt-stage {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .me-prompt-video {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 3 / 2;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #0f172a;
+      object-fit: contain;
+    }
+    .me-prompt-word {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+    .me-answer-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .me-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .me-choice-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .me-choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft, rgba(59,130,246,0.12));
+      color: var(--accent);
+    }
+    .me-text-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+    .me-run-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .me-submit-btn { background: var(--known) !important; border-color: var(--known) !important; }
+    .me-result-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .me-sum-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .me-sum-box small { display: block; font-size: 0.7rem; color: var(--text-muted); }
+    .me-sum-box b { font-size: 1.08rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .me-result-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .me-result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .me-res-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
+    }
+    .me-res-row.is-correct { border-left: 4px solid var(--known); }
+    .me-res-row.is-wrong { border-left: 4px solid var(--unknown); }
+    .me-res-main { flex: 1 1 220px; min-width: 0; font-size: 0.8rem; }
+    .me-res-btns { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    @media (max-width: 560px) {
+      .me-choices-grid { grid-template-columns: 1fr; }
+      .me-result-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+  
+    /* =========================================================
+       ROUND 31: 단어 헤더 배지 삐져나감 완전 차단 + 모바일 자유 배치(엄지 우선·하단 고정 바)
+       ========================================================= */
+    /* 1) 단어 헤더 배지 4종 슬림 고정폭 (모바일/PC 어디서도 삐져나감 0%) */
+    .word-meta-row {
+      gap: 4px !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+    .word-meta-row .word-num-badge {
+      min-width: 34px !important;
+      padding: 0 6px !important;
+      font-size: 0.69rem !important;
+      height: 22px !important;
+      min-height: 22px !important;
+    }
+    .word-meta-row .word-stage-badge {
+      width: 44px !important;
+      min-width: 44px !important;
+      max-width: 44px !important;
+      height: 22px !important;
+      min-height: 22px !important;
+      padding: 0 4px !important;
+      font-size: 0.67rem !important;
+    }
+    .word-meta-row .status-dot-badge,
+    #wordStatusBadge {
+      width: 66px !important;
+      min-width: 66px !important;
+      max-width: 66px !important;
+      height: 22px !important;
+      min-height: 22px !important;
+      padding: 0 4px !important;
+      font-size: 0.68rem !important;
+    }
+    .word-meta-row .check-count-pill,
+    #wordCheckCountBadge {
+      min-width: 54px !important;
+      height: 22px !important;
+      min-height: 22px !important;
+      padding: 0 6px !important;
+      font-size: 0.68rem !important;
+    }
+
+    /* 2) 모바일 사용자 커스텀 배치 시스템 (html[data-layout="mobile"][data-mob-preset="..."]) */
+    html[data-layout="mobile"] .viewport-box {
+      height: var(--mob-vp-height, 230px) !important;
+      max-height: 44dvh !important;
+      min-height: 160px !important;
+    }
+
+    /* 기본값(thumb_first): 단어명(1) → 퀴즈(2) → 영상(3) → 영상바(4) → 아는/모르는 체크(5) → 이전/다음(6) → 설명(7) */
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-right-col .word-header-card { order: 1 !important; }
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-right-col .choice-quiz-container { order: 2 !important; }
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-left-col .viewport-wrapper { order: 3 !important; }
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-left-col .video-quick-bar { order: 4 !important; }
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-left-col .mark-btn-bar { order: 5 !important; }
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-left-col .nav-btn-bar { order: 6 !important; }
+    html[data-layout="mobile"][data-mob-preset="thumb_first"] .study-right-col .desc-card { order: 7 !important; }
+
+    /* video_top: 영상(1) → 영상바(2) → 단어명(3) → 퀴즈(4) → 체크(5) → 이전/다음(6) → 설명(7) */
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-left-col .viewport-wrapper { order: 1 !important; }
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-left-col .video-quick-bar { order: 2 !important; }
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-right-col .word-header-card { order: 3 !important; }
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-right-col .choice-quiz-container { order: 4 !important; }
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-left-col .mark-btn-bar { order: 5 !important; }
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-left-col .nav-btn-bar { order: 6 !important; }
+    html[data-layout="mobile"][data-mob-preset="video_top"] .study-right-col .desc-card { order: 7 !important; }
+
+    /* sticky_bottom: 체크·이동 버튼을 화면 맨 아래 엄지 영역에 고정 */
+    html[data-layout="mobile"][data-mob-preset="sticky_bottom"] .workspace {
+      padding-bottom: 122px !important;
+    }
+    html[data-layout="mobile"][data-mob-preset="sticky_bottom"] .mark-btn-bar {
+      position: fixed !important;
+      left: 8px !important;
+      right: 8px !important;
+      bottom: 56px !important;
+      z-index: 420 !important;
+      background: var(--bg-surface) !important;
+      padding: 6px !important;
+      border-radius: 12px 12px 0 0 !important;
+      border: 1px solid var(--border-strong) !important;
+      border-bottom: none !important;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.12) !important;
+    }
+    html[data-layout="mobile"][data-mob-preset="sticky_bottom"] .nav-btn-bar {
+      position: fixed !important;
+      left: 8px !important;
+      right: 8px !important;
+      bottom: 8px !important;
+      z-index: 420 !important;
+      background: var(--bg-surface) !important;
+      padding: 5px 6px 6px !important;
+      border-radius: 0 0 12px 12px !important;
+      border: 1px solid var(--border-strong) !important;
+      border-top: 1px dashed var(--border) !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.14) !important;
+    }
+
+    /* 모바일 설명창 접기 모드 */
+    html[data-layout="mobile"][data-mob-collapse-desc="true"] .desc-card .desc-body {
+      display: none !important;
+    }
+    html[data-layout="mobile"][data-mob-collapse-desc="true"] .desc-card.mob-desc-open .desc-body {
+      display: block !important;
+    }
+    html[data-layout="mobile"] .desc-card .desc-head {
+      cursor: pointer;
+    }
+
+    /* 모바일 체크/이동 버튼 터치감 개선 */
+    html[data-layout="mobile"] .mark-btn {
+      min-height: 42px !important;
+      font-size: 0.84rem !important;
+    }
+    html[data-layout="mobile"] .nav-btn {
+      min-height: 38px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -7693,6 +8088,7 @@
               <input type="file" id="signDataFileInput" accept=".js,.json" style="display:none;">
               <button type="button" id="btnToggleBatchWelcome" class="mini-btn" style="font-size:0.73rem;">📦 그룹·일괄 설정</button>
               <button type="button" id="btnExportCsvWelcome" class="mini-btn" style="font-size:0.73rem;" title="수강생 명단 및 학습 리포트 CSV(엑셀) 다운로드">📥 CSV</button>
+              <button type="button" id="btnMigrateKeysWelcome" class="mini-btn" style="font-size:0.73rem;" title="카테고리 개편 시 기존 학습 기록을 단어명·영상 URL 기준으로 새 카테고리에 자동 매칭">🔄 기록 매칭</button>
               <button type="button" id="btnAdminRefreshWelcome" class="mini-btn" style="font-size:0.73rem;">🔄 새로고침</button>
             </div>
           </div>
@@ -7810,6 +8206,7 @@
           <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">사전</button>
           <button type="button" id="btnOpenCompareModal" class="icon-btn header-compare-btn" title="담아둔 수어 단어들 나란히 비교 보기 (최대 4개)">비교<span id="headerCompareCount" class="compare-count-badge">0</span></button>
           <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">진도</button>
+          <button type="button" id="btnOpenMockExam" class="icon-btn" title="전체 단어 통합 모의고사 (출제 범위·문항수·유형 선택, 마지막에 일괄 채점)">시험</button>
           <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 신규/복습 학습 로그 보기">
             오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span><span id="todayBreakdownText" class="today-breakdown-chip"> (신규 0 · 복습 0)</span>
           </button>
@@ -8065,7 +8462,7 @@
                   <div class="word-header-main">
                     <div class="word-meta-row">
                       <span class="word-num-badge" id="wordNumBadge">#1</span>
-                      <span class="word-stage-badge stage-new" id="wordStageBadge" title="처음 보는 신규 단어">🌱 신규</span>
+                      <span class="word-stage-badge stage-new" id="wordStageBadge" title="처음 보는 신규 단어">신규</span>
                       <span class="status-dot-badge badge-none" id="wordStatusBadge">미체크</span>
                       <button type="button" id="wordCheckCountBadge" class="check-count-pill" title="클릭하여 이 단어의 체크 횟수(1회·2회 등) 이력 수정">체크 0회 ✎</button>
                     </div>
@@ -8268,6 +8665,26 @@
             <div class="setting-row">
               <span>📐 모든 창 크기 초기화</span>
               <button type="button" id="btnResetAllWindowSizes" class="mini-btn accent" style="white-space:nowrap;">기본 크기로 되돌리기</button>
+            </div>
+            <div class="setting-row" style="flex-direction:column; align-items:stretch; gap:6px; padding-top:8px; border-top:1px dashed var(--border);">
+              <span style="font-weight:800; color:var(--accent);">📱 모바일 화면 배치 커스텀</span>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">박스 배치 프리셋</span>
+                <select id="setMobileLayoutPreset" style="height:32px; border-radius:8px; padding:0 8px; font-size:0.78rem;">
+                  <option value="thumb_first">👍 엄지 우선 (영상→체크→설명)</option>
+                  <option value="sticky_bottom">📌 하단 고정 바 (체크·이동 하단 고정)</option>
+                  <option value="video_top">🎬 영상 최상단 (영상→단어→체크)</option>
+                  <option value="classic">📖 기존 순서 (단어→영상→설명→체크)</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">모바일 영상 높이 (<b id="mobVpHeightVal">230</b>px)</span>
+                <input type="range" id="setMobileVpHeight" min="160" max="360" step="10" value="230" style="width:140px;">
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:0.78rem;">모바일 설명창 기본 접기</span>
+                <label class="switch"><input type="checkbox" id="setMobileCollapseDesc"><span class="slider"></span></label>
+              </div>
             </div>
             <div class="setting-row">
               <span>단어 글자 크기</span>
@@ -8507,6 +8924,7 @@
               <button type="button" id="btnUploadSignDataCloudModal" class="mini-btn accent" style="font-size:0.73rem;" title="sign_data.js를 Cloudflare 서버에 암호화 업로드">☁️ 데이터 서버 업로드</button>
               <button type="button" id="btnToggleBatchModal" class="mini-btn" style="font-size:0.73rem;">📦 그룹·일괄 설정</button>
               <button type="button" id="btnExportCsvModal" class="mini-btn" style="font-size:0.73rem;" title="수강생 명단 및 학습 리포트 CSV(엑셀) 다운로드">📥 CSV</button>
+              <button type="button" id="btnMigrateKeysModal" class="mini-btn" style="font-size:0.73rem;" title="카테고리 개편 시 기존 학습 기록을 단어명·영상 URL 기준으로 새 카테고리에 자동 매칭">🔄 기록 매칭</button>
               <button type="button" id="btnAdminRefreshModal" class="mini-btn" style="font-size:0.73rem;">🔄 새로고침</button>
             </div>
           </div>
@@ -16473,7 +16891,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         else if (v === 'unknown') unknown++;
         else if (v === 'review') review++;
       });
-      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayKey = (typeof getTodayDateStr === 'function') ? getTodayDateStr() : new Date().toISOString().slice(0, 10);
       let todayCnt = 0;
       if (p.dailyLog && typeof p.dailyLog === 'object' && typeof p.dailyLog[todayKey] === 'number') {
         todayCnt = p.dailyLog[todayKey];
@@ -17509,20 +17927,30 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     /* =========================================================
        ROUND 29: 신규(처음 보는 단어) vs 복습(본 단어 재학습) 구분 & 진도 세분화
        ========================================================= */
+    function r29IsoToLocalDateStr(ts) {
+      if (!ts) return '';
+      const s = String(ts);
+      // 이미 날짜만 있는 경우(YYYY-MM-DD) 그대로 반환
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (Number.isNaN(d.getTime())) return s.slice(0, 10);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     function r29ComputeDayBreakdown(prof, dateKey) {
       const p = prof || {};
-      const dk = dateKey || (typeof getTodayDateStr === 'function' ? getTodayDateStr() : new Date().toISOString().slice(0, 10));
+      const dk = dateKey || (typeof getTodayDateStr === 'function' ? getTodayDateStr() : r29IsoToLocalDateStr(new Date().toISOString()));
       let newCnt = 0;
       let reviewCnt = 0;
 
-      // 1) wordHistory에서 정확히 계산 (과거 데이터 포함 100% 정확)
+      // 1) wordHistory에서 한국(로컬) 날짜 기준으로 정확히 계산 (00:00~08:59 UTC 시차 버그 수정)
       if (p.wordHistory && typeof p.wordHistory === 'object') {
         Object.values(p.wordHistory).forEach(arr => {
           if (!Array.isArray(arr) || arr.length === 0) return;
           for (let i = 0; i < arr.length; i++) {
             const entry = arr[i];
             const ts = (typeof entry === 'string') ? entry : (entry && (entry.t || entry.at || entry.ts));
-            if (!ts || String(ts).slice(0, 10) !== dk) continue;
+            if (!ts || r29IsoToLocalDateStr(ts) !== dk) continue;
             const isFirst = (typeof entry === 'object' && typeof entry.isNew === 'boolean')
               ? entry.isNew
               : (i === 0);
@@ -17545,7 +17973,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const el = document.getElementById('wordStageBadge');
       if (!el) return;
       if (!activeList || activeList.length === 0 || !activeList[currentIndex]) {
-        el.textContent = '🌱 신규';
+        el.textContent = '신규';
         el.className = 'word-stage-badge stage-new';
         el.title = '처음 보는 신규 단어';
         return;
@@ -17554,11 +17982,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const wKey = getWordKey(cur.id, getItemCatKey(cur));
       const cnt = getWordCheckCountSafe(wKey);
       if (cnt <= 0) {
-        el.textContent = '🌱 신규';
+        el.textContent = '신규';
         el.className = 'word-stage-badge stage-new';
         el.title = '아직 한 번도 체크하지 않은 처음 보는 단어입니다.';
       } else {
-        el.textContent = '🔁 복습';
+        el.textContent = '복습';
         el.className = 'word-stage-badge stage-review';
         el.title = `이전에 ${cnt}회 학습한 복습 단어입니다.`;
       }
@@ -17621,12 +18049,573 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
 
+    
+    /* =========================================================
+       ROUND 30: 카테고리 개편 기록 자동 매칭 + 전체 통합 모의고사 (일괄 채점)
+       ========================================================= */
+    function r30BuildCurrentWordLookup() {
+      const validKeys = new Set();
+      const byVideo = new Map();
+      const byTitle = new Map();
+      const all = (typeof buildGlobalDictIndex === 'function') ? buildGlobalDictIndex() : [];
+      all.forEach(entry => {
+        const wKey = `${entry.catKey}_${entry.id}`;
+        validKeys.add(wKey);
+        const cat = CATEGORIES[entry.catKey];
+        const vUrl = (cat && cat.videoMap && cat.videoMap[entry.id]) ? String(cat.videoMap[entry.id]).trim() : '';
+        if (vUrl && !byVideo.has(vUrl)) byVideo.set(vUrl, wKey);
+        const primary = (parseWordTerms(entry.text || '')[0] || entry.text || '').trim().toLowerCase();
+        if (primary && !byTitle.has(primary)) byTitle.set(primary, wKey);
+      });
+      return { validKeys, byVideo, byTitle };
+    }
+
+    function r30MigrateProfileRecords(prof, lookup) {
+      if (!prof || typeof prof !== 'object') return 0;
+      let moved = 0;
+      const keyRemap = new Map();
+
+      // 1) dailyWordLog에서 구 키의 단어 텍스트 추출
+      const oldTextByKey = new Map();
+      if (prof.dailyWordLog && typeof prof.dailyWordLog === 'object') {
+        Object.values(prof.dailyWordLog).forEach(dayObj => {
+          if (!dayObj || typeof dayObj !== 'object') return;
+          Object.entries(dayObj).forEach(([ck, grp]) => {
+            if (!grp || !Array.isArray(grp.items)) return;
+            grp.items.forEach(it => {
+              if (it && it.id !== undefined && it.text) {
+                oldTextByKey.set(`${ck}_${it.id}`, it.text);
+              }
+            });
+          });
+        });
+      }
+
+      const candidateKeys = new Set([
+        ...Object.keys(prof.statusMap || {}),
+        ...Object.keys(prof.wordHistory || {}),
+        ...Object.keys(prof.wordMemos || {}),
+        ...(Array.isArray(prof.bookmarks) ? prof.bookmarks : [])
+      ]);
+
+      candidateKeys.forEach(oldKey => {
+        if (lookup.validKeys.has(oldKey)) return; // 이미 유효한 키
+        const txt = oldTextByKey.get(oldKey) || '';
+        const primary = (parseWordTerms(txt)[0] || txt || '').trim().toLowerCase();
+        const target = primary ? lookup.byTitle.get(primary) : null;
+        if (target && target !== oldKey) {
+          keyRemap.set(oldKey, target);
+        }
+      });
+
+      keyRemap.forEach((newKey, oldKey) => {
+        if (prof.statusMap && prof.statusMap[oldKey] && !prof.statusMap[newKey]) {
+          prof.statusMap[newKey] = prof.statusMap[oldKey];
+          delete prof.statusMap[oldKey];
+          moved++;
+        }
+        if (prof.wordHistory && Array.isArray(prof.wordHistory[oldKey])) {
+          const prevNew = Array.isArray(prof.wordHistory[newKey]) ? prof.wordHistory[newKey] : [];
+          prof.wordHistory[newKey] = [...prof.wordHistory[oldKey], ...prevNew];
+          delete prof.wordHistory[oldKey];
+        }
+        if (prof.wordMemos && prof.wordMemos[oldKey] && !prof.wordMemos[newKey]) {
+          prof.wordMemos[newKey] = prof.wordMemos[oldKey];
+          delete prof.wordMemos[oldKey];
+        }
+        if (Array.isArray(prof.bookmarks)) {
+          const idx = prof.bookmarks.indexOf(oldKey);
+          if (idx !== -1) {
+            prof.bookmarks[idx] = newKey;
+            prof.bookmarks = [...new Set(prof.bookmarks)];
+          }
+        }
+      });
+      return moved;
+    }
+
+    async function r30RunCategoryMigrationForAll() {
+      const lookup = r30BuildCurrentWordLookup();
+      if (lookup.validKeys.size === 0) {
+        showToast('⚠️ 현재 로드된 과목 데이터가 없어 매칭할 수 없습니다.');
+        return;
+      }
+      let totalUsers = 0;
+      let totalMoved = 0;
+      Object.entries(userProfiles || {}).forEach(([uid, prof]) => {
+        const m = r30MigrateProfileRecords(prof, lookup);
+        if (m > 0) {
+          totalUsers++;
+          totalMoved += m;
+          prof.updatedAt = new Date().toISOString();
+        }
+      });
+      if (totalMoved > 0) {
+        saveAllProfilesImmediate();
+        if (currentUserId && currentUserId !== ADMIN_ROLE_ID) loadCurrentUserRecords();
+        renderAdminUserList();
+        showToast(`🔄 기록 매칭 완료: ${totalUsers}명 계정의 ${totalMoved}건 학습 기록을 새 카테고리에 자동 연결했습니다.`);
+      } else {
+        showToast('✅ 모든 학습 기록이 이미 최신 카테고리와 일치합니다. (이관 대상 0건)');
+      }
+    }
+
+    // ---- 전체 통합 모의고사 엔진 ----
+    const meState = {
+      pool: 'known',
+      type: 'mix_all',
+      count: 20,
+      questions: [],
+      index: 0,
+      startedAt: 0,
+      timerHandle: null
+    };
+
+    function meGetPoolEntries(poolType) {
+      const all = (typeof buildGlobalDictIndex === 'function') ? buildGlobalDictIndex() : [];
+      if (poolType === 'all') return all;
+      if (poolType === 'current') return all.filter(e => e.catKey === currentCatKey);
+      return all.filter(e => {
+        const st = statusMap[`${e.catKey}_${e.id}`] || 'none';
+        if (poolType === 'known') return st === 'known';
+        if (poolType === 'unknown') return st === 'unknown';
+        if (poolType === 'studied') return st !== 'none';
+        return true;
+      });
+    }
+
+    function meUpdatePoolBadge() {
+      const entries = meGetPoolEntries(meState.pool);
+      const badge = document.getElementById('mePoolCountBadge');
+      if (badge) badge.textContent = `출제 가능 ${entries.length.toLocaleString()}개`;
+    }
+
+    function meShuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function meGetVideoUrl(entry) {
+      const cat = CATEGORIES[entry.catKey];
+      if (!cat) return '';
+      if (cat.videoMap && cat.videoMap[entry.id]) return cat.videoMap[entry.id];
+      return (typeof lookupField === 'function' && cat.videos) ? (lookupField(cat.videos, entry) || '') : '';
+    }
+
+    function meBuildQuestions(poolEntries, count, examType) {
+      const allPool = (typeof buildGlobalDictIndex === 'function') ? buildGlobalDictIndex() : poolEntries;
+      const picked = meShuffle(poolEntries).slice(0, Math.min(count, poolEntries.length));
+      return picked.map((entry, idx) => {
+        let qType = examType;
+        if (examType === 'mix_all') {
+          const modes = ['choice_v2w', 'input_v2w', 'sign_w2v'];
+          qType = modes[idx % modes.length];
+        } else if (examType === 'mix_v_w') {
+          qType = (idx % 2 === 0) ? 'input_v2w' : 'sign_w2v';
+        }
+        const terms = parseWordTerms(entry.text || '');
+        const primary = terms[0] || entry.text || `#${entry.id}`;
+        let choices = [];
+        if (qType === 'choice_v2w') {
+          const distractors = [];
+          const used = new Set([primary.toLowerCase()]);
+          const shuffledAll = meShuffle(allPool);
+          for (let i = 0; i < shuffledAll.length && distractors.length < 3; i++) {
+            const dLbl = parseWordTerms(shuffledAll[i].text || '')[0] || shuffledAll[i].text;
+            if (dLbl && !used.has(dLbl.toLowerCase())) {
+              used.add(dLbl.toLowerCase());
+              distractors.push(dLbl);
+            }
+          }
+          choices = meShuffle([primary, ...distractors]);
+        }
+        return {
+          entry,
+          qType,
+          primary,
+          allTerms: terms.map(t => t.trim().toLowerCase()),
+          videoUrl: meGetVideoUrl(entry),
+          choices,
+          userAnswer: '',
+          selfGrade: null, // 'correct' | 'wrong' for sign_w2v or manual override
+          isCorrect: false
+        };
+      });
+    }
+
+    function meStartTimer() {
+      if (meState.timerHandle) clearInterval(meState.timerHandle);
+      meState.startedAt = Date.now();
+      const tick = () => {
+        const sec = Math.floor((Date.now() - meState.startedAt) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        const el = document.getElementById('meTimerText');
+        if (el) el.textContent = `⏱️ ${mm}:${ss}`;
+      };
+      tick();
+      meState.timerHandle = setInterval(tick, 1000);
+    }
+
+    function meStopTimer() {
+      if (meState.timerHandle) { clearInterval(meState.timerHandle); meState.timerHandle = null; }
+    }
+
+    function meRenderQuestion() {
+      const q = meState.questions[meState.index];
+      if (!q) return;
+      const total = meState.questions.length;
+      document.getElementById('meProgressText').textContent = `${meState.index + 1} / ${total}`;
+      document.getElementById('meProgressFill').style.width = `${Math.round(((meState.index + 1) / total) * 100)}%`;
+
+      const tagMap = {
+        choice_v2w: '🔢 4지선다 (영상→단어)',
+        input_v2w: '🎬 영상→단어 (주관식)',
+        sign_w2v: '🖐️ 단어→수어 (표현)'
+      };
+      document.getElementById('meQuestionTypeTag').textContent = tagMap[q.qType] || q.qType;
+
+      const stage = document.getElementById('mePromptStage');
+      const ansArea = document.getElementById('meAnswerArea');
+      stage.innerHTML = '';
+      ansArea.innerHTML = '';
+
+      if (q.qType === 'choice_v2w' || q.qType === 'input_v2w') {
+        if (q.videoUrl) {
+          const v = document.createElement('video');
+          v.className = 'me-prompt-video';
+          v.src = q.videoUrl;
+          v.autoplay = true;
+          v.loop = true;
+          v.muted = true;
+          v.playsInline = true;
+          v.controls = true;
+          stage.appendChild(v);
+        } else {
+          stage.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem;">영상 URL이 없는 항목입니다.</div>';
+        }
+        const cap = document.createElement('div');
+        cap.style.cssText = 'font-size:0.76rem; color:var(--text-muted);';
+        cap.textContent = '수어 영상을 보고 알맞은 단어를 고르거나 입력하세요. (정답은 제출 후 공개)';
+        stage.appendChild(cap);
+
+        if (q.qType === 'choice_v2w') {
+          const grid = document.createElement('div');
+          grid.className = 'me-choices-grid';
+          q.choices.forEach((ch, ci) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'me-choice-btn' + (q.userAnswer === ch ? ' selected' : '');
+            b.textContent = `${ci + 1}. ${ch}`;
+            b.addEventListener('click', () => {
+              q.userAnswer = ch;
+              grid.querySelectorAll('.me-choice-btn').forEach(x => x.classList.remove('selected'));
+              b.classList.add('selected');
+            });
+            grid.appendChild(b);
+          });
+          ansArea.appendChild(grid);
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'me-text-input';
+          inp.autocomplete = 'off';
+          inp.placeholder = '생각나는 단어명을 입력하세요 (모르면 비워두고 다음)...';
+          inp.value = q.userAnswer || '';
+          inp.addEventListener('input', () => { q.userAnswer = inp.value; });
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (meState.index < total - 1) { meState.index++; meRenderQuestion(); }
+              else meSubmitAndGrade();
+            }
+          });
+          ansArea.appendChild(inp);
+          setTimeout(() => inp.focus(), 30);
+        }
+      } else {
+        // sign_w2v: 단어 -> 수어 표현 (자기 확신도 선택, 정답 영상은 최종 결과에서 확인)
+        stage.innerHTML = `
+          <div style="font-size:0.76rem; color:var(--text-muted);">아래 단어를 수어로 직접 표현해 보세요 (정답 영상은 제출 후 확인)</div>
+          <div class="me-prompt-word">${escapeHtml(q.primary)}</div>
+        `;
+        const row = document.createElement('div');
+        row.className = 'me-choices-grid';
+        [
+          { val: 'confident', label: '🖐️ 수어가 바로 떠올랐어요 (표현 완료)' },
+          { val: 'unsure', label: '❓ 헷갈리거나 기억이 안 나요' }
+        ].forEach(opt => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'me-choice-btn' + (q.userAnswer === opt.val ? ' selected' : '');
+          b.textContent = opt.label;
+          b.addEventListener('click', () => {
+            q.userAnswer = opt.val;
+            row.querySelectorAll('.me-choice-btn').forEach(x => x.classList.remove('selected'));
+            b.classList.add('selected');
+          });
+          row.appendChild(b);
+        });
+        ansArea.appendChild(row);
+      }
+
+      document.getElementById('btnMePrev').disabled = (meState.index === 0);
+      const isLast = (meState.index === total - 1);
+      document.getElementById('btnMeNext').style.display = isLast ? 'none' : '';
+      document.getElementById('btnMeSubmit').style.display = isLast ? '' : 'none';
+    }
+
+    function meGradeQuestion(q) {
+      if (q.selfGrade === 'correct') return true;
+      if (q.selfGrade === 'wrong') return false;
+      if (q.qType === 'choice_v2w') {
+        return String(q.userAnswer || '').trim().toLowerCase() === q.primary.toLowerCase();
+      }
+      if (q.qType === 'input_v2w') {
+        const ans = String(q.userAnswer || '').trim().toLowerCase().replace(/\s+/g, '');
+        if (!ans) return false;
+        return q.allTerms.some(t => t.replace(/\s+/g, '') === ans);
+      }
+      // sign_w2v
+      return q.userAnswer === 'confident';
+    }
+
+    function meRenderResultView() {
+      const qs = meState.questions;
+      let correctCnt = 0;
+      qs.forEach(q => {
+        q.isCorrect = meGradeQuestion(q);
+        if (q.isCorrect) correctCnt++;
+      });
+      const wrongCnt = qs.length - correctCnt;
+      const pct = qs.length > 0 ? Math.round((correctCnt / qs.length) * 100) : 0;
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - meState.startedAt) / 1000));
+      const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const ss = String(elapsedSec % 60).padStart(2, '0');
+
+      document.getElementById('meResultSummary').innerHTML = `
+        <div class="me-sum-box"><small>정답률</small><b style="color:var(--accent);">${pct}%</b></div>
+        <div class="me-sum-box"><small>정답</small><b style="color:var(--known);">${correctCnt}개</b></div>
+        <div class="me-sum-box"><small>오답</small><b style="color:var(--unknown);">${wrongCnt}개</b></div>
+        <div class="me-sum-box"><small>소요 시간</small><b>${mm}:${ss}</b></div>
+      `;
+
+      const listEl = document.getElementById('meResultList');
+      listEl.innerHTML = '';
+      qs.forEach((q, idx) => {
+        const row = document.createElement('div');
+        row.className = 'me-res-row ' + (q.isCorrect ? 'is-correct' : 'is-wrong');
+        const myAnsLabel = q.qType === 'sign_w2v'
+          ? (q.userAnswer === 'confident' ? '표현 완료' : (q.userAnswer === 'unsure' ? '기억 안 남' : '미응답'))
+          : (q.userAnswer ? q.userAnswer : '미응답');
+        row.innerHTML = `
+          <div class="me-res-main">
+            <div><b>${idx + 1}. ${escapeHtml(q.primary)}</b> <span style="font-size:0.7rem; color:var(--text-muted);">(${escapeHtml(CATEGORIES[q.entry.catKey]?.title || q.entry.catKey)})</span></div>
+            <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">내 답: <b>${escapeHtml(myAnsLabel)}</b> · 결과: <b style="color:${q.isCorrect ? 'var(--known)' : 'var(--unknown)'};">${q.isCorrect ? '⭕ 정답' : '❌ 오답'}</b></div>
+          </div>
+          <div class="me-res-btns">
+            <button type="button" class="mini-btn me-res-pop" title="정답 수어 영상 팝업 확인">🪟 영상</button>
+            <button type="button" class="mini-btn me-res-toggle" title="정답/오답 수동 전환">${q.isCorrect ? '❌ 오답처리' : '⭕ 정답처리'}</button>
+          </div>
+        `;
+        row.querySelector('.me-res-pop').addEventListener('click', () => {
+          if (typeof openFloatingWordPopup === 'function') openFloatingWordPopup(q.entry.catKey, q.entry.id);
+        });
+        row.querySelector('.me-res-toggle').addEventListener('click', () => {
+          q.selfGrade = q.isCorrect ? 'wrong' : 'correct';
+          meRenderResultView();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    function meSubmitAndGrade() {
+      meStopTimer();
+      document.getElementById('meRunView').style.display = 'none';
+      document.getElementById('meResultView').style.display = 'flex';
+      meRenderResultView();
+    }
+
+    function openMockExamModal() {
+      meStopTimer();
+      document.getElementById('meSetupView').style.display = 'flex';
+      document.getElementById('meRunView').style.display = 'none';
+      document.getElementById('meResultView').style.display = 'none';
+      meUpdatePoolBadge();
+      document.getElementById('mockExamModal')?.classList.add('open');
+    }
+
+    function initRound30Upgrades() {
+      document.getElementById('btnMigrateKeysWelcome')?.addEventListener('click', r30RunCategoryMigrationForAll);
+      document.getElementById('btnMigrateKeysModal')?.addEventListener('click', r30RunCategoryMigrationForAll);
+      document.getElementById('btnOpenMockExam')?.addEventListener('click', openMockExamModal);
+      document.getElementById('btnCloseMockExam')?.addEventListener('click', () => {
+        meStopTimer();
+        document.getElementById('mockExamModal')?.classList.remove('open');
+      });
+
+      document.querySelectorAll('#mePoolGroup .me-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mePoolGroup .me-opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          meState.pool = btn.dataset.pool || 'known';
+          meUpdatePoolBadge();
+        });
+      });
+
+      document.querySelectorAll('#meTypeGroup .me-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#meTypeGroup .me-opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          meState.type = btn.dataset.type || 'mix_all';
+        });
+      });
+
+      const customInp = document.getElementById('meCustomCount');
+      document.querySelectorAll('.me-cnt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.me-cnt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const n = parseInt(btn.dataset.cnt || '20', 10) || 20;
+          meState.count = n;
+          if (customInp) customInp.value = String(n);
+        });
+      });
+      customInp?.addEventListener('input', () => {
+        const n = Math.max(1, Math.min(500, parseInt(customInp.value || '10', 10) || 10));
+        meState.count = n;
+        document.querySelectorAll('.me-cnt-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.cnt, 10) === n));
+      });
+
+      document.getElementById('btnStartMockExam')?.addEventListener('click', () => {
+        const pool = meGetPoolEntries(meState.pool);
+        if (pool.length === 0) {
+          showToast('⚠️ 선택한 출제 범위에 단어가 없습니다. 다른 범위를 선택해 주세요.');
+          return;
+        }
+        const cnt = Math.max(1, Math.min(pool.length, meState.count || 20));
+        meState.questions = meBuildQuestions(pool, cnt, meState.type);
+        meState.index = 0;
+        document.getElementById('meSetupView').style.display = 'none';
+        document.getElementById('meResultView').style.display = 'none';
+        document.getElementById('meRunView').style.display = 'flex';
+        meStartTimer();
+        meRenderQuestion();
+      });
+
+      document.getElementById('btnMePrev')?.addEventListener('click', () => {
+        if (meState.index > 0) { meState.index--; meRenderQuestion(); }
+      });
+      document.getElementById('btnMeNext')?.addEventListener('click', () => {
+        if (meState.index < meState.questions.length - 1) { meState.index++; meRenderQuestion(); }
+      });
+      document.getElementById('btnMeSubmit')?.addEventListener('click', meSubmitAndGrade);
+
+      document.getElementById('btnMeBackSetup')?.addEventListener('click', openMockExamModal);
+      document.getElementById('btnMeRetryWrong')?.addEventListener('click', () => {
+        const wrongEntries = meState.questions.filter(q => !q.isCorrect).map(q => q.entry);
+        if (wrongEntries.length === 0) { showToast('🎉 틀린 문제가 없습니다!'); return; }
+        meState.questions = meBuildQuestions(wrongEntries, wrongEntries.length, meState.type);
+        meState.index = 0;
+        document.getElementById('meResultView').style.display = 'none';
+        document.getElementById('meRunView').style.display = 'flex';
+        meStartTimer();
+        meRenderQuestion();
+      });
+      document.getElementById('btnMeMarkWrongUnknown')?.addEventListener('click', () => {
+        const wrongs = meState.questions.filter(q => !q.isCorrect);
+        if (wrongs.length === 0) { showToast('틀린 문제가 없습니다.'); return; }
+        wrongs.forEach(q => {
+          const k = `${q.entry.catKey}_${q.entry.id}`;
+          statusMap[k] = 'unknown';
+          if (typeof recordTodayStudyHit === 'function') recordTodayStudyHit(q.entry, 'unknown', q.entry.catKey);
+        });
+        syncUserRecords();
+        updateStats();
+        renderSidebar();
+        showToast(`❌ 틀린 ${wrongs.length}개 단어를 '모르는 문제'로 일괄 반영했습니다.`);
+      });
+    }
+
+
+    
+    /* =========================================================
+       ROUND 31: 모바일 커스텀 배치(엄지 우선 · 하단 고정 바 · 영상 높이 · 설명 접기)
+       ========================================================= */
+    const R31_MOB_PREFS_KEY = 'signStudyMobLayoutPrefs_v1';
+
+    function r31LoadMobPrefs() {
+      try {
+        const raw = safeStorage.get(R31_MOB_PREFS_KEY, '{}');
+        const obj = JSON.parse(raw || '{}');
+        return {
+          preset: obj.preset || 'thumb_first',
+          vpHeight: Math.max(160, Math.min(360, parseInt(obj.vpHeight || '230', 10) || 230)),
+          collapseDesc: Boolean(obj.collapseDesc)
+        };
+      } catch (_) {
+        return { preset: 'thumb_first', vpHeight: 230, collapseDesc: false };
+      }
+    }
+
+    function r31ApplyMobPrefs(prefs) {
+      const p = prefs || r31LoadMobPrefs();
+      document.documentElement.setAttribute('data-mob-preset', p.preset);
+      document.documentElement.setAttribute('data-mob-collapse-desc', p.collapseDesc ? 'true' : 'false');
+      document.documentElement.style.setProperty('--mob-vp-height', `${p.vpHeight}px`);
+      const sel = document.getElementById('setMobileLayoutPreset');
+      const rng = document.getElementById('setMobileVpHeight');
+      const val = document.getElementById('mobVpHeightVal');
+      const chk = document.getElementById('setMobileCollapseDesc');
+      if (sel) sel.value = p.preset;
+      if (rng) rng.value = String(p.vpHeight);
+      if (val) val.textContent = String(p.vpHeight);
+      if (chk) chk.checked = p.collapseDesc;
+      try { safeStorage.set(R31_MOB_PREFS_KEY, JSON.stringify(p)); } catch (_) {}
+    }
+
+    function initRound31Upgrades() {
+      let prefs = r31LoadMobPrefs();
+      r31ApplyMobPrefs(prefs);
+
+      document.getElementById('setMobileLayoutPreset')?.addEventListener('change', e => {
+        prefs.preset = e.target.value || 'thumb_first';
+        r31ApplyMobPrefs(prefs);
+        showToast('📱 모바일 화면 배치가 변경되었습니다.');
+      });
+      document.getElementById('setMobileVpHeight')?.addEventListener('input', e => {
+        prefs.vpHeight = parseInt(e.target.value || '230', 10) || 230;
+        r31ApplyMobPrefs(prefs);
+      });
+      document.getElementById('setMobileCollapseDesc')?.addEventListener('change', e => {
+        prefs.collapseDesc = Boolean(e.target.checked);
+        r31ApplyMobPrefs(prefs);
+      });
+
+      // 모바일 설명창 접기 모드일 때 설명 헤더 터치로 접기/펼치기 토글
+      const descHead = document.querySelector('.desc-card .desc-head');
+      if (descHead) {
+        descHead.addEventListener('click', () => {
+          if (document.documentElement.getAttribute('data-mob-collapse-desc') === 'true') {
+            document.querySelector('.desc-card')?.classList.toggle('mob-desc-open');
+          }
+        });
+      }
+    }
+
+
     function bootApplication() {
       if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
       if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
       if (typeof initRound26Upgrades === 'function') initRound26Upgrades();
       if (typeof initRound27Upgrades === 'function') initRound27Upgrades();
       if (typeof initRound29Upgrades === 'function') initRound29Upgrades();
+      if (typeof initRound30Upgrades === 'function') initRound30Upgrades();
+      if (typeof initRound31Upgrades === 'function') initRound31Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
@@ -19292,14 +20281,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const badge = document.getElementById('wordCheckCountBadge');
       if (!badge) return;
       if (!activeList || activeList.length === 0 || !activeList[currentIndex]) {
-        badge.textContent = '체크 0회 ✎';
+        badge.textContent = '0회 ✎';
         badge.classList.remove('has-checks');
         return;
       }
       const cur = activeList[currentIndex];
       const wKey = getWordKey(cur.id, getItemCatKey(cur));
       const cnt = getWordCheckCountSafe(wKey);
-      badge.textContent = `체크 ${cnt}회 ✎`;
+      badge.textContent = `${cnt}회 ✎`;
       badge.classList.toggle('has-checks', cnt > 0);
     }
 
@@ -21506,6 +22495,92 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           <div id="saAllowedCatsGrid" class="sa-cats-grid"></div>
         </div>
         <button type="button" id="btnSaveStudentAccess" class="btn-start-app" style="height:40px; font-size:0.86rem; margin-top:4px;">💾 권한 설정 저장</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 전체 통합 모의고사 모달 (Round 30) -->
+  <div class="modal-overlay" id="mockExamModal">
+    <div class="modal-card mock-exam-card">
+      <div class="modal-header">
+        <h3 id="mockExamTitle">🎯 전체 통합 모의고사</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseMockExam">✕</button>
+      </div>
+      <div class="modal-body mock-exam-body">
+        <!-- 1단계: 시험 설정 -->
+        <div id="meSetupView" class="me-view">
+          <div class="me-section">
+            <div class="me-label">1. 출제 범위 선택 <span id="mePoolCountBadge" class="me-pool-badge">출제 가능 0개</span></div>
+            <div class="me-radio-grid" id="mePoolGroup">
+              <button type="button" class="me-opt-btn active" data-pool="known">✅ 아는 단어 전체</button>
+              <button type="button" class="me-opt-btn" data-pool="studied">📚 학습한 단어 전체</button>
+              <button type="button" class="me-opt-btn" data-pool="unknown">❌ 취약(모르는) 단어</button>
+              <button type="button" class="me-opt-btn" data-pool="all">🌐 모든 과목 전체</button>
+              <button type="button" class="me-opt-btn" data-pool="current">📖 현재 과목만</button>
+            </div>
+          </div>
+
+          <div class="me-section">
+            <div class="me-label">2. 문제 유형 선택 (정답은 마지막에 일괄 채점)</div>
+            <div class="me-radio-grid" id="meTypeGroup">
+              <button type="button" class="me-opt-btn active" data-type="mix_all">🎲 전체 혼합 (모든 유형)</button>
+              <button type="button" class="me-opt-btn" data-type="choice_v2w">🔢 4지선다 (영상→단어)</button>
+              <button type="button" class="me-opt-btn" data-type="input_v2w">🎬 영상→단어 (주관식)</button>
+              <button type="button" class="me-opt-btn" data-type="sign_w2v">🖐️ 단어→수어 (표현)</button>
+              <button type="button" class="me-opt-btn" data-type="mix_v_w">🔀 영상↔단어 혼합</button>
+            </div>
+          </div>
+
+          <div class="me-section">
+            <div class="me-label">3. 출제 문항 수</div>
+            <div class="me-count-row">
+              <button type="button" class="me-cnt-btn" data-cnt="10">10문제</button>
+              <button type="button" class="me-cnt-btn active" data-cnt="20">20문제</button>
+              <button type="button" class="me-cnt-btn" data-cnt="30">30문제</button>
+              <button type="button" class="me-cnt-btn" data-cnt="50">50문제</button>
+              <button type="button" class="me-cnt-btn" data-cnt="100">100문제</button>
+              <input type="number" id="meCustomCount" class="me-num-input" min="1" max="500" value="20" title="직접 문항 수 입력">
+            </div>
+          </div>
+
+          <div class="me-setup-foot">
+            <span class="me-hint">시험 중에는 정답이 공개되지 않으며, 제출 후 전체 채점과 오답노트를 확인할 수 있습니다.</span>
+            <button type="button" id="btnStartMockExam" class="btn-primary" style="height:38px; padding:0 20px;">🚀 시험 시작하기</button>
+          </div>
+        </div>
+
+        <!-- 2단계: 시험 진행 -->
+        <div id="meRunView" class="me-view" style="display:none;">
+          <div class="me-run-top">
+            <span id="meProgressText" class="me-prog-text">1 / 20</span>
+            <span id="meQuestionTypeTag" class="me-type-tag">4지선다</span>
+            <span id="meTimerText" class="me-timer-text">⏱️ 00:00</span>
+          </div>
+          <div class="me-progress-track"><div id="meProgressFill" class="me-progress-fill"></div></div>
+
+          <div id="mePromptStage" class="me-prompt-stage"></div>
+          <div id="meAnswerArea" class="me-answer-area"></div>
+
+          <div class="me-run-nav">
+            <button type="button" id="btnMePrev" class="btn-secondary">◀ 이전</button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="btnMeNext" class="btn-primary">다음 ▶</button>
+              <button type="button" id="btnMeSubmit" class="btn-primary me-submit-btn" style="display:none;">✅ 최종 제출 및 채점</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3단계: 채점 결과 및 오답노트 -->
+        <div id="meResultView" class="me-view" style="display:none;">
+          <div id="meResultSummary" class="me-result-summary"></div>
+          <div class="me-result-actions">
+            <button type="button" id="btnMeMarkWrongUnknown" class="mini-btn danger">❌ 틀린 문제 '모름' 일괄 반영</button>
+            <button type="button" id="btnMeRetryWrong" class="mini-btn accent">🔁 틀린 문제만 재시험</button>
+            <button type="button" id="btnMeBackSetup" class="mini-btn">⚙️ 새 시험 설정</button>
+          </div>
+          <div id="meResultList" class="me-result-list"></div>
+        </div>
       </div>
     </div>
   </div>
