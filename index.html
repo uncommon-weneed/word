@@ -8168,6 +8168,85 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
+
+    /* =========================================================
+       ROUND 37: 모바일 배지 칸 넘어감 완전 해결 + 년월일시 툴팁 가독성 개선
+       ========================================================= */
+    .word-history-tooltip {
+      min-width: 260px !important;
+      max-width: min(360px, calc(100vw - 24px)) !important;
+    }
+    .word-history-tooltip .wht-row {
+      gap: 10px !important;
+    }
+    html[data-layout="mobile"] .word-header-card {
+      height: auto !important;
+      min-height: 106px !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    html[data-layout="mobile"] .word-header-main {
+      height: auto !important;
+      overflow: visible !important;
+    }
+    html[data-layout="mobile"] .word-meta-row {
+      flex-wrap: wrap !important;
+      height: auto !important;
+      min-height: 22px !important;
+      overflow: visible !important;
+      row-gap: 4px !important;
+      column-gap: 4px !important;
+    }
+    html[data-layout="mobile"] .word-meta-row .word-num-badge,
+    html[data-layout="mobile"] .word-meta-row .word-stage-badge,
+    html[data-layout="mobile"] .word-meta-row .status-dot-badge,
+    html[data-layout="mobile"] #wordStatusBadge,
+    html[data-layout="mobile"] .word-meta-row .check-count-pill,
+    html[data-layout="mobile"] #wordCheckCountBadge {
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      height: 21px !important;
+      min-height: 21px !important;
+      padding: 0 7px !important;
+      font-size: 0.67rem !important;
+      flex-shrink: 1 !important;
+    }
+    @media (max-width: 600px) {
+      .word-header-card {
+        height: auto !important;
+        min-height: 106px !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .word-header-main {
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .word-meta-row {
+        flex-wrap: wrap !important;
+        height: auto !important;
+        min-height: 22px !important;
+        overflow: visible !important;
+        row-gap: 4px !important;
+        column-gap: 4px !important;
+      }
+      .word-meta-row .word-num-badge,
+      .word-meta-row .word-stage-badge,
+      .word-meta-row .status-dot-badge,
+      #wordStatusBadge,
+      .word-meta-row .check-count-pill,
+      #wordCheckCountBadge {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 21px !important;
+        min-height: 21px !important;
+        padding: 0 7px !important;
+        font-size: 0.67rem !important;
+        flex-shrink: 1 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -9759,16 +9838,49 @@
       return info;
     }
 
-    function formatTimeShort(isoOrStr) {
+    function formatTimeShort(isoOrStr, withRelative = false) {
       if (!isoOrStr) return '';
       const d = new Date(isoOrStr);
       if (isNaN(d.getTime())) return String(isoOrStr);
-      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      const base = `${yyyy}.${mm}.${dd} ${hh}:${mi}`;
+      if (!withRelative) return base;
+      const rel = formatRelativeAgo(d);
+      return rel ? `${base} (${rel})` : base;
+    }
+
+    function formatRelativeAgo(dateOrIso) {
+      const d = (dateOrIso instanceof Date) ? dateOrIso : new Date(dateOrIso);
+      if (isNaN(d.getTime())) return '';
+      const diffMs = Date.now() - d.getTime();
+      if (diffMs < 0) return '';
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return '방금 전';
+      if (mins < 60) return `${mins}분 전`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours}시간 전`;
+      const days = Math.floor(hours / 24);
+      if (days === 1) return '어제';
+      if (days < 30) return `${days}일 전`;
+      const months = Math.floor(days / 30);
+      return `${months}개월 전`;
+    }
+
+    function isTouchOnlyHoverBlocked(e) {
+      if (e && (e.pointerType === 'touch' || (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents))) return true;
+      if (document.documentElement.dataset.layout === 'mobile') return true;
+      if (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) return true;
+      return false;
     }
 
     function positionHistoryTooltip(e) {
       const tip = document.getElementById('wordHistoryTooltip');
       if (!tip || !tip.classList.contains('visible')) return;
+      if (isTouchOnlyHoverBlocked(e)) { hideWordHistoryTooltip(); return; }
       const pad = 12;
       const rect = tip.getBoundingClientRect();
       let left = e.clientX + 14;
@@ -9784,6 +9896,10 @@
     }
 
     function showWordHistoryTooltip(e, wordKey, wordTitle) {
+      if (isTouchOnlyHoverBlocked(e)) {
+        hideWordHistoryTooltip();
+        return;
+      }
       const tip = document.getElementById('wordHistoryTooltip');
       if (!tip) return;
       const hist = getWordCheckHistory(wordKey);
@@ -9804,7 +9920,8 @@
         }
         for (let i = startIdx; i < hist.length; i++) {
           const entry = hist[i];
-          rowsHtml += `<div class="wht-row"><span><b>${i + 1}회차</b> · ${labelMap[entry.s] || entry.s}</span><span>${escapeHtml(formatTimeShort(entry.t))}</span></div>`;
+          const isLast = (i === hist.length - 1);
+          rowsHtml += `<div class="wht-row"><span><b>${i + 1}회차</b> · ${labelMap[entry.s] || entry.s}</span><span style="white-space:nowrap;">${escapeHtml(formatTimeShort(entry.t, isLast))}</span></div>`;
         }
       }
 
@@ -9824,6 +9941,17 @@
     function hideWordHistoryTooltip() {
       const tip = document.getElementById('wordHistoryTooltip');
       if (tip) tip.classList.remove('visible');
+    }
+
+    if (!window.__r37TooltipDismissBound) {
+      window.__r37TooltipDismissBound = true;
+      ['pointerdown', 'touchstart', 'click', 'wheel', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, hideWordHistoryTooltip, { passive: true, capture: true });
+      });
+      window.addEventListener('scroll', hideWordHistoryTooltip, { passive: true, capture: true });
+      window.addEventListener('blur', hideWordHistoryTooltip);
+      document.addEventListener('mouseleave', hideWordHistoryTooltip);
+      document.addEventListener('visibilitychange', hideWordHistoryTooltip);
     }
 
     /* =========================================================
@@ -9898,7 +10026,7 @@
         row.className = 'hist-edit-row';
 
         const left = document.createElement('span');
-        left.innerHTML = `<b>${idx + 1}회차</b> <span style="color:var(--text-muted); font-size:0.74rem; margin-left:4px;">${escapeHtml(formatTimeShort(entry.t))}</span>`;
+        left.innerHTML = `<b>${idx + 1}회차</b> <span style="color:var(--text-muted); font-size:0.74rem; margin-left:4px;">${escapeHtml(formatTimeShort(entry.t, true))}</span>`;
 
         const right = document.createElement('div');
         right.style.cssText = 'display:flex; align-items:center; gap:6px;';
@@ -10062,10 +10190,13 @@
       }
     }
 
-    async function pullUserProfileFromCloud(uid, silent = false) {
+    let lastCloudAutoPullAt = 0;
+
+    async function pullUserProfileFromCloud(uid, silent = false, opts = {}) {
       const base = getCloudBaseUrl();
       if (!base || !uid || uid === ADMIN_ROLE_ID || uid === '게스트') return false;
-      updateCloudStatusBadge('syncing', '☁️ 불러오는중…');
+      const onlyIfNewer = Boolean(opts && opts.onlyIfNewer);
+      if (!onlyIfNewer) updateCloudStatusBadge('syncing', '☁️ 불러오는중…');
       try {
         const res = await fetch(`${base}/profile/${encodeURIComponent(uid)}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
@@ -10075,7 +10206,11 @@
           const localProf = userProfiles[uid];
           const cloudTime = Date.parse(data.profile.updatedAt || 0) || 0;
           const localTime = Date.parse((localProf && localProf.updatedAt) || 0) || 0;
-          if (!localProf || cloudTime >= localTime || Object.keys(localProf.statusMap || {}).length === 0) {
+          const shouldApply = onlyIfNewer
+            ? (!localProf || cloudTime > localTime)
+            : (!localProf || cloudTime >= localTime || Object.keys(localProf.statusMap || {}).length === 0);
+
+          if (shouldApply) {
             const bestLast = pickNewerLastSession(getSavedLastSession(uid), data.profile.lastSession || null);
             userProfiles[uid] = data.profile;
             if (bestLast) {
@@ -10085,25 +10220,39 @@
             ensureProfile(uid);
             saveAllProfiles();
             if (currentUserId === uid) loadCurrentUserRecords();
+            if (onlyIfNewer) showToast('☁️ 다른 기기의 최신 학습 기록을 반영했습니다.');
           }
           updateCloudStatusBadge('synced');
-          if (!silent) showToast(`☁️ [${uid}] 클라우드 기록을 불러왔습니다.`);
+          const pill = document.getElementById('cloudStatusPill');
+          if (pill) pill.title = `마지막 동기화: ${formatTimeShort(new Date().toISOString())} (클릭하여 동기화 설정)`;
+          if (!silent && !onlyIfNewer) showToast(`☁️ [${uid}] 클라우드 기록을 불러왔습니다.`);
           return true;
         } else {
-          // 클라우드에 아직 없으면 현재 로컬 기록이 있을 때 업로드
-          if (userProfiles[uid] && Object.keys(userProfiles[uid].statusMap || {}).length > 0) {
+          // 클라우드에 아직 없으면 현재 로컬 기록이 있을 때 업로드 (자동 복귀 조회 시에는 쓰기 생략)
+          if (!onlyIfNewer && userProfiles[uid] && Object.keys(userProfiles[uid].statusMap || {}).length > 0) {
             await pushUserProfileToCloud(uid, true);
           } else {
             updateCloudStatusBadge('synced');
           }
-          if (!silent) showToast(`☁️ [${uid}] 클라우드에 저장된 기록이 없어 현재 기록과 연동했습니다.`);
+          if (!silent && !onlyIfNewer) showToast(`☁️ [${uid}] 클라우드에 저장된 기록이 없어 현재 기록과 연동했습니다.`);
           return true;
         }
       } catch (err) {
-        updateCloudStatusBadge('error');
-        if (!silent) showToast(`❌ 클라우드 불러오기 실패: ${err.message || ''}`);
+        if (!onlyIfNewer) updateCloudStatusBadge('error');
+        if (!silent && !onlyIfNewer) showToast(`❌ 클라우드 불러오기 실패: ${err.message || ''}`);
         return false;
       }
+    }
+
+    function autoPullCloudOnReturn() {
+      if (cloudPushDirty) return;
+      const base = getCloudBaseUrl();
+      if (!base || uiPrefs.cloudAutoSync === false) return;
+      if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
+      const now = Date.now();
+      if (now - lastCloudAutoPullAt < 15000) return;
+      lastCloudAutoPullAt = now;
+      pullUserProfileFromCloud(currentUserId, true, { onlyIfNewer: true });
     }
 
     async function pushUserProfileToCloud(uid, silent = false, useKeepalive = false) {
@@ -10164,7 +10313,14 @@
     if (!window.__r36CloudFlushBound) {
       window.__r36CloudFlushBound = true;
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') flushPendingCloudPushOnLeave();
+        if (document.visibilityState === 'hidden') {
+          flushPendingCloudPushOnLeave();
+        } else if (document.visibilityState === 'visible') {
+          autoPullCloudOnReturn();
+        }
+      });
+      window.addEventListener('focus', () => {
+        autoPullCloudOnReturn();
       });
       window.addEventListener('pagehide', () => {
         flushPendingCloudPushOnLeave();
@@ -17435,13 +17591,51 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
               r25PerfState.dictEntryMap = null;
               r25PerfState.relatedCache.clear();
             }
+            const prevWordIdBeforeBundle = (activeList && activeList[currentIndex] && activeList[currentIndex].id != null)
+              ? Number(activeList[currentIndex].id)
+              : null;
             if (data.accessPolicy) applyStudentAccessPolicy(data.accessPolicy);
             if (typeof initCategorySelector === 'function') initCategorySelector();
-            if (!CATEGORIES[currentCatKey]) {
-              const firstKey = Object.keys(CATEGORIES)[0];
-              if (firstKey) currentCatKey = firstKey;
+
+            isRestoringLastSession = true;
+            try {
+              let restoredAfterBundle = false;
+              if (!window.__r37BundleSessionRestored && currentUserId && uiPrefs.autoResume !== false) {
+                if (typeof restoreSavedTabsForUser === 'function') {
+                  restoredAfterBundle = Boolean(restoreSavedTabsForUser(currentUserId));
+                }
+                if (!restoredAfterBundle && typeof getSavedLastSession === 'function') {
+                  const savedLast = getSavedLastSession(currentUserId);
+                  if (savedLast && savedLast.catKey && CATEGORIES[savedLast.catKey]) {
+                    currentCatKey = savedLast.catKey;
+                    const curTab = (typeof tabs !== 'undefined') ? tabs.find(t => t.id === activeTabId) : null;
+                    if (curTab) curTab.currentCatKey = currentCatKey;
+                    if (typeof ensureCategoryOptionInSelect === 'function') ensureCategoryOptionInSelect(currentCatKey);
+                    const catSel = document.getElementById('catSelect');
+                    if (catSel) catSel.value = currentCatKey;
+                    if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
+                    if (typeof loadCategoryData === 'function') loadCategoryData();
+                    if (savedLast.wordId !== undefined && savedLast.wordId !== null && typeof jumpToWord === 'function') {
+                      jumpToWord(Number(savedLast.wordId));
+                    }
+                    restoredAfterBundle = true;
+                  }
+                }
+                window.__r37BundleSessionRestored = true;
+              }
+              if (!restoredAfterBundle) {
+                if (!CATEGORIES[currentCatKey]) {
+                  const firstKey = Object.keys(CATEGORIES)[0];
+                  if (firstKey) currentCatKey = firstKey;
+                }
+                if (typeof loadCategoryData === 'function') loadCategoryData();
+                if (prevWordIdBeforeBundle !== null && typeof jumpToWord === 'function') {
+                  jumpToWord(prevWordIdBeforeBundle);
+                }
+              }
+            } finally {
+              isRestoringLastSession = false;
             }
-            if (typeof loadCategoryData === 'function') loadCategoryData();
             if (typeof updateStats === 'function') updateStats();
             return true;
           }
