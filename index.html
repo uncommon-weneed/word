@@ -9023,6 +9023,94 @@
       cursor: grab;
       user-select: none;
     }
+
+    /* =========================================================
+       ROUND 42: 좌우·상하 여백 통일 · PC 단어목록=메인박스 높이 완전 일치 ·
+       PC 동영상 가로 대폭 확대
+       ========================================================= */
+    /* 1) PC 전체 좌우·상하 여백 균형 & 단어목록=메인박스 동일 높이 */
+    html:not([data-layout="mobile"]) .app-shell {
+      gap: 0 !important;
+    }
+    html:not([data-layout="mobile"]) .top-header {
+      padding: 8px 16px !important;
+    }
+    html:not([data-layout="mobile"]) .workspace {
+      width: 100% !important;
+      max-width: min(1720px, 100vw) !important;
+      margin: 0 auto !important;
+      padding: 12px 16px 16px !important;
+      gap: 14px !important;
+      align-items: stretch !important;
+      box-sizing: border-box !important;
+    }
+    html:not([data-layout="mobile"]) .main-stage {
+      padding: 0 !important;
+      margin: 0 !important;
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    html:not([data-layout="mobile"]) .study-card {
+      flex: 1 1 auto !important;
+      margin: 0 !important;
+      padding: 14px 16px !important;
+      gap: 10px !important;
+      box-sizing: border-box !important;
+    }
+    html:not([data-layout="mobile"]) .sidebar {
+      width: var(--sidebar-width, 310px) !important;
+      min-width: 260px !important;
+      margin: 0 !important;
+      padding: 14px !important;
+      align-self: stretch !important;
+      height: auto !important;
+      max-height: none !important;
+      position: relative !important;
+      top: auto !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 2) PC 동영상 가로 폭 대폭 확대 (좌측 영상 1.65 : 우측 정보 0.72) */
+    @media (min-width: 900px) {
+      html:not([data-layout="mobile"]) .study-split-grid {
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.72fr) !important;
+        gap: 14px !important;
+      }
+      html:not([data-layout="mobile"])[data-pc-layout="cinema"] .study-split-grid {
+        grid-template-columns: minmax(0, 2.0fr) minmax(0, 0.6fr) !important;
+        gap: 14px !important;
+      }
+    }
+
+    /* 3) 모바일 좌우·상하 여백 균형 정리 */
+    html[data-layout="mobile"] .app-shell {
+      gap: 0 !important;
+    }
+    html[data-layout="mobile"] .top-header {
+      padding: 6px 10px !important;
+    }
+    html[data-layout="mobile"] .workspace {
+      margin: 0 !important;
+      padding: 8px 10px 14px !important;
+      gap: 0 !important;
+      box-sizing: border-box !important;
+    }
+    html[data-layout="mobile"] .main-stage {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    html[data-layout="mobile"] .study-card {
+      margin: 0 !important;
+      padding: 10px 12px !important;
+      gap: 8px !important;
+      box-sizing: border-box !important;
+    }
+    .source-footer {
+      margin-top: 0 !important;
+      padding: 10px 16px !important;
+    }
   </style>
 </head>
 <body>
@@ -11103,6 +11191,8 @@
       if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
       cloudPushDirty = true;
       updateCloudStatusBadge('ready', '☁️ 저장대기');
+      const _sp = document.getElementById('cloudStatusPill');
+      if (_sp) _sp.title = '클릭하면 45초를 기다리지 않고 지금 바로 클라우드에 저장합니다';
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
         cloudPushTimer = null;
@@ -17218,6 +17308,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
       // Cloudflare 온라인 동기화 UI 바인딩
       document.getElementById('cloudStatusPill').addEventListener('click', () => {
+        if (cloudPushDirty && currentUserId && currentUserId !== ADMIN_ROLE_ID && currentUserId !== '게스트' && getCloudBaseUrl()) {
+          pushUserProfileToCloud(currentUserId, false);
+          return;
+        }
         openSettings();
         const toolsTabBtn = document.querySelector('.settings-tab-btn[data-pane="paneTools"]');
         if (toolsTabBtn) toolsTabBtn.click();
