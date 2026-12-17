@@ -9157,6 +9157,579 @@
       padding: 0 9px !important;
       font-size: 0.74rem !important;
     }
+
+    /* =========================================================
+       ROUND 46: 프리미엄 오로라 홈 화면 · 내부 스튜디오 톤 & 깊이감 리뉴얼
+       (순수 CSS 고화질 벡터/그라데이션 · 레이아웃 치수 무변동)
+       ========================================================= */
+
+    /* 1) 첫 로그인(홈) 화면: 초경량 오로라 메시 그라데이션 + 글래스모피즘 카드 */
+    @keyframes r46AuroraDriftA {
+      0%   { transform: translate3d(-4%, -3%, 0) scale(1); }
+      50%  { transform: translate3d(5%, 4%, 0) scale(1.08); }
+      100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+    }
+    @keyframes r46AuroraDriftB {
+      0%   { transform: translate3d(4%, 3%, 0) scale(1.04); }
+      50%  { transform: translate3d(-5%, -4%, 0) scale(0.96); }
+      100% { transform: translate3d(4%, 3%, 0) scale(1.04); }
+    }
+
+    #welcomeScreen {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 24%, rgba(20, 184, 166, 0.13), transparent 42%),
+        radial-gradient(circle at 52% 88%, rgba(168, 85, 247, 0.12), transparent 48%),
+        linear-gradient(145deg, #eef2fb 0%, #f6f8fd 48%, #e9f0fa 100%) !important;
+      overflow-x: hidden !important;
+      isolation: isolate;
+    }
+    #welcomeScreen::before,
+    #welcomeScreen::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+    }
+    #welcomeScreen::before {
+      width: min(62vw, 680px);
+      height: min(62vw, 680px);
+      top: -16%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 75%);
+      animation: r46AuroraDriftA 22s ease-in-out infinite;
+    }
+    #welcomeScreen::after {
+      width: min(58vw, 640px);
+      height: min(58vw, 640px);
+      bottom: -18%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(168, 85, 247, 0.16) 55%, transparent 75%);
+      animation: r46AuroraDriftB 26s ease-in-out infinite;
+    }
+
+    [data-theme="dark"] #welcomeScreen {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.28), transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(13, 148, 136, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.20), transparent 50%),
+        linear-gradient(155deg, #060a14 0%, #0b1224 52%, #070d1b 100%) !important;
+    }
+    [data-theme="dark"] #welcomeScreen::before {
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 75%);
+    }
+    [data-theme="dark"] #welcomeScreen::after {
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(139, 92, 246, 0.20) 55%, transparent 75%);
+    }
+
+    .welcome-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(22px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow:
+        0 28px 70px -20px rgba(15, 23, 42, 0.16),
+        0 8px 24px -8px rgba(79, 70, 229, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+    [data-theme="dark"] .welcome-card {
+      background: rgba(16, 24, 44, 0.74) !important;
+      border: 1px solid rgba(148, 163, 184, 0.18) !important;
+      box-shadow:
+        0 32px 80px -20px rgba(0, 0, 0, 0.65),
+        0 8px 24px -8px rgba(99, 102, 241, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #welcomeScreen::before,
+      #welcomeScreen::after {
+        animation: none !important;
+      }
+    }
+
+    /* 2) 내부 학습 화면: 스튜디오 톤 깊이감 (눈 편안함 + 고급 레이어링) */
+    html, body {
+      background:
+        radial-gradient(ellipse 75% 50% at 10% 0%, rgba(99, 102, 241, 0.065), transparent 58%),
+        radial-gradient(ellipse 65% 48% at 92% 100%, rgba(20, 184, 166, 0.055), transparent 58%),
+        linear-gradient(180deg, #f2f4fa 0%, #ebeef6 100%) !important;
+      background-attachment: fixed !important;
+    }
+    [data-theme="dark"],
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 75% 50% at 12% 0%, rgba(99, 102, 241, 0.12), transparent 56%),
+        radial-gradient(ellipse 65% 48% at 90% 100%, rgba(20, 184, 166, 0.085), transparent 56%),
+        linear-gradient(180deg, #080d1a 0%, #0c1324 100%) !important;
+      background-attachment: fixed !important;
+    }
+
+    /* 상단 헤더: 반투명 프로스트 글래스 + 얇은 헤어라인 경계 */
+    .top-header {
+      background: rgba(255, 255, 255, 0.80) !important;
+      backdrop-filter: blur(16px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.065) !important;
+      box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.04) !important;
+    }
+    [data-theme="dark"] .top-header {
+      background: rgba(14, 21, 38, 0.78) !important;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+      box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    /* 좌측 단어목록(차분한 보조 표면) vs 우측 학습 카드(선명한 메인 표면) 위계 분리 */
+    .sidebar {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(15, 23, 42, 0.065) !important;
+      box-shadow:
+        0 10px 30px -14px rgba(15, 23, 42, 0.08),
+        0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    }
+    [data-theme="dark"] .sidebar {
+      background: rgba(18, 27, 48, 0.82) !important;
+      border: 1px solid rgba(148, 163, 184, 0.12) !important;
+      box-shadow:
+        0 14px 36px -14px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+
+    .study-card {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(15, 23, 42, 0.07) !important;
+      box-shadow:
+        0 14px 40px -16px rgba(15, 23, 42, 0.10),
+        0 2px 6px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    [data-theme="dark"] .study-card {
+      background: rgba(19, 29, 51, 0.94) !important;
+      border: 1px solid rgba(148, 163, 184, 0.14) !important;
+      box-shadow:
+        0 18px 46px -14px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    }
+
+    /* 3) 수어 영상 뷰포트: 시어터 포커스 프레임 */
+    .viewport-box {
+      box-shadow:
+        0 14px 34px -12px rgba(15, 23, 42, 0.26),
+        0 0 0 1px rgba(79, 70, 229, 0.09),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+    }
+    [data-theme="dark"] .viewport-box {
+      box-shadow:
+        0 18px 44px -12px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(129, 140, 248, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* 4) 내부 보조 박스 테두리 힘 빼기 (면 색상 차이로 부드럽게 구분) */
+    .word-header-card {
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.68) 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.065) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    [data-theme="dark"] .word-header-card {
+      background: linear-gradient(180deg, rgba(26, 38, 64, 0.85) 0%, rgba(21, 32, 56, 0.72) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.12) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+
+    .desc-card,
+    .pc-insight-block,
+    .video-quick-bar {
+      background: rgba(244, 246, 251, 0.78) !important;
+      border-color: rgba(15, 23, 42, 0.055) !important;
+      box-shadow: none !important;
+    }
+    [data-theme="dark"] .desc-card,
+    [data-theme="dark"] .pc-insight-block,
+    [data-theme="dark"] .video-quick-bar {
+      background: rgba(25, 37, 62, 0.66) !important;
+      border-color: rgba(148, 163, 184, 0.10) !important;
+      box-shadow: none !important;
+    }
+
+    .pc-insight-chip,
+    .pc-suggest-chip,
+    .pc-insight-chips .word-pair-chip {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+    }
+    [data-theme="dark"] .pc-insight-chip,
+    [data-theme="dark"] .pc-suggest-chip,
+    [data-theme="dark"] .pc-insight-chips .word-pair-chip {
+      background: rgba(17, 26, 46, 0.85) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+    }
+
+    /* =========================================================
+       ROUND 47: 내부·홈 화면 고화질 질감(마이크로 도트 + 필름 그레인)
+       및 .app-shell 투명화로 스튜디오 3단 깊이감 구현
+       ========================================================= */
+    /* 핵심: 기존 .app-shell의 불투명 단색 배경 제거 -> 뒷배경 질감 노출 */
+    .app-shell {
+      position: relative !important;
+      z-index: 1 !important;
+      background: transparent !important;
+    }
+
+    /* 내부 학습 화면: 마이크로 도트 격자 + 오로라 대기 톤 */
+    html, body {
+      background:
+        radial-gradient(rgba(79, 70, 229, 0.115) 1px, transparent 1px),
+        radial-gradient(ellipse 70% 52% at 8% 4%, rgba(99, 102, 241, 0.15), transparent 58%),
+        radial-gradient(ellipse 64% 50% at 92% 96%, rgba(20, 184, 166, 0.13), transparent 58%),
+        radial-gradient(ellipse 50% 42% at 78% 12%, rgba(168, 85, 247, 0.08), transparent 55%),
+        linear-gradient(160deg, #e7ecf6 0%, #edf1f8 50%, #e1e8f5 100%) !important;
+      background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+      background-attachment: fixed !important;
+    }
+    [data-theme="dark"],
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        radial-gradient(ellipse 70% 52% at 10% 4%, rgba(99, 102, 241, 0.24), transparent 58%),
+        radial-gradient(ellipse 64% 50% at 90% 96%, rgba(20, 184, 166, 0.18), transparent 58%),
+        radial-gradient(ellipse 48% 42% at 80% 14%, rgba(139, 92, 246, 0.14), transparent 55%),
+        linear-gradient(160deg, #060a14 0%, #0a1020 50%, #070d1b 100%) !important;
+      background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+      background-attachment: fixed !important;
+    }
+
+    /* 초미세 필름/페이퍼 그레인 텍스처 (고해상도 밴딩 방지 & 고급 질감) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.042;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+    [data-theme="dark"] body::before {
+      opacity: 0.06;
+    }
+
+    /* 홈 화면에도 은은한 마이크로 도트 질감 결합 (오로라 + 정밀 그리드) */
+    #welcomeScreen {
+      background:
+        radial-gradient(rgba(79, 70, 229, 0.10) 1px, transparent 1px),
+        radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.18), transparent 44%),
+        radial-gradient(circle at 82% 24%, rgba(20, 184, 166, 0.15), transparent 42%),
+        radial-gradient(circle at 52% 88%, rgba(168, 85, 247, 0.14), transparent 48%),
+        linear-gradient(145deg, #e9effa 0%, #f4f7fd 48%, #e5edf9 100%) !important;
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+    }
+    [data-theme="dark"] #welcomeScreen {
+      background:
+        radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+        radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.30), transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(13, 148, 136, 0.24), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.22), transparent 50%),
+        linear-gradient(155deg, #050912 0%, #0a1122 52%, #060c19 100%) !important;
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+    }
+
+    /* 3단 물리적 깊이감: 질감 캔버스 -> 반투명 글래스 카드 -> 은은하게 패인 내부 패널 */
+    .top-header {
+      background: rgba(255, 255, 255, 0.74) !important;
+      backdrop-filter: blur(20px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+    [data-theme="dark"] .top-header {
+      background: rgba(12, 19, 36, 0.74) !important;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+    }
+
+    .sidebar {
+      background: rgba(255, 255, 255, 0.76) !important;
+      backdrop-filter: blur(18px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow:
+        0 14px 36px -16px rgba(15, 23, 42, 0.14),
+        0 1px 3px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+    [data-theme="dark"] .sidebar {
+      background: rgba(16, 25, 45, 0.76) !important;
+      border: 1px solid rgba(148, 163, 184, 0.15) !important;
+      box-shadow:
+        0 18px 42px -16px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+
+    .study-card {
+      background: rgba(255, 255, 255, 0.90) !important;
+      backdrop-filter: blur(18px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow:
+        0 20px 48px -18px rgba(15, 23, 42, 0.16),
+        0 2px 6px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+    [data-theme="dark"] .study-card {
+      background: rgba(18, 28, 50, 0.88) !important;
+      border: 1px solid rgba(148, 163, 184, 0.17) !important;
+      box-shadow:
+        0 24px 54px -16px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    }
+
+    .desc-card,
+    .pc-insight-block,
+    .video-quick-bar {
+      background: rgba(235, 240, 250, 0.68) !important;
+      border-color: rgba(15, 23, 42, 0.065) !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+    }
+    [data-theme="dark"] .desc-card,
+    [data-theme="dark"] .pc-insight-block,
+    [data-theme="dark"] .video-quick-bar {
+      background: rgba(10, 17, 32, 0.56) !important;
+      border-color: rgba(148, 163, 184, 0.11) !important;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /* 관리자 전용 🛠️ 관리 버튼 강조 스타일 + 미인증 시 강제 숨김 */
+    #btnHeaderAdminManage {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: var(--accent-border) !important;
+      font-weight: 700 !important;
+    }
+    #btnHeaderAdminManage:not(.admin-visible) {
+      display: none !important;
+    }
+    #btnOpenGlobalDict.policy-hidden {
+      display: none !important;
+    }
+    #btnQuickOpenSentence:not(.has-items) {
+      display: none !important;
+    }
+
+    /* =========================================================
+       ROUND 48: 홈·내부 화면 3D 입체감(양각·음각·스페큘러 림·택타일 버튼)
+       ========================================================= */
+
+    /* 1) 홈 화면 입체감: 공중에 떠 있는 글래스 카드 + 음각 입력창 + 입체 버튼 */
+    .welcome-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 249, 255, 0.78) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow:
+        0 34px 80px -18px rgba(15, 23, 42, 0.24),
+        0 14px 30px -10px rgba(79, 70, 229, 0.14),
+        0 2px 6px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.06) !important;
+    }
+    [data-theme="dark"] .welcome-card {
+      background: linear-gradient(155deg, rgba(24, 36, 64, 0.86) 0%, rgba(13, 21, 40, 0.78) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.22) !important;
+      box-shadow:
+        0 38px 90px -16px rgba(0, 0, 0, 0.78),
+        0 14px 32px -10px rgba(99, 102, 241, 0.22),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+    }
+
+    #welcomeScreen .welcome-input,
+    #welcomeScreen input[type="text"],
+    #welcomeScreen input[type="password"] {
+      box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.07),
+        0 1px 0 rgba(255, 255, 255, 0.85) !important;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease !important;
+    }
+    [data-theme="dark"] #welcomeScreen .welcome-input,
+    [data-theme="dark"] #welcomeScreen input[type="text"],
+    [data-theme="dark"] #welcomeScreen input[type="password"] {
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* 2) 내부 화면 양각(Floating Cards): 질감 캔버스 위로 또렷하게 부유 */
+    .top-header {
+      box-shadow:
+        0 6px 20px -8px rgba(15, 23, 42, 0.10),
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.7) !important;
+    }
+    [data-theme="dark"] .top-header {
+      box-shadow:
+        0 8px 24px -8px rgba(0, 0, 0, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .sidebar {
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 255, 0.76) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow:
+        0 18px 42px -16px rgba(15, 23, 42, 0.18),
+        0 4px 12px -4px rgba(15, 23, 42, 0.07),
+        0 1px 2px rgba(15, 23, 42, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05) !important;
+    }
+    [data-theme="dark"] .sidebar {
+      background: linear-gradient(175deg, rgba(22, 33, 58, 0.84) 0%, rgba(14, 22, 41, 0.78) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.19) !important;
+      box-shadow:
+        0 22px 48px -14px rgba(0, 0, 0, 0.68),
+        0 4px 14px -4px rgba(0, 0, 0, 0.45),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .study-card {
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 251, 255, 0.90) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.96) !important;
+      box-shadow:
+        0 24px 56px -18px rgba(15, 23, 42, 0.21),
+        0 8px 20px -8px rgba(79, 70, 229, 0.09),
+        0 2px 5px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05) !important;
+    }
+    [data-theme="dark"] .study-card {
+      background: linear-gradient(170deg, rgba(23, 35, 62, 0.93) 0%, rgba(15, 24, 44, 0.88) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.21) !important;
+      box-shadow:
+        0 28px 64px -16px rgba(0, 0, 0, 0.74),
+        0 8px 24px -8px rgba(99, 102, 241, 0.14),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.10),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+    }
+
+    /* 3) 수어 영상 뷰포트: 깊은 베젤 시어터 입체 프레임 */
+    .viewport-box {
+      box-shadow:
+        0 18px 40px -14px rgba(15, 23, 42, 0.38),
+        0 4px 12px -4px rgba(15, 23, 42, 0.22),
+        0 0 0 1px rgba(79, 70, 229, 0.14),
+        inset 0 2px 6px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+    }
+    [data-theme="dark"] .viewport-box {
+      box-shadow:
+        0 22px 50px -12px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(129, 140, 248, 0.24),
+        inset 0 2px 8px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* 4) 내부 음각(Recessed Wells) vs 양각(Raised Chips/Headers) 대비 */
+    .word-header-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7fc 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow:
+        0 4px 12px -4px rgba(15, 23, 42, 0.08),
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    }
+    [data-theme="dark"] .word-header-card {
+      background: linear-gradient(180deg, rgba(31, 45, 76, 0.92) 0%, rgba(22, 33, 58, 0.84) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.18) !important;
+      box-shadow:
+        0 6px 16px -4px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    .desc-card,
+    .pc-insight-block,
+    .video-quick-bar {
+      background: rgba(232, 238, 249, 0.72) !important;
+      border: 1px solid rgba(15, 23, 42, 0.07) !important;
+      box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.06),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    [data-theme="dark"] .desc-card,
+    [data-theme="dark"] .pc-insight-block,
+    [data-theme="dark"] .video-quick-bar {
+      background: rgba(9, 15, 29, 0.62) !important;
+      border: 1px solid rgba(148, 163, 184, 0.10) !important;
+      box-shadow:
+        inset 0 2px 7px rgba(0, 0, 0, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .pc-insight-chip,
+    .pc-suggest-chip,
+    .pc-insight-chips .word-pair-chip {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%) !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      box-shadow:
+        0 2px 4px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    [data-theme="dark"] .pc-insight-chip,
+    [data-theme="dark"] .pc-suggest-chip,
+    [data-theme="dark"] .pc-insight-chips .word-pair-chip {
+      background: linear-gradient(180deg, rgba(30, 44, 74, 0.92) 0%, rgba(20, 31, 55, 0.92) 100%) !important;
+      border-color: rgba(148, 163, 184, 0.20) !important;
+      box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* 5) 입체 택타일 버튼 (눌리는 손맛 + 상단 하이라이트) */
+    .btn-primary,
+    .btn-start-app,
+    .top-header .icon-btn.primary {
+      background: linear-gradient(180deg, #5b54f0 0%, #4338ca 100%) !important;
+      box-shadow:
+        0 6px 16px -4px rgba(79, 70, 229, 0.45),
+        0 2px 4px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+    }
+    .btn-primary:active,
+    .btn-start-app:active,
+    .top-header .icon-btn:active,
+    .vq-btn:active,
+    .rate-btn:active,
+    .nav-btn:active {
+      transform: translateY(1px) !important;
+    }
+    .top-header .icon-btn:not(.primary),
+    .vq-btn,
+    .nav-btn {
+      box-shadow:
+        0 2px 5px -1px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    [data-theme="dark"] .top-header .icon-btn:not(.primary),
+    [data-theme="dark"] .vq-btn,
+    [data-theme="dark"] .nav-btn {
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    .rate-btn {
+      box-shadow:
+        0 4px 10px -3px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+    }
+    [data-theme="dark"] .rate-btn {
+      box-shadow:
+        0 4px 12px -2px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+    }
   </style>
 </head>
 <body>
@@ -11300,9 +11873,17 @@
           throw new Error(data.error || '관리자 인증에 실패했습니다.');
         }
         adminSessionToken = data.token;
-        try { sessionStorage.setItem(STORAGE_ADMIN_TOKEN_KEY, adminSessionToken); } catch (_) {}
+        try {
+          sessionStorage.setItem(STORAGE_ADMIN_TOKEN_KEY, adminSessionToken);
+          if (typeof R14_PERSIST_ADMIN_TOKEN_KEY === 'string') {
+            localStorage.setItem(R14_PERSIST_ADMIN_TOKEN_KEY, adminSessionToken);
+          }
+        } catch (_) {}
         currentUserId = ADMIN_ROLE_ID;
         approvedUserId = ADMIN_ROLE_ID;
+        if (typeof r14PersistLoginSession === 'function') r14PersistLoginSession();
+        const enterBtnAdm = document.getElementById('btnEnterStudy');
+        if (enterBtnAdm) enterBtnAdm.style.display = '';
         updateTopNicknameDisplay();
         updateCloudStatusBadge('synced', '👑 관리자');
 
@@ -11417,7 +11998,9 @@
       }
       const adminManageBtn = document.getElementById('btnHeaderAdminManage');
       if (adminManageBtn) {
-        adminManageBtn.style.display = (typeof isAdminAuthenticated === 'function' && isAdminAuthenticated()) ? '' : 'none';
+        const showAdminTab = (typeof isAdminAuthenticated === 'function' && isAdminAuthenticated() && currentUserId === ADMIN_ROLE_ID);
+        adminManageBtn.classList.toggle('admin-visible', showAdminTab);
+        adminManageBtn.style.setProperty('display', showAdminTab ? 'inline-flex' : 'none', 'important');
       }
       updateDailyGoalDisplay();
     }
@@ -17529,7 +18112,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function r24SyncAdminWideBoxes() {
       const welcomeAdmin = document.getElementById('adminPanel');
-      const welcomeCard = document.querySelector('#welcomeOverlay .welcome-card');
+      const welcomeCard = document.querySelector('#welcomeScreen .welcome-card');
       if (welcomeCard && welcomeAdmin) {
         welcomeCard.classList.toggle('r24-admin-wide', welcomeAdmin.style.display !== 'none');
       }
@@ -19359,7 +19942,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.addEventListener('keydown', e => {
         if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
           e.preventDefault();
-          const welcomeEl = document.getElementById('welcomeOverlay');
+          const welcomeEl = document.getElementById('welcomeScreen');
           const onWelcome = welcomeEl && welcomeEl.style.display !== 'none';
           r27OpenHiddenAdminLogin(!onWelcome);
         }
@@ -21635,11 +22218,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const qb = document.getElementById('btnQuickOpenSentence');
       if (!qb) return;
       const cnt = Array.isArray(sentenceQueue) ? sentenceQueue.length : 0;
+      qb.classList.toggle('has-items', cnt > 0);
       if (cnt > 0) {
-        qb.style.display = '';
+        qb.style.setProperty('display', 'inline-flex', 'important');
         qb.textContent = `▶ 문장 (${cnt})`;
       } else {
-        qb.style.display = 'none';
+        qb.style.setProperty('display', 'none', 'important');
       }
     }
 
@@ -24323,7 +24907,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const dictBtn = document.getElementById('btnOpenGlobalDict');
       if (dictBtn) {
         const allowD = isAdm || currentAccessPolicy.allowDict !== false;
-        dictBtn.style.display = allowD ? '' : 'none';
+        dictBtn.classList.toggle('policy-hidden', !allowD);
+        dictBtn.style.setProperty('display', allowD ? 'inline-flex' : 'none', 'important');
       }
 
       // 2) 학생 공지 배너
