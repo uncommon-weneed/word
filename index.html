@@ -9229,7 +9229,7 @@
         </div>
       </div>
 
-      <div class="welcome-box">
+      <div class="welcome-box" style="display:none;" aria-hidden="true">
         <label class="welcome-label">📱 화면 레이아웃 선택</label>
         <div class="welcome-grid-2">
           <button type="button" class="btn-choice-card active" id="btnWelcomePC">
@@ -9243,21 +9243,21 @@
         </div>
       </div>
 
-      <div class="welcome-box">
+      <div class="welcome-box" style="display:none;" aria-hidden="true">
         <label class="welcome-label">📝 시작 학습 모드</label>
         <div class="welcome-grid-2">
-          <button type="button" class="btn-choice-card active" id="btnChoiceTest">
-            📝 시험 모드 [1]
+          <button type="button" class="btn-choice-card" id="btnChoiceTest">
+            📝 시험 모드
             <small>단어 확인 후 정답 열기</small>
           </button>
-          <button type="button" class="btn-choice-card" id="btnChoiceVocab">
-            📖 단어장 모드 [2]
+          <button type="button" class="btn-choice-card active" id="btnChoiceVocab">
+            📖 단어장 모드
             <small>영상·설명 바로 공개</small>
           </button>
         </div>
       </div>
 
-      <button type="button" id="btnEnterStudy" class="btn-start-app">단어장 시작하기 ✨ [Enter]</button>
+      <button type="button" id="btnEnterStudy" class="btn-start-app" style="display:none;">📖 학습 화면으로 입장하기 ✨</button>
     </div>
   </div>
 
@@ -10524,7 +10524,7 @@
     let currentIndex = 0;
     let isRevealed = false, isShuffled = false;
     let currentMode = 'FULL'; // FULL, REVIEW, REVIEW_UNKNOWN, REVIEW_REVIEW, REVIEW_NONE, REVIEW_BOOKMARKED, CUSTOM, FILTERED
-    let studyType = 'TEST';   // TEST, REVERSE, CHOICE, VOCAB
+    let studyType = 'VOCAB';  // TEST, REVERSE, CHOICE, VOCAB
     let currentSidebarFilter = 'all';
 
     const statusMap = {};
@@ -18364,13 +18364,47 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (!listEl || !r25PerfState.sbItems.length || !activeList || !activeList[currentIndex]) return;
       const cur = activeList[currentIndex];
       const curCk = getItemCatKey(cur);
+      const curKey = `${curCk}_${cur.id}`;
       const idx = r25PerfState.sbItems.findIndex(it => it.id === cur.id && getItemCatKey(it) === curCk);
       if (idx === -1) return;
       const rowH = r25PerfState.sbRowHeight || 38;
       const itemTop = idx * rowH;
+      const itemBottom = itemTop + rowH;
       const viewH = listEl.clientHeight || 560;
-      if (itemTop < listEl.scrollTop || itemTop + rowH > listEl.scrollTop + viewH) {
-        listEl.scrollTop = Math.max(0, itemTop - Math.floor(viewH * 0.35));
+      const curScroll = listEl.scrollTop;
+
+      r25PerfState.lastSyncedWordKey = curKey;
+
+      // 안전 구역(Dead-zone): 현재 단어가 화면 위/아래 여유 구간(약 2줄 안쪽) 안에 있으면 스크롤을 움직이지 않음
+      const edgePad = Math.min(Math.floor(viewH * 0.2), rowH * 2);
+      const safeTop = curScroll + edgePad;
+      const safeBottom = curScroll + viewH - edgePad;
+
+      if (itemTop >= safeTop && itemBottom <= safeBottom) {
+        r25RenderVirtualSidebarWindow(true);
+        return;
+      }
+
+      let targetTop;
+      const isOffscreen = (itemBottom < curScroll || itemTop > curScroll + viewH);
+      if (isOffscreen) {
+        // 화면 밖에 있을 때(검색/점프/수동 스크롤 후 이동): 위에서 1/3 지점으로 복귀
+        targetTop = Math.max(0, itemTop - Math.floor(viewH / 3));
+      } else if (itemBottom > safeBottom) {
+        // 아래쪽 가장자리에 닿았을 때: 위쪽 2줄만 남기고 한 번에 페이지 넘김
+        targetTop = Math.max(0, itemTop - rowH * 2);
+      } else {
+        // 위쪽 가장자리에 닿았을 때: 아래쪽 2줄만 남기고 한 번에 위로 넘김
+        targetTop = Math.max(0, itemBottom - viewH + rowH * 2);
+      }
+
+      const dist = Math.abs(curScroll - targetTop);
+      if (dist > 4) {
+        if (typeof listEl.scrollTo === 'function' && dist < rowH * 24) {
+          listEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          listEl.scrollTop = targetTop;
+        }
       }
       r25RenderVirtualSidebarWindow(true);
     }
@@ -19046,7 +19080,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
                 ? `<span style="color:var(--unknown); font-weight:700;">${escapeHtml(msgTxt)}</span>`
                 : `<span style="color:var(--accent); font-weight:700;">🔑 [${escapeHtml(cleanId)}] 승인 확인됨 — 아래에 비밀번호를 입력해 입장하세요.</span>`;
             }
-            updateCloudStatusBadge('synced', '🔑 비번 입력');
+            if (!isStudyRoomActive) updateCloudStatusBadge('synced', '🔑 비번 입력');
             if (!silent && data.status === 'wrong_pin') showToast(msgTxt);
             return false;
           }
@@ -19073,7 +19107,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             loadCurrentUserRecords();
             updateCloudStatusBadge('synced', '☁️ 승인됨');
             if (statusMsg) {
-              statusMsg.innerHTML = `<span style="color:var(--known); font-weight:700;">✅ [${escapeHtml(cleanId)}] 인증 완료! 아래 [단어장 시작하기]를 눌러 입장하세요.</span>`;
+              statusMsg.innerHTML = `<span style="color:var(--known); font-weight:700;">✅ [${escapeHtml(cleanId)}] 인증 완료! 학습 화면으로 바로 이동합니다…</span>`;
+            }
+            const enterBtnEl = document.getElementById('btnEnterStudy');
+            if (enterBtnEl) enterBtnEl.style.display = '';
+            if (!isStudyRoomActive && typeof enterStudyRoom === 'function') {
+              setTimeout(() => {
+                if (!isStudyRoomActive) enterStudyRoom();
+              }, 80);
             }
             if (!silent) showToast(`✅ [${cleanId}] 인증 완료!`);
             if (typeof fetchProtectedSignDataAndVerify === 'function') {
@@ -20737,6 +20778,30 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     }
 
+
+    /* =========================================================
+       ROUND 43: PC/모바일 화면 크기 자동 레이아웃 전환 + 단어장 기본값
+       ========================================================= */
+    function initRound43Upgrades() {
+      const applyAutoLayoutByWidth = () => {
+        const autoMode = (window.innerWidth < 900) ? 'mobile' : 'pc';
+        if (uiPrefs.layout !== autoMode) {
+          uiPrefs.layout = autoMode;
+          document.documentElement.setAttribute('data-layout', autoMode);
+          if (typeof applyUiPrefs === 'function') applyUiPrefs();
+        }
+      };
+      applyAutoLayoutByWidth();
+      if (!window.__r43AutoLayoutBound) {
+        window.__r43AutoLayoutBound = true;
+        let r43ResizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(r43ResizeTimer);
+          r43ResizeTimer = setTimeout(applyAutoLayoutByWidth, 120);
+        });
+      }
+    }
+
     function bootApplication() {
       if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
       if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
@@ -20750,6 +20815,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (typeof initRound39Upgrades === 'function') initRound39Upgrades();
       if (typeof initRound40Upgrades === 'function') initRound40Upgrades();
       if (typeof initRound41Upgrades === 'function') initRound41Upgrades();
+      if (typeof initRound43Upgrades === 'function') initRound43Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
@@ -22317,7 +22383,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         mode: currentMode || 'FULL',
         modeLabel: modeLabelEl ? modeLabelEl.textContent : '전체 학습',
         catKey: (activeList[0] && activeList[0].catKey) || currentCatKey,
-        studyType: studyType || 'TEST',
+        studyType: studyType || 'VOCAB',
         isShuffled: !!isShuffled,
         currentIndex: Math.max(0, Math.min(currentIndex || 0, activeList.length - 1)),
         activeKeys: activeList.map(toKey),
@@ -22812,7 +22878,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           isShuffled: !!shuffle,
           currentMode: 'DATE_LOG',
           modeLabel: `📅 ${shortDate}${catSuffix} 복습 (${preparedList.length})`,
-          studyType: studyType || 'TEST',
+          studyType: studyType || 'VOCAB',
           selectedWords: new Set(),
           hiddenWords: new Set(),
           isGlobalHidden: false
@@ -22918,7 +22984,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         userId: currentUserId,
         isAdmin: isAdm,
         learnerToken: learnerSessionToken || '',
-        studyType: studyType || 'TEST',
+        studyType: studyType || 'VOCAB',
         savedAt: Date.now()
       });
       safeStorage.set(STORAGE_CURRENT_KEY, currentUserId);
