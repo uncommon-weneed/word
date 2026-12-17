@@ -9111,6 +9111,52 @@
       margin-top: 0 !important;
       padding: 10px 16px !important;
     }
+
+    /* =========================================================
+       ROUND 45: 인사이트 패널(헷갈리는 짝 · 유사 수형 · 최근 본 단어)
+       높이 완전 고정 및 스크롤바 출현 시 레이아웃 흔들림(CLS) 차단
+       ========================================================= */
+    .pc-insight-panel {
+      flex: 0 0 auto !important;
+      gap: 8px !important;
+    }
+    .pc-insight-block {
+      height: 106px !important;
+      min-height: 106px !important;
+      max-height: 106px !important;
+      flex: 0 0 106px !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+      overflow: hidden !important;
+      contain: layout style !important;
+    }
+    .pc-insight-head {
+      height: 24px !important;
+      min-height: 24px !important;
+      max-height: 24px !important;
+      flex: 0 0 24px !important;
+    }
+    .pc-insight-chips {
+      flex: 1 1 0 !important;
+      height: 58px !important;
+      min-height: 58px !important;
+      max-height: 58px !important;
+      gap: 5px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-gutter: stable !important;
+      overscroll-behavior: contain !important;
+      padding-right: 2px !important;
+      contain: layout style !important;
+    }
+    .pc-insight-chip,
+    .pc-suggest-chip,
+    .pc-insight-chips .word-pair-chip,
+    .pc-insight-chips .mini-btn {
+      height: 26px !important;
+      padding: 0 9px !important;
+      font-size: 0.74rem !important;
+    }
   </style>
 </head>
 <body>
