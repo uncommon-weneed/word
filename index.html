@@ -8247,6 +8247,716 @@
         flex-shrink: 1 !important;
       }
     }
+
+    /* =========================================================
+       ROUND 39: 표시방식 단일 팝오버 · 박스/문자열 통일 정렬 ·
+       1줄(최대 깔끔한 2줄) 배열 · 소형 창 사전 목록 가시성 보장
+       ========================================================= */
+    #btnHandHint, #hintPreviewText { display: none !important; }
+
+    /* 1) 단어 보여주는 방식 단일 버튼 + 팝오버 */
+    .study-mode-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .study-mode-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .study-mode-trigger:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .study-mode-trigger .smt-icon { font-size: 0.82rem; line-height: 1; }
+    .study-mode-trigger .smt-caret { font-size: 0.7rem; opacity: 0.85; transition: transform 0.16s; }
+    .study-mode-picker.open .study-mode-trigger .smt-caret { transform: rotate(180deg); }
+
+    .study-mode-popover.mode-pills {
+      display: none !important;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 120;
+      min-width: 205px;
+      padding: 6px;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+    }
+    .study-mode-picker.open .study-mode-popover.mode-pills {
+      display: flex !important;
+    }
+    .study-mode-popover .mode-pill-btn {
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      padding: 8px 10px !important;
+      height: auto !important;
+      border-radius: 9px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      color: var(--text-primary) !important;
+      text-align: left !important;
+    }
+    .study-mode-popover .mode-pill-btn:hover {
+      background: var(--bg-subtle) !important;
+      border-color: var(--border) !important;
+    }
+    .study-mode-popover .mode-pill-btn.active {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent-border) !important;
+      color: var(--accent) !important;
+    }
+    .study-mode-popover .smp-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .study-mode-popover .smp-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .study-mode-popover .mode-pill-btn.active .smp-sub {
+      color: var(--accent);
+      opacity: 0.88;
+    }
+
+    /* 2) 전체 상단·컨트롤 바 박스 크기 & 문자열 정렬 통일 (최대한 1줄, 넘치면 깔끔한 2줄) */
+    .mode-bar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+      min-height: 36px !important;
+    }
+    .mode-status-group {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      flex-wrap: nowrap !important;
+      gap: 5px !important;
+      min-width: 0 !important;
+    }
+    .mode-status-group .mini-btn,
+    .mode-status-group .mode-tag {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 30px !important;
+      line-height: 1 !important;
+      padding: 0 9px !important;
+      border-radius: var(--radius-sm) !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 영상 빠른 컨트롤 바 & 서브 바: 통일 높이 + 문자 수직 중앙 정렬 + 1줄 우선 */
+    .video-quick-bar {
+      align-items: center !important;
+      border-radius: var(--radius-sm) !important;
+      padding: 5px 6px !important;
+      gap: 5px !important;
+    }
+    .video-quick-bar button,
+    .video-quick-bar .vq-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      line-height: 1 !important;
+      padding: 0 8px !important;
+      border-radius: 8px !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    .video-sub-bar {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      gap: 5px !important;
+      padding: 5px 6px !important;
+      border-radius: var(--radius-sm) !important;
+    }
+    .video-sub-bar::-webkit-scrollbar { display: none; }
+    .video-sub-bar .vq-sub-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      line-height: 1 !important;
+      padding: 0 9px !important;
+      border-radius: 8px !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 설명 카드 헤더 & 버튼 높이/문자열 통일 */
+    .desc-header {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+      min-height: 32px !important;
+    }
+    .desc-header .desc-actions,
+    .desc-header > div:last-child {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      flex-shrink: 0 !important;
+    }
+    .desc-header button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      line-height: 1 !important;
+      padding: 0 9px !important;
+      border-radius: 8px !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 채점 버튼 바 & 이동 버튼 바: 완벽한 동일 높이·중앙 정렬·1줄 고정 */
+    .mark-btn-bar {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      align-items: stretch !important;
+    }
+    .mark-btn-bar button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      line-height: 1.1 !important;
+      padding: 0 6px !important;
+      border-radius: var(--radius-sm) !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+      text-align: center !important;
+    }
+    .nav-btn-bar {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      flex-wrap: nowrap !important;
+    }
+    .nav-btn-bar button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      line-height: 1.1 !important;
+      border-radius: var(--radius-sm) !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 모바일 소형 화면: 1줄 유지 + 넘칠 경우 깔끔한 2줄 그리드 */
+    html[data-layout="mobile"] .mode-bar {
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+    }
+    html[data-layout="mobile"] .study-mode-trigger {
+      height: 30px !important;
+      padding: 0 9px !important;
+      font-size: 0.74rem !important;
+    }
+    html[data-layout="mobile"] .mode-status-group .mode-tag,
+    html[data-layout="mobile"] .mode-status-group .mini-btn {
+      height: 28px !important;
+      padding: 0 7px !important;
+      font-size: 0.71rem !important;
+    }
+    html[data-layout="mobile"] .video-quick-bar button,
+    html[data-layout="mobile"] .video-quick-bar .vq-btn {
+      height: 30px !important;
+      min-height: 30px !important;
+      padding: 0 4px !important;
+      font-size: 0.71rem !important;
+    }
+    html[data-layout="mobile"] .mark-btn-bar {
+      gap: 5px !important;
+    }
+    html[data-layout="mobile"] .mark-btn-bar button {
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 0.76rem !important;
+      padding: 0 4px !important;
+    }
+    html[data-layout="mobile"] .nav-btn-bar button {
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 0.8rem !important;
+    }
+
+    /* 3) 엄청 작은 창 / 커버화면 / 소형 분할창에서 사전 목록 안 보이는 문제 완전 해결 */
+    @media (max-width: 720px), (max-height: 580px) {
+      #globalDictModal {
+        padding: 4px !important;
+        align-items: center !important;
+      }
+      #globalDictModal .global-dict-card {
+        width: min(98vw, 720px) !important;
+        max-width: 98vw !important;
+        height: min(96dvh, 680px) !important;
+        max-height: 96dvh !important;
+        border-radius: 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+      #globalDictModal .modal-header {
+        padding: 8px 12px !important;
+        min-height: 38px !important;
+        flex-shrink: 0 !important;
+      }
+      #globalDictModal .modal-header h3 {
+        font-size: 0.86rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      #globalDictModal .global-dict-search-bar {
+        padding: 6px 10px !important;
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+      }
+      #globalDictModal .global-dict-search-bar input {
+        padding: 7px 28px 7px 10px !important;
+        font-size: 0.82rem !important;
+        height: 34px !important;
+      }
+      #globalDictModal .dict-ext-btn {
+        padding: 0 8px !important;
+        height: 32px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+      }
+      #globalDictModal .dict-scope-bar,
+      #globalDictModal .dict-field-bar {
+        padding: 5px 10px !important;
+        gap: 5px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        flex-shrink: 0 !important;
+      }
+      #globalDictModal .dict-scope-bar::-webkit-scrollbar,
+      #globalDictModal .dict-field-bar::-webkit-scrollbar { display: none; }
+      #globalDictModal .dict-scope-tabs,
+      #globalDictModal .dict-field-tabs {
+        display: inline-flex !important;
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+      }
+      #globalDictModal .dict-scope-btn,
+      #globalDictModal .dict-field-btn {
+        padding: 4px 8px !important;
+        font-size: 0.71rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      #globalDictModal .dict-field-bar > span {
+        display: none !important;
+      }
+      #globalDictModal .dict-cat-select {
+        height: 28px !important;
+        font-size: 0.72rem !important;
+        max-width: 130px !important;
+        flex-shrink: 0 !important;
+      }
+      #globalDictModal .global-dict-body {
+        flex: 1 1 auto !important;
+        min-height: 130px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+      #globalDictModal .global-dict-list {
+        flex: 1 1 auto !important;
+        min-height: 130px !important;
+        border-right: none !important;
+        border-bottom: none !important;
+        padding: 8px !important;
+        overflow-y: auto !important;
+        display: flex !important;
+      }
+      #globalDictModal .global-dict-preview {
+        display: none !important;
+      }
+      #globalDictModal .global-dict-body.mobile-detail-open .global-dict-list {
+        display: none !important;
+      }
+      #globalDictModal .global-dict-body.mobile-detail-open .global-dict-preview {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        min-height: 130px !important;
+        overflow-y: auto !important;
+        padding: 8px 10px 14px !important;
+      }
+      #globalDictModal .dict-mobile-back-btn {
+        display: inline-flex !important;
+      }
+    }
+
+    /* 초소형 창 (Z 플립 6 커버화면 등 높이 420px 이하) 추가 압축 */
+    @media (max-height: 440px) {
+      #globalDictModal .dict-field-bar {
+        display: none !important;
+      }
+      #globalDictModal .global-dict-card {
+        overflow-y: auto !important;
+      }
+      #globalDictModal .global-dict-body,
+      #globalDictModal .global-dict-list {
+        min-height: 150px !important;
+      }
+    }
+    html[data-cover-screen="true"] #globalDictModal .dict-field-bar {
+      display: none !important;
+    }
+    html[data-cover-screen="true"] #globalDictModal .global-dict-body,
+    html[data-cover-screen="true"] #globalDictModal .global-dict-list {
+      min-height: 150px !important;
+    }
+
+    /* =========================================================
+       ROUND 40: 상단 탭 제거·단어목록 탭 통합 · 기능 다이어트 ·
+       3단계 버튼 높이/간격/줄간격 통일 리디자인
+       ========================================================= */
+    /* 1) 상단 멀티 탭 바 숨김 -> 헤더와 메인 학습 카드가 바로 밀착 */
+    #tabBar, .tab-bar {
+      display: none !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .app-shell {
+      gap: 10px !important;
+    }
+    html[data-layout="mobile"] .app-shell {
+      gap: 8px !important;
+    }
+
+    /* 2) PC 좌측 단어목록(사이드바) 비율 확대 (오른쪽 메인 박스와 균형) */
+    html:not([data-layout="mobile"]) .sidebar {
+      width: var(--sidebar-width, 350px) !important;
+      min-width: 280px !important;
+      border-radius: 12px !important;
+    }
+
+    /* 3) 단어목록 상단 단일 탭 전환 버튼 + 팝오버 */
+    .sidebar-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      flex-wrap: nowrap !important;
+    }
+    .sidebar-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sidebar-tab-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .sidebar-tab-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sidebar-tab-trigger:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .sidebar-tab-add-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sidebar-tab-add-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .sidebar-tab-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 160;
+      min-width: 200px;
+      max-width: 260px;
+      padding: 6px;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+    .sidebar-tab-picker.open .sidebar-tab-popover {
+      display: flex;
+    }
+    .sidebar-tab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .sidebar-tab-item:hover {
+      background: var(--bg-subtle);
+    }
+    .sidebar-tab-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .sidebar-tab-item .sti-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .sidebar-tab-item .sti-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sidebar-tab-item .sti-close:hover {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--unknown);
+    }
+    .sidebar-tab-pop-add {
+      margin-top: 2px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .sidebar-tab-pop-add:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* 4) 상단 헤더 더보기(⋯) 팝오버 */
+    .header-more-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .header-more-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 170;
+      min-width: 165px;
+      padding: 6px;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+    .header-more-picker.open .header-more-popover {
+      display: flex;
+    }
+    .header-more-popover .icon-btn {
+      width: 100% !important;
+      justify-content: flex-start !important;
+      padding: 0 10px !important;
+      height: 34px !important;
+      font-size: 0.78rem !important;
+      border-radius: 8px !important;
+    }
+
+    /* 5) 영상 컨트롤 1줄 압축 (서브바 숨김 + 모바일 미세탐색 3버튼 숨김) */
+    #videoSubBar { display: none !important; }
+    .video-quick-bar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      gap: 6px !important;
+    }
+    .video-quick-bar::-webkit-scrollbar { display: none; }
+    html[data-layout="mobile"] .video-quick-bar {
+      display: flex !important;
+      grid-template-columns: none !important;
+      justify-content: space-between !important;
+      gap: 5px !important;
+      padding: 5px 6px !important;
+    }
+    html[data-layout="mobile"] .video-quick-bar .vq-seek-group,
+    html[data-layout="mobile"] .video-quick-bar .vq-sep {
+      display: none !important;
+    }
+    html[data-layout="mobile"] .video-quick-bar .vq-toggle-group {
+      display: inline-flex !important;
+      gap: 5px !important;
+    }
+    html[data-layout="mobile"] .video-quick-bar button,
+    html[data-layout="mobile"] .video-quick-bar .vq-btn {
+      flex: 1 0 auto !important;
+      padding: 0 8px !important;
+    }
+
+    /* 6) 하단 독 중복 기능 정리 */
+    #btnOpenHandshapeReportModal,
+    #btnOpenTimeAttackModal,
+    #btnMainPauseModal,
+    #btnOpenWeaknessQueue {
+      display: none !important;
+    }
+
+    /* 7) 3단계 버튼 높이 · 카드 모서리(12px) · 간격(10/8px) · 줄간격(1.55) 통일 규격 */
+    .top-header .icon-btn,
+    .top-header .cloud-pill,
+    .top-header .goal-pill,
+    .top-header .user-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      line-height: 1 !important;
+      border-radius: 8px !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    .top-header .header-right {
+      gap: 6px !important;
+    }
+    .study-card,
+    .word-header-card,
+    .desc-card {
+      border-radius: 12px !important;
+    }
+    .desc-body,
+    #detailContent {
+      line-height: 1.55 !important;
+    }
+    .mark-btn-bar button,
+    .nav-btn-bar button {
+      height: 42px !important;
+      min-height: 42px !important;
+      border-radius: 10px !important;
+    }
+    html[data-layout="mobile"] .top-header .icon-btn,
+    html[data-layout="mobile"] .top-header .cloud-pill,
+    html[data-layout="mobile"] .top-header .goal-pill,
+    html[data-layout="mobile"] .top-header .user-pill {
+      height: 30px !important;
+      min-height: 30px !important;
+      font-size: 0.73rem !important;
+      padding: 0 8px !important;
+    }
+    html[data-layout="mobile"] .top-header .header-right {
+      gap: 5px !important;
+    }
+    html[data-layout="mobile"] .mark-btn-bar button,
+    html[data-layout="mobile"] .nav-btn-bar button {
+      height: 40px !important;
+      min-height: 40px !important;
+      border-radius: 10px !important;
+    }
   </style>
 </head>
 <body>
@@ -8413,13 +9123,18 @@
         <div class="header-right">
           <button type="button" id="cloudStatusPill" class="cloud-pill" title="클릭하여 Cloudflare 온라인 동기화 설정 열기">로컬</button>
           <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">사전</button>
-          <button type="button" id="btnOpenCompareModal" class="icon-btn header-compare-btn" title="담아둔 수어 단어들 나란히 비교 보기 (최대 4개)">비교<span id="headerCompareCount" class="compare-count-badge">0</span></button>
           <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">진도</button>
           <button type="button" id="btnOpenMockExam" class="icon-btn" title="전체 단어 통합 모의고사 (출제 범위·문항수·유형 선택, 마지막에 일괄 채점)">시험</button>
           <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 신규/복습 학습 로그 보기">
             오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span><span id="todayBreakdownText" class="today-breakdown-chip"> (신규 0 · 복습 0)</span>
           </button>
-          <button type="button" id="btnToggleZenMode" class="icon-btn zen-trigger-btn" title="집중 모드 켜기/끄기 (단축키 Z)">집중</button>
+          <div class="header-more-picker" id="headerMorePicker">
+            <button type="button" id="btnHeaderMore" class="icon-btn" aria-haspopup="true" aria-expanded="false" title="비교함 · 집중 모드 더보기">⋯</button>
+            <div class="header-more-popover" id="headerMorePopover" role="menu">
+              <button type="button" id="btnOpenCompareModal" class="icon-btn header-compare-btn" title="담아둔 수어 단어들 나란히 비교 보기 (최대 4개)">⚖️ 비교함<span id="headerCompareCount" class="compare-count-badge">0</span></button>
+              <button type="button" id="btnToggleZenMode" class="icon-btn zen-trigger-btn" title="집중 모드 켜기/끄기 (단축키 Z)">🧘 집중 모드 [Z]</button>
+            </div>
+          </div>
           <button type="button" id="btnOpenSettings" class="icon-btn primary" title="설정 및 도구 팝업 열기">설정</button>
         </div>
       </header>
@@ -8438,7 +9153,14 @@
               📚 단어 목록
               <span class="unchecked-pill">미체크 <b id="sideUncheckedCnt">0</b></span>
             </div>
-            <button type="button" id="btnCloseDrawer" class="btn-close-drawer">✕</button>
+            <div class="sidebar-top-actions">
+              <div class="sidebar-tab-picker" id="sidebarTabPicker">
+                <button type="button" id="btnSidebarTabTrigger" class="sidebar-tab-trigger" aria-haspopup="true" aria-expanded="false" title="열린 과목 탭 전환 및 관리">📑 탭 <b id="sidebarTabCount">1</b> ▾</button>
+                <div class="sidebar-tab-popover" id="sidebarTabPopover" role="menu"></div>
+              </div>
+              <button type="button" id="btnSidebarTabAdd" class="sidebar-tab-add-btn" title="새 과목 탭 추가">+</button>
+              <button type="button" id="btnCloseDrawer" class="btn-close-drawer">✕</button>
+            </div>
           </div>
 
           <select id="catSelect" class="select-cat" aria-label="학습 과목 선택"></select>
@@ -8543,11 +9265,30 @@
                   <button type="button" id="btnCatNavFwd" class="cat-hist-btn" disabled title="다음 과목으로 앞으로가기 (Alt+→)">›</button>
                 </div>
               </div>
-              <div class="mode-pills" role="tablist">
-                <button type="button" id="btnSwitchTest" class="mode-pill-btn active" data-study="TEST">단어→수어</button>
-                <button type="button" id="btnSwitchReverse" class="mode-pill-btn" data-study="REVERSE">수어→단어</button>
-                <button type="button" id="btnSwitchChoice" class="mode-pill-btn" data-study="CHOICE">4지선다</button>
-                <button type="button" id="btnSwitchVocab" class="mode-pill-btn" data-study="VOCAB">단어장</button>
+              <div class="study-mode-picker" id="studyModePicker">
+                <button type="button" id="btnStudyModeTrigger" class="study-mode-trigger" aria-haspopup="true" aria-expanded="false" title="단어 보여주는 방식 변경">
+                  <span class="smt-icon">👁️</span>
+                  <span id="studyModeTriggerLabel">단어→수어</span>
+                  <span class="smt-caret">▾</span>
+                </button>
+                <div class="mode-pills study-mode-popover" id="studyModePopover" role="menu">
+                  <button type="button" id="btnSwitchTest" class="mode-pill-btn active" data-study="TEST" role="menuitem">
+                    <span class="smp-title">단어→수어</span>
+                    <span class="smp-sub">단어 보고 수어 떠올리기</span>
+                  </button>
+                  <button type="button" id="btnSwitchReverse" class="mode-pill-btn" data-study="REVERSE" role="menuitem">
+                    <span class="smp-title">수어→단어</span>
+                    <span class="smp-sub">영상 보고 단어 맞히기</span>
+                  </button>
+                  <button type="button" id="btnSwitchChoice" class="mode-pill-btn" data-study="CHOICE" role="menuitem">
+                    <span class="smp-title">4지선다</span>
+                    <span class="smp-sub">객관식 4개 보기 선택</span>
+                  </button>
+                  <button type="button" id="btnSwitchVocab" class="mode-pill-btn" data-study="VOCAB" role="menuitem">
+                    <span class="smp-title">단어장</span>
+                    <span class="smp-sub">영상·설명 바로 공개</span>
+                  </button>
+                </div>
               </div>
               <div class="mode-status-group">
                 <button type="button" id="btnOpenCmdPalette" class="mini-btn pc-cmd-btn" title="빠른 명령·검색 팔레트 (Ctrl+K)">⌘K</button>
@@ -8627,16 +9368,17 @@
                   </div>
                 
                   <button type="button" id="btnToggleHandsFree" class="vq-btn" title="영상 재생 횟수 기반 핸즈프리 자동 넘김 켜기/끄기">🎧 자동</button>
+                  <button type="button" id="btnAddWordToSentence" class="vq-btn" title="현재 단어를 수어 문장 이어보기 목록에 추가">+ 문장</button>
+                  <button type="button" id="btnQuickOpenSentence" class="vq-btn" style="display:none; color:var(--accent); border-color:var(--accent-border);" title="담긴 단어로 수어 문장 이어보기 열기">▶ 문장 (0)</button>
                 </div>
-                <!-- 영상 확장 도구 바 (A-B 구간반복 · 캠 겹침 · 문장 담기) -->
-                <div class="video-sub-bar" id="videoSubBar">
+                <!-- 영상 확장 도구 바 (숨김 처리로 1줄 유지; DOM 호환성 보존) -->
+                <div class="video-sub-bar" id="videoSubBar" style="display:none !important;">
                   <button type="button" id="btnQuickAbLoop" class="vq-sub-btn" title="1회 탭: A 시작점, 2회 탭: B 끝점 구간반복, 3회 탭: 해제">A-B 구간</button>
                   <button type="button" id="btnWebcamOverlay" class="vq-sub-btn" title="표준 수어 영상 위에 내 캠을 반투명으로 겹쳐서 연습">캠 겹침</button>
                   <label class="cam-opacity-wrap" id="camOpacityWrap" style="display:none;" title="캠 겹침 투명도 조절">
                     <span>투명도</span>
                     <input type="range" id="webcamOverlayOpacity" min="15" max="85" value="45">
                   </label>
-                  <button type="button" id="btnAddWordToSentence" class="vq-sub-btn" title="현재 단어를 수어 문장 이어보기 목록에 추가">+ 문장담기</button>
                 </div>
 
                 <!-- 통합 채점 버튼 (4종) -->
@@ -8707,7 +9449,6 @@
                     <div class="desc-header-title">수형 및 동작 설명</div>
                     <div class="desc-header-actions">
                       <button type="button" id="btnSpeakDescTts" class="mini-btn" title="수형 및 동작 설명을 자연스러운 음성으로 듣기">🔊 설명</button>
-                      <button type="button" id="btnHandHint" class="hint-chip">수형 힌트</button>
                       <button type="button" id="btnToggleMemoPanel" class="mini-btn">메모</button>
                     </div>
                   </div>
@@ -13921,33 +14662,58 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function renderTabsUI() {
       const bar = document.getElementById('tabBar');
-      bar.innerHTML = '';
-      tabs.forEach(tab => {
-        const div = document.createElement('div');
-        div.className = 'tab' + (tab.id === activeTabId ? ' active' : '');
-        const label = document.createElement('span');
-        label.textContent = tab.name;
-        div.addEventListener('click', () => switchTab(tab.id));
-        div.appendChild(label);
+      if (bar) bar.innerHTML = '';
 
-        if (tabs.length > 1) {
-          const close = document.createElement('span');
-          close.className = 'tab-close';
-          close.textContent = '✕';
-          close.addEventListener('click', e => {
-            e.stopPropagation();
-            closeTab(tab.id);
+      const cntEl = document.getElementById('sidebarTabCount');
+      if (cntEl) cntEl.textContent = String(tabs.length);
+
+      const pop = document.getElementById('sidebarTabPopover');
+      if (pop) {
+        pop.innerHTML = '';
+        tabs.forEach((tab, idx) => {
+          const row = document.createElement('div');
+          row.className = 'sidebar-tab-item' + (tab.id === activeTabId ? ' active' : '');
+          const lbl = document.createElement('span');
+          lbl.className = 'sti-label';
+          lbl.textContent = `${idx + 1}. ${tab.name}`;
+          row.addEventListener('click', () => {
+            switchTab(tab.id);
+            const picker = document.getElementById('sidebarTabPicker');
+            const trig = document.getElementById('btnSidebarTabTrigger');
+            if (picker) picker.classList.remove('open');
+            if (trig) trig.setAttribute('aria-expanded', 'false');
           });
-          div.appendChild(close);
-        }
-        bar.appendChild(div);
-      });
+          row.appendChild(lbl);
 
-      const add = document.createElement('div');
-      add.className = 'tab-add';
-      add.textContent = '+ 새 탭';
-      add.addEventListener('click', createNewTab);
-      bar.appendChild(add);
+          if (tabs.length > 1) {
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'sti-close';
+            closeBtn.textContent = '✕';
+            closeBtn.title = '이 탭 닫기';
+            closeBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              closeTab(tab.id);
+            });
+            row.appendChild(closeBtn);
+          }
+          pop.appendChild(row);
+        });
+
+        const addRow = document.createElement('button');
+        addRow.type = 'button';
+        addRow.className = 'sidebar-tab-pop-add';
+        addRow.textContent = '+ 새 과목 탭 추가';
+        addRow.addEventListener('click', e => {
+          e.stopPropagation();
+          createNewTab();
+          const picker = document.getElementById('sidebarTabPicker');
+          const trig = document.getElementById('btnSidebarTabTrigger');
+          if (picker) picker.classList.remove('open');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
+        });
+        pop.appendChild(addRow);
+      }
     }
 
     function loadCategoryData() {
@@ -14133,12 +14899,24 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
     function syncModeButtonsUI() {
+      const labelMap = {
+        TEST: '단어→수어',
+        REVERSE: '수어→단어',
+        CHOICE: '4지선다',
+        VOCAB: '단어장'
+      };
       document.querySelectorAll('.mode-pill-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-study') === studyType);
       });
-      document.getElementById('btnReveal').style.display = (studyType === 'TEST' || studyType === 'REVERSE') ? 'inline-block' : 'none';
+      const trigLbl = document.getElementById('studyModeTriggerLabel');
+      if (trigLbl) trigLbl.textContent = labelMap[studyType] || '단어→수어';
+      const picker = document.getElementById('studyModePicker');
+      const trigBtn = document.getElementById('btnStudyModeTrigger');
+      if (picker) picker.classList.remove('open');
+      if (trigBtn) trigBtn.setAttribute('aria-expanded', 'false');
+      document.getElementById('btnReveal').style.display = (studyType === 'TEST' || studyType === 'REVERSE') ? 'inline-flex' : 'none';
       document.getElementById('choiceQuizContainer').style.display = (studyType === 'CHOICE') ? 'block' : 'none';
-      document.getElementById('btnHandHint').style.display = (studyType === 'TEST' || studyType === 'REVERSE') ? 'inline-block' : 'none';
+      const _hhBtn = document.getElementById('btnHandHint'); if (_hhBtn) _hhBtn.style.display = 'none';
     }
 
     function setStudyType(type, announce = true) {
@@ -14237,9 +15015,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const cmpCurBtn = document.getElementById('btnCompareCurrentWord');
       if (cmpCurBtn) cmpCurBtn.classList.toggle('pinned', isInCompareTray(itemCatKey, id));
 
-      // 수형 힌트 초기화
       const hintEl = document.getElementById('hintPreviewText');
-      hintEl.style.display = 'none';
+      if (hintEl) hintEl.style.display = 'none';
 
       // 단어명 & 유의어 칩 표시 (긴 rawData 자동 대응)
       isSynonymsExpanded = false;
@@ -16195,20 +16972,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
       document.getElementById('btnQuickTts').addEventListener('click', () => speakCurrentWord());
 
-      // 수형 힌트 & 메모
-      document.getElementById('btnHandHint').addEventListener('click', () => {
-        const cur = activeList[currentIndex];
-        if (!cur) return;
-        const desc = lookupField((CATEGORIES[getItemCatKey(cur)] || {}).descriptions, cur);
-        const el = document.getElementById('hintPreviewText');
-        if (el.style.display === 'none') {
-          const cleanHint = decodeHtmlEntities(extractInlineCombination(desc, '').desc);
-          el.textContent = cleanHint ? `💡 힌트: ${cleanHint.substring(0, 38)}...` : '💡 등록된 수형 힌트가 없습니다.';
-          el.style.display = 'block';
-        } else {
-          el.style.display = 'none';
-        }
-      });
+      // 수형 힌트 제거됨 (메모 바인딩만 유지)
 
       document.getElementById('btnToggleMemoPanel').addEventListener('click', () => {
         const panel = document.getElementById('memoPanel');
@@ -19509,6 +20273,136 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
 
+
+    /* =========================================================
+       ROUND 39: 표시방식 단일 버튼 팝오버 · 소형 창 사전 목록 자동 복귀
+       ========================================================= */
+    function initRound39Upgrades() {
+      const picker = document.getElementById('studyModePicker');
+      const trig = document.getElementById('btnStudyModeTrigger');
+      if (picker && trig && !trig.dataset.r39Bound) {
+        trig.dataset.r39Bound = '1';
+        trig.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !picker.classList.contains('open');
+          picker.classList.toggle('open', willOpen);
+          trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (picker.classList.contains('open') && !picker.contains(e.target)) {
+            picker.classList.remove('open');
+            trig.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && picker.classList.contains('open')) {
+            picker.classList.remove('open');
+            trig.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // 소형 창/모바일에서 사전 검색어 입력 또는 필터 변경 시 결과 목록이 가려지지 않게 항상 목록 화면으로 전환
+      const dictInp = document.getElementById('globalDictSearchInput');
+      if (dictInp && !dictInp.dataset.r39Bound) {
+        dictInp.dataset.r39Bound = '1';
+        dictInp.addEventListener('input', () => {
+          if (typeof setDictMobileDetailOpen === 'function') setDictMobileDetailOpen(false);
+        });
+        dictInp.addEventListener('focus', () => {
+          if (window.innerWidth <= 720 || window.innerHeight <= 560) {
+            if (typeof setDictMobileDetailOpen === 'function') setDictMobileDetailOpen(false);
+          }
+        });
+      }
+      const dictCatSel = document.getElementById('dictCategoryFilterSelect');
+      if (dictCatSel && !dictCatSel.dataset.r39Bound) {
+        dictCatSel.dataset.r39Bound = '1';
+        dictCatSel.addEventListener('change', () => {
+          if (typeof setDictMobileDetailOpen === 'function') setDictMobileDetailOpen(false);
+        });
+      }
+      document.querySelectorAll('#dictScopeTabs .dict-scope-btn, #dictFieldFilterTabs .dict-field-btn').forEach(btn => {
+        if (btn.dataset.r39Bound) return;
+        btn.dataset.r39Bound = '1';
+        btn.addEventListener('click', () => {
+          if (typeof setDictMobileDetailOpen === 'function') setDictMobileDetailOpen(false);
+        });
+      });
+    }
+
+
+    /* =========================================================
+       ROUND 40: 상단 탭 제거·단어목록 탭 전환 팝오버 · 헤더 더보기 팝오버
+       ========================================================= */
+    function initRound40Upgrades() {
+      const tabPicker = document.getElementById('sidebarTabPicker');
+      const tabTrig = document.getElementById('btnSidebarTabTrigger');
+      const tabAdd = document.getElementById('btnSidebarTabAdd');
+      if (tabPicker && tabTrig && !tabTrig.dataset.r40Bound) {
+        tabTrig.dataset.r40Bound = '1';
+        tabTrig.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderTabsUI();
+          const willOpen = !tabPicker.classList.contains('open');
+          tabPicker.classList.toggle('open', willOpen);
+          tabTrig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+      if (tabAdd && !tabAdd.dataset.r40Bound) {
+        tabAdd.dataset.r40Bound = '1';
+        tabAdd.addEventListener('click', (e) => {
+          e.stopPropagation();
+          createNewTab();
+        });
+      }
+
+      const morePicker = document.getElementById('headerMorePicker');
+      const moreTrig = document.getElementById('btnHeaderMore');
+      if (morePicker && moreTrig && !moreTrig.dataset.r40Bound) {
+        moreTrig.dataset.r40Bound = '1';
+        moreTrig.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !morePicker.classList.contains('open');
+          morePicker.classList.toggle('open', willOpen);
+          moreTrig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        const pop = document.getElementById('headerMorePopover');
+        if (pop) {
+          pop.addEventListener('click', () => {
+            morePicker.classList.remove('open');
+            moreTrig.setAttribute('aria-expanded', 'false');
+          });
+        }
+      }
+
+      if (!window.__r40PopoverDismissBound) {
+        window.__r40PopoverDismissBound = true;
+        document.addEventListener('click', (e) => {
+          if (tabPicker && tabPicker.classList.contains('open') && !tabPicker.contains(e.target)) {
+            tabPicker.classList.remove('open');
+            if (tabTrig) tabTrig.setAttribute('aria-expanded', 'false');
+          }
+          if (morePicker && morePicker.classList.contains('open') && !morePicker.contains(e.target)) {
+            morePicker.classList.remove('open');
+            if (moreTrig) moreTrig.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (tabPicker && tabPicker.classList.contains('open')) {
+              tabPicker.classList.remove('open');
+              if (tabTrig) tabTrig.setAttribute('aria-expanded', 'false');
+            }
+            if (morePicker && morePicker.classList.contains('open')) {
+              morePicker.classList.remove('open');
+              if (moreTrig) moreTrig.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+      }
+    }
+
     function bootApplication() {
       if (typeof initRound24Upgrades === 'function') initRound24Upgrades();
       if (typeof initRound25Upgrades === 'function') initRound25Upgrades();
@@ -19519,6 +20413,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (typeof initRound31Upgrades === 'function') initRound31Upgrades();
       if (typeof initRound34Upgrades === 'function') initRound34Upgrades();
       if (typeof initRound35Upgrades === 'function') initRound35Upgrades();
+      if (typeof initRound39Upgrades === 'function') initRound39Upgrades();
+      if (typeof initRound40Upgrades === 'function') initRound40Upgrades();
       CATEGORIES = (typeof SIGN_CATEGORIES !== 'undefined') ? SIGN_CATEGORIES : {};
       loadUiPrefs();
       initUserSystem();
@@ -20268,15 +21164,48 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function saveSentenceQueue() { r11SaveJson(R11_KEYS.sentence, sentenceQueue); }
 
+    function resolveSentenceVideoUrl(item) {
+      if (!item) return '';
+      const normalize = (raw) => {
+        if (!raw) return '';
+        const v = Array.isArray(raw) ? raw[0] : raw;
+        return (typeof v === 'string' && v.trim()) ? v.trim().replace(/^http:\/\//i, 'https://') : '';
+      };
+      const direct = normalize(item.videoUrl || item.videoRaw);
+      if (direct) return direct;
+      if (item.catKey && CATEGORIES[item.catKey]) {
+        const cat = CATEGORIES[item.catKey];
+        const rawVids = lookupField(cat.videoMap, { id: Number(item.id), text: item.label || '' });
+        const fromCat = normalize(rawVids);
+        if (fromCat) return fromCat;
+      }
+      const all = buildGlobalDictIndex();
+      const found = all.find(e => e.catKey === item.catKey && e.id === Number(item.id));
+      return found ? normalize(found.videoRaw || found.videoUrl) : '';
+    }
+
+    function updateQuickSentenceBtn() {
+      const qb = document.getElementById('btnQuickOpenSentence');
+      if (!qb) return;
+      const cnt = Array.isArray(sentenceQueue) ? sentenceQueue.length : 0;
+      if (cnt > 0) {
+        qb.style.display = '';
+        qb.textContent = `▶ 문장 (${cnt})`;
+      } else {
+        qb.style.display = 'none';
+      }
+    }
+
     function addEntryToSentence(catKey, id) {
       const all = buildGlobalDictIndex();
       const entry = all.find(e => e.catKey === catKey && e.id === Number(id));
       if (!entry) return;
+      const resolvedUrl = resolveSentenceVideoUrl({ catKey: entry.catKey, id: entry.id, label: entry.text, videoRaw: entry.videoRaw });
       sentenceQueue.push({
         catKey: entry.catKey,
         id: entry.id,
         label: parseWordTerms(entry.text)[0] || entry.text,
-        videoUrl: entry.videoUrl || ''
+        videoUrl: resolvedUrl
       });
       saveSentenceQueue();
       renderSentenceChain();
@@ -20284,6 +21213,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
     function renderSentenceChain() {
+      updateQuickSentenceBtn();
       const wrap = document.getElementById('sentenceChainWrap');
       if (!wrap) return;
       if (sentenceQueue.length === 0) {
@@ -20343,12 +21273,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (lbl) lbl.textContent = `${idx + 1}/${sentenceQueue.length} · ${item.label}`;
       renderSentenceChain();
       const sp = parseFloat((document.getElementById('sentenceSpeedSelect') || {}).value) || 1.0;
-      if (!item.videoUrl) {
+      const vidUrl = resolveSentenceVideoUrl(item);
+      if (vidUrl && item.videoUrl !== vidUrl) {
+        item.videoUrl = vidUrl;
+        saveSentenceQueue();
+      }
+      if (!vidUrl) {
+        if (lbl) lbl.textContent = `${idx + 1}/${sentenceQueue.length} · ${item.label} (영상 없음)`;
         setTimeout(() => { if (isSentencePlaying) playSentenceAt(idx + 1); }, 900);
         return;
       }
-      vid.src = item.videoUrl;
+      vid.src = vidUrl;
+      vid.load();
       vid.playbackRate = sp;
+      vid.onloadedmetadata = () => { vid.playbackRate = sp; };
       vid.onended = () => { if (isSentencePlaying) playSentenceAt(idx + 1); };
       vid.onerror = () => { if (isSentencePlaying) playSentenceAt(idx + 1); };
       vid.play().catch(() => {});
@@ -20830,6 +21768,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           addEntryToSentence(getItemCatKey(cur), cur.id);
         });
       }
+      const btnQuickSent = document.getElementById('btnQuickOpenSentence');
+      if (btnQuickSent) {
+        btnQuickSent.addEventListener('click', () => {
+          renderSentenceChain();
+          openR11Modal('sentencePlayerModal');
+        });
+      }
+      updateQuickSentenceBtn();
       const bOpenSent = document.getElementById('btnOpenSentenceModal');
       if (bOpenSent) bOpenSent.addEventListener('click', () => { renderSentenceChain(); openR11Modal('sentencePlayerModal'); });
       const bSentPlay = document.getElementById('btnSentencePlayAll');
@@ -22321,10 +23267,40 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const card = document.createElement('div');
       card.className = 'floating-word-popup';
       card.dataset.wkey = info.wKey;
+      const FWP_SIZE_KEY = 'signStudyFwpSize_v1';
+      let savedFwpSize = null;
+      try {
+        savedFwpSize = JSON.parse(safeStorage.get(FWP_SIZE_KEY, 'null') || 'null');
+      } catch (_) {}
+      const initW = (savedFwpSize && savedFwpSize.w >= 260) ? Math.min(savedFwpSize.w, window.innerWidth - 24) : null;
+      const initH = (savedFwpSize && savedFwpSize.h >= 240) ? Math.min(savedFwpSize.h, window.innerHeight - 72) : null;
+      if (initW) card.style.width = `${Math.round(initW)}px`;
+      if (initH) card.style.height = `${Math.round(initH)}px`;
+
       const offset = (fwpOffsetStep++ % 5) * 26;
-      card.style.left = `${Math.max(12, Math.min(window.innerWidth - 370, 40 + offset))}px`;
-      card.style.top = `${Math.max(54, Math.min(window.innerHeight - 360, 74 + offset))}px`;
+      const effW = initW || 350;
+      const effH = initH || 340;
+      card.style.left = `${Math.max(12, Math.min(window.innerWidth - effW - 12, 40 + offset))}px`;
+      card.style.top = `${Math.max(54, Math.min(window.innerHeight - effH - 12, 74 + offset))}px`;
       card.style.zIndex = String(++fwpZCounter);
+
+      let fwpResizeObserver = null;
+      let fwpResizeSaveTimer = null;
+      if (typeof ResizeObserver !== 'undefined') {
+        let fwpObservedReady = false;
+        fwpResizeObserver = new ResizeObserver(entries => {
+          if (!fwpObservedReady) { fwpObservedReady = true; return; }
+          const rect = entries[0] && entries[0].target ? entries[0].target.getBoundingClientRect() : null;
+          if (!rect || rect.width < 260 || rect.height < 240) return;
+          clearTimeout(fwpResizeSaveTimer);
+          fwpResizeSaveTimer = setTimeout(() => {
+            try {
+              safeStorage.set(FWP_SIZE_KEY, JSON.stringify({ w: Math.round(rect.width), h: Math.round(rect.height) }));
+            } catch (_) {}
+          }, 160);
+        });
+        fwpResizeObserver.observe(card);
+      }
 
       card.addEventListener('mousedown', () => { card.style.zIndex = String(++fwpZCounter); });
 
@@ -22352,6 +23328,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       let cleanupDragListeners = null;
       closeBtn.addEventListener('click', e => {
         e.stopPropagation();
+        if (fwpResizeObserver) { try { fwpResizeObserver.disconnect(); } catch (_) {} }
+        clearTimeout(fwpResizeSaveTimer);
         if (typeof cleanupDragListeners === 'function') cleanupDragListeners();
         card.remove();
       });
