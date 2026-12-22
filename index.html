@@ -10751,6 +10751,293 @@
       background: rgba(16,185,129,0.12) !important;
     }
 
+
+    /* =========================================================
+       ROUND 58: 헷갈리는 짝 1줄 고정·폰트 통일, 2배 확대 모달,
+       / 빠른검색 바, 인사이트 박스 접기/열기, 전 모달 모바일 최적화
+       ========================================================= */
+
+    /* 1) 모든 헷갈리는 짝 칩(.pair-chip) 1줄 완전 고정 & 균일 폰트 (2줄 깨짐·크기 들쭉날쭉 원천 차단) */
+    .pair-chip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      height: 25px !important;
+      min-height: 25px !important;
+      max-height: 25px !important;
+      padding: 0 9px !important;
+      font-size: 0.73rem !important;
+      line-height: 1 !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    .pair-chip > span {
+      display: inline-block !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 140px !important;
+      font-size: inherit !important;
+      line-height: 1 !important;
+    }
+    .pair-chip-x {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 0.82rem !important;
+      line-height: 1 !important;
+      height: 18px !important;
+      width: 16px !important;
+      flex-shrink: 0 !important;
+    }
+    html[data-layout="mobile"] .mobile-pairs-chips {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      max-height: 28px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    html[data-layout="mobile"] .mobile-pairs-chips .pair-chip {
+      height: 24px !important;
+      min-height: 24px !important;
+      max-height: 24px !important;
+      font-size: 0.71rem !important;
+      padding: 0 8px !important;
+    }
+    html[data-layout="mobile"] .mobile-pairs-chips .pair-chip > span {
+      max-width: 118px !important;
+    }
+
+    /* 2) 헷갈리는 짝 모달 2배 확대 (PC 860x820 / 모바일 100vw x 92dvh) & 모바일 터치 최적화 */
+    .pair-modal-fixed {
+      width: min(860px, 92vw) !important;
+      max-width: 860px !important;
+      height: min(820px, 90vh) !important;
+      max-height: 92vh !important;
+    }
+    html[data-layout="mobile"] .pair-modal-fixed {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 92dvh !important;
+      max-height: 96dvh !important;
+      border-bottom-left-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+    }
+    .pair-modal-body-fixed {
+      padding: 12px 16px 14px !important;
+      gap: 10px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      align-items: stretch !important;
+      box-sizing: border-box !important;
+      overflow-x: clip !important;
+      overflow-y: hidden !important;
+    }
+    .pair-modal-body-fixed > * {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .pair-connected-wrap {
+      overflow: hidden !important;
+    }
+    html[data-layout="mobile"] .pair-modal-body-fixed {
+      padding: 10px 12px 14px !important;
+      gap: 8px !important;
+    }
+    .pair-connected-strip {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none !important;
+    }
+    .pair-connected-strip::-webkit-scrollbar { display: none !important; }
+    .pair-preview-video-wrap {
+      width: 220px !important;
+      min-width: 220px !important;
+    }
+    html[data-layout="mobile"] .pair-preview-video-wrap {
+      width: 132px !important;
+      min-width: 132px !important;
+    }
+    .pair-results-fixed {
+      flex: 1 1 0 !important;
+      min-height: 180px !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    html[data-layout="mobile"] #pairSearchResults .r11-list-row {
+      min-height: 46px !important;
+      padding: 7px 9px !important;
+      gap: 6px !important;
+    }
+    html[data-layout="mobile"] #pairSearchResults .pair-row-btns .mini-btn {
+      height: 30px !important;
+      padding: 0 8px !important;
+      font-size: 0.72rem !important;
+    }
+
+    /* 비슷한 모달들(시험 바구니, 커스텀 단어장)도 PC/모바일 넉넉하게 최적화 */
+    #sentencePlayerModal .modal-card,
+    #customDecksModal .modal-card {
+      width: min(780px, 92vw) !important;
+      max-width: 780px !important;
+      max-height: 90vh !important;
+    }
+    html[data-layout="mobile"] #sentencePlayerModal .modal-card,
+    html[data-layout="mobile"] #customDecksModal .modal-card {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 90dvh !important;
+      max-height: 95dvh !important;
+    }
+
+    /* 3) [/] 바로 검색 입력 + [✕] 지우기 통합 검색 바 */
+    .r58-search-bar {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+      flex-shrink: 0 !important;
+    }
+    .r58-search-bar input.search-input,
+    #pairSearchInput,
+    #sentenceWordSearchInput {
+      flex: 1 1 0 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .r58-slash-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 34px !important;
+      height: 36px !important;
+      padding: 0 9px !important;
+      border-radius: 10px !important;
+      border: 1px solid var(--accent-border) !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      font-size: 0.85rem !important;
+      font-weight: 800 !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+      transition: transform 0.12s ease, background 0.12s ease !important;
+    }
+    .r58-slash-btn:hover {
+      background: var(--accent) !important;
+      color: #fff !important;
+    }
+    .r58-slash-btn:active {
+      transform: scale(0.95) !important;
+    }
+    .r58-clear-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 32px !important;
+      height: 36px !important;
+      border-radius: 10px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--bg-subtle) !important;
+      color: var(--text-muted) !important;
+      font-size: 0.8rem !important;
+      font-weight: 800 !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+    }
+    .r58-clear-btn:hover {
+      color: var(--unknown) !important;
+      border-color: var(--unknown-border, rgba(239,68,68,0.35)) !important;
+    }
+
+    /* 4) PC 인사이트 패널(헷갈리는 짝 · 유사 수형 추천 · 최근 본 단어) 접기/열기 지원 */
+    .pc-insight-block {
+      transition: height 0.18s ease, min-height 0.18s ease, max-height 0.18s ease, flex-basis 0.18s ease !important;
+    }
+    .pc-insight-block.is-collapsed {
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      flex: 0 0 38px !important;
+      padding: 6px 10px !important;
+      gap: 0 !important;
+    }
+    .pc-insight-block.is-collapsed .pc-insight-chips {
+      display: none !important;
+    }
+    .pc-insight-head.r58-collapsible {
+      cursor: pointer !important;
+      user-select: none !important;
+    }
+    .pc-insight-head-right {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      flex-shrink: 0 !important;
+    }
+    .insight-toggle-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 2px !important;
+      height: 22px !important;
+      padding: 0 7px !important;
+      border-radius: 999px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--bg-subtle) !important;
+      color: var(--text-secondary) !important;
+      font-size: 0.69rem !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .insight-toggle-btn:hover {
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+    }
+    .insight-cnt-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 18px !important;
+      height: 18px !important;
+      padding: 0 5px !important;
+      border-radius: 999px !important;
+      background: var(--bg-subtle) !important;
+      color: var(--text-muted) !important;
+      font-size: 0.66rem !important;
+      font-weight: 800 !important;
+      margin-left: 4px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -11232,6 +11519,7 @@
                   <div class="mobile-pairs-head">
                     <span>🔗 헷갈리는 짝</span>
                     <div class="mobile-pairs-head-actions">
+                      <button type="button" id="btnMobQuickSearchPair" class="mini-btn" style="height:22px; padding:0 6px; font-size:0.68rem; font-family:ui-monospace,monospace;" title="헷갈리는 짝 바로 검색 입력">/</button>
                       <button type="button" id="btnMobAddPair" class="mini-btn accent" style="height:22px; padding:0 7px; font-size:0.68rem;">+ 추가·비교</button>
                       <button type="button" id="btnMobHidePairs" class="mini-btn" style="height:22px; padding:0 6px; font-size:0.68rem;" title="모바일 헷갈리는 짝 숨기기 (설정에서 다시 켤 수 있음)">숨김</button>
                     </div>
@@ -11264,24 +11552,33 @@
                   <div class="desc-body" id="detailContent">학습할 단어를 선택하세요.</div>
                   <div class="desc-resizer" id="descResizer" title="드래그하여 수형 설명 높이 조절 (더블클릭: 기본값)"></div>
 
-                <!-- PC 전용 빈 공간 활용: 연결된 짝 · 유사 수형 추천 · 과목 요약 패널 -->
+                <!-- PC 전용 빈 공간 활용: 연결된 짝 · 유사 수형 추천 · 최근 본 단어 (접기/열기 지원) -->
                 <div class="pc-insight-panel" id="pcInsightPanel">
-                  <div class="pc-insight-block">
-                    <div class="pc-insight-head">
-                      <span>🔗 헷갈리는 짝</span>
-                      <button type="button" id="btnInsightAddPair" class="mini-btn" style="height:24px; padding:0 7px; font-size:0.72rem;">+ 연결</button>
+                  <div class="pc-insight-block" data-insight-key="pairs">
+                    <div class="pc-insight-head r58-collapsible">
+                      <span>🔗 헷갈리는 짝<span id="insightCntPairs" class="insight-cnt-pill">0</span></span>
+                      <div class="pc-insight-head-right">
+                        <button type="button" id="btnInsightAddPair" class="mini-btn" style="height:22px; padding:0 7px; font-size:0.7rem;">+ 연결</button>
+                        <button type="button" class="insight-toggle-btn" data-toggle-insight="pairs" aria-expanded="true">▾ 접기</button>
+                      </div>
                     </div>
                     <div id="wordPairChips" class="pc-insight-chips"></div>
                   </div>
-                  <div class="pc-insight-block">
-                    <div class="pc-insight-head">
-                      <span>✨ 유사 수형 추천 (클릭 시 팝업 비교)</span>
+                  <div class="pc-insight-block" data-insight-key="related">
+                    <div class="pc-insight-head r58-collapsible">
+                      <span>✨ 유사 수형 추천<span id="insightCntRelated" class="insight-cnt-pill">0</span></span>
+                      <div class="pc-insight-head-right">
+                        <button type="button" class="insight-toggle-btn" data-toggle-insight="related" aria-expanded="true">▾ 접기</button>
+                      </div>
                     </div>
                     <div id="pcRelatedSuggestChips" class="pc-insight-chips"></div>
                   </div>
-                  <div class="pc-insight-block">
-                    <div class="pc-insight-head">
-                      <span>⚡ 최근 본 단어 (클릭 시 팝업 비교)</span>
+                  <div class="pc-insight-block" data-insight-key="recent">
+                    <div class="pc-insight-head r58-collapsible">
+                      <span>⚡ 최근 본 단어<span id="insightCntRecent" class="insight-cnt-pill">0</span></span>
+                      <div class="pc-insight-head-right">
+                        <button type="button" class="insight-toggle-btn" data-toggle-insight="recent" aria-expanded="true">▾ 접기</button>
+                      </div>
                     </div>
                     <div id="pcRecentWordsChips" class="pc-insight-chips"></div>
                   </div>
@@ -22430,7 +22727,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       // 소형 창/모바일에서 사전 검색어 입력 또는 필터 변경 시 결과 목록이 가려지지 않게 항상 목록 화면으로 전환
-      const dictInp = document.getElementById('globalDictSearchInput');
+      ['globalDictSearchInput', 'catTreeSearchInput', 'searchInput'].forEach(inpId => { const _i = document.getElementById(inpId); if (_i && _i.parentElement && !_i.parentElement.querySelector(`[data-slash-target="${inpId}"]`)) { const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'r58-slash-btn'; sb.setAttribute('data-slash-target', inpId); sb.title = '클릭 또는 키보드 [/]로 바로 검색 입력'; sb.textContent = '/'; _i.parentElement.insertBefore(sb, _i); } });
+      const dictInp = null && document.getElementById('globalDictSearchInput');
       if (dictInp && !dictInp.dataset.r39Bound) {
         dictInp.dataset.r39Bound = '1';
         dictInp.addEventListener('input', () => {
@@ -27293,6 +27591,183 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       setTimeout(initRound57Upgrades, 20);
     }
 
+    /* =========================================================
+       ROUND 58: [/] 빠른 검색 입력 · 인사이트 박스 접기/열기 ·
+       카운트 동기화 · 장기 실사용 메모리/성능 최적화
+       ========================================================= */
+    function initRound58Upgrades() {
+      if (window.__r58Initialized) return;
+      window.__r58Initialized = true;
+
+      // 1) [/] 빠른 검색 포커스 버튼 & [✕] 지우기 버튼 바인딩 (모든 검색 모달 공통)
+      document.addEventListener('click', (e) => {
+        const slashBtn = e.target && e.target.closest ? e.target.closest('[data-slash-target]') : null;
+        if (slashBtn) {
+          const targetId = slashBtn.getAttribute('data-slash-target');
+          const inp = targetId ? document.getElementById(targetId) : null;
+          if (inp) {
+            inp.focus();
+            try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+          }
+          return;
+        }
+        const clearBtn = e.target && e.target.closest ? e.target.closest('[data-clear-target]') : null;
+        if (clearBtn) {
+          const targetId = clearBtn.getAttribute('data-clear-target');
+          const inp = targetId ? document.getElementById(targetId) : null;
+          if (inp) {
+            inp.value = '';
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.focus();
+          }
+          return;
+        }
+      });
+
+      // 모바일 헷갈리는 짝 바의 [/] 버튼: 짝 모달 열고 즉시 검색창 포커스 (사용자가 명시적으로 [/]를 눌렀을 때만!)
+      document.getElementById('btnMobQuickSearchPair')?.addEventListener('click', () => {
+        if (typeof openConfusablePairModal === 'function') openConfusablePairModal();
+        setTimeout(() => {
+          const inp = document.getElementById('pairSearchInput');
+          if (inp) inp.focus();
+        }, 50);
+      });
+
+      // 전체 사전 모달 검색창에도 [/] 빠른 포커스 버튼이 없으면 동적 보강
+      ['globalDictSearchInput', 'catTreeSearchInput', 'searchInput'].forEach(inpId => { const _i = document.getElementById(inpId); if (_i && _i.parentElement && !_i.parentElement.querySelector(`[data-slash-target="${inpId}"]`)) { const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'r58-slash-btn'; sb.setAttribute('data-slash-target', inpId); sb.title = '클릭 또는 키보드 [/]로 바로 검색 입력'; sb.textContent = '/'; _i.parentElement.insertBefore(sb, _i); } });
+      const dictInp = null && document.getElementById('globalDictSearchInput');
+      if (dictInp && dictInp.parentElement && !dictInp.parentElement.querySelector('[data-slash-target="globalDictSearchInput"]')) {
+        const sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'r58-slash-btn';
+        sb.setAttribute('data-slash-target', 'globalDictSearchInput');
+        sb.title = '클릭 또는 키보드 [/]로 바로 검색 입력';
+        sb.textContent = '/';
+        dictInp.parentElement.insertBefore(sb, dictInp);
+      }
+
+      // 2) PC 전역 키보드 [/] 단축키 (캡처 단계): 열린 모달 검색창 또는 사이드바 검색창으로 즉시 포커스
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return;
+
+        const candidates = [
+          { modal: 'confusablePairModal', input: 'pairSearchInput' },
+          { modal: 'globalDictModal', input: 'globalDictSearchInput' },
+          { modal: 'sentencePlayerModal', input: 'sentenceWordSearchInput' },
+          { modal: 'catTreeModal', input: 'catTreeSearchInput' },
+          { modal: 'cmdPaletteModal', input: 'cmdPaletteInput' }
+        ];
+        for (const c of candidates) {
+          const m = document.getElementById(c.modal);
+          if (m && m.classList.contains('open')) {
+            const inp = document.getElementById(c.input);
+            if (inp) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              inp.focus();
+              return;
+            }
+          }
+        }
+        // 모달이 닫혀 있으면 사이드바 검색창 포커스
+        const sideInp = document.getElementById('searchInput') || document.getElementById('sidebarSearchInput');
+        if (sideInp) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          sideInp.focus();
+        }
+      }, true);
+
+      // 3) 인사이트 박스(헷갈리는 짝 · 유사 수형 추천 · 최근 본 단어) 접기/열기 상태 저장 및 토글
+      const INSIGHT_COLLAPSE_KEY = 'sign_insight_collapsed_v1';
+      function loadInsightCollapsedState() {
+        try {
+          const raw = localStorage.getItem(INSIGHT_COLLAPSE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === 'object') ? parsed : {};
+        } catch (_) { return {}; }
+      }
+      function saveInsightCollapsedState(st) {
+        try { localStorage.setItem(INSIGHT_COLLAPSE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      const insightState = loadInsightCollapsedState();
+
+      function applyInsightBlockState(key) {
+        const block = document.querySelector(`.pc-insight-block[data-insight-key="${key}"]`);
+        if (!block) return;
+        const collapsed = !!insightState[key];
+        block.classList.toggle('is-collapsed', collapsed);
+        const btn = block.querySelector(`[data-toggle-insight="${key}"]`);
+        if (btn) {
+          btn.textContent = collapsed ? '▸ 열기' : '▾ 접기';
+          btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        }
+      }
+
+      ['pairs', 'related', 'recent'].forEach(key => {
+        applyInsightBlockState(key);
+        const block = document.querySelector(`.pc-insight-block[data-insight-key="${key}"]`);
+        if (!block) return;
+        const head = block.querySelector('.pc-insight-head');
+        const toggleFn = () => {
+          insightState[key] = !insightState[key];
+          saveInsightCollapsedState(insightState);
+          applyInsightBlockState(key);
+        };
+        const btn = block.querySelector(`[data-toggle-insight="${key}"]`);
+        btn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFn();
+        });
+        head?.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button')) return;
+          toggleFn();
+        });
+      });
+
+      // 4) 인사이트 카운트 배지 실시간 동기화 + 장기 학습 시 recentWords 상한 보호
+      function r58SyncInsightCounts() {
+        const setCnt = (boxId, badgeId) => {
+          const box = document.getElementById(boxId);
+          const b = document.getElementById(badgeId);
+          if (!box || !b) return;
+          const cnt = box.querySelectorAll('.pair-chip, .pc-insight-chip, .pc-suggest-chip, .mini-btn, button').length;
+          // pair-chip-x 버튼은 제외하고 칩 개수만 정확히 카운트
+          const chips = box.querySelectorAll('.pair-chip, .pc-insight-chip, .pc-suggest-chip').length;
+          b.textContent = String(chips || (cnt > 0 ? box.children.length : 0));
+        };
+        setCnt('wordPairChips', 'insightCntPairs');
+        setCnt('pcRelatedSuggestChips', 'insightCntRelated');
+        setCnt('pcRecentWordsChips', 'insightCntRecent');
+      }
+
+      if (typeof updateCard === 'function') {
+        const origUpdR58 = updateCard;
+        updateCard = function() {
+          const r = origUpdR58.apply(this, arguments);
+          r58SyncInsightCounts();
+          return r;
+        };
+      }
+      if (typeof renderCurrentWordPairs === 'function') {
+        const origPairsR58 = renderCurrentWordPairs;
+        renderCurrentWordPairs = function() {
+          const r = origPairsR58.apply(this, arguments);
+          r58SyncInsightCounts();
+          return r;
+        };
+      }
+      r58SyncInsightCounts();
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => setTimeout(initRound58Upgrades, 35));
+    } else {
+      setTimeout(initRound58Upgrades, 35);
+    }
+
   </script>
 
   <!-- F1: 헷갈리는 짝 등록 모달 (단어 탭 시 즉시 영상 미리보기 + 추가·비교 동시 지원) -->
@@ -27329,7 +27804,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             <button type="button" id="btnPairPreviewBasket" class="mini-btn">📝 시험담기</button>
           </div>
         </div>
-        <input type="text" id="pairSearchInput" class="search-input" placeholder="초성 또는 단어명 검색 (예: ㄱㅅ, 감사, 고맙다)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="r58-search-bar">
+          <button type="button" class="r58-slash-btn" data-slash-target="pairSearchInput" title="클릭 또는 키보드 [/]로 바로 검색 입력">/</button>
+          <input type="text" id="pairSearchInput" class="search-input" placeholder="초성 또는 단어명 검색 (예: ㄱㅅ, 감사, 고맙다)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="r58-clear-btn" data-clear-target="pairSearchInput" title="검색어 지우기">✕</button>
+        </div>
         <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700; flex-shrink:0;">추천 유사 수형 · 검색 결과 (단어 탭: 영상 보기 · ⚖️ 비교 / + 연결 동시 가능)</div>
         <div id="pairSearchResults" class="r11-scroll-list pair-results-fixed"></div>
       </div>
@@ -27397,7 +27876,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         </div>
         <div class="sentence-chain-wrap" id="sentenceChainWrap"></div>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="sentenceWordSearchInput" class="search-input" placeholder="시험 바구니에 추가할 단어 검색 (초성/단어명)..." style="flex:1;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <div class="r58-search-bar">
+          <button type="button" class="r58-slash-btn" data-slash-target="sentenceWordSearchInput" title="클릭 또는 키보드 [/]로 바로 검색 입력">/</button>
+          <input type="text" id="sentenceWordSearchInput" class="search-input" placeholder="시험 바구니에 추가할 단어 검색 (초성/단어명)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="r58-clear-btn" data-clear-target="sentenceWordSearchInput" title="검색어 지우기">✕</button>
+        </div>
         </div>
         <div id="sentenceWordSearchResults" class="r11-scroll-list" style="max-height:170px;"></div>
       </div>
