@@ -11237,6 +11237,185 @@
     .me-oneshot-toggle-row { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .me-oneshot-btn { height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .me-oneshot-btn.active { background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.45); }
+
+    /* === Round 63: 유사수형 넘침 · 카테고리 설정 넘침 · 전체통합 정렬 · 폴더 박스 크기 정상화 === */
+    /* 1) 사전 모달 유사수형 바 & 관련 단어 드로어 텍스트 넘침 완전 차단 */
+    .dict-handshape-bar {
+      flex-shrink: 0 !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      row-gap: 5px !important;
+      column-gap: 5px !important;
+      padding: 7px 14px !important;
+      min-height: 36px !important;
+      height: auto !important;
+      overflow-x: hidden !important;
+      overflow-y: visible !important;
+      box-sizing: border-box !important;
+    }
+    .dict-hs-chip {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      box-sizing: border-box !important;
+    }
+    .dict-preview-tools {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .dict-preview-tools .mini-btn,
+    #btnDictFindSameShape {
+      white-space: nowrap !important;
+      line-height: 1.2 !important;
+      box-sizing: border-box !important;
+      max-width: 100% !important;
+    }
+    #dictPreviewRelatedDrawer,
+    #dictPreviewRelatedDrawer .related-drawer,
+    #dictPreviewRelatedDrawer .related-drawer-body,
+    .global-dict-preview .related-drawer,
+    .global-dict-preview .related-card,
+    .global-dict-preview .related-chip {
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      overflow-wrap: anywhere !important;
+      word-break: keep-all !important;
+    }
+    .global-dict-preview .related-card-title,
+    .global-dict-preview .related-card-desc,
+    .global-dict-preview .related-chip {
+      white-space: normal !important;
+      line-height: 1.35 !important;
+    }
+
+    /* 2) 단어목록 사이드바 카테고리 설정 & 보조도구 박스 넘침 방어 */
+    .sidebar-tools-panel {
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+    .sidebar-tools-panel .tool-btn-row {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .sidebar-tools-panel .tool-btn-row .mini-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      padding: 5px 5px !important;
+      font-size: 0.72rem !important;
+      line-height: 1.2 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    .cat-picker-nav-row,
+    .cat-picker-trigger,
+    .cat-picker-trigger-main {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .cat-picker-title {
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+
+    /* 3) 전체 통합 버튼 줄 정렬 통일 */
+    .cat-tree-global-merge-bar {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)) !important;
+      gap: 7px !important;
+      align-items: stretch !important;
+      box-sizing: border-box !important;
+    }
+    .cat-tree-global-merge-bar .cat-l3-chip {
+      width: 100% !important;
+      min-height: 36px !important;
+      height: auto !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      box-sizing: border-box !important;
+    }
+    .r61-merge-bar {
+      display: flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      flex-wrap: nowrap !important;
+    }
+    .r62-chunk-scope-actions {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      align-items: stretch !important;
+    }
+    .r62-chunk-scope-actions .mini-btn {
+      width: 100% !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+    }
+    .cat-l2-folder-meta {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    .cat-l2-merge-quick-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 24px !important;
+      line-height: 1 !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 4) 폴더 내부(기타 1~5 등) 박스 비정상 확대 완전 수정: 모드 탭 & 통합 칩 전체 가로 폭(1/-1) 차지 */
+    .cat-l3-chips {
+      align-items: start !important;
+    }
+    .cat-l3-chips > .r62-folder-mode-tabs {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      margin-bottom: 2px !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 5px !important;
+    }
+    .cat-l3-chips > .cat-l3-chip.r59-merged-chip {
+      grid-column: 1 / -1 !important;
+    }
+    .cat-l3-chip {
+      min-height: 36px !important;
+      height: auto !important;
+      align-self: start !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .cat-l3-chip > span:first-child {
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    .cat-l3-chip .cat-chip-sub {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
   </style>
 </head>
 <body>
@@ -11539,8 +11718,8 @@
               <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">선택 보이기</button>
             </div>
             <div class="tool-btn-row">
-              <button type="button" id="btnAddSelectedToCustomCat" class="mini-btn accent" title="체크한 단어들을 내 커스텀 카테고리에 임의로 추가">📁 선택 → 내 카테고리</button>
-              <button type="button" id="btnOpenCustomCatManager" class="mini-btn" title="내 커스텀 카테고리 만들기·관리">⚙️ 내 카테고리</button>
+              <button type="button" id="btnAddSelectedToCustomCat" class="mini-btn accent" title="체크한 단어들을 내 커스텀 카테고리에 임의로 추가">📁 내 과목 추가</button>
+              <button type="button" id="btnOpenCustomCatManager" class="mini-btn" title="내 커스텀 카테고리 만들기·관리">⚙️ 내 과목 관리</button>
             </div>
             <div class="tool-btn-row bulk-status-grid">
               <button type="button" id="btnBulkMarkKnown" class="mini-btn success" title="선택한 단어 일괄 완료 처리">완료</button>
@@ -16449,6 +16628,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       bookmarkSet.clear();
       (prof.bookmarks || []).forEach(k => bookmarkSet.add(k));
 
+      // 사용자 커스텀 단축키 복원 (로컬과 클라우드 프로필 중 최신/유효값 유지)
+      if (prof.shortcuts && typeof prof.shortcuts === 'object') {
+        const localRaw = safeStorage.get('signStudyShortcuts', '');
+        const localTs = Number(safeStorage.get('signStudyShortcutsTs', '0') || '0');
+        const cloudTs = Number(prof.shortcutsUpdatedAt || 0);
+        if (!localRaw || cloudTs > localTs) {
+          shortcuts = { ...shortcutDefaults, ...prof.shortcuts };
+          safeStorage.set('signStudyShortcuts', JSON.stringify(shortcuts));
+          if (cloudTs > 0) safeStorage.set('signStudyShortcutsTs', String(cloudTs));
+          refreshShortcutHints();
+          if (typeof renderShortcutList === 'function') renderShortcutList();
+        }
+      }
+
       document.getElementById('globalMemoInput').value = prof.globalMemo || '';
       loadCurrentWordMemo();
       updateDailyGoalDisplay();
@@ -16463,6 +16656,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const prof = ensureProfile(uid);
       prof.statusMap = { ...statusMap };
       prof.bookmarks = Array.from(bookmarkSet);
+      prof.shortcuts = { ...shortcuts };
+      prof.shortcutsUpdatedAt = Number(safeStorage.get('signStudyShortcutsTs', '0') || Date.now());
       prof.updatedAt = new Date().toISOString();
       saveAllProfiles();
       scheduleCloudPush();
@@ -16540,10 +16735,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         }
         shortcuts[action] = e.key;
       }
+      const nowTs = Date.now();
       safeStorage.set('signStudyShortcuts', JSON.stringify(shortcuts));
+      safeStorage.set('signStudyShortcutsTs', String(nowTs));
+      try {
+        const uid = currentUserId || '게스트';
+        const prof = ensureProfile(uid);
+        prof.shortcuts = { ...shortcuts };
+        prof.shortcutsUpdatedAt = nowTs;
+        saveAllProfiles();
+        if (currentUserId && currentUserId !== ADMIN_ROLE_ID) scheduleCloudPush();
+      } catch (_) {}
       renderShortcutList();
       refreshShortcutHints();
-      showToast(`${shortcutLabels[action]} 단축키 → ${formatShortcut(shortcuts[action])}`);
+      showToast(`${shortcutLabels[action]} 단축키 → ${formatShortcut(shortcuts[action])} (자동 저장됨)`);
       return true;
     }
 
@@ -18082,6 +18287,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             ? [...getCurrentScopePool()]
             : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]));
 
+      const _r63UseSortedSeq = (typeof r59SortMode !== 'undefined' && r59SortMode !== 'default')
+        || (typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::'))
+        || (typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey))
+        || Boolean(isShuffled);
+      const _r63IsVsortDefault = (typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::')
+        && (typeof r59SortMode === 'undefined' || r59SortMode === 'default') && !isShuffled);
+      const _r63SeqMap = new Map();
+      displayList.forEach((it, idx) => {
+        const seqVal = (_r63IsVsortDefault && typeof it.displaySeq === 'number' && it.displaySeq > 0)
+          ? it.displaySeq
+          : (_r63UseSortedSeq ? (idx + 1) : it.id);
+        _r63SeqMap.set(it, seqVal);
+      });
+
       if (currentSidebarFilter === 'bookmarked') {
         displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
       } else if (currentSidebarFilter === 'yoyo') {
@@ -18103,9 +18322,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       if (query) {
+        const cleanNumQ = query.startsWith('#') ? query.slice(1) : query;
         displayList = displayList.filter(item => {
           const tl = (item.text || '').toLowerCase();
-          return tl.includes(query) || String(item.id).includes(query) || matchKoreanLiveQuery(tl, getHangulChoseong(tl), query);
+          const seqNo = _r63SeqMap.has(item) ? _r63SeqMap.get(item) : item.id;
+          return tl.includes(query)
+            || String(item.id).includes(cleanNumQ)
+            || String(seqNo).includes(cleanNumQ)
+            || matchKoreanLiveQuery(tl, getHangulChoseong(tl), query);
         });
       }
 
@@ -18183,8 +18407,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const sideTerms = parseWordTerms(item.text);
         const synExtra = sideTerms.length > 1 ? ` (+${sideTerms.length - 1})` : '';
         const catPrefix = '';
-        label.textContent = `${catPrefix}${item.id}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
-        if (!isHidden) label.title = `${catPrefix}${item.id}. ${item.text}`;
+        const displayNo = _r63SeqMap.has(item) ? _r63SeqMap.get(item) : item.id;
+        label.textContent = `${catPrefix}${displayNo}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
+        if (!isHidden) {
+          const origHint = (displayNo !== item.id) ? ` (원본 #${item.id})` : '';
+          label.title = `${catPrefix}${displayNo}. ${item.text}${origHint}`;
+        }
         label.addEventListener('click', () => {
           jumpToWord(item.id, item.catKey || null);
           if (uiPrefs.layout === 'mobile') closeMobileDrawer();
@@ -18215,7 +18443,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         });
 
         const chkInfo = applyCheckVisual(div, key);
-        const tooltipTitle = isHidden ? `${item.id}. 🙈 (가려진 단어)` : `${item.id}. ${sideTerms[0] || item.text}`;
+        const tooltipTitle = isHidden ? `${displayNo}. 🙈 (가려진 단어)` : `${displayNo}. ${sideTerms[0] || item.text}`;
         div.addEventListener('mouseenter', e => showWordHistoryTooltip(e, key, tooltipTitle));
         div.addEventListener('mousemove', e => positionHistoryTooltip(e));
         div.addEventListener('mouseleave', hideWordHistoryTooltip);
