@@ -11487,30 +11487,25 @@
 
     /* 3) 범위·정렬·체크 드롭다운 -> 독립 플로팅 팝업 모달 전환 (단어 목록 세로 공간 100% 확보) */
     .r64-tools-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(2px);
-      z-index: 9540;
-      display: none;
+      display: none !important;
+      pointer-events: none !important;
     }
-    .r64-tools-backdrop.open { display: block; }
     #sidebarToolsPanel.sidebar-tools-panel {
       position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      width: min(410px, calc(100vw - 24px)) !important;
-      max-height: min(84vh, 680px) !important;
+      top: 84px;
+      left: min(312px, calc(100vw - 370px));
+      transform: none !important;
+      width: min(350px, calc(100vw - 20px)) !important;
+      max-height: min(82vh, 640px) !important;
       overflow-y: auto !important;
       overflow-x: hidden !important;
-      z-index: 9550 !important;
-      padding: 14px 14px 16px !important;
-      border-radius: 16px !important;
+      z-index: 100045 !important;
+      padding: 12px 12px 14px !important;
+      border-radius: 14px !important;
       background: var(--bg-card, var(--bg-surface)) !important;
       border: 1.5px solid var(--border-strong) !important;
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.36) !important;
-      gap: 9px !important;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28) !important;
+      gap: 8px !important;
     }
     .r64-tools-popup-head {
       display: flex;
@@ -11520,6 +11515,8 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 2px;
+      cursor: move;
+      user-select: none;
     }
     .r64-tools-popup-title {
       font-size: 0.88rem;
@@ -11619,6 +11616,146 @@
     .r62-web-popup.minimized .r64-web-search-bar,
     .r62-web-popup.minimized .r64-web-resize-handle {
       display: none !important;
+    }
+
+    /* === Round 65: 초간단 플로팅 웹/유튜브 창 + ⋯ 추가기능 팝오버 + 최상위 고정(100050) === */
+    .r62-web-popup {
+      z-index: 100050 !important;
+      width: min(440px, calc(100vw - 24px));
+      height: min(320px, calc(100vh - 84px));
+      right: 16px;
+      bottom: 16px;
+    }
+    .r62-web-popup.r64-unpinned {
+      z-index: 2500 !important;
+    }
+    .floating-word-popup {
+      z-index: 100040 !important;
+    }
+    .r65-web-more-popover {
+      position: absolute;
+      top: 40px;
+      right: 8px;
+      width: 248px;
+      max-width: calc(100% - 16px);
+      background: var(--bg-card, var(--bg-surface));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32);
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 40;
+      color: var(--text-primary);
+    }
+    .r65-web-more-popover.open {
+      display: flex;
+    }
+    .r65-web-more-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .r65-web-more-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .r65-web-more-popover .r62-web-presets {
+      padding: 4px 0 0;
+      border: none;
+      background: transparent;
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+    .r62-web-popup.minimized .r65-web-more-popover {
+      display: none !important;
+    }
+
+    /* === Round 67: 마지막 학습(머문/체크) 단어 1줄 바 + 자동 이어하기 토글 === */
+    .r67-last-study-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      height: 28px;
+      min-height: 28px;
+      max-height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.71rem;
+      line-height: 1;
+      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .r67-last-jump-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .r67-last-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 3px;
+      border-radius: 5px;
+      cursor: pointer;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .r67-last-btn:hover {
+      background: var(--bg-muted);
+      color: var(--accent);
+    }
+    .r67-last-btn.check-pill {
+      flex-shrink: 0;
+      max-width: 82px;
+      padding: 2px 5px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--known, #059669);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .r67-auto-resume-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      padding-left: 4px;
+      border-left: 1px solid var(--border);
+    }
+    .r67-auto-resume-label input {
+      margin: 0;
+      width: 12px;
+      height: 12px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
   </style>
 </head>
@@ -11874,6 +12011,16 @@
             <span>🛠️ 정렬 · 범위체크 · 선택학습 (팝업)</span>
             <span id="sidebarToolsArrow">↗</span>
           </button>
+          <div class="r67-last-study-bar" id="r67LastStudyBar">
+            <div class="r67-last-jump-group">
+              <button type="button" class="r67-last-btn" id="btnR67JumpLastStay" title="이 과목에서 마지막으로 머물렀던 단어로 이동">📍 마지막: 없음</button>
+              <button type="button" class="r67-last-btn check-pill" id="btnR67JumpLastCheck" style="display:none;" title="이 과목에서 마지막으로 체크한 단어로 이동">✓ 체크</button>
+            </div>
+            <label class="r67-auto-resume-label" title="과목을 열 때 마지막 학습 단어로 자동 이동 (켜기/끄기)">
+              <input type="checkbox" id="chkR67AutoResume" checked>
+              <span>자동이어</span>
+            </label>
+          </div>
           <div class="r64-tools-backdrop" id="sidebarToolsBackdrop"></div>
           <div class="sidebar-tools-panel" id="sidebarToolsPanel" role="dialog" aria-label="정렬 및 범위체크 도구">
             <div class="r64-tools-popup-head">
@@ -17800,8 +17947,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const sbListEl = document.getElementById('sidebarList');
       if (sbListEl) sbListEl.scrollTop = 0;
       if (typeof r61RefreshMergeQuickBar === 'function') r61RefreshMergeQuickBar();
+      if (typeof r67ApplyAutoResumeForCurrentCategory === 'function') {
+        r67ApplyAutoResumeForCurrentCategory();
+      }
       renderSidebar();
       updateCard();
+      if (typeof r67RenderLastStudyBar === 'function') r67RenderLastStudyBar();
       saveOpenTabsState();
     }
 
@@ -18047,6 +18198,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const dBody = document.getElementById('detailContent');
       if (dBody) dBody.scrollTop = 0;
 
+      if (typeof r67RecordLastStay === 'function') {
+        r67RecordLastStay(currentCatKey, itemCatKey, id, current.text, _seqNo);
+      }
       const statusLabels = { known: '아는 문제', unknown: '모르는 문제', review: '재확인', none: '미체크' };
       const statusBadge = document.getElementById('wordStatusBadge');
       statusBadge.textContent = statusLabels[status];
@@ -18347,6 +18501,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         if (typeof r59TrackYoyoTransition === 'function') r59TrackYoyoTransition(key, prevStatus, type);
         recordTodayStudyHit(cur, type, itemCatKey);
         const labels = { known: '✅ 아는 문제로 체크', unknown: '❌ 모르는 문제로 체크', review: '⚠️ 재확인으로 체크' };
+        if (typeof r67RecordLastCheck === 'function') {
+          r67RecordLastCheck(currentCatKey, itemCatKey, cur.id, cur.text, type);
+        }
         showToast(labels[type]);
       }
 
@@ -19916,9 +20073,35 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         if (arr) arr.textContent = next ? '✕' : '↗';
       }
       window.setSidebarToolsPopupOpen = setSidebarToolsPopupOpen;
-      document.getElementById('btnToggleSidebarTools').addEventListener('click', () => setSidebarToolsPopupOpen());
+      document.getElementById('btnToggleSidebarTools').addEventListener('click', () => {
+        setSidebarToolsPopupOpen();
+        const p = document.getElementById('sidebarToolsPanel');
+        if (p && p.classList.contains('open') && typeof r64BringPopupToFront === 'function') r64BringPopupToFront(p);
+      });
       document.getElementById('btnCloseSidebarToolsPopup')?.addEventListener('click', () => setSidebarToolsPopupOpen(false));
-      document.getElementById('sidebarToolsBackdrop')?.addEventListener('click', () => setSidebarToolsPopupOpen(false));
+      (() => {
+        const panel = document.getElementById('sidebarToolsPanel');
+        const head = panel && panel.querySelector('.r64-tools-popup-head');
+        if (!panel || !head) return;
+        panel.addEventListener('mousedown', () => {
+          if (typeof r64BringPopupToFront === 'function') r64BringPopupToFront(panel);
+        });
+        let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+        head.addEventListener('mousedown', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button')) return;
+          dragging = true;
+          const r = panel.getBoundingClientRect();
+          sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top;
+          panel.style.left = ol + 'px'; panel.style.top = ot + 'px';
+          if (typeof r64BringPopupToFront === 'function') r64BringPopupToFront(panel);
+        });
+        document.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          panel.style.left = Math.max(4, Math.min(window.innerWidth - 120, ol + (e.clientX - sx))) + 'px';
+          panel.style.top = Math.max(4, Math.min(window.innerHeight - 48, ot + (e.clientY - sy))) + 'px';
+        });
+        document.addEventListener('mouseup', () => { dragging = false; });
+      })();
 
       document.getElementById('btnShuffle').addEventListener('click', () => {
         clearAllTimers();
@@ -29892,7 +30075,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function r64BringPopupToFront(el) {
       if (!el) return;
-      window.__r64TopZ = Math.max(window.__r64TopZ || 12060, 12060) + 1;
+      window.__r64TopZ = Math.max(window.__r64TopZ || 100050, 100050) + 1;
       el.style.zIndex = String(window.__r64TopZ);
     }
 
@@ -30057,7 +30240,31 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         });
       }
       const btnCloseWeb = document.getElementById('btnR62WebClose');
-      if (btnCloseWeb && popup) btnCloseWeb.addEventListener('click', () => popup.classList.remove('open'));
+      if (btnCloseWeb && popup) {
+        btnCloseWeb.addEventListener('click', () => {
+          popup.classList.remove('open');
+          const morePop = document.getElementById('r65WebMorePopover');
+          if (morePop) morePop.classList.remove('open');
+          const ifr = document.getElementById('r62WebIframe');
+          if (ifr) ifr.src = 'about:blank';
+        });
+      }
+      const btnWebMore = document.getElementById('btnR65WebMore');
+      const webMorePop = document.getElementById('r65WebMorePopover');
+      if (btnWebMore && webMorePop) {
+        btnWebMore.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opened = webMorePop.classList.toggle('open');
+          btnWebMore.classList.toggle('active', opened);
+          if (opened) r62RenderWebPresets();
+        });
+        document.addEventListener('click', (e) => {
+          if (webMorePop.classList.contains('open') && !webMorePop.contains(e.target) && e.target !== btnWebMore) {
+            webMorePop.classList.remove('open');
+            btnWebMore.classList.remove('active');
+          }
+        });
+      }
 
       const btnMinWeb = document.getElementById('btnR62WebMinimize');
       if (btnMinWeb && popup) btnMinWeb.addEventListener('click', () => popup.classList.toggle('minimized'));
@@ -30241,10 +30448,136 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       r62RefreshChunkScopeBanner();
     }
 
+
+    /* =========================================================
+       ROUND 67: 과목별 마지막 머문 단어 · 마지막 체크 단어 기록 & 자동 이어하기 토글
+       ========================================================= */
+    const R67_LAST_MAP_KEY = 'signStudyLastWordMap_v1';
+    const R67_AUTO_RESUME_KEY = 'signStudyAutoResume_v1';
+    let r67LastStudyMap = {};
+    let r67AutoResumeEnabled = true;
+    let r67SuppressNextStaySave = false;
+
+    function r67LoadState() {
+      try {
+        r67LastStudyMap = JSON.parse(safeStorage.get(R67_LAST_MAP_KEY, '{}') || '{}') || {};
+      } catch (_) { r67LastStudyMap = {}; }
+      const rawAuto = safeStorage.get(R67_AUTO_RESUME_KEY, 'true');
+      r67AutoResumeEnabled = (rawAuto !== 'false');
+      const chk = document.getElementById('chkR67AutoResume');
+      if (chk) chk.checked = r67AutoResumeEnabled;
+    }
+
+    function r67SaveState() {
+      safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
+      safeStorage.set(R67_AUTO_RESUME_KEY, String(r67AutoResumeEnabled));
+      try {
+        const uid = currentUserId || '게스트';
+        const prof = ensureProfile(uid);
+        prof.lastStudyMap = r67LastStudyMap;
+        prof.autoResumeLastWord = r67AutoResumeEnabled;
+        saveAllProfiles();
+      } catch (_) {}
+    }
+
+    window.r67RecordLastStay = function(catKey, itemCatKey, id, text, seqNo) {
+      if (!catKey || r67SuppressNextStaySave) {
+        r67SuppressNextStaySave = false;
+        return;
+      }
+      const shortWord = (typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '';
+      const rec = r67LastStudyMap[catKey] || {};
+      rec.stay = { itemCatKey: itemCatKey || catKey, id, text: shortWord, seqNo: seqNo || id, ts: Date.now() };
+      r67LastStudyMap[catKey] = rec;
+      safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
+      r67RenderLastStudyBar();
+    };
+
+    window.r67RecordLastCheck = function(catKey, itemCatKey, id, text, status) {
+      if (!catKey) return;
+      const shortWord = (typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '';
+      const rec = r67LastStudyMap[catKey] || {};
+      rec.check = { itemCatKey: itemCatKey || catKey, id, text: shortWord, status, ts: Date.now() };
+      r67LastStudyMap[catKey] = rec;
+      r67SaveState();
+      r67RenderLastStudyBar();
+    };
+
+    window.r67RenderLastStudyBar = function() {
+      const stayBtn = document.getElementById('btnR67JumpLastStay');
+      const chkBtn = document.getElementById('btnR67JumpLastCheck');
+      if (!stayBtn) return;
+      const rec = r67LastStudyMap[currentCatKey] || {};
+      const stay = rec.stay;
+      const chk = rec.check;
+
+      if (stay) {
+        stayBtn.textContent = `📍 머문 #${stay.seqNo || stay.id} ${stay.text}`;
+        stayBtn.title = `마지막 머문 단어: #${stay.seqNo || stay.id} ${stay.text}` + (chk ? ` / 마지막 체크: #${chk.id} ${chk.text}` : '') + ' (클릭 시 이동)';
+        stayBtn.disabled = false;
+      } else if (chk) {
+        stayBtn.textContent = `✓ 체크 #${chk.id} ${chk.text}`;
+        stayBtn.title = `마지막 체크 단어: #${chk.id} ${chk.text} (클릭 시 이동)`;
+        stayBtn.disabled = false;
+      } else {
+        stayBtn.textContent = '📍 마지막 학습: 기록 없음';
+        stayBtn.title = '이 과목에서 아직 학습 기록이 없습니다';
+        stayBtn.disabled = true;
+      }
+
+      if (chkBtn) {
+        if (chk && (!stay || stay.id !== chk.id || stay.itemCatKey !== chk.itemCatKey)) {
+          chkBtn.style.display = 'inline-flex';
+          chkBtn.textContent = `✓ ${chk.text}`;
+          chkBtn.title = `마지막 체크 단어(#${chk.id} ${chk.text})로 바로 이동`;
+        } else {
+          chkBtn.style.display = 'none';
+        }
+      }
+    };
+
+    window.r67ApplyAutoResumeForCurrentCategory = function() {
+      if (!r67AutoResumeEnabled || !Array.isArray(activeList) || activeList.length === 0) return;
+      const rec = r67LastStudyMap[currentCatKey];
+      if (!rec) return;
+      const target = rec.stay || rec.check;
+      if (!target) return;
+      const idx = activeList.findIndex(w => w.id === target.id && getItemCatKey(w) === (target.itemCatKey || currentCatKey));
+      if (idx > 0) {
+        currentIndex = idx;
+        r67SuppressNextStaySave = true;
+      }
+    };
+
+    function initRound67LastStudy() {
+      r67LoadState();
+      const chk = document.getElementById('chkR67AutoResume');
+      if (chk) {
+        chk.addEventListener('change', () => {
+          r67AutoResumeEnabled = chk.checked;
+          r67SaveState();
+          showToast(r67AutoResumeEnabled ? '📍 과목 이동 시 마지막 학습 단어로 자동 이어하기 ON' : '📍 자동 이어하기 OFF (항상 1번부터 시작)');
+        });
+      }
+      document.getElementById('btnR67JumpLastStay')?.addEventListener('click', () => {
+        const rec = r67LastStudyMap[currentCatKey] || {};
+        const target = rec.stay || rec.check;
+        if (!target) return;
+        jumpToWord(target.id, target.itemCatKey || null);
+      });
+      document.getElementById('btnR67JumpLastCheck')?.addEventListener('click', () => {
+        const rec = r67LastStudyMap[currentCatKey] || {};
+        if (!rec.check) return;
+        jumpToWord(rec.check.id, rec.check.itemCatKey || null);
+      });
+      r67RenderLastStudyBar();
+    }
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initRound62Upgrades);
+      document.addEventListener('DOMContentLoaded', () => { initRound62Upgrades(); initRound67LastStudy(); });
     } else {
       initRound62Upgrades();
+      initRound67LastStudy();
     }
   })();
 
@@ -30584,46 +30917,51 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
   <!-- =========================================================
        Round 62: 외부 웹 멀티태스킹 플로팅 팝업 (유튜브 · 수어사전 · 자유 URL)
        ========================================================= -->
-  <div class="r62-web-popup" id="r62WebPopup" role="dialog" aria-label="외부 웹 멀티태스킹 팝업">
+  <div class="r62-web-popup" id="r62WebPopup" role="dialog" aria-label="플로팅 웹/영상 창">
     <div class="r62-web-head" id="r62WebPopupDragHandle">
-      <div class="r62-web-title" id="r62WebPopupTitle">🌐 멀티태스킹 웹 팝업</div>
+      <div class="r62-web-title" id="r62WebPopupTitle">🌐 웹 · 영상</div>
       <div class="r62-web-head-actions">
-        <button type="button" class="r62-web-head-btn active" id="btnR64WebPin" title="항상 모든 창 위에 표시 (켜짐/꺼짐)">📌</button>
-        <button type="button" class="r62-web-head-btn" data-r64-size="sm" title="작은 크기 (380×440)">S</button>
-        <button type="button" class="r62-web-head-btn" data-r64-size="md" title="보통 크기 (520×620)">M</button>
-        <button type="button" class="r62-web-head-btn" data-r64-size="lg" title="큰 크기 (760×740)">L</button>
-        <label style="display:inline-flex; align-items:center; gap:2px; font-size:0.66rem; color:var(--text-muted);" title="팝업 투명도 조절">
-          <input type="range" id="r62WebOpacityRange" min="45" max="100" value="100" style="width:42px; accent-color:var(--accent);">
-        </label>
-        <button type="button" class="r62-web-head-btn" id="btnR62WebSideWindow" title="현재 주소/검색어를 우측 독립 브라우저 창으로 열기">🪟</button>
+        <button type="button" class="r62-web-head-btn active" id="btnR64WebPin" title="항상 모든 창 위에 표시">📌</button>
+        <button type="button" class="r62-web-head-btn" id="btnR65WebMore" title="추가 기능 (크기 · 투명도 · 독립창 · 즐겨찾기)">⋯</button>
         <button type="button" class="r62-web-head-btn" id="btnR62WebMinimize" title="최소화 / 펼치기">_</button>
-        <button type="button" class="r62-web-head-btn" id="btnR62WebClose" title="닫기">✕</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebClose" title="닫기 (영상 정지)">✕</button>
       </div>
     </div>
     <div class="r62-web-toolbar">
-      <input type="text" id="r62WebUrlInput" class="r62-web-url-input" placeholder="검색어 또는 유튜브/웹 링크 입력 후 Enter" autocomplete="off" spellcheck="false">
-      <button type="button" class="r62-web-head-btn" id="btnR62WebGo" style="background:var(--accent); color:#fff; border-color:var(--accent);">검색/열기</button>
-      <button type="button" class="r62-web-head-btn" id="btnR62WebAddBm" title="현재 주소를 즐겨찾기에 저장">⭐</button>
+      <input type="text" id="r62WebUrlInput" class="r62-web-url-input" placeholder="유튜브 영상 링크 또는 URL 입력 (Enter)" autocomplete="off" spellcheck="false">
+      <button type="button" class="r62-web-head-btn" id="btnR62WebGo" style="background:var(--accent); color:#fff; border-color:var(--accent);">열기</button>
     </div>
-    <div class="r64-web-search-bar">
-      <button type="button" class="r64-web-search-btn" id="btnR64SearchGoogle">🔍 구글</button>
-      <button type="button" class="r64-web-search-btn" id="btnR64SearchYoutube">▶️ 유튜브</button>
-      <button type="button" class="r64-web-search-btn" id="btnR64SearchNaver">🟢 네이버</button>
-      <button type="button" class="r64-web-search-btn" id="btnR64SearchWiki">📖 위키(내부)</button>
-      <button type="button" class="r64-web-search-btn" id="btnR62WebCurWordSldict">🇰🇷 현재단어 수어사전</button>
-      <button type="button" class="r64-web-search-btn" id="btnR62WebCurWordYt">📺 현재단어 유튜브</button>
+    <div class="r65-web-more-popover" id="r65WebMorePopover">
+      <div class="r65-web-more-row">
+        <span>창 크기</span>
+        <div class="r65-web-more-btns">
+          <button type="button" class="r62-web-head-btn" data-r64-size="sm">작게</button>
+          <button type="button" class="r62-web-head-btn" data-r64-size="md">보통</button>
+          <button type="button" class="r62-web-head-btn" data-r64-size="lg">크게</button>
+        </div>
+      </div>
+      <div class="r65-web-more-row">
+        <span>투명도</span>
+        <input type="range" id="r62WebOpacityRange" min="45" max="100" value="100" style="width:120px; accent-color:var(--accent);">
+      </div>
+      <div class="r65-web-more-btns">
+        <button type="button" class="r62-web-head-btn" id="btnR62WebSideWindow">🪟 독립창</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebAddBm">⭐ 즐겨찾기 추가</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebCurWordSldict">📖 현재단어 수어사전</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebCurWordYt">📺 현재단어 유튜브</button>
+      </div>
+      <div class="r62-web-presets" id="r62WebPresetsBar"></div>
     </div>
-    <div class="r62-web-presets" id="r62WebPresetsBar"></div>
     <div class="r62-web-body">
       <div class="r64-web-blocked-card" id="r64WebBlockedCard">
-        <div style="font-size:1.35rem;">🪟</div>
-        <div id="r64WebBlockedMsg" style="font-size:0.82rem; font-weight:700; line-height:1.5; max-width:340px;">
-          유튜브·구글·네이버는 사이트 보안 정책(X-Frame-Options)으로 내부 프레임이 차단되어 우측 독립 창으로 바로 열었습니다.
+        <div style="font-size:1.3rem;">🪟</div>
+        <div id="r64WebBlockedMsg" style="font-size:0.8rem; font-weight:700; line-height:1.45; max-width:320px;">
+          해당 사이트는 보안 정책으로 내부 표시가 차단되어 우측 독립 창으로 열었습니다.
         </div>
-        <div style="font-size:0.74rem; color:#94a3b8; max-width:340px; line-height:1.45;">
-          유튜브 <b>개별 영상 링크(youtu.be/... 또는 watch?v=...)</b>나 <b>위키백과</b>는 이 창 안에서 바로 재생·조회됩니다.
+        <div style="font-size:0.72rem; color:#94a3b8; max-width:320px; line-height:1.4;">
+          유튜브 <b>영상 링크(youtu.be/... 또는 watch?v=...)</b>를 붙여넣으면 이 창에서 바로 재생됩니다.
         </div>
-        <button type="button" class="r62-web-head-btn" id="btnR64ReopenSideWin" style="background:var(--accent); color:#fff; border-color:var(--accent); height:30px; padding:0 12px;">🪟 독립 창 다시 열기</button>
+        <button type="button" class="r62-web-head-btn" id="btnR64ReopenSideWin" style="background:var(--accent); color:#fff; border-color:var(--accent); height:28px; padding:0 12px;">🪟 독립 창 다시 열기</button>
       </div>
       <iframe id="r62WebIframe" class="r62-web-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="외부 웹 뷰어"></iframe>
     </div>
