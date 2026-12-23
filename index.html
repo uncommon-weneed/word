@@ -8,6 +8,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.json">
+  <script>
+    window.__r80DeferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      window.__r80DeferredInstallPrompt = e;
+      if (typeof window.__r80SyncPwaInstallUI === "function") window.__r80SyncPwaInstallUI();
+    });
+    window.addEventListener("appinstalled", function() {
+      window.__r80DeferredInstallPrompt = null;
+      window.__r80PwaInstalled = true;
+      if (typeof window.__r80SyncPwaInstallUI === "function") window.__r80SyncPwaInstallUI();
+    });
+  </script>
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231e1b4b%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%234338ca%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230ea5e9%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27gold%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23fef08a%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20rx%3D%2713.5%27%20fill%3D%27none%27%20stroke%3D%27url%28%23gold%29%27%20stroke-opacity%3D%270.45%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M13%2043%20C20%2039%2027%2040%2032%2045%20C37%2040%2044%2039%2051%2043%20L51%2049%20C44%2045.5%2037%2046%2032%2051%20C27%2046%2020%2045.5%2013%2049%20Z%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.92%27%2F%3E%3Cpath%20d%3D%27M32%2014%20C34.2%2014%2035.8%2015.6%2035.8%2017.8%20L35.8%2027.5%20L39.2%2021.5%20C40.2%2019.7%2042.5%2019.2%2044.1%2020.3%20C45.6%2021.3%2046%2023.4%2045%2025%20L39.6%2034.8%20C38.1%2037.5%2035.3%2039.2%2032.1%2039.2%20C27.4%2039.2%2023.6%2035.4%2023.6%2030.7%20L23.6%2021.2%20C23.6%2019.3%2025.1%2017.8%2027%2017.8%20C28.4%2017.8%2029.6%2018.7%2030%2020%20L30%2017.8%20C30%2015.6%2030.8%2014%2032%2014%20Z%27%20fill%3D%27url%28%23gold%29%27%2F%3E%3Ccircle%20cx%3D%2747.5%27%20cy%3D%2715.5%27%20r%3D%272.3%27%20fill%3D%27%23fef08a%27%2F%3E%3C%2Fsvg%3E">
   <style>
@@ -12712,7 +12725,12 @@
       margin: 0 !important;
     }
 
-    /* 5) 수어단어/단어장 표시 드롭다운(.study-mode-picker) 및 상단 스테이지 바 칸정렬 완벽 교정 */
+    /* 5) R79: 불필요한 이어하기·앞뒤로가기 버튼 제거 + 상단 단어목록 줄(.stage-top-bar) 겹침 원천 차단 */
+    #btnResumePrevSession,
+    .stage-top-bar .cat-history-nav,
+    .cat-picker-nav-row .cat-history-nav {
+      display: none !important;
+    }
     .stage-top-bar {
       display: flex !important;
       align-items: center !important;
@@ -12722,7 +12740,36 @@
       overflow: visible !important;
       position: relative !important;
       z-index: 30 !important;
+      width: 100% !important;
+      min-height: 34px !important;
       box-sizing: border-box !important;
+    }
+    .stage-top-bar .stage-nav-left,
+    .stage-top-bar .mode-status-group {
+      position: static !important;
+      transform: none !important;
+      margin: 0 !important;
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+    }
+    .stage-top-bar #btnToggleWordList {
+      position: static !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      margin: 0 !important;
+    }
+    html[data-layout="mobile"] .stage-top-bar {
+      padding: 2px 0 !important;
+      gap: 6px !important;
+    }
+    html[data-layout="mobile"] .stage-top-bar .study-mode-picker {
+      position: relative !important;
+      flex: 0 0 auto !important;
+      margin: 0 !important;
+    }
+    html[data-layout="mobile"] .stage-top-bar .mode-status-group {
+      justify-content: flex-end !important;
+      overflow: hidden !important;
     }
     .stage-nav-left,
     .mode-status-group {
@@ -13910,6 +13957,14 @@
             <div class="action-grid-2" style="margin-top:6px;">
               <button type="button" id="btnToolResetCatHistory" class="btn-secondary" style="font-size:0.8rem;">🧹 현재 과목 체크 횟수 초기화</button>
               <button type="button" id="btnToolResetAllHistory" class="btn-secondary" style="font-size:0.8rem; color:var(--unknown); border-color:var(--unknown-border);">🔄 전체 체크 횟수·오늘 로그 초기화</button>
+            </div>
+          </div>
+
+          <div class="setting-group" id="r80PwaInstallGroup">
+            <div class="setting-group-title">📲 앱으로 설치하기 (PWA)</div>
+            <button type="button" id="btnR80InstallPwa" class="btn-primary" style="width:100%; font-size:0.85rem; padding:10px 14px;">📲 홈 화면에 앱 설치하기</button>
+            <div id="r80PwaInstallStatus" style="margin-top:7px; font-size:0.75rem; color:var(--text-muted); line-height:1.45;">
+              설치 가능 상태를 확인하는 중...
             </div>
           </div>
         </div>
@@ -15602,6 +15657,36 @@
 
     let selectedLogDate = '';
 
+    function r80ResolveBaseCatName(ck, fallbackTitle) {
+      const cat = CATEGORIES[ck];
+      if (cat && typeof parseCategoryHierarchyMeta === 'function') {
+        try {
+          const meta = parseCategoryHierarchyMeta(ck, cat);
+          if (meta && meta.baseName) return String(meta.baseName).trim();
+        } catch (_) {}
+      }
+      const raw = String((cat && cat.title) || fallbackTitle || ck || '').trim();
+      const stripped = raw.replace(/\s*\d+\s*$/, '').trim();
+      return stripped || raw || ck;
+    }
+
+    function r80BuildUnifiedCatOffsets() {
+      const offsetsByCatKey = {};
+      const baseCursor = {};
+      const orderedKeys = (Array.isArray(CATEGORY_ORDER) && CATEGORY_ORDER.length)
+        ? CATEGORY_ORDER
+        : Object.keys(CATEGORIES || {});
+      orderedKeys.forEach(ck => {
+        const cat = CATEGORIES[ck];
+        if (!cat || !Array.isArray(cat.rawData)) return;
+        const base = r80ResolveBaseCatName(ck, cat.title);
+        const cur = baseCursor[base] || 0;
+        offsetsByCatKey[ck] = cur;
+        baseCursor[base] = cur + cat.rawData.length;
+      });
+      return offsetsByCatKey;
+    }
+
     function buildTodayLogGroupsMarkup(container, closeModalOnClick = false, targetDateStr = null) {
       if (!container) return 0;
       const prof = getCurrentUserProfile();
@@ -15625,12 +15710,43 @@
         return 0;
       }
 
-      const iconMap = { known: '✅', unknown: '❌', review: '⚠️' };
-      let totalUnique = 0;
+      // Round 80: 앞의 과목명이 같은 카테고리(예: 법률 1~4 -> 법률)를 하나로 통합하고 전체 통합 기본 번호순으로 정렬
+      const offsetsByCatKey = r80BuildUnifiedCatOffsets();
+      const mergedOrder = [];
+      const mergedMap = new Map();
 
       catKeys.forEach(ck => {
         const grp = todayMap[ck];
-        const items = grp.items || [];
+        const baseName = r80ResolveBaseCatName(ck, grp.catTitle);
+        if (!mergedMap.has(baseName)) {
+          const entry = { baseName, catKeys: [], items: [] };
+          mergedMap.set(baseName, entry);
+          mergedOrder.push(entry);
+        }
+        const targetGrp = mergedMap.get(baseName);
+        if (!targetGrp.catKeys.includes(ck)) targetGrp.catKeys.push(ck);
+
+        const baseOffset = offsetsByCatKey[ck] || 0;
+        const srcTitle = (CATEGORIES[ck] && CATEGORIES[ck].title) || grp.catTitle || ck;
+        (grp.items || []).forEach(it => {
+          const localId = Number(it.id) || 0;
+          const unifiedNo = baseOffset + localId;
+          targetGrp.items.push({
+            ...it,
+            _srcCatKey: ck,
+            _srcCatTitle: srcTitle,
+            _unifiedNo: unifiedNo
+          });
+        });
+      });
+
+      const iconMap = { known: '✅', unknown: '❌', review: '⚠️' };
+      let totalUnique = 0;
+
+      mergedOrder.forEach(mGrp => {
+        // 전체 통합 기본 번호순(오름차순) 정렬
+        mGrp.items.sort((a, b) => (a._unifiedNo - b._unifiedNo) || ((Number(a.id) || 0) - (Number(b.id) || 0)));
+        const items = mGrp.items;
         totalUnique += items.length;
 
         const grpEl = document.createElement('div');
@@ -15638,7 +15754,7 @@
 
         const head = document.createElement('div');
         head.className = 'today-log-group-head';
-        head.innerHTML = `<span>📂 ${escapeHtml(grp.catTitle || ck)}</span>`;
+        head.innerHTML = `<span>📂 ${escapeHtml(mGrp.baseName)}</span>`;
         const headRight = document.createElement('div');
         headRight.style.cssText = 'display:flex; align-items:center; gap:6px;';
         const cntSpan = document.createElement('span');
@@ -15648,9 +15764,9 @@
         catStudyBtn.type = 'button';
         catStudyBtn.className = 'mini-btn';
         catStudyBtn.textContent = '▶ 이 과목만 복습';
-        catStudyBtn.title = `${dateKey}에 학습한 [${grp.catTitle || ck}] 단어만 다시 학습`;
+        catStudyBtn.title = `${dateKey}에 학습한 [${mGrp.baseName}] 단어만 다시 학습`;
         catStudyBtn.addEventListener('click', () => {
-          startDateLogStudy(dateKey, { shuffle: false, filterCatKey: ck });
+          startDateLogStudy(dateKey, { shuffle: false, filterCatKey: mGrp.catKeys, filterLabel: mGrp.baseName });
           if (closeModalOnClick) {
             document.getElementById('todayLogModal').classList.remove('open');
           }
@@ -15668,12 +15784,12 @@
           btn.type = 'button';
           btn.className = `today-log-chip st-${it.status || 'known'}`;
           const terms = parseWordTerms(it.text || '');
-          const shortName = terms[0] || it.text || `#${it.id}`;
+          const shortName = terms[0] || it.text || `#${it._unifiedNo}`;
           const cntSuffix = it.count > 1 ? ` (${it.count}회)` : '';
-          btn.textContent = `${iconMap[it.status] || '•'} #${it.id} ${shortName}${cntSuffix}`;
-          btn.title = `${grp.catTitle || ck} #${it.id} ${it.text} — 클릭 시 해당 단어로 이동`;
+          btn.textContent = `${iconMap[it.status] || '•'} #${it._unifiedNo} ${shortName}${cntSuffix}`;
+          btn.title = `${mGrp.baseName} #${it._unifiedNo} ${it.text} (${it._srcCatTitle} #${it.id}) — 클릭 시 해당 단어로 이동`;
           btn.addEventListener('click', () => {
-            jumpToCategoryWord(ck, it.id);
+            jumpToCategoryWord(it._srcCatKey, it.id);
             if (closeModalOnClick) {
               document.getElementById('todayLogModal').classList.remove('open');
             }
@@ -15927,8 +16043,10 @@
       const seen = new Set();
       const rawRefs = [];
 
+      const filterSet = Array.isArray(filterCatKey) ? new Set(filterCatKey) : null;
+      const matchesFilter = (ck) => !filterCatKey || (filterSet ? filterSet.has(ck) : ck === filterCatKey);
       const dayMap = (prof.dailyWordLog && prof.dailyWordLog[dateStr]) ? prof.dailyWordLog[dateStr] : {};
-      const catKeys = Object.keys(dayMap).filter(ck => !filterCatKey || ck === filterCatKey);
+      const catKeys = Object.keys(dayMap).filter(matchesFilter);
       catKeys.sort((a, b) => {
         const ia = CATEGORY_ORDER.indexOf(a);
         const ib = CATEGORY_ORDER.indexOf(b);
@@ -15937,13 +16055,15 @@
       catKeys.forEach(ck => {
         const grp = dayMap[ck];
         if (!grp || !Array.isArray(grp.items)) return;
-        grp.items.forEach(it => {
-          const wKey = `${ck}_${it.id}`;
-          if (!seen.has(wKey)) {
-            seen.add(wKey);
-            rawRefs.push({ catKey: ck, id: Number(it.id), fallbackText: it.text || '' });
-          }
-        });
+        [...grp.items]
+          .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0))
+          .forEach(it => {
+            const wKey = `${ck}_${it.id}`;
+            if (!seen.has(wKey)) {
+              seen.add(wKey);
+              rawRefs.push({ catKey: ck, id: Number(it.id), fallbackText: it.text || '' });
+            }
+          });
       });
 
       // 구버전 기록(wordHistory에만 있고 dailyWordLog가 비어 있는 날짜) 보조 복원
@@ -15956,7 +16076,7 @@
           if (lastUnderscore <= 0) return;
           const ck = wKey.slice(0, lastUnderscore);
           const wid = parseInt(wKey.slice(lastUnderscore + 1), 10);
-          if (filterCatKey && ck !== filterCatKey) return;
+          if (!matchesFilter(ck)) return;
           if (!isNaN(wid) && !seen.has(wKey)) {
             seen.add(wKey);
             rawRefs.push({ catKey: ck, id: wid, fallbackText: '' });
@@ -15991,7 +16111,7 @@
 
     function startDateLogStudy(dateStr, options = {}) {
       const targetDate = dateStr || getTodayDateStr();
-      const { shuffle = false, filterCatKey = null } = options;
+      const { shuffle = false, filterCatKey = null, filterLabel = '' } = options;
       const items = collectDateLogWords(targetDate, filterCatKey);
       if (items.length === 0) {
         showToast(`${targetDate}에 다시 학습할 단어가 없습니다.`);
@@ -16012,7 +16132,8 @@
       isRevealed = (studyType === 'VOCAB');
 
       const shortDate = targetDate === getTodayDateStr() ? '오늘' : targetDate;
-      const catSuffix = filterCatKey && CATEGORIES[filterCatKey] ? ` · ${CATEGORIES[filterCatKey].title}` : '';
+      const resolvedCatLabel = filterLabel || (!Array.isArray(filterCatKey) && filterCatKey && CATEGORIES[filterCatKey] ? CATEGORIES[filterCatKey].title : '');
+      const catSuffix = resolvedCatLabel ? ` · ${resolvedCatLabel}` : '';
       updateModeBadge(`📅 ${shortDate}${catSuffix} 복습 (${activeList.length})`, 'CUSTOM');
       updateCard();
       renderSidebar();
@@ -27987,7 +28108,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function openDateLogAsDedicatedTab(dateStr, options = {}) {
       const targetDate = dateStr || getTodayDateStr();
-      const { shuffle = false, filterCatKey = null } = options;
+      const { shuffle = false, filterCatKey = null, filterLabel = '' } = options;
       const items = collectDateLogWords(targetDate, filterCatKey);
       if (items.length === 0) {
         showToast(`${targetDate}에 다시 학습할 단어가 없습니다.`);
@@ -27995,8 +28116,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       const shortDate = targetDate === getTodayDateStr() ? '오늘' : targetDate.slice(5);
-      const catSuffix = filterCatKey && CATEGORIES[filterCatKey] ? `·${CATEGORIES[filterCatKey].title}` : '';
-      const tabKey = `date_tab_${targetDate}_${filterCatKey || 'all'}`;
+      const resolvedCatLabel = filterLabel || (!Array.isArray(filterCatKey) && filterCatKey && CATEGORIES[filterCatKey] ? CATEGORIES[filterCatKey].title : '');
+      const catSuffix = resolvedCatLabel ? `·${resolvedCatLabel}` : '';
+      const filterKeyPart = Array.isArray(filterCatKey) ? (resolvedCatLabel || filterCatKey.join(',')) : (filterCatKey || 'all');
+      const tabKey = `date_tab_${targetDate}_${filterKeyPart}`;
       const tabTitle = `📅 ${shortDate}${catSuffix} (${items.length})`;
 
       // 기존에 보고 있던 탭 상태를 먼저 저장해 절대 겹치지 않게 보호!
@@ -32772,10 +32895,21 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     }
 
+    // R79: 카테고리 + 정렬방식(기본순/조회순/수형순)별 완전 독립 저장 키 생성
+    function r79GetScopedStudyKey(catKey) {
+      if (!catKey) return '';
+      const ck = String(catKey);
+      // vsort::view::... / vsort::hand::... / vsort::default::... 는 이미 정렬+묶음번호가 키에 포함됨
+      if (ck.startsWith('vsort::')) return ck;
+      const sm = (typeof r59SortMode !== 'undefined' && r59SortMode && r59SortMode !== 'default') ? r59SortMode : 'default';
+      return sm === 'default' ? ck : `${ck}::sort=${sm}`;
+    }
+
     window.r67RecordLastStay = function(catKey, itemCatKey, id, text, seqNo) {
       if (!catKey) return;
+      const scopedKey = r79GetScopedStudyKey(catKey);
       // 과목 최초 진입 시 1번 단어로 기존 기록을 덮어쓰지 않도록 1회 보호
-      if (r67SkipInitialStayForCat === catKey) {
+      if (r67SkipInitialStayForCat === scopedKey || r67SkipInitialStayForCat === catKey) {
         r67SkipInitialStayForCat = null;
         r67RenderLastStudyBar();
         return;
@@ -32784,15 +32918,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const effItemCat = itemCatKey || catKey;
       const oid = r76GetItemOid(effItemCat, id);
       const entry = { itemCatKey: effItemCat, id, text: shortWord, seqNo: seqNo || id, oid, ts: Date.now() };
-      const rec = r67LastStudyMap[catKey] || {};
+      const rec = r67LastStudyMap[scopedKey] || {};
       rec.stay = entry;
-      r67LastStudyMap[catKey] = rec;
-      const grpKey = r76GetGroupMapKey(catKey);
-      if (grpKey) {
-        const gRec = r67LastStudyMap[grpKey] || {};
-        gRec.stay = entry;
-        r67LastStudyMap[grpKey] = gRec;
-      }
+      r67LastStudyMap[scopedKey] = rec;
       clearTimeout(window._r70StaySaveTimer);
       window._r70StaySaveTimer = setTimeout(() => {
         safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
@@ -32802,34 +32930,24 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     window.r67RecordLastCheck = function(catKey, itemCatKey, id, text, status, seqNo) {
       if (!catKey) return;
+      const scopedKey = r79GetScopedStudyKey(catKey);
       const shortWord = r76PrimaryTerm(text);
       const effItemCat = itemCatKey || catKey;
       const oid = r76GetItemOid(effItemCat, id);
       const entry = { itemCatKey: effItemCat, id, text: shortWord, status, seqNo: seqNo || id, oid, ts: Date.now() };
-      const rec = r67LastStudyMap[catKey] || {};
+      const rec = r67LastStudyMap[scopedKey] || {};
       rec.check = entry;
-      r67LastStudyMap[catKey] = rec;
-      const grpKey = r76GetGroupMapKey(catKey);
-      if (grpKey) {
-        const gRec = r67LastStudyMap[grpKey] || {};
-        gRec.check = entry;
-        r67LastStudyMap[grpKey] = gRec;
-      }
+      r67LastStudyMap[scopedKey] = rec;
       r67SaveState();
       r67RenderLastStudyBar();
     };
 
     function r76ResolveLastRecForCurrent() {
-      const direct = r67LastStudyMap[currentCatKey] || {};
-      const grpKey = r76GetGroupMapKey(currentCatKey);
-      const grp = grpKey ? (r67LastStudyMap[grpKey] || {}) : {};
-      const pick = (a, b) => {
-        if (a && b) return Number(b.ts || 0) > Number(a.ts || 0) ? b : a;
-        return a || b || null;
-      };
+      const scopedKey = r79GetScopedStudyKey(currentCatKey);
+      const direct = r67LastStudyMap[scopedKey] || {};
       return {
-        stay: pick(direct.stay, grp.stay),
-        check: pick(direct.check, grp.check)
+        stay: direct.stay || null,
+        check: direct.check || null
       };
     }
 
@@ -32837,8 +32955,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const stayBtn = document.getElementById('btnR67JumpLastStay');
       const chkBtn = document.getElementById('btnR67JumpLastCheck');
       if (!stayBtn) return;
+      const scopedKey = r79GetScopedStudyKey(currentCatKey);
       const rec = r76ResolveLastRecForCurrent();
-      const snap = r67SessionSnapshot[currentCatKey];
+      const snap = r67SessionSnapshot[scopedKey] || r67SessionSnapshot[currentCatKey];
       const stay = snap || rec.stay;
       const chk = rec.check;
 
@@ -32867,12 +32986,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     };
 
-    // 과목 로드 시 자동 이동 없이 이전 마지막 머문 단어 스냅샷만 보존
+    // R79: 과목+정렬(기본/조회/수형)별 독립 저장된 마지막 머문 단어로 자동 위치 복원
     window.r67ApplyAutoResumeForCurrentCategory = function() {
-      const rec = r67LastStudyMap[currentCatKey];
-      if (rec && rec.stay) {
-        r67SessionSnapshot[currentCatKey] = { ...rec.stay };
-        r67SkipInitialStayForCat = currentCatKey;
+      const scopedKey = r79GetScopedStudyKey(currentCatKey);
+      const rec = r67LastStudyMap[scopedKey];
+      const target = rec && (rec.stay || rec.check);
+      if (target) {
+        r67SessionSnapshot[scopedKey] = { ...target };
+        r67SkipInitialStayForCat = scopedKey;
+        if (typeof window.r76FindWordIndexInList === 'function' && Array.isArray(activeList) && activeList.length > 0) {
+          const foundIdx = window.r76FindWordIndexInList(activeList, target);
+          if (foundIdx >= 0 && foundIdx < activeList.length) {
+            currentIndex = foundIdx;
+          }
+        }
       }
     };
 
@@ -33577,6 +33704,77 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         updateCard.__r77Wrapped = true;
       }
       window.r77UpdateSidebarSummary();
+
+      // === Round 80: 설정 내 PWA 앱 설치 버튼 ===
+      (function initR80PwaInstall() {
+        const btn = document.getElementById('btnR80InstallPwa');
+        const statusEl = document.getElementById('r80PwaInstallStatus');
+        if (!btn || btn.dataset.r80Bound) return;
+        btn.dataset.r80Bound = '1';
+
+        const isIos = /iP(hone|ad|od)/i.test(navigator.userAgent || '');
+        const checkStandalone = () => Boolean(
+          window.__r80PwaInstalled ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+
+        const syncUI = () => {
+          if (checkStandalone()) {
+            btn.disabled = true;
+            btn.textContent = '✅ 이미 앱으로 설치됨';
+            if (statusEl) statusEl.textContent = '현재 홈 화면에 설치된 앱(PWA) 모드로 실행 중입니다.';
+            return;
+          }
+          btn.disabled = false;
+          if (window.__r80DeferredInstallPrompt) {
+            btn.textContent = '📲 홈 화면에 앱 설치하기';
+            if (statusEl) statusEl.textContent = '바로 설치할 수 있습니다. 위 버튼을 눌러 홈 화면에 앱을 추가하세요.';
+          } else if (isIos) {
+            btn.textContent = '📲 아이폰(iOS) 앱 설치 방법 보기';
+            if (statusEl) statusEl.textContent = '아이폰 Safari 하단 공유 버튼(□↑) → [홈 화면에 추가]를 선택하면 앱으로 설치됩니다.';
+          } else {
+            btn.textContent = '📲 홈 화면에 앱 설치하기';
+            if (statusEl) statusEl.textContent = '버튼을 눌렀을 때 설치 창이 뜨지 않으면 브라우저 메뉴(⋮) → [앱 설치] 또는 [홈 화면에 추가]를 선택해 주세요.';
+          }
+        };
+
+        window.__r80SyncPwaInstallUI = syncUI;
+
+        btn.addEventListener('click', async () => {
+          if (checkStandalone()) {
+            showToast('✅ 이미 앱으로 설치되어 실행 중입니다.');
+            syncUI();
+            return;
+          }
+          const deferred = window.__r80DeferredInstallPrompt;
+          if (deferred && typeof deferred.prompt === 'function') {
+            try {
+              deferred.prompt();
+              const choice = await deferred.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                window.__r80DeferredInstallPrompt = null;
+                window.__r80PwaInstalled = true;
+                showToast('🎉 앱 설치를 시작합니다!');
+              } else {
+                showToast('설치가 취소되었습니다. 언제든 설정에서 다시 설치할 수 있습니다.');
+              }
+            } catch (_) {
+              showToast('브라우저 메뉴(⋮) → [앱 설치] 또는 [홈 화면에 추가]를 이용해 주세요.');
+            }
+            syncUI();
+            return;
+          }
+          if (isIos) {
+            showToast('📱 Safari 하단 공유(□↑) → [홈 화면에 추가]를 눌러 설치해 주세요.');
+          } else {
+            showToast('ℹ️ 브라우저 메뉴(⋮) → [앱 설치] 또는 [홈 화면에 추가]를 눌러 설치해 주세요.');
+          }
+          syncUI();
+        });
+
+        syncUI();
+      })();
     }
 
     if (document.readyState === 'loading') {
