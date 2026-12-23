@@ -12265,60 +12265,102 @@
       white-space: nowrap !important;
     }
 
-    /* === Round 76: 모바일 상태색상 · 단일 더보기 메뉴(⋯) · 칸넘침/줄넘음 원천 차단 === */
+    /* === Round 76~77: 초경량 앞테두리 상태색 · PC/모바일 통합 메뉴 · 칸정렬 완벽 교정 === */
+    /* 1) 연산·페인트 비용 0에 가까운 앞부분(border-left) 상태색만 적용 (그라데이션/인셋그림자 제거) */
     .word-header-card[data-word-status="known"],
     .sidebar-item[data-word-status="known"] {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
-      border-left: 3.5px solid #10b981 !important;
+      border-left: 4px solid #10b981 !important;
     }
     .word-header-card[data-word-status="unknown"],
     .sidebar-item[data-word-status="unknown"] {
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.05) 100%) !important;
-      border-left: 3.5px solid #ef4444 !important;
+      border-left: 4px solid #ef4444 !important;
     }
     .word-header-card[data-word-status="review"],
     .sidebar-item[data-word-status="review"] {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
-      border-left: 3.5px solid #f59e0b !important;
-    }
-    .sidebar-item.active[data-word-status="known"] {
-      box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.55) !important;
-    }
-    .sidebar-item.active[data-word-status="unknown"] {
-      box-shadow: inset 0 0 0 1.5px rgba(239, 68, 68, 0.55) !important;
-    }
-    .sidebar-item.active[data-word-status="review"] {
-      box-shadow: inset 0 0 0 1.5px rgba(245, 158, 11, 0.55) !important;
+      border-left: 4px solid #f59e0b !important;
     }
 
-    /* 모바일 단일 더보기 버튼 (PC에서는 숨김) */
+    /* 2) 단어 헤더 카드: PC·모바일 공통으로 신규/복습 배지 제거 + 원본·상태·5개 버튼을 단일 ⋯ 버튼으로 통합 */
+    #wordStageBadge,
+    #r62OriginPill,
+    #wordStatusBadge {
+      display: none !important;
+    }
+    .word-header-card {
+      position: relative !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .word-header-card .word-meta-row {
+      padding-right: 42px !important;
+      gap: 6px !important;
+      flex-wrap: nowrap !important;
+      overflow: hidden !important;
+      align-items: center !important;
+    }
+    .word-header-card .word-quick-icons {
+      display: none !important;
+    }
     .r76-mob-word-menu-btn {
-      display: none;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: absolute !important;
+      top: 10px !important;
+      right: 10px !important;
+      width: 32px !important;
+      height: 28px !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--border-strong, #cbd5e1) !important;
+      background: var(--bg-subtle, rgba(148, 163, 184, 0.12)) !important;
+      color: var(--text-primary, #111827) !important;
+      font-size: 1rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      cursor: pointer !important;
+      z-index: 5 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .r76-mob-word-menu-btn:hover {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent-border) !important;
+      color: var(--accent) !important;
+    }
+    html[data-layout="mobile"] .word-header-card {
+      padding: 8px 10px !important;
+    }
+    html[data-layout="mobile"] .r76-mob-word-menu-btn {
+      top: 7px !important;
+      right: 8px !important;
+      width: 30px !important;
+      height: 26px !important;
     }
     .r76-mob-word-popover {
       position: fixed;
       z-index: 9999;
-      min-width: 210px;
-      max-width: min(270px, calc(100vw - 20px));
+      min-width: 225px;
+      max-width: min(290px, calc(100vw - 20px));
       background: var(--bg-card, #ffffff);
       color: var(--text-primary, #111827);
-      border: 1px solid var(--border, #e5e7eb);
+      border: 1px solid var(--border-strong, #cbd5e1);
       border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
       padding: 8px;
       display: none;
       flex-direction: column;
       gap: 4px;
+      box-sizing: border-box;
     }
     .r76-mob-word-popover.open {
       display: flex;
     }
     .r76-mob-pop-info {
-      font-size: 0.72rem;
-      color: var(--text-muted, #6b7280);
-      padding: 5px 8px 7px;
+      font-size: 0.74rem;
+      color: var(--text-secondary, #475569);
+      padding: 6px 8px 8px;
       border-bottom: 1px solid var(--border, #e5e7eb);
-      line-height: 1.4;
+      line-height: 1.45;
       word-break: keep-all;
     }
     .r76-mob-pop-item {
@@ -12336,55 +12378,280 @@
       font-weight: 700;
       text-align: left;
       cursor: pointer;
+      box-sizing: border-box;
     }
     .r76-mob-pop-item:active,
     .r76-mob-pop-item:hover {
       background: var(--bg-subtle, rgba(99, 102, 241, 0.1));
     }
 
-    html[data-layout="mobile"] .word-header-card {
+    /* 3) PC & 모바일 통합 상단 헤더: 겹침 원천 차단 + 단일 ☰ 메뉴 팝오버 */
+    .top-header {
+      overflow: visible !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .top-header .header-left {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .top-header .header-right {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 6px !important;
+      flex: 0 0 auto !important;
+      overflow: visible !important;
+      min-width: 0 !important;
+    }
+    html[data-layout="mobile"] .top-header {
+      padding: 6px 8px !important;
+      min-height: 44px !important;
+      gap: 6px !important;
+      overflow: visible !important;
+    }
+    html[data-layout="mobile"] .top-header .brand-text {
+      display: none !important;
+    }
+    html[data-layout="mobile"] .top-header .header-right {
+      gap: 5px !important;
+      overflow: visible !important;
+    }
+    html[data-layout="mobile"] #dailyGoalPill.goal-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 2px !important;
+      max-width: 92px !important;
+      padding: 0 7px !important;
+      height: 28px !important;
+      font-size: 0.72rem !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    html[data-layout="mobile"] #cloudStatusPill.cloud-pill {
+      max-width: 72px !important;
+      height: 28px !important;
+      padding: 0 7px !important;
+      font-size: 0.71rem !important;
+    }
+    .header-more-picker {
       position: relative !important;
-      padding: 8px 10px !important;
+      flex-shrink: 0 !important;
+    }
+    #headerMorePopover.r77-unified-menu {
+      position: absolute !important;
+      top: calc(100% + 6px) !important;
+      right: 0 !important;
+      left: auto !important;
+      min-width: 215px !important;
+      max-width: calc(100vw - 16px) !important;
+      padding: 7px !important;
+      gap: 4px !important;
+      z-index: 2400 !important;
+      border-radius: 12px !important;
+      background: var(--bg-card, #ffffff) !important;
+      border: 1.5px solid var(--border-strong, #cbd5e1) !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22) !important;
+      box-sizing: border-box !important;
+    }
+    #headerMorePopover.r77-unified-menu .icon-btn {
+      width: 100% !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      padding: 0 10px !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      border-radius: 8px !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+    }
+    #headerMorePopover.r77-unified-menu .header-compare-btn {
+      justify-content: space-between !important;
+    }
+
+    /* 4) 사이드바 초슬림 요약 바 ('기타 · 조회순 #206') + 설정 접기/펼치기 */
+    .r77-sidebar-compact-bar {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      margin-bottom: 4px !important;
+    }
+    .r77-sidebar-summary-pill {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      height: 34px !important;
+      padding: 0 10px !important;
+      border-radius: 9px !important;
+      border: 1.5px solid var(--accent-border) !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      font-size: 0.8rem !important;
+      font-weight: 800 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      cursor: pointer !important;
       overflow: hidden !important;
       box-sizing: border-box !important;
     }
-    html[data-layout="mobile"] .word-header-card .word-meta-row {
-      padding-right: 40px !important;
-      gap: 5px !important;
+    .r77-sidebar-summary-pill > span {
+      display: block !important;
+      width: 100% !important;
       overflow: hidden !important;
-      flex-wrap: nowrap !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      text-align: left !important;
     }
-    /* 모바일 단어 카드에서 원본번호·신규/복습·미체크/상태 텍스트 배지 숨김 (색상 + ⋯ 팝오버로 통합) */
-    html[data-layout="mobile"] #r62OriginPill,
-    html[data-layout="mobile"] #wordStageBadge,
-    html[data-layout="mobile"] #wordStatusBadge {
-      display: none !important;
-    }
-    /* 모바일에서 개별 5개 아이콘 숨기고 단일 ⋯ 버튼으로 통합 */
-    html[data-layout="mobile"] .word-header-card .word-quick-icons {
-      display: none !important;
-    }
-    html[data-layout="mobile"] .r76-mob-word-menu-btn {
+    .r77-sidebar-cfg-btn {
+      flex: 0 0 auto !important;
+      height: 34px !important;
+      padding: 0 10px !important;
+      border-radius: 9px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: var(--bg-subtle) !important;
+      color: var(--text-primary) !important;
+      font-size: 0.76rem !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+      cursor: pointer !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      position: absolute !important;
-      top: 7px !important;
-      right: 8px !important;
-      width: 30px !important;
-      height: 26px !important;
-      border-radius: 8px !important;
-      border: 1px solid var(--border, #d1d5db) !important;
-      background: var(--bg-subtle, rgba(148, 163, 184, 0.12)) !important;
-      color: var(--text-primary, #111827) !important;
-      font-size: 0.95rem !important;
-      font-weight: 800 !important;
-      line-height: 1 !important;
-      cursor: pointer !important;
-      z-index: 4 !important;
-      padding: 0 !important;
+      box-sizing: border-box !important;
     }
-    /* 모바일 단어 목록 행: 상태 텍스트 배지·PC 팝업 버튼 숨기고 칸 넘침/겹침 완전 차단 */
+    .r77-sidebar-cfg-btn[aria-expanded="true"] {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #fff !important;
+    }
+    .r77-sidebar-collapsible {
+      display: none !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      padding: 8px !important;
+      margin-bottom: 4px !important;
+      border-radius: 10px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--bg-subtle) !important;
+      box-sizing: border-box !important;
+    }
+    .r77-sidebar-collapsible.open {
+      display: flex !important;
+    }
+    .r77-sidebar-collapsible .r73-unified-bar {
+      margin: 0 !important;
+    }
+
+    /* 5) 수어단어/단어장 표시 드롭다운(.study-mode-picker) 및 상단 스테이지 바 칸정렬 완벽 교정 */
+    .stage-top-bar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      flex-wrap: nowrap !important;
+      overflow: visible !important;
+      position: relative !important;
+      z-index: 30 !important;
+      box-sizing: border-box !important;
+    }
+    .stage-nav-left,
+    .mode-status-group {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      min-width: 0 !important;
+      flex-shrink: 1 !important;
+    }
+    .study-mode-picker {
+      position: relative !important;
+      flex-shrink: 0 !important;
+      z-index: 40 !important;
+    }
+    .study-mode-trigger {
+      height: 32px !important;
+      min-height: 32px !important;
+      padding: 0 10px !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+    }
+    .study-mode-popover.mode-pills {
+      position: absolute !important;
+      top: calc(100% + 6px) !important;
+      left: 0 !important;
+      right: auto !important;
+      width: 220px !important;
+      min-width: 210px !important;
+      max-width: calc(100vw - 24px) !important;
+      padding: 6px !important;
+      gap: 4px !important;
+      z-index: 1500 !important;
+      box-sizing: border-box !important;
+      background: var(--bg-card, #ffffff) !important;
+      border: 1.5px solid var(--border-strong, #cbd5e1) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2) !important;
+    }
+    html[data-layout="mobile"] .study-mode-popover.mode-pills {
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: min(230px, calc(100vw - 24px)) !important;
+    }
+    .study-mode-popover .mode-pill-btn {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 8px 10px !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      white-space: normal !important;
+      text-align: left !important;
+    }
+    .study-mode-popover .smp-title,
+    .study-mode-popover .smp-sub {
+      display: block !important;
+      width: 100% !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    html[data-layout="mobile"] .stage-top-bar {
+      gap: 4px !important;
+    }
+    html[data-layout="mobile"] .stage-wordlist-btn,
+    html[data-layout="mobile"] .stage-top-bar .cat-hist-btn,
+    html[data-layout="mobile"] .study-mode-trigger,
+    html[data-layout="mobile"] .mode-status-group .mode-tag,
+    html[data-layout="mobile"] .mode-status-group .mini-btn {
+      height: 30px !important;
+      min-height: 30px !important;
+      line-height: 1 !important;
+      box-sizing: border-box !important;
+    }
+    html[data-layout="mobile"] .mode-status-group .mode-tag {
+      max-width: 82px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+
+    /* 6) 모바일 단어 목록 행 & 버튼 줄넘음/칸넘침 방지 */
     html[data-layout="mobile"] .sidebar-item {
       gap: 4px !important;
       padding: 4px 8px !important;
@@ -12408,18 +12675,17 @@
       max-width: 78px !important;
       overflow: hidden !important;
     }
-    /* 모바일 하단/사이드바 버튼 줄넘음·칸넘침 방지 */
     html[data-layout="mobile"] .r67-last-study-bar {
-      height: 30px !important;
+      height: auto !important;
       min-height: 30px !important;
-      max-height: 30px !important;
-      padding: 0 6px !important;
+      padding: 4px 6px !important;
       overflow: hidden !important;
     }
     html[data-layout="mobile"] .r67-last-jump-group {
-      flex-wrap: nowrap !important;
+      flex-wrap: wrap !important;
       overflow: hidden !important;
       min-width: 0 !important;
+      gap: 4px !important;
     }
     html[data-layout="mobile"] .r67-last-btn,
     html[data-layout="mobile"] .r73-global-last-btn {
@@ -12427,11 +12693,8 @@
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       min-width: 0 !important;
-      line-height: 1.1 !important;
-    }
-    html[data-layout="mobile"] .r67-last-btn.check-pill {
-      max-width: 96px !important;
-      flex-shrink: 0 !important;
+      max-width: 100% !important;
+      line-height: 1.15 !important;
     }
     html[data-layout="mobile"] .mark-btn-bar .mark-btn,
     html[data-layout="mobile"] .nav-btn-bar .nav-btn,
@@ -12440,6 +12703,46 @@
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       min-width: 0 !important;
+    }
+
+    /* 7) 모바일 잔디 진도표(#todayLogModal) 가독성 & 터치 최적화 */
+    @media (max-width: 720px) {
+      #todayLogModal .modal-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: calc(100dvh - 16px) !important;
+        border-radius: 16px !important;
+      }
+      .grass-grid {
+        grid-template-columns: repeat(10, 1fr) !important;
+        gap: 4px !important;
+      }
+    }
+    html[data-layout="mobile"] #todayLogModal .modal-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: calc(100dvh - 16px) !important;
+      border-radius: 16px !important;
+    }
+    html[data-layout="mobile"] .grass-grid {
+      grid-template-columns: repeat(10, 1fr) !important;
+      gap: 4px !important;
+    }
+    html[data-layout="mobile"] .grass-cell {
+      border-radius: 5px !important;
+      min-height: 22px !important;
+    }
+    html[data-layout="mobile"] .streak-panel {
+      padding: 10px 11px !important;
+      gap: 8px !important;
+    }
+    html[data-layout="mobile"] .log-date-bar {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+    html[data-layout="mobile"] .log-date-controls {
+      flex-wrap: wrap !important;
+      width: 100% !important;
     }
   </style>
 </head>
@@ -12606,23 +12909,24 @@
 
         <div class="header-right">
           <button type="button" id="cloudStatusPill" class="cloud-pill" title="클릭하여 Cloudflare 온라인 동기화 설정 열기">로컬</button>
-          <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">사전</button>
-          <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">진도</button>
-          <button type="button" id="btnOpenMockExam" class="icon-btn" title="전체 단어 통합 모의고사 (출제 범위·문항수·유형 선택, 마지막에 일괄 채점)">시험</button>
-          <button type="button" id="btnOpenWebPopup" class="icon-btn" title="유튜브·수어사전·외부 사이트를 옆에 띄우는 멀티태스킹 웹 팝업">🌐 웹</button>
           <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 신규/복습 학습 로그 보기">
             오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span><span id="todayBreakdownText" class="today-breakdown-chip"> (신규 0 · 복습 0)</span>
           </button>
+          <button type="button" id="btnHeaderAdminManage" class="icon-btn" style="display:none; color:var(--accent); border-color:var(--accent-border);" title="관리자 전용 관리 창 열기">🛠️ 관리</button>
           <div class="header-more-picker" id="headerMorePicker">
-            <button type="button" id="btnHeaderMore" class="icon-btn" aria-haspopup="true" aria-expanded="false" title="비교함 · 집중 모드 더보기">⋯</button>
-            <div class="header-more-popover" id="headerMorePopover" role="menu">
+            <button type="button" id="btnHeaderMore" class="icon-btn primary" aria-haspopup="true" aria-expanded="false" title="사전 · 진도 · 잔디 · 시험 · 웹 · 비교함 · 집중 · 설정">☰ 메뉴</button>
+            <div class="header-more-popover r77-unified-menu" id="headerMorePopover" role="menu">
+              <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">📖 수어 사전</button>
+              <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">📊 과목 진도표</button>
+              <button type="button" id="btnHeaderOpenGrassLog" class="icon-btn" title="연속 학습 잔디 진도표 및 날짜별 학습 기록 보기">🟩 잔디 진도표 · 로그</button>
+              <button type="button" id="btnOpenMockExam" class="icon-btn" title="전체 단어 통합 모의고사 (출제 범위·문항수·유형 선택, 마지막에 일괄 채점)">📝 통합 모의고사</button>
+              <button type="button" id="btnOpenWebPopup" class="icon-btn" title="유튜브·수어사전·외부 사이트를 옆에 띄우는 멀티태스킹 웹 팝업">🌐 웹 팝업</button>
               <button type="button" id="btnOpenCompareModal" class="icon-btn header-compare-btn" title="담아둔 수어 단어들 나란히 비교 보기 (최대 4개)">⚖️ 비교함<span id="headerCompareCount" class="compare-count-badge">0</span></button>
               <button type="button" id="btnToggleZenMode" class="icon-btn zen-trigger-btn" title="집중 모드 켜기/끄기 (단축키 Z)">🧘 집중 모드 [Z]</button>
               <button type="button" id="btnMoreHandsFree" class="icon-btn" title="영상 재생 횟수 기반 핸즈프리 자동 넘김 켜기/끄기">🎧 핸즈프리 시작</button>
+              <button type="button" id="btnOpenSettings" class="icon-btn primary" title="설정 및 도구 팝업 열기">⚙️ 설정 및 동기화</button>
             </div>
           </div>
-          <button type="button" id="btnHeaderAdminManage" class="icon-btn" style="display:none; color:var(--accent); border-color:var(--accent-border);" title="관리자 전용 관리 창 열기">🛠️ 관리</button>
-          <button type="button" id="btnOpenSettings" class="icon-btn primary" title="설정 및 도구 팝업 열기">설정</button>
         </div>
       </header>
 
@@ -12651,6 +12955,13 @@
           </div>
 
           <select id="catSelect" class="select-cat" aria-label="학습 과목 선택"></select>
+          <div class="r77-sidebar-compact-bar" id="r77SidebarCompactBar">
+            <button type="button" id="r77SidebarSummaryPill" class="r77-sidebar-summary-pill" title="현재 학습 중인 과목·정렬·번호 (클릭하여 과목 선택)">
+              <span id="r77SidebarSummaryText">과목 불러오는 중...</span>
+            </button>
+            <button type="button" id="btnR77SidebarSettingsToggle" class="r77-sidebar-cfg-btn" aria-expanded="false" aria-controls="r77SidebarCollapsible" title="과목 선택 · 정렬 · 검색 · 필터 · 마지막 학습 열기/접기">⚙️ 설정 ▾</button>
+          </div>
+          <div class="r77-sidebar-collapsible" id="r77SidebarCollapsible">
           <div class="cat-picker-nav-row">
             <button type="button" id="catPickerTrigger" class="cat-picker-trigger" style="flex:1; min-width:0;" aria-label="3단계 학습 과목 선택 열기" title="클릭하여 대분류 · 중분류 · 분할 묶음 선택">
               <span class="cat-picker-trigger-main">
@@ -12725,6 +13036,7 @@
               <button type="button" class="r73-global-last-btn" id="btnR73GlobalLastStudy" title="PC·모바일 전체에서 마지막으로 학습한 위치(정렬·묶음 포함)로 바로 복귀">🌍 전체 마지막</button>
             </div>
           </div>
+          </div><!-- /#r77SidebarCollapsible -->
           <div class="sidebar-tools-panel" id="sidebarToolsPanel" role="dialog" aria-label="정렬 및 범위체크 도구">
             <div class="r64-tools-popup-head">
               <span class="r64-tools-popup-title">🛠️ 정렬 · 범위체크 · 선택학습</span>
@@ -14666,15 +14978,19 @@
               out.wordMemos = wm;
             }
             if (cld.lastStudyMap && typeof cld.lastStudyMap === 'object') {
-              out.lastStudyMap = { ...(loc.lastStudyMap || {}), ...cld.lastStudyMap };
-              Object.keys(loc.lastStudyMap || {}).forEach(k => {
-                const lr = loc.lastStudyMap[k] || {};
+              const mergedLs = { ...(loc.lastStudyMap || {}) };
+              Object.keys(cld.lastStudyMap).forEach(k => {
+                const lr = mergedLs[k] || {};
                 const cr = cld.lastStudyMap[k] || {};
-                out.lastStudyMap[k] = {
-                  stay: (Number(cr.stay?.ts || 0) > Number(lr.stay?.ts || 0)) ? cr.stay : (lr.stay || cr.stay),
-                  check: (Number(cr.check?.ts || 0) > Number(lr.check?.ts || 0)) ? cr.check : (lr.check || cr.check)
+                const stayNewer = Number(cr.stay?.ts || 0) > Number(lr.stay?.ts || 0);
+                const checkNewer = Number(cr.check?.ts || 0) > Number(lr.check?.ts || 0);
+                if (stayNewer || checkNewer || !mergedLs[k]) changed = true;
+                mergedLs[k] = {
+                  stay: stayNewer ? cr.stay : (lr.stay || cr.stay),
+                  check: checkNewer ? cr.check : (lr.check || cr.check)
                 };
               });
+              out.lastStudyMap = mergedLs;
             }
             if (cld.globalLastStudy && Number(cld.globalLastStudy.ts || 0) > Number(loc.globalLastStudy?.ts || 0)) {
               out.globalLastStudy = { ...cld.globalLastStudy };
@@ -14684,16 +15000,23 @@
               out.viewPrefs = { ...cld.viewPrefs };
               changed = true;
             }
-            out.updatedAt = new Date(Math.max(cloudTime, localTime, Date.now())).toISOString();
+            // R77: Date.now()로 인위적 미래 시각을 만들지 않고 실제 최신 타임스탬프 보존
+            const bestUpdatedMs = Math.max(cloudTime, localTime);
+            out.updatedAt = bestUpdatedMs > 0 ? new Date(bestUpdatedMs).toISOString() : new Date().toISOString();
             return { profile: out, changed };
           })(localProf, data.profile);
 
-          const shouldApply = mergedRes.changed || !localProf || cloudTime > localTime || (!onlyIfNewer && cloudTime >= localTime);
-          const isValidSyncCat = (ck) => Boolean(ck && (CATEGORIES[ck] || String(ck).startsWith('vsort::') || String(ck).startsWith('merged::')));
+          const isValidSyncCat = (ck) => Boolean(ck && (CATEGORIES[ck] || String(ck).startsWith('vsort::') || String(ck).startsWith('merged::') || String(ck).startsWith('custom::')));
           const localLastBefore = getSavedLastSession(uid);
           const cloudLast = data.profile.lastSession || null;
-          const cloudLastNewer = !!(cloudLast && isValidSyncCat(cloudLast.catKey) &&
-            ((Date.parse(cloudLast.updatedAt || 0) || 0) > (Date.parse((localLastBefore && localLastBefore.updatedAt) || 0) || 0)));
+          const cloudGlobal = data.profile.globalLastStudy || null;
+          const localLastMs = Date.parse((localLastBefore && localLastBefore.updatedAt) || 0) || 0;
+          const cloudLastMs = Math.max(
+            Date.parse((cloudLast && cloudLast.updatedAt) || 0) || 0,
+            Number((cloudGlobal && cloudGlobal.ts) || 0)
+          );
+          const cloudLastNewer = !!((cloudLast && isValidSyncCat(cloudLast.catKey)) || (cloudGlobal && isValidSyncCat(cloudGlobal.catKey))) && (cloudLastMs > localLastMs || !onlyIfNewer);
+          const shouldApply = mergedRes.changed || !localProf || cloudTime > localTime || !onlyIfNewer;
 
           if (shouldApply || cloudLastNewer) {
             const bestLast = pickNewerLastSession(localLastBefore, cloudLast);
@@ -14729,14 +15052,39 @@
             saveAllProfiles();
             if (currentUserId === uid) {
               loadCurrentUserRecords();
-              // 다른 브라우저/PWA에서 더 최신 위치로 이동한 경우 현재 화면도 해당 과목+단어번호로 자동 일치
-              if (cloudLastNewer && isStudyRoomActive && !isRestoringLastSession && bestLast && bestLast.catKey && CATEGORIES[bestLast.catKey]) {
+              // R77: 수동 동기화(!onlyIfNewer) 또는 클라우드 최신 위치(vsort::/merged:: 포함) 시 화면 즉시 반영
+              const syncTarget = (() => {
+                const glTs = Number((cloudGlobal && cloudGlobal.ts) || 0);
+                const lsTs = Date.parse((bestLast && bestLast.updatedAt) || 0) || 0;
+                if (cloudGlobal && cloudGlobal.catKey && glTs >= lsTs) {
+                  return {
+                    catKey: cloudGlobal.catKey,
+                    itemCatKey: cloudGlobal.itemCatKey || null,
+                    id: cloudGlobal.id,
+                    text: cloudGlobal.text || '',
+                    seqNo: cloudGlobal.seqNo || 0,
+                    oid: cloudGlobal.oid || ''
+                  };
+                }
+                if (bestLast && bestLast.catKey) {
+                  return {
+                    catKey: bestLast.catKey,
+                    itemCatKey: bestLast.itemCatKey || null,
+                    id: bestLast.wordId,
+                    text: bestLast.wordText || '',
+                    seqNo: bestLast.seqNo || 0,
+                    oid: bestLast.oid || ''
+                  };
+                }
+                return null;
+              })();
+              if (cloudLastNewer && isStudyRoomActive && !isRestoringLastSession && syncTarget && syncTarget.catKey && typeof window.r77ResolveOrRestoreCatKey === 'function' && window.r77ResolveOrRestoreCatKey(syncTarget.catKey)) {
                 const curItemNow = activeList && activeList[currentIndex];
-                const samePos = curItemNow && getItemCatKey(curItemNow) === bestLast.catKey && Number(curItemNow.id) === Number(bestLast.wordId);
+                const samePos = (currentCatKey === syncTarget.catKey) && curItemNow && Number(curItemNow.id) === Number(syncTarget.id);
                 if (!samePos) {
                   isRestoringLastSession = true;
                   try {
-                    currentCatKey = bestLast.catKey;
+                    currentCatKey = syncTarget.catKey;
                     const ct = tabs.find(t => t.id === activeTabId);
                     if (ct) ct.currentCatKey = currentCatKey;
                     ensureCategoryOptionInSelect(currentCatKey);
@@ -14744,12 +15092,18 @@
                     if (cs) cs.value = currentCatKey;
                     if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
                     loadCategoryData();
-                    if (bestLast.wordId !== undefined && bestLast.wordId !== null) jumpToWord(Number(bestLast.wordId), bestLast.itemCatKey || null);
+                    if (syncTarget.id !== undefined && syncTarget.id !== null) {
+                      if (typeof window.r67JumpSafe === 'function') window.r67JumpSafe(syncTarget);
+                      else jumpToWord(Number(syncTarget.id), syncTarget.itemCatKey || null);
+                    }
                   } finally {
                     isRestoringLastSession = false;
                   }
                 }
               }
+              if (typeof r67RenderLastStudyBar === 'function') r67RenderLastStudyBar();
+              if (typeof r73SyncUnifiedBarUI === 'function') r73SyncUnifiedBarUI();
+              if (typeof window.r77UpdateSidebarSummary === 'function') window.r77UpdateSidebarSummary();
             }
             if (onlyIfNewer) showToast('☁️ 다른 기기(브라우저/PWA)의 최신 학습 위치를 반영했습니다.');
           }
@@ -18600,7 +18954,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     function restoreSavedTabsForUser(uid) {
       const saved = getSavedTabsState(uid);
       if (!saved || !Array.isArray(saved.tabs) || saved.tabs.length === 0) return false;
-      const valid = saved.tabs.filter(t => t && t.catKey && CATEGORIES[t.catKey]);
+      const valid = saved.tabs.filter(t => t && t.catKey && (
+        CATEGORIES[t.catKey] ||
+        (typeof window.r77ResolveOrRestoreCatKey === 'function' && window.r77ResolveOrRestoreCatKey(t.catKey))
+      ));
       if (valid.length === 0) return false;
 
       tabs = [];
@@ -18613,13 +18970,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const act = [...full];
         let idx = 0;
         if (st.wordId !== null && st.wordId !== undefined) {
-          const foundIdx = act.findIndex(w => w.id === Number(st.wordId));
+          const foundIdx = (typeof window.r76FindWordIndexInList === 'function')
+            ? window.r76FindWordIndexInList(act, { id: st.wordId, itemCatKey: st.itemCatKey || '', text: st.wordText || '', seqNo: st.seqNo || 0, oid: st.oid || '' })
+            : act.findIndex(w => w.id === Number(st.wordId));
           if (foundIdx !== -1) idx = foundIdx;
         }
         const stType = st.studyType || 'TEST';
+        const mergedMeta = (typeof r59GetMergedCatMeta === 'function') ? r59GetMergedCatMeta(st.catKey) : null;
         tabs.push({
           id,
-          name: (CATEGORIES[st.catKey] && CATEGORIES[st.catKey].title) || st.name || '탭',
+          name: (CATEGORIES[st.catKey] && CATEGORIES[st.catKey].title) || (mergedMeta && mergedMeta.title) || st.name || '탭',
           currentCatKey: st.catKey,
           wordList: wl,
           fullActiveList: full,
@@ -20513,19 +20873,28 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       let resumedLabel = '';
       let restoredTabs = false;
       const savedTabsObj = currentUserId ? getSavedTabsState(currentUserId) : null;
+      const r73Gl = (typeof window.r73GetStateForCloud === 'function' && window.r73GetStateForCloud().globalLastStudy) || null;
+      const tGl = r73Gl ? Number(r73Gl.ts || 0) : 0;
       const tLast = savedLastSession ? (Date.parse(savedLastSession.updatedAt || 0) || 0) : 0;
       const tTabs = savedTabsObj ? (Date.parse(savedTabsObj.updatedAt || 0) || 0) : 0;
-      const preferLastSessionOverTabs = !!(savedLastSession && savedLastSession.catKey && CATEGORIES[savedLastSession.catKey] && tLast > tTabs);
+      const effLast = (r73Gl && r73Gl.catKey && tGl >= tLast)
+        ? { catKey: r73Gl.catKey, wordId: r73Gl.id, itemCatKey: r73Gl.itemCatKey || '', wordText: r73Gl.text || '', seqNo: r73Gl.seqNo || 0, oid: r73Gl.oid || '', updatedAt: new Date(tGl).toISOString() }
+        : savedLastSession;
+      const tEffLast = Math.max(tGl, tLast);
+      const effLastValid = !!(effLast && effLast.catKey && (CATEGORIES[effLast.catKey] || (typeof window.r77ResolveOrRestoreCatKey === 'function' && window.r77ResolveOrRestoreCatKey(effLast.catKey))));
+      const preferLastSessionOverTabs = !!(effLastValid && tEffLast > tTabs);
       if (uiPrefs.autoResume !== false && currentUserId && !preferLastSessionOverTabs) {
         restoredTabs = restoreSavedTabsForUser(currentUserId);
       }
       if (restoredTabs) {
-        const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || currentCatKey;
+        const mergedMeta = (typeof r59GetMergedCatMeta === 'function') ? r59GetMergedCatMeta(currentCatKey) : null;
+        const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || (mergedMeta && mergedMeta.title) || currentCatKey;
         const curItem = activeList[currentIndex];
+        const dispNo = (curItem && curItem.displaySeq) || (curItem && curItem.id) || '';
         const tabSuffix = tabs.length > 1 ? ` · 탭 ${tabs.length}개 복원` : '';
-        resumedLabel = (curItem ? `${catTitle} #${curItem.id}` : catTitle) + tabSuffix;
-      } else if (uiPrefs.autoResume !== false && savedLastSession && savedLastSession.catKey && CATEGORIES[savedLastSession.catKey]) {
-        currentCatKey = savedLastSession.catKey;
+        resumedLabel = (curItem ? `${catTitle} #${dispNo}` : catTitle) + tabSuffix;
+      } else if (uiPrefs.autoResume !== false && effLastValid) {
+        currentCatKey = effLast.catKey;
         const curTab = tabs.find(t => t.id === activeTabId);
         if (curTab) curTab.currentCatKey = currentCatKey;
         ensureCategoryOptionInSelect(currentCatKey);
@@ -20533,12 +20902,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         if (catSel) catSel.value = currentCatKey;
         updateCatPickerTrigger();
         loadCategoryData();
-        if (savedLastSession.wordId !== undefined && savedLastSession.wordId !== null) {
-          jumpToWord(Number(savedLastSession.wordId));
+        if (effLast.wordId !== undefined && effLast.wordId !== null) {
+          if (typeof window.r67JumpSafe === 'function') {
+            window.r67JumpSafe({ id: effLast.wordId, itemCatKey: effLast.itemCatKey || '', text: effLast.wordText || '', seqNo: effLast.seqNo || 0, oid: effLast.oid || '' });
+          } else {
+            jumpToWord(Number(effLast.wordId), effLast.itemCatKey || null);
+          }
         }
-        const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || currentCatKey;
+        const mergedMeta = (typeof r59GetMergedCatMeta === 'function') ? r59GetMergedCatMeta(currentCatKey) : null;
+        const catTitle = (CATEGORIES[currentCatKey] && CATEGORIES[currentCatKey].title) || (mergedMeta && mergedMeta.title) || currentCatKey;
         const curItem = activeList[currentIndex];
-        resumedLabel = curItem ? `${catTitle} #${curItem.id}` : catTitle;
+        const dispNo = (curItem && curItem.displaySeq) || (curItem && curItem.id) || '';
+        resumedLabel = curItem ? `${catTitle} #${dispNo}` : catTitle;
       }
       isRestoringLastSession = false;
       isStudyRoomActive = true;
@@ -22920,10 +23295,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
                 if (typeof restoreSavedTabsForUser === 'function') {
                   restoredAfterBundle = Boolean(restoreSavedTabsForUser(currentUserId));
                 }
-                if (!restoredAfterBundle && typeof getSavedLastSession === 'function') {
-                  const savedLast = getSavedLastSession(currentUserId);
-                  if (savedLast && savedLast.catKey && CATEGORIES[savedLast.catKey]) {
-                    currentCatKey = savedLast.catKey;
+                if (!restoredAfterBundle) {
+                  const savedLast = (typeof getSavedLastSession === 'function') ? getSavedLastSession(currentUserId) : null;
+                  const r73Gl = (typeof window.r73GetStateForCloud === 'function' && window.r73GetStateForCloud().globalLastStudy) || null;
+                  const tGl = r73Gl ? Number(r73Gl.ts || 0) : 0;
+                  const tLs = savedLast ? (Date.parse(savedLast.updatedAt || 0) || 0) : 0;
+                  const pickLast = (r73Gl && r73Gl.catKey && tGl >= tLs)
+                    ? { catKey: r73Gl.catKey, wordId: r73Gl.id, itemCatKey: r73Gl.itemCatKey || '', wordText: r73Gl.text || '', seqNo: r73Gl.seqNo || 0, oid: r73Gl.oid || '' }
+                    : savedLast;
+                  if (pickLast && pickLast.catKey && (CATEGORIES[pickLast.catKey] || (typeof window.r77ResolveOrRestoreCatKey === 'function' && window.r77ResolveOrRestoreCatKey(pickLast.catKey)))) {
+                    currentCatKey = pickLast.catKey;
                     const curTab = (typeof tabs !== 'undefined') ? tabs.find(t => t.id === activeTabId) : null;
                     if (curTab) curTab.currentCatKey = currentCatKey;
                     if (typeof ensureCategoryOptionInSelect === 'function') ensureCategoryOptionInSelect(currentCatKey);
@@ -22931,8 +23312,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
                     if (catSel) catSel.value = currentCatKey;
                     if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
                     if (typeof loadCategoryData === 'function') loadCategoryData();
-                    if (savedLast.wordId !== undefined && savedLast.wordId !== null && typeof jumpToWord === 'function') {
-                      jumpToWord(Number(savedLast.wordId));
+                    if (pickLast.wordId !== undefined && pickLast.wordId !== null) {
+                      if (typeof window.r67JumpSafe === 'function') {
+                        window.r67JumpSafe({ id: pickLast.wordId, itemCatKey: pickLast.itemCatKey || '', text: pickLast.wordText || '', seqNo: pickLast.seqNo || 0, oid: pickLast.oid || '' });
+                      } else if (typeof jumpToWord === 'function') {
+                        jumpToWord(Number(pickLast.wordId), pickLast.itemCatKey || null);
+                      }
                     }
                     restoredAfterBundle = true;
                   }
@@ -22940,7 +23325,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
                 window.__r37BundleSessionRestored = true;
               }
               if (!restoredAfterBundle) {
-                if (!CATEGORIES[currentCatKey]) {
+                const curValid = Boolean(currentCatKey && (CATEGORIES[currentCatKey] || (typeof window.r77ResolveOrRestoreCatKey === 'function' && window.r77ResolveOrRestoreCatKey(currentCatKey))));
+                if (!curValid) {
                   const firstKey = Object.keys(CATEGORIES)[0];
                   if (firstKey) currentCatKey = firstKey;
                 }
@@ -30191,9 +30577,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         return oid0 ? { oid: oid0 } : null;
       }
 
-      const fb = r62EnsureWordFallbackIndex(sm);
+      // R77 성능 최적화: 경량 O(1) 캐시 + 정확 OID 우선 조회 (13,779건 전체 폴백 인덱스는 OID 미스 시에만 지연 구축!)
+      if (!window.__r77SortMetaCache || window.__r77SortMetaCacheSrc !== sm) {
+        window.__r77SortMetaCache = new Map();
+        window.__r77SortMetaCacheSrc = sm;
+      }
+      const fastCache = window.__r77SortMetaCache;
       const cacheKey = `${ck}|${item.id}|${item.text || ''}`;
-      if (fb.cache.has(cacheKey)) return fb.cache.get(cacheKey);
+      if (fastCache.has(cacheKey)) return fastCache.get(cacheKey);
 
       const cat = (typeof CATEGORIES !== 'undefined' && CATEGORIES[ck]) ? CATEGORIES[ck] : null;
       let oid = item.origin_no ? String(item.origin_no) : '';
@@ -30202,11 +30593,19 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         oid = r59ExtractOid(u);
       }
 
-      // 1단계: 정확 OID 매칭 (단, rank가 비어있으면 폴백으로 보완)
+      // 1단계: 정확 OID 매칭 (O(1) 즉시 반환 - 폴백 인덱스 구축 생략!)
       let exactMeta = (oid && sm.byOid[oid]) ? Object.assign({ oid }, sm.byOid[oid]) : null;
       if (exactMeta && (exactMeta.v || exactMeta.gv) && exactMeta.h) {
-        fb.cache.set(cacheKey, exactMeta);
+        fastCache.set(cacheKey, exactMeta);
         return exactMeta;
+      }
+
+      // OID 미스 또는 불완전 항목일 때만 지연 폴백 인덱스 구축
+      const fb = r62EnsureWordFallbackIndex(sm);
+      if (fb.cache.has(cacheKey)) {
+        const hit = fb.cache.get(cacheKey);
+        fastCache.set(cacheKey, hit);
+        return hit;
       }
 
       const rawText = String(item.text || item.originalText || '');
@@ -30909,7 +31308,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
     // ---------- 1) 수형순/조회순 300개 가상 재분할 엔진 (연속 번호 1~300, 301~600, ..., 1201~1451) ----------
+    const _r77VirtualChunksMemo = new Map();
+    window.r77ClearVirtualChunksMemo = function() { _r77VirtualChunksMemo.clear(); };
     window.r62BuildVirtualSortedChunks = function(l1, baseName, subKeys, sortMode = 'hand', chunkSize = 300) {
+      const smVer = window.SIGN_SORT_META ? Object.keys(window.SIGN_SORT_META.byOid || {}).length : 0;
+      const catLen = (typeof CATEGORIES !== 'undefined' && CATEGORIES) ? Object.keys(CATEGORIES).length : 0;
+      const memoKey = `${l1}|${baseName}|${(subKeys || []).join(',')}|${sortMode}|${Number(chunkSize) || 0}|${smVer}|${catLen}`;
+      if (_r77VirtualChunksMemo.has(memoKey)) {
+        const cached = _r77VirtualChunksMemo.get(memoKey);
+        cached.forEach(meta => {
+          R59_MERGED_REGISTRY[meta.key] = meta;
+          R62_VIRTUAL_CHUNK_CACHE[meta.key] = meta.words;
+        });
+        return cached;
+      }
       const mergedWords = [];
       (subKeys || []).forEach(k => {
         const cat = CATEGORIES[k];
@@ -30976,6 +31388,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         R62_VIRTUAL_CHUNK_CACHE[vKey] = slice;
         chunks.push(meta);
       }
+      _r77VirtualChunksMemo.set(memoKey, chunks);
       return chunks;
     };
 
@@ -32050,6 +32463,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       return -1;
     };
 
+    window.r67JumpSafe = r67JumpSafe;
     function r67JumpSafe(target) {
       if (!target) {
         showToast('이동할 기록이 아직 없습니다.');
@@ -32326,10 +32740,15 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
 
       // 동적으로 생성되는 독립 단어 팝업(.floating-word-popup)에도 자동 부착
-      const obs = new MutationObserver(() => {
-        document.querySelectorAll('.floating-word-popup').forEach(fwp => {
-          r68AttachResizeHandle(fwp, { minW: 280, minH: 240 });
-        });
+      const obs = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (!m.addedNodes || !m.addedNodes.length) continue;
+          for (const node of m.addedNodes) {
+            if (node && node.nodeType === 1 && node.classList && node.classList.contains('floating-word-popup')) {
+              r68AttachResizeHandle(node, { minW: 280, minH: 240 });
+            }
+          }
+        }
       });
       obs.observe(document.body, { childList: true });
     }
@@ -32752,7 +33171,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
         const renderAndOpen = () => {
           const origTxt = (document.getElementById('r62OriginPill')?.textContent || '').trim();
-          const stageTxt = (document.getElementById('wordStageBadge')?.textContent || '').trim();
+          const stageTxt = (document.getElementById('wordCheckCountBadge')?.textContent || '').replace('✎', '').trim();
           const statusTxt = (document.getElementById('wordStatusBadge')?.textContent || '').trim();
           const bmText = (document.getElementById('btnBookmarkWord')?.textContent || '☆').trim();
           const pairDot = document.getElementById('wordPairBadgeDot');
@@ -32802,6 +33221,107 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       })();
       r73SyncUnifiedBarUI();
       r73RenderGlobalLastBtn();
+
+      // === Round 77: 가상 카테고리 복원 헬퍼 · 사이드바 초슬림 요약/접기 · 상단 통합 메뉴 잔디 연결 ===
+      window.r77ResolveOrRestoreCatKey = function(catKey) {
+        if (!catKey) return false;
+        if (typeof CATEGORIES !== 'undefined' && CATEGORIES[catKey]) return true;
+        if (String(catKey).startsWith('vsort::') && typeof r62RebuildVirtualChunkMeta === 'function') {
+          try {
+            if (r62RebuildVirtualChunkMeta(catKey)) return true;
+          } catch (_) {}
+        }
+        if ((String(catKey).startsWith('merged::') || String(catKey).startsWith('custom::')) && typeof r59GetMergedCatMeta === 'function') {
+          try {
+            if (r59GetMergedCatMeta(catKey)) return true;
+          } catch (_) {}
+        }
+        return false;
+      };
+
+      window.r77UpdateSidebarSummary = function() {
+        const el = document.getElementById('r77SidebarSummaryText');
+        if (!el) return;
+        let label = '';
+        try {
+          const info = (typeof r73InspectCurrentGroup === 'function') ? r73InspectCurrentGroup() : null;
+          const curW = (typeof activeList !== 'undefined' && activeList[currentIndex]) ? activeList[currentIndex] : null;
+          const seqNo = (curW && typeof curW.displaySeq === 'number' && curW.displaySeq > 0)
+            ? curW.displaySeq
+            : (curW && curW.id != null ? curW.id : '');
+          if (info && info.baseName) {
+            const sortTxt = info.activeSort === 'view' ? '조회순' : (info.activeSort === 'hand' ? '수형순' : '기본순');
+            label = `${info.baseName} · ${sortTxt}${seqNo !== '' ? ' #' + seqNo : ''}`;
+          } else {
+            const titleEl = document.getElementById('catPickerTitle');
+            const rawTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : (currentCatKey || '과목 선택');
+            label = `${rawTitle}${seqNo !== '' ? ' #' + seqNo : ''}`;
+          }
+        } catch (_) {
+          label = currentCatKey || '과목 선택';
+        }
+        el.textContent = label;
+      };
+
+      // 사이드바 요약 알약 클릭 → 3단계 과목 선택 모달 열기
+      const sumPill = document.getElementById('r77SidebarSummaryPill');
+      if (sumPill && !sumPill.dataset.r77Bound) {
+        sumPill.dataset.r77Bound = '1';
+        sumPill.addEventListener('click', () => {
+          const cp = document.getElementById('catPickerTrigger');
+          if (cp) cp.click();
+        });
+      }
+
+      // 사이드바 설정 1버튼 접기/펼치기
+      const cfgBtn = document.getElementById('btnR77SidebarSettingsToggle');
+      const cfgBox = document.getElementById('r77SidebarCollapsible');
+      if (cfgBtn && cfgBox && !cfgBtn.dataset.r77Bound) {
+        cfgBtn.dataset.r77Bound = '1';
+        cfgBtn.addEventListener('click', () => {
+          const isOpen = cfgBox.classList.toggle('open');
+          cfgBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          cfgBtn.textContent = isOpen ? '⚙️ 닫기 ▴' : '⚙️ 설정 ▾';
+        });
+      }
+
+      // 상단 통합 ☰ 메뉴 내 잔디 진도표 버튼 + 항목 클릭 시 메뉴 자동 닫기
+      const btnGrassMenu = document.getElementById('btnHeaderOpenGrassLog');
+      if (btnGrassMenu && !btnGrassMenu.dataset.r77Bound) {
+        btnGrassMenu.dataset.r77Bound = '1';
+        btnGrassMenu.addEventListener('click', () => {
+          const goalBtn = document.getElementById('dailyGoalPill');
+          if (goalBtn) goalBtn.click();
+          else {
+            const openBtn = document.getElementById('btnOpenTodayLogModal');
+            if (openBtn) openBtn.click();
+          }
+        });
+      }
+      const hdrPop = document.getElementById('headerMorePopover');
+      const hdrPicker = document.getElementById('headerMorePicker');
+      const hdrTrigger = document.getElementById('btnHeaderMore');
+      if (hdrPop && hdrPicker && !hdrPop.dataset.r77AutoClose) {
+        hdrPop.dataset.r77AutoClose = '1';
+        hdrPop.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button')) {
+            hdrPicker.classList.remove('open');
+            if (hdrTrigger) hdrTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // updateCard / loadCategoryData 이후 사이드바 요약 텍스트 자동 동기화
+      if (typeof updateCard === 'function' && !updateCard.__r77Wrapped) {
+        const _origUpdCard77 = updateCard;
+        updateCard = function() {
+          const r = _origUpdCard77.apply(this, arguments);
+          try { window.r77UpdateSidebarSummary(); } catch (_) {}
+          return r;
+        };
+        updateCard.__r77Wrapped = true;
+      }
+      window.r77UpdateSidebarSummary();
     }
 
     if (document.readyState === 'loading') {
