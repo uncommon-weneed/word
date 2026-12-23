@@ -11416,6 +11416,210 @@
       flex-shrink: 0 !important;
       white-space: nowrap !important;
     }
+
+    /* === Round 64: 비교창 여백 제거 · 배지 넘침 정리 · 정렬도구 팝업화 · 웹팝업 리사이즈/최상위/검색 === */
+    /* 1) 수어 나란히 비교 모달: 700x466(3:2) 수어 영상 비율에 딱 맞춰 좌우 검은 공백 제거 */
+    #signCompareModal .compare-modal-card {
+      max-width: 1320px !important;
+      width: min(1320px, 96vw) !important;
+    }
+    .compare-cards-grid {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+      gap: 12px !important;
+    }
+    .compare-card {
+      padding: 10px !important;
+      gap: 8px !important;
+    }
+    .compare-card-video {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 700 / 466 !important;
+      max-height: 360px !important;
+      background: #0f172a !important;
+    }
+    .compare-card-video video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      background: #0f172a !important;
+    }
+
+    /* 2) 단어 헤더 배지 줄넘침/칸넘침 방지 (1번 원본 12312번 복습 등 깔끔 정리) */
+    .word-header-card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .word-header-main {
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+    }
+    .word-meta-row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 4px 5px !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .word-meta-row > * {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      font-size: 0.7rem !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .r62-origin-pill {
+      max-width: 118px !important;
+      padding: 2px 7px !important;
+      font-size: 0.69rem !important;
+    }
+    .word-quick-icons {
+      flex-shrink: 0 !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-end !important;
+      gap: 4px !important;
+    }
+
+    /* 3) 범위·정렬·체크 드롭다운 -> 독립 플로팅 팝업 모달 전환 (단어 목록 세로 공간 100% 확보) */
+    .r64-tools-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(2px);
+      z-index: 9540;
+      display: none;
+    }
+    .r64-tools-backdrop.open { display: block; }
+    #sidebarToolsPanel.sidebar-tools-panel {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: min(410px, calc(100vw - 24px)) !important;
+      max-height: min(84vh, 680px) !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      z-index: 9550 !important;
+      padding: 14px 14px 16px !important;
+      border-radius: 16px !important;
+      background: var(--bg-card, var(--bg-surface)) !important;
+      border: 1.5px solid var(--border-strong) !important;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.36) !important;
+      gap: 9px !important;
+    }
+    .r64-tools-popup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2px;
+    }
+    .r64-tools-popup-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .r64-tools-popup-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .r64-tools-popup-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 4) 외부 웹 팝업 & 독립 단어 팝업: 항상 최상위(z-index 12050+) + 커스텀 리사이즈 핸들 + 검색 바 */
+    .r62-web-popup {
+      z-index: 12050 !important;
+      resize: none !important;
+    }
+    .r62-web-popup.r64-unpinned {
+      z-index: 2500 !important;
+    }
+    .floating-word-popup {
+      z-index: 12040 !important;
+    }
+    .r62-web-head-btn.active {
+      background: var(--accent) !important;
+      color: #fff !important;
+      border-color: var(--accent) !important;
+    }
+    .r64-web-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .r64-web-search-btn {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .r64-web-search-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .r64-web-blocked-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 24px 18px;
+      flex: 1 1 auto;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0;
+    }
+    .r64-web-blocked-card.show { display: flex; }
+    .r64-web-resize-handle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      cursor: nwse-resize;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: linear-gradient(135deg, transparent 48%, rgba(99, 102, 241, 0.35) 50%);
+      border-bottom-right-radius: 12px;
+      user-select: none;
+    }
+    .r62-web-popup.minimized .r64-web-search-bar,
+    .r62-web-popup.minimized .r64-web-resize-handle {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -11665,12 +11869,17 @@
             <button type="button" class="filter-chip" data-count-filter="3plus">3회+ <span id="cntFlt3p">0</span></button>
           </div>
 
-          <!-- 보조 도구 접이식 패널 (번잡함 제거) -->
+          <!-- 보조 도구 팝업 트리거 (단어 목록 높이 100% 확보) -->
           <button type="button" id="btnToggleSidebarTools" class="sidebar-tools-toggle">
-            <span>🛠️ 정렬 · 범위체크 · 선택학습</span>
-            <span id="sidebarToolsArrow">▾</span>
+            <span>🛠️ 정렬 · 범위체크 · 선택학습 (팝업)</span>
+            <span id="sidebarToolsArrow">↗</span>
           </button>
-          <div class="sidebar-tools-panel" id="sidebarToolsPanel">
+          <div class="r64-tools-backdrop" id="sidebarToolsBackdrop"></div>
+          <div class="sidebar-tools-panel" id="sidebarToolsPanel" role="dialog" aria-label="정렬 및 범위체크 도구">
+            <div class="r64-tools-popup-head">
+              <span class="r64-tools-popup-title">🛠️ 정렬 · 범위체크 · 선택학습</span>
+              <button type="button" class="r64-tools-popup-close" id="btnCloseSidebarToolsPopup" title="닫기 (ESC)">✕</button>
+            </div>
             <div class="tool-btn-row">
               <button type="button" id="btnShuffle" class="mini-btn">🔀 셔플</button>
               <button type="button" id="btnSmartShuffle" class="mini-btn">🧠 스마트</button>
@@ -17827,7 +18036,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const _origCat = CATEGORIES[itemCatKey];
         if ((_isVirtualOrMerged || itemCatKey !== currentCatKey) && _origCat) {
           _origPill.style.display = 'inline-flex';
-          _origPill.textContent = `원본: ${_origCat.title} #${id}`;
+          _origPill.textContent = `원본 #${id}`;
+          _origPill.title = `원본 과목: ${_origCat.title} #${id} (상태·즐겨찾기·메모 자동 동기화)`;
         } else {
           _origPill.style.display = 'none';
         }
@@ -19695,11 +19905,20 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         });
       });
 
-      document.getElementById('btnToggleSidebarTools').addEventListener('click', () => {
+      function setSidebarToolsPopupOpen(forceOpen) {
         const panel = document.getElementById('sidebarToolsPanel');
-        const open = panel.classList.toggle('open');
-        document.getElementById('sidebarToolsArrow').textContent = open ? '▴' : '▾';
-      });
+        const bd = document.getElementById('sidebarToolsBackdrop');
+        if (!panel) return;
+        const next = (typeof forceOpen === 'boolean') ? forceOpen : !panel.classList.contains('open');
+        panel.classList.toggle('open', next);
+        if (bd) bd.classList.toggle('open', next);
+        const arr = document.getElementById('sidebarToolsArrow');
+        if (arr) arr.textContent = next ? '✕' : '↗';
+      }
+      window.setSidebarToolsPopupOpen = setSidebarToolsPopupOpen;
+      document.getElementById('btnToggleSidebarTools').addEventListener('click', () => setSidebarToolsPopupOpen());
+      document.getElementById('btnCloseSidebarToolsPopup')?.addEventListener('click', () => setSidebarToolsPopupOpen(false));
+      document.getElementById('sidebarToolsBackdrop')?.addEventListener('click', () => setSidebarToolsPopupOpen(false));
 
       document.getElementById('btnShuffle').addEventListener('click', () => {
         clearAllTimers();
@@ -20220,6 +20439,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           }
           closeGlobalDictModal();
           closeWeaknessQueueModal();
+          if (typeof setSidebarToolsPopupOpen === 'function') setSidebarToolsPopupOpen(false);
           document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
           closeMobileDrawer();
           return;
@@ -29667,21 +29887,80 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     };
 
+    const R64_IFRAME_BLOCKED_RE = /(^|\.)(youtube\.com|youtu\.be|google\.com|google\.co\.kr|naver\.com|daum\.net|sldict\.korean\.go\.kr|instagram\.com|x\.com|twitter\.com|facebook\.com|kakao\.com|notion\.so)$/i;
+    let r64LastSideUrl = 'https://www.youtube.com/';
+
+    function r64BringPopupToFront(el) {
+      if (!el) return;
+      window.__r64TopZ = Math.max(window.__r64TopZ || 12060, 12060) + 1;
+      el.style.zIndex = String(window.__r64TopZ);
+    }
+
+    function r64IsUrlLike(str) {
+      const s = (str || '').trim();
+      if (!s || /\s/.test(s)) return false;
+      return /^https?:\/\//i.test(s) || /^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(s);
+    }
+
     function r62LoadWebUrlInPopup(rawInput, autoSideIfBlocked = false) {
-      const parsed = r62NormalizeExternalUrl(rawInput);
-      if (!parsed.rawUrl) return;
+      const trimmed = (rawInput || '').trim();
+      if (!trimmed) return;
       const urlInp = document.getElementById('r62WebUrlInput');
       const iframe = document.getElementById('r62WebIframe');
+      const blockedCard = document.getElementById('r64WebBlockedCard');
+      const blockedMsg = document.getElementById('r64WebBlockedMsg');
       const titleEl = document.getElementById('r62WebPopupTitle');
-      if (urlInp) urlInp.value = parsed.rawUrl;
-      if (titleEl) titleEl.textContent = parsed.isYoutube ? '📺 유튜브 플레이어 (플로팅)' : `🌐 ${parsed.rawUrl.replace(/^https?:\/\//, '').slice(0, 28)}`;
 
-      if (autoSideIfBlocked && !parsed.isYoutube) {
-        r62OpenSideBrowserWindow(parsed.rawUrl);
-        showToast('🪟 우측 독립 팝업 창으로 열었습니다.');
+      // 일반 검색어 입력 시: 위키백과 내부 검색 또는 구글 독립창
+      if (!r64IsUrlLike(trimmed)) {
+        const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(trimmed)}`;
+        r64LastSideUrl = googleUrl;
+        if (titleEl) titleEl.textContent = `🔍 검색: ${trimmed.slice(0, 22)}`;
+        if (iframe) iframe.style.display = 'none';
+        if (blockedCard) blockedCard.classList.add('show');
+        if (blockedMsg) blockedMsg.textContent = `'${trimmed}' 구글 검색을 우측 독립 창으로 열었습니다. (위키 내부 검색은 상단 '📖 위키(내부)' 버튼을 누르세요)`;
+        r62OpenSideBrowserWindow(googleUrl);
         return;
       }
-      if (iframe) iframe.src = parsed.embedUrl;
+
+      const parsed = r62NormalizeExternalUrl(trimmed);
+      if (!parsed.rawUrl) return;
+      if (urlInp) urlInp.value = parsed.rawUrl;
+
+      // 유튜브 개별 영상(embed 가능)이면 내부 iframe에서 바로 재생
+      if (parsed.isYoutube && parsed.embedUrl && parsed.embedUrl.includes('/embed/')) {
+        const nocookieUrl = parsed.embedUrl.replace('www.youtube.com/embed/', 'www.youtube-nocookie.com/embed/');
+        if (titleEl) titleEl.textContent = '📺 유튜브 플레이어 (플로팅)';
+        if (blockedCard) blockedCard.classList.remove('show');
+        if (iframe) {
+          iframe.style.display = 'block';
+          iframe.src = nocookieUrl;
+        }
+        return;
+      }
+
+      // X-Frame-Options 차단 도메인 자동 판별 (유튜브 메인/검색, 구글, 네이버, 수어사전 등)
+      let host = '';
+      try { host = new URL(parsed.rawUrl).hostname; } catch (_) {}
+      const isBlockedHost = R64_IFRAME_BLOCKED_RE.test(host);
+
+      if (autoSideIfBlocked || isBlockedHost) {
+        r64LastSideUrl = parsed.rawUrl;
+        if (titleEl) titleEl.textContent = `🪟 ${host || '외부 사이트'}`;
+        if (iframe) iframe.style.display = 'none';
+        if (blockedCard) blockedCard.classList.add('show');
+        if (blockedMsg) blockedMsg.textContent = `${host || '해당 사이트'}는 보안 정책(X-Frame-Options)으로 내부 프레임이 차단되어 우측 독립 창으로 바로 열었습니다.`;
+        r62OpenSideBrowserWindow(parsed.rawUrl);
+        showToast('🪟 차단 방지: 우측 독립 팝업 창으로 열었습니다.');
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = `🌐 ${parsed.rawUrl.replace(/^https?:\/\//, '').slice(0, 28)}`;
+      if (blockedCard) blockedCard.classList.remove('show');
+      if (iframe) {
+        iframe.style.display = 'block';
+        iframe.src = parsed.embedUrl;
+      }
     }
 
     function r62RenderWebPresets() {
@@ -29838,9 +30117,77 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         });
       }
 
+      // 클릭 시 항상 최상위로 올리기 (웹 팝업 + 독립 단어 팝업 공통)
+      if (popup) {
+        popup.addEventListener('mousedown', () => {
+          if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
+        });
+      }
+      document.addEventListener('mousedown', (ev) => {
+        const fwp = ev.target && ev.target.closest ? ev.target.closest('.floating-word-popup') : null;
+        if (fwp) r64BringPopupToFront(fwp);
+      }, true);
+
+      // 항상 위(Pin) 토글
+      const btnPin = document.getElementById('btnR64WebPin');
+      if (btnPin && popup) {
+        btnPin.addEventListener('click', () => {
+          const unpinned = popup.classList.toggle('r64-unpinned');
+          btnPin.classList.toggle('active', !unpinned);
+          if (!unpinned) r64BringPopupToFront(popup);
+          else popup.style.zIndex = '';
+          showToast(unpinned ? '📌 항상 위 해제' : '📌 항상 최상위 고정');
+        });
+      }
+
+      // S / M / L 원클릭 크기 프리셋
+      const sizePresets = { sm: [380, 440], md: [520, 620], lg: [760, 740] };
+      document.querySelectorAll('[data-r64-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!popup) return;
+          const [w, h] = sizePresets[btn.dataset.r64Size] || [520, 620];
+          popup.classList.remove('minimized');
+          popup.style.width = Math.min(w, window.innerWidth - 20) + 'px';
+          popup.style.height = Math.min(h, window.innerHeight - 30) + 'px';
+          if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
+        });
+      });
+
+      // 즉시 검색 버튼 (구글 / 유튜브 / 네이버 / 위키 내부)
+      const getWebQuery = () => {
+        const v = (urlInp && urlInp.value || '').trim();
+        if (v && !r64IsUrlLike(v)) return v;
+        const cur = activeList[currentIndex];
+        return cur ? (parseWordTerms(cur.text)[0] || cur.text) : '한국수어';
+      };
+      document.getElementById('btnR64SearchGoogle')?.addEventListener('click', () => {
+        const q = getWebQuery();
+        r62LoadWebUrlInPopup(`https://www.google.com/search?q=${encodeURIComponent(q)}`, true);
+      });
+      document.getElementById('btnR64SearchYoutube')?.addEventListener('click', () => {
+        const q = getWebQuery();
+        r62LoadWebUrlInPopup(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, true);
+      });
+      document.getElementById('btnR64SearchNaver')?.addEventListener('click', () => {
+        const q = getWebQuery();
+        r62LoadWebUrlInPopup(`https://search.naver.com/search.naver?query=${encodeURIComponent(q)}`, true);
+      });
+      document.getElementById('btnR64SearchWiki')?.addEventListener('click', () => {
+        const q = getWebQuery();
+        r62LoadWebUrlInPopup(`https://ko.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`, false);
+      });
+      document.getElementById('btnR64ReopenSideWin')?.addEventListener('click', () => {
+        r62OpenSideBrowserWindow(r64LastSideUrl || 'https://www.youtube.com/');
+      });
+
+      // 드래그 이동 & 우하단 리사이즈 핸들 (드래그 중 iframe 이벤트 차단으로 끊김 0%)
       const handle = document.getElementById('r62WebPopupDragHandle');
+      const resizeHandle = document.getElementById('r64WebResizeHandle');
+      const webIframe = document.getElementById('r62WebIframe');
       if (handle && popup) {
-        let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+        let dragging = false, resizing = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0, origW = 0, origH = 0;
+
         handle.addEventListener('mousedown', (e) => {
           if (e.target && e.target.closest && e.target.closest('button, input, label')) return;
           dragging = true;
@@ -29849,14 +30196,45 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           origLeft = rect.left; origTop = rect.top;
           popup.style.right = 'auto'; popup.style.bottom = 'auto';
           popup.style.left = origLeft + 'px'; popup.style.top = origTop + 'px';
+          if (webIframe) webIframe.style.pointerEvents = 'none';
+          if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
         });
+
+        if (resizeHandle) {
+          resizeHandle.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            resizing = true;
+            const rect = popup.getBoundingClientRect();
+            startX = e.clientX; startY = e.clientY;
+            origW = rect.width; origH = rect.height;
+            popup.style.right = 'auto'; popup.style.bottom = 'auto';
+            popup.style.left = rect.left + 'px'; popup.style.top = rect.top + 'px';
+            if (webIframe) webIframe.style.pointerEvents = 'none';
+            if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
+          });
+        }
+
         document.addEventListener('mousemove', (e) => {
-          if (!dragging) return;
-          const nx = Math.max(4, Math.min(window.innerWidth - 120, origLeft + (e.clientX - startX)));
-          const ny = Math.max(4, Math.min(window.innerHeight - 48, origTop + (e.clientY - startY)));
-          popup.style.left = nx + 'px'; popup.style.top = ny + 'px';
+          if (dragging) {
+            const nx = Math.max(4, Math.min(window.innerWidth - 120, origLeft + (e.clientX - startX)));
+            const ny = Math.max(4, Math.min(window.innerHeight - 48, origTop + (e.clientY - startY)));
+            popup.style.left = nx + 'px'; popup.style.top = ny + 'px';
+          } else if (resizing) {
+            const nw = Math.max(320, Math.min(window.innerWidth - 16, origW + (e.clientX - startX)));
+            const nh = Math.max(260, Math.min(window.innerHeight - 24, origH + (e.clientY - startY)));
+            popup.style.width = nw + 'px';
+            popup.style.height = nh + 'px';
+          }
         });
-        document.addEventListener('mouseup', () => { dragging = false; });
+
+        document.addEventListener('mouseup', () => {
+          if (dragging || resizing) {
+            dragging = false;
+            resizing = false;
+            if (webIframe) webIframe.style.pointerEvents = '';
+          }
+        });
       }
 
       r62RenderWebPresets();
@@ -30210,31 +30588,46 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     <div class="r62-web-head" id="r62WebPopupDragHandle">
       <div class="r62-web-title" id="r62WebPopupTitle">🌐 멀티태스킹 웹 팝업</div>
       <div class="r62-web-head-actions">
-        <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.68rem; color:var(--text-muted);" title="팝업 투명도 조절">
-          투명
-          <input type="range" id="r62WebOpacityRange" min="45" max="100" value="100" style="width:46px; accent-color:var(--accent);">
+        <button type="button" class="r62-web-head-btn active" id="btnR64WebPin" title="항상 모든 창 위에 표시 (켜짐/꺼짐)">📌</button>
+        <button type="button" class="r62-web-head-btn" data-r64-size="sm" title="작은 크기 (380×440)">S</button>
+        <button type="button" class="r62-web-head-btn" data-r64-size="md" title="보통 크기 (520×620)">M</button>
+        <button type="button" class="r62-web-head-btn" data-r64-size="lg" title="큰 크기 (760×740)">L</button>
+        <label style="display:inline-flex; align-items:center; gap:2px; font-size:0.66rem; color:var(--text-muted);" title="팝업 투명도 조절">
+          <input type="range" id="r62WebOpacityRange" min="45" max="100" value="100" style="width:42px; accent-color:var(--accent);">
         </label>
-        <button type="button" class="r62-web-head-btn" id="btnR62WebSideWindow" title="iframe 차단 사이트(네이버/구글 등)를 화면 우측 독립 팝업 창으로 나란히 띄우기">🪟 독립창</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebSideWindow" title="현재 주소/검색어를 우측 독립 브라우저 창으로 열기">🪟</button>
         <button type="button" class="r62-web-head-btn" id="btnR62WebMinimize" title="최소화 / 펼치기">_</button>
         <button type="button" class="r62-web-head-btn" id="btnR62WebClose" title="닫기">✕</button>
       </div>
     </div>
     <div class="r62-web-toolbar">
-      <input type="text" id="r62WebUrlInput" class="r62-web-url-input" placeholder="유튜브 링크 또는 웹사이트 URL 입력 (예: https://youtu.be/...)" autocomplete="off" spellcheck="false">
-      <button type="button" class="r62-web-head-btn" id="btnR62WebGo" style="background:var(--accent); color:#fff; border-color:var(--accent);">열기</button>
+      <input type="text" id="r62WebUrlInput" class="r62-web-url-input" placeholder="검색어 또는 유튜브/웹 링크 입력 후 Enter" autocomplete="off" spellcheck="false">
+      <button type="button" class="r62-web-head-btn" id="btnR62WebGo" style="background:var(--accent); color:#fff; border-color:var(--accent);">검색/열기</button>
       <button type="button" class="r62-web-head-btn" id="btnR62WebAddBm" title="현재 주소를 즐겨찾기에 저장">⭐</button>
+    </div>
+    <div class="r64-web-search-bar">
+      <button type="button" class="r64-web-search-btn" id="btnR64SearchGoogle">🔍 구글</button>
+      <button type="button" class="r64-web-search-btn" id="btnR64SearchYoutube">▶️ 유튜브</button>
+      <button type="button" class="r64-web-search-btn" id="btnR64SearchNaver">🟢 네이버</button>
+      <button type="button" class="r64-web-search-btn" id="btnR64SearchWiki">📖 위키(내부)</button>
+      <button type="button" class="r64-web-search-btn" id="btnR62WebCurWordSldict">🇰🇷 현재단어 수어사전</button>
+      <button type="button" class="r64-web-search-btn" id="btnR62WebCurWordYt">📺 현재단어 유튜브</button>
     </div>
     <div class="r62-web-presets" id="r62WebPresetsBar"></div>
     <div class="r62-web-body">
-      <div class="r62-web-notice" id="r62WebNotice">
-        <span>💡 유튜브 링크는 바로 재생되며, 차단되는 사이트는 우측 상단 <b>🪟 독립창</b>을 누르세요.</span>
-        <div style="display:flex; gap:4px;">
-          <button type="button" class="r62-web-head-btn" id="btnR62WebCurWordSldict" style="height:22px; font-size:0.68rem;">📖 현재단어 수어사전</button>
-          <button type="button" class="r62-web-head-btn" id="btnR62WebCurWordYt" style="height:22px; font-size:0.68rem;">📺 현재단어 유튜브</button>
+      <div class="r64-web-blocked-card" id="r64WebBlockedCard">
+        <div style="font-size:1.35rem;">🪟</div>
+        <div id="r64WebBlockedMsg" style="font-size:0.82rem; font-weight:700; line-height:1.5; max-width:340px;">
+          유튜브·구글·네이버는 사이트 보안 정책(X-Frame-Options)으로 내부 프레임이 차단되어 우측 독립 창으로 바로 열었습니다.
         </div>
+        <div style="font-size:0.74rem; color:#94a3b8; max-width:340px; line-height:1.45;">
+          유튜브 <b>개별 영상 링크(youtu.be/... 또는 watch?v=...)</b>나 <b>위키백과</b>는 이 창 안에서 바로 재생·조회됩니다.
+        </div>
+        <button type="button" class="r62-web-head-btn" id="btnR64ReopenSideWin" style="background:var(--accent); color:#fff; border-color:var(--accent); height:30px; padding:0 12px;">🪟 독립 창 다시 열기</button>
       </div>
       <iframe id="r62WebIframe" class="r62-web-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="외부 웹 뷰어"></iframe>
     </div>
+    <div class="r64-web-resize-handle" id="r64WebResizeHandle" title="드래그하여 창 크기 조절">↘</div>
   </div>
 
   <!-- 전체 통합 모의고사 모달 (Round 30) -->
