@@ -13,7 +13,9 @@
   <style>
     :root {
       --bg-app: #f4f6fb;
+      --bg-body: #f4f6fb;
       --bg-surface: #ffffff;
+      --bg-card: #ffffff;
       --bg-subtle: #f8fafc;
       --bg-muted: #eef2f7;
       --border: #e2e8f0;
@@ -51,7 +53,9 @@
 
     [data-theme="dark"] {
       --bg-app: #0b1120;
+      --bg-body: #0b1120;
       --bg-surface: #131c31;
+      --bg-card: #131c31;
       --bg-subtle: #1a2640;
       --bg-muted: #22304d;
       --border: #263554;
@@ -5719,7 +5723,33 @@
       white-space: nowrap;
     }
     body.zen-mode {
-      background: #0f172a !important;
+      background: var(--bg-body, #f3f5f9) !important;
+      color: var(--text-primary) !important;
+    }
+    html[data-theme="dark"] body.zen-mode {
+      background: var(--bg-body, #0b1120) !important;
+      color: var(--text-primary) !important;
+    }
+    body.zen-mode .study-card {
+      background: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08) !important;
+      border: 1.5px solid var(--border-strong) !important;
+    }
+    html[data-theme="dark"] body.zen-mode .study-card {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42) !important;
+    }
+    body.zen-mode .zen-hud-pill,
+    body.zen-mode .zen-inline-exit {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border: 1px solid var(--accent-border) !important;
+      opacity: 1 !important;
+    }
+    html[data-theme="dark"] .r59-meta-pill.hot {
+      color: #fbbf24 !important;
+      background: rgba(245, 158, 11, 0.18) !important;
+      border-color: rgba(251, 191, 36, 0.35) !important;
     }
     body.zen-mode .zen-focus-hud {
       display: inline-flex;
@@ -18347,6 +18377,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         if (typeof r35State !== 'undefined' && r35State.hfActive) return;
         currentVideoPlayCount++;
         if (targetVideoLoopCount >= 999 || currentVideoPlayCount < targetVideoLoopCount) {
+          try { vid.currentTime = 0; } catch (_) {}
           vid.play().catch(() => {});
         }
       };
@@ -18355,9 +18386,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     function toggleVideoPlayPauseShortcut() {
       const vid = document.querySelector('#dictMediaTarget video');
       if (!vid) return;
-      if (vid.paused) {
+      if (vid.paused || vid.ended) {
+        const atEnd = vid.ended
+          || (Number.isFinite(vid.duration) && vid.duration > 0 && vid.currentTime >= vid.duration - 0.15)
+          || currentVideoPlayCount >= targetVideoLoopCount;
+        if (atEnd) {
+          currentVideoPlayCount = 0;
+          try { vid.currentTime = 0; } catch (_) {}
+        }
         vid.play().catch(() => {});
-        showToast('▶️ 영상 재생');
+        showToast(atEnd && targetVideoLoopCount > 1 && targetVideoLoopCount < 999
+          ? `▶️ 영상 다시 재생 (${targetVideoLoopCount}회 반복)`
+          : '▶️ 영상 재생');
       } else {
         vid.pause();
         showToast('⏸️ 영상 일시정지');
@@ -20837,6 +20877,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
       document.getElementById('videoLoopCountSelect').addEventListener('change', e => {
         targetVideoLoopCount = parseInt(e.target.value, 10) || 5;
+        currentVideoPlayCount = 0;
+        try { e.target.blur(); } catch (_) {}
         startVideoForCurrentWord();
       });
       document.getElementById('setMirrorMode').addEventListener('change', e => {
@@ -21007,7 +21049,19 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
         const action = Object.keys(shortcuts).find(k => shortcuts[k].toLowerCase() === e.key.toLowerCase());
         if (!action) return;
+        // R72: Space 등 토글/동작 단축키 길게 누르기(e.repeat) 연타 차단 & 버튼/video 포커스 이중 실행 방지
+        if (e.repeat && action !== 'previous' && action !== 'next') {
+          e.preventDefault();
+          return;
+        }
         e.preventDefault();
+        if (action === 'video' || e.key === ' ') {
+          e.stopPropagation();
+          const ae = document.activeElement;
+          if (ae && (ae.tagName === 'BUTTON' || ae.tagName === 'VIDEO')) {
+            try { ae.blur(); } catch (_) {}
+          }
+        }
         const map = {
           answer: () => toggleAnswer(false),
           known: () => markCurrent('known'),
@@ -24838,12 +24892,19 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (loopBtn) {
         loopBtn.addEventListener('click', () => {
           targetVideoLoopCount = (targetVideoLoopCount > 1) ? 1 : 5;
+          currentVideoPlayCount = 0;
           const sel = document.getElementById('videoLoopCountSelect');
           if (sel) sel.value = String(targetVideoLoopCount);
+          applyVideoStyles();
           syncVideoQuickBarUI();
+          try { loopBtn.blur(); } catch (_) {}
           showToast(targetVideoLoopCount > 1 ? `영상 ${targetVideoLoopCount}회 반복` : '영상 1회 재생');
         });
       }
+      // 영상 퀵바 모든 버튼 클릭 후 포커스 자동 해제 -> Space 단축키 이중 트리거 원천 방지
+      document.querySelectorAll('.video-quick-bar button').forEach(btn => {
+        btn.addEventListener('click', () => { try { btn.blur(); } catch (_) {} });
+      });
 
       const rw1 = document.getElementById('btnQuickRewind1s');
       if (rw1) rw1.addEventListener('click', () => stepMainVideo(-1.0));
