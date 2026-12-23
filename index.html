@@ -6909,13 +6909,22 @@
        ROUND 24: UI 정밀 고정 · 동의어 내부스크롤 · 사이드바 팝업 · 관리자 콘솔 확장
        ========================================================= */
     /* 1) 검색창 + ⏭️ 미체크 버튼 크기/스타일 완벽 통일 */
+    .search-row {
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      min-width: 0 !important;
+    }
     .search-row #searchInput {
       height: 34px !important;
-      padding: 0 10px !important;
-      font-size: 0.8rem !important;
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+      padding: 0 9px !important;
+      font-size: 0.78rem !important;
       border-radius: 8px !important;
       box-sizing: border-box !important;
     }
+    .search-row #btnJumpFirstWord,
     .search-row #btnJumpNextUnchecked {
       height: 34px !important;
       min-height: 34px !important;
@@ -6935,6 +6944,7 @@
       white-space: nowrap !important;
       transition: border-color 0.16s, background 0.16s, color 0.16s !important;
     }
+    .search-row #btnJumpFirstWord:hover,
     .search-row #btnJumpNextUnchecked:hover {
       border-color: var(--accent) !important;
       color: var(--accent) !important;
@@ -11042,6 +11052,168 @@
     /* === Round 59: sort_meta / 통합과목 / 비교 Diff / 4축 수형 / 1회컷 === */
     .r59-sort-row { margin-top: 6px; }
     .r59-sort-row .mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .r61-merge-bar { margin-top: 6px; }
+    .r61-merge-bar .mini-btn { flex: 1; font-size: 0.74rem; padding: 5px 6px; }
+    .r61-merge-bar .mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .cat-tree-global-merge-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      padding: 8px 10px; border-radius: 12px;
+      background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+    .cat-l2-merge-quick-btn {
+      padding: 3px 8px; border-radius: 8px; border: 1px solid var(--accent);
+      background: rgba(59, 130, 246, 0.12); color: var(--accent);
+      font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .cat-l2-merge-quick-btn:hover, .cat-l2-merge-quick-btn.active {
+      background: var(--accent); color: #fff;
+    }
+    #wordNumBadge { cursor: pointer; }
+    #wordNumBadge:hover { opacity: 0.85; text-decoration: underline; }
+
+    /* === Round 62: 가상 정렬 분할 · 커스텀 과목 · 외부 웹 플로팅 팝업 · 줄넘어감 방어 === */
+    .r61-merge-bar .mini-btn {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .r62-origin-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700;
+      background: rgba(99, 102, 241, 0.12); color: var(--accent);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      white-space: nowrap; max-width: 175px;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .r62-chunk-scope-banner {
+      margin-top: 6px; padding: 7px 8px; border-radius: 9px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.72rem; line-height: 1.4; color: var(--text-primary);
+      display: none; flex-direction: column; gap: 5px;
+    }
+    .r62-chunk-scope-banner.show { display: flex; }
+    .r62-chunk-scope-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .r62-chunk-scope-actions .mini-btn {
+      flex: 1 1 auto; font-size: 0.7rem; padding: 4px 6px; white-space: nowrap;
+    }
+    .r62-folder-mode-tabs {
+      display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .r62-folder-mode-tab {
+      padding: 3px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 700;
+      border: 1px solid var(--border-strong); background: var(--bg-subtle);
+      color: var(--text-secondary); cursor: pointer; white-space: nowrap;
+    }
+    .r62-folder-mode-tab.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .r62-custom-section {
+      margin-bottom: 12px; padding: 10px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .r62-custom-section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .r62-custom-cat-row {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .r62-custom-chip-wrap {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 2px 4px 2px 2px;
+    }
+    .r62-custom-chip-wrap.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.1); }
+    .r62-custom-chip-btn {
+      border: none; background: transparent; color: var(--text-primary);
+      font-size: 0.78rem; font-weight: 700; padding: 4px 7px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .r62-custom-mini-act {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 0.72rem; cursor: pointer; padding: 3px 4px; border-radius: 5px;
+    }
+    .r62-custom-mini-act:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+    /* === 외부 웹 멀티태스킹 플로팅 팝업 === */
+    .r62-web-popup {
+      position: fixed; right: 18px; bottom: 18px;
+      width: min(500px, calc(100vw - 24px));
+      height: min(620px, calc(100vh - 84px));
+      min-width: 300px; min-height: 260px;
+      max-width: calc(100vw - 12px); max-height: calc(100vh - 24px);
+      background: var(--bg-card); color: var(--text-primary);
+      border: 1.5px solid var(--border-strong); border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28);
+      z-index: 9600; display: none; flex-direction: column;
+      overflow: hidden; resize: both;
+    }
+    .r62-web-popup.open { display: flex; }
+    .r62-web-popup.minimized {
+      height: 44px !important; min-height: 44px !important; resize: none;
+    }
+    .r62-web-popup.minimized .r62-web-body,
+    .r62-web-popup.minimized .r62-web-toolbar,
+    .r62-web-popup.minimized .r62-web-presets { display: none !important; }
+    .r62-web-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 8px 10px;
+      background: var(--bg-subtle); border-bottom: 1px solid var(--border-strong);
+      cursor: move; user-select: none; flex-shrink: 0;
+    }
+    .r62-web-title {
+      font-size: 0.82rem; font-weight: 800; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .r62-web-head-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .r62-web-head-btn {
+      height: 26px; padding: 0 7px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text-primary); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .r62-web-head-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .r62-web-toolbar {
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 8px; border-bottom: 1px solid var(--border);
+      background: var(--bg-card); flex-shrink: 0;
+    }
+    .r62-web-url-input {
+      flex: 1 1 auto; min-width: 0; height: 30px; padding: 0 9px;
+      border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text-primary);
+      font-size: 0.76rem; box-sizing: border-box;
+    }
+    .r62-web-presets {
+      display: flex; align-items: center; gap: 4px; padding: 5px 8px;
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+      background: var(--bg-subtle); flex-shrink: 0; scrollbar-width: thin;
+    }
+    .r62-web-preset-chip {
+      padding: 3px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text-secondary); cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .r62-web-preset-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .r62-web-body {
+      position: relative; flex: 1 1 auto; min-height: 0;
+      display: flex; flex-direction: column; background: #0f172a;
+    }
+    .r62-web-notice {
+      padding: 6px 10px; font-size: 0.71rem; line-height: 1.4;
+      background: rgba(59, 130, 246, 0.14); color: #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; flex-wrap: wrap; border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .r62-web-iframe {
+      width: 100%; flex: 1 1 auto; border: none; background: #fff;
+    }
+    @media (max-width: 760px) {
+      .r62-web-popup {
+        left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important;
+        width: calc(100vw - 16px) !important; height: 58vh !important; resize: none;
+      }
+      .r62-origin-pill { max-width: 120px; font-size: 0.66rem; }
+    }
     .r59-subtopic-row { margin-top: 6px; }
     .r59-subtopic-row select { width: 100%; height: 30px; font-size: 0.76rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 8px; }
     .r59-meta-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 6px; }
@@ -11233,6 +11405,7 @@
           <button type="button" id="btnOpenGlobalDict" class="icon-btn" title="전체 과목 수어 사전 빠른 검색 (단축키 /)">사전</button>
           <button type="button" id="btnOpenDashboard" class="icon-btn" title="전체 과목 정복률 대시보드 열기">진도</button>
           <button type="button" id="btnOpenMockExam" class="icon-btn" title="전체 단어 통합 모의고사 (출제 범위·문항수·유형 선택, 마지막에 일괄 채점)">시험</button>
+          <button type="button" id="btnOpenWebPopup" class="icon-btn" title="유튜브·수어사전·외부 사이트를 옆에 띄우는 멀티태스킹 웹 팝업">🌐 웹</button>
           <button type="button" class="goal-pill" id="dailyGoalPill" title="클릭하여 연속 학습일·잔디 달력 및 오늘 신규/복습 학습 로그 보기">
             오늘 <b id="todayCountText">0</b><span id="dailyGoalSuffix">개</span><span id="todayBreakdownText" class="today-breakdown-chip"> (신규 0 · 복습 0)</span>
           </button>
@@ -11290,7 +11463,8 @@
 
           <div class="search-row">
             <input type="text" id="searchInput" class="search-input" placeholder="🔍 검색 또는 #번호 입력 후 Enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-            <button type="button" id="btnJumpNextUnchecked" class="mini-btn" title="다음 미체크 단어로 바로 이동" style="white-space:nowrap; padding:0 9px; flex-shrink:0;">⏭️ 미체크</button>
+            <button type="button" id="btnJumpFirstWord" class="mini-btn" title="현재 정렬 목록의 1번(맨 처음) 단어로 이동" style="white-space:nowrap; padding:0 8px; flex-shrink:0;">⏮ 처음</button>
+            <button type="button" id="btnJumpNextUnchecked" class="mini-btn" title="다음 미체크 단어로 바로 이동" style="white-space:nowrap; padding:0 8px; flex-shrink:0;">⏭️ 미체크</button>
           </div>
 
           <!-- 상태 필터 칩 -->
@@ -11328,6 +11502,17 @@
               <button type="button" id="btnSortView" class="mini-btn" title="국립국어원 조회순(인기순) 정렬">🔥 조회순</button>
               <button type="button" id="btnFilterTop20" class="mini-btn" title="조회순 상위 20% 빈출 단어만 모아보기">⭐ 상위20%</button>
             </div>
+            <div class="tool-btn-row r61-merge-bar" id="r61MergeQuickRow">
+              <button type="button" id="btnMergeCurrentGroup" class="mini-btn" style="display:none;" title="분할된 같은 과목(예: 기타 1~5)을 하나로 합쳐서 보기">📦 과목 통합</button>
+              <button type="button" id="btnMergeAllCategories" class="mini-btn" title="전체 과목 단어를 한꺼번에 합쳐서 수형순·조회순으로 보기">🌐 전체 과목 통합</button>
+            </div>
+            <div class="r62-chunk-scope-banner" id="r62ChunkScopeBanner">
+              <div id="r62ChunkScopeMsg">💡 분할 과목 일부만 정렬 중입니다.</div>
+              <div class="r62-chunk-scope-actions">
+                <button type="button" id="btnR62SwitchFullMerged" class="mini-btn accent">📦 전체 통합 기준 정렬</button>
+                <button type="button" id="btnR62SwitchResplit1" class="mini-btn">📑 300개 재분할 1묶음</button>
+              </div>
+            </div>
             <div class="r59-subtopic-row" id="r59SubtopicRow" style="display:none;">
               <select id="r59SubtopicSelect" title="일상생활 수어 세부 소주제 필터">
                 <option value="">📂 세부 소주제 전체</option>
@@ -11352,6 +11537,10 @@
             <div class="tool-btn-row">
               <button type="button" id="btnMaskSelected" class="mini-btn" title="체크박스로 선택한 단어만 한 번에 가리기">선택 가리기</button>
               <button type="button" id="btnUnmaskSelected" class="mini-btn" title="체크박스로 선택한 단어의 마스킹 한 번에 해제">선택 보이기</button>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="btnAddSelectedToCustomCat" class="mini-btn accent" title="체크한 단어들을 내 커스텀 카테고리에 임의로 추가">📁 선택 → 내 카테고리</button>
+              <button type="button" id="btnOpenCustomCatManager" class="mini-btn" title="내 커스텀 카테고리 만들기·관리">⚙️ 내 카테고리</button>
             </div>
             <div class="tool-btn-row bulk-status-grid">
               <button type="button" id="btnBulkMarkKnown" class="mini-btn success" title="선택한 단어 일괄 완료 처리">완료</button>
@@ -11537,6 +11726,7 @@
                   <div class="word-header-main">
                     <div class="word-meta-row">
                       <span class="word-num-badge" id="wordNumBadge">#1</span>
+                      <span class="r62-origin-pill" id="r62OriginPill" style="display:none;" title="원본 과목과 유기적으로 연결되어 상태·즐겨찾기·메모가 동기화됩니다"></span>
                       <span class="word-stage-badge stage-new" id="wordStageBadge" title="처음 보는 신규 단어">신규</span>
                       <span class="status-dot-badge badge-none" id="wordStatusBadge">미체크</span>
                       <button type="button" id="wordCheckCountBadge" class="check-count-pill" title="클릭하여 이 단어의 체크 횟수(1회·2회 등) 이력 수정">체크 0회 ✎</button>
@@ -11547,6 +11737,7 @@
                   <div class="word-quick-icons">
                     <button type="button" id="btnOpenWordToolsPopup" class="circle-icon-btn word-tools-trigger" title="헷갈리는 짝 · 내 단어장 관리 팝업 열기">🔗<span id="wordPairBadgeDot" class="pair-dot-badge" style="display:none;">0</span></button>
                     <button type="button" id="btnCompareCurrentWord" class="circle-icon-btn" title="이 단어를 비교함에 담기 / 빼기">⚖️</button>
+                    <button type="button" id="btnAddWordToCustomCat" class="circle-icon-btn" title="현재 단어를 내 커스텀 카테고리에 담기/빼기">📁</button>
                     <button type="button" id="btnBookmarkWord" class="circle-icon-btn" title="즐겨찾기">☆</button>
                     <button type="button" id="btnQuickTts" class="circle-icon-btn" title="발음 듣기">🔊</button>
                   </div>
@@ -16667,6 +16858,43 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         return;
       }
 
+      // 0) 사용자 커스텀 카테고리 섹션 (임의 단어장 · 원본과 100% 유기적 동기화)
+      if (typeof r62RenderCustomCategoriesInTree === 'function') {
+        r62RenderCustomCategoriesInTree(bodyEl, q);
+      }
+
+      // 전체 / 대분류 한꺼번에 통합 보기 바로가기 바
+      if (!q && typeof r59MakeMergedCatKey === 'function') {
+        const enabledEntries = entries.filter(e => e.cat && !e.cat.disabled && e.wordCnt > 0);
+        if (enabledEntries.length >= 2) {
+          const gBar = document.createElement('div');
+          gBar.className = 'cat-tree-global-merge-bar';
+
+          const allMergedKey = r59MakeMergedCatKey('ALL', '전체 수어', enabledEntries.map(e => e.key));
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = 'cat-l3-chip r59-merged-chip' + (currentCatKey === allMergedKey ? ' active' : '');
+          allBtn.innerHTML = `<span>🌐 전체 수어 통합 보기</span><span class="cat-chip-sub">${enabledEntries.reduce((s, e) => s + e.wordCnt, 0).toLocaleString()}단어</span>`;
+          allBtn.addEventListener('click', () => selectCategoryFromTree(allMergedKey));
+          gBar.appendChild(allBtn);
+
+          l1List.forEach(l1Name => {
+            const l1Enabled = enabledEntries.filter(e => e.l1 === l1Name);
+            if (l1Enabled.length >= 2) {
+              const cleanL1 = l1Name.replace(/^[^\s]+\s*/, '');
+              const l1Key = r59MakeMergedCatKey('L1', `${cleanL1} 전체`, l1Enabled.map(e => e.key));
+              const l1Btn = document.createElement('button');
+              l1Btn.type = 'button';
+              l1Btn.className = 'cat-l3-chip r59-merged-chip' + (currentCatKey === l1Key ? ' active' : '');
+              l1Btn.innerHTML = `<span>📦 ${escapeHtml(cleanL1)} 전체 통합</span><span class="cat-chip-sub">${l1Enabled.reduce((s, e) => s + e.wordCnt, 0).toLocaleString()}단어</span>`;
+              l1Btn.addEventListener('click', () => selectCategoryFromTree(l1Key));
+              gBar.appendChild(l1Btn);
+            }
+          });
+          bodyEl.appendChild(gBar);
+        }
+      }
+
       targetL1s.forEach(l1 => {
         const groupEntries = entries.filter(e => e.l1 === l1);
         if (groupEntries.length === 0) return;
@@ -16703,17 +16931,30 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             const folder = document.createElement('div');
             folder.className = 'cat-l2-folder' + (isOpen ? ' is-open' : '');
 
-            const head = document.createElement('button');
-            head.type = 'button';
+            const mergedKeyForHead = (typeof r59MakeMergedCatKey === 'function')
+              ? r59MakeMergedCatKey(l1, e.baseName, bucket.map(ch => ch.key))
+              : '';
+            const isMergedActive = mergedKeyForHead && currentCatKey === mergedKeyForHead;
+
+            const head = document.createElement('div');
             head.className = 'cat-l2-folder-head';
+            head.setAttribute('role', 'button');
+            head.tabIndex = 0;
             head.innerHTML = `
-              <span>${isOpen ? '📂' : '📁'} ${escapeHtml(e.baseName)}${hasActiveChild ? ' <span style="color:var(--accent); font-size:0.74rem;">● 학습 중</span>' : ''}</span>
+              <span>${isOpen ? '📂' : '📁'} ${escapeHtml(e.baseName)}${(hasActiveChild || isMergedActive) ? ' <span style="color:var(--accent); font-size:0.74rem;">● 학습 중</span>' : ''}</span>
               <span class="cat-l2-folder-meta">
+                ${mergedKeyForHead ? `<button type="button" class="cat-l2-merge-quick-btn${isMergedActive ? ' active' : ''}" data-merge-key="${escapeHtml(mergedKeyForHead)}" title="${escapeHtml(e.baseName)} 1~${bucket.length} 전체를 한꺼번에 통합해 학습">📦 전체 통합</button>` : ''}
                 <span>${bucket.length}묶음 · ${sumWords.toLocaleString()}단어${sumKnown > 0 ? ` · 완료 ${sumKnown}` : ''}</span>
                 <span>${isOpen ? '▴' : '▾'}</span>
               </span>
             `;
-            head.addEventListener('click', () => {
+            head.addEventListener('click', (ev) => {
+              const quickBtn = ev.target && ev.target.closest ? ev.target.closest('.cat-l2-merge-quick-btn') : null;
+              if (quickBtn) {
+                ev.stopPropagation();
+                selectCategoryFromTree(mergedKeyForHead);
+                return;
+              }
               if (catTreeOpenFolders.has(folderId)) catTreeOpenFolders.delete(folderId);
               else catTreeOpenFolders.add(folderId);
               renderCatTreeModal();
@@ -16722,27 +16963,72 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
             const chips = document.createElement('div');
             chips.className = 'cat-l3-chips';
+            const folderMode = (window.__r62FolderChunkMode && window.__r62FolderChunkMode[folderId]) || 'orig';
+            const subKeys = bucket.map(ch => ch.key);
+
+            if (typeof r62BuildVirtualSortedChunks === 'function') {
+              const modeTabs = document.createElement('div');
+              modeTabs.className = 'r62-folder-mode-tabs';
+              modeTabs.style.width = '100%';
+              [
+                { id: 'orig', label: '📋 원본 묶음(정확도순)' },
+                { id: 'hand', label: '✋ 수형순 300개 재분할' },
+                { id: 'view', label: '🔥 조회순 300개 재분할' }
+              ].forEach(mt => {
+                const tb = document.createElement('button');
+                tb.type = 'button';
+                tb.className = 'r62-folder-mode-tab' + (folderMode === mt.id ? ' active' : '');
+                tb.textContent = mt.label;
+                tb.addEventListener('click', (ev) => {
+                  ev.stopPropagation();
+                  if (!window.__r62FolderChunkMode) window.__r62FolderChunkMode = {};
+                  window.__r62FolderChunkMode[folderId] = mt.id;
+                  catTreeOpenFolders.add(folderId);
+                  renderCatTreeModal();
+                });
+                modeTabs.appendChild(tb);
+              });
+              chips.appendChild(modeTabs);
+            }
+
             if (typeof r59MakeMergedCatKey === 'function') {
-              const mergedKey = r59MakeMergedCatKey(l1, e.baseName, bucket.map(ch => ch.key));
+              const mergedKey = r59MakeMergedCatKey(l1, e.baseName, subKeys);
               const mChip = document.createElement('button');
               mChip.type = 'button';
               mChip.className = 'cat-l3-chip r59-merged-chip' + (currentCatKey === mergedKey ? ' active' : '');
-              const mSub = sumKnown > 0 ? `${sumKnown}/${sumWords}` : `${sumWords.toLocaleString()}단어`;
+              const mSub = sumKnown > 0 ? `${sumKnown}/${sumWords}` : `1~${sumWords.toLocaleString()}번`;
               mChip.innerHTML = `<span>📦 ${escapeHtml(e.baseName)} 전체 통합</span><span class="cat-chip-sub">${mSub}</span>`;
               mChip.addEventListener('click', () => selectCategoryFromTree(mergedKey));
               chips.appendChild(mChip);
             }
-            bucket.forEach(ch => {
-              const chip = document.createElement('button');
-              chip.type = 'button';
-              chip.className = 'cat-l3-chip' + (ch.key === currentCatKey ? ' active' : '');
-              if (ch.cat.disabled) chip.disabled = true;
-              const hiddenBadge = ch.cat.hidden ? '<span class="cat-hidden-tag">숨김</span>' : '';
-              const subTxt = ch.knownCnt > 0 ? `${ch.knownCnt}/${ch.wordCnt}` : `${ch.wordCnt}단어`;
-              chip.innerHTML = `<span>${escapeHtml(ch.cleanTitle)}${hiddenBadge}</span><span class="cat-chip-sub">${subTxt}</span>`;
-              chip.addEventListener('click', () => selectCategoryFromTree(ch.key));
-              chips.appendChild(chip);
-            });
+
+            if ((folderMode === 'hand' || folderMode === 'view') && typeof r62BuildVirtualSortedChunks === 'function') {
+              const vChunks = r62BuildVirtualSortedChunks(l1, e.baseName, subKeys, folderMode, 300);
+              vChunks.forEach(vc => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'cat-l3-chip' + (vc.key === currentCatKey ? ' active' : '');
+                chip.innerHTML = `<span>${escapeHtml(vc.shortLabel)}</span><span class="cat-chip-sub">${vc.rangeLabel}</span>`;
+                chip.addEventListener('click', () => selectCategoryFromTree(vc.key));
+                chips.appendChild(chip);
+              });
+            } else {
+              let runningOffset = 0;
+              bucket.forEach(ch => {
+                const startNum = runningOffset + 1;
+                const endNum = runningOffset + ch.wordCnt;
+                runningOffset = endNum;
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'cat-l3-chip' + (ch.key === currentCatKey ? ' active' : '');
+                if (ch.cat.disabled) chip.disabled = true;
+                const hiddenBadge = ch.cat.hidden ? '<span class="cat-hidden-tag">숨김</span>' : '';
+                const subTxt = ch.knownCnt > 0 ? `${startNum}~${endNum} · 완료 ${ch.knownCnt}` : `${startNum}~${endNum}번`;
+                chip.innerHTML = `<span>${escapeHtml(ch.cleanTitle)}${hiddenBadge}</span><span class="cat-chip-sub">${subTxt}</span>`;
+                chip.addEventListener('click', () => selectCategoryFromTree(ch.key));
+                chips.appendChild(chip);
+              });
+            }
             folder.appendChild(chips);
             grid.appendChild(folder);
           } else {
@@ -17097,6 +17383,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         tab.name = cat.title || '새 탭';
         renderTabsUI();
       }
+      const sbListEl = document.getElementById('sidebarList');
+      if (sbListEl) sbListEl.scrollTop = 0;
+      if (typeof r61RefreshMergeQuickBar === 'function') r61RefreshMergeQuickBar();
       renderSidebar();
       updateCard();
       saveOpenTabsState();
@@ -17315,7 +17604,29 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       document.getElementById('progress').textContent = `단어 ${currentIndex + 1} / ${total} (${pct}%)`;
       document.getElementById('progressFill').style.width = `${pct}%`;
-      document.getElementById('wordNumBadge').textContent = current.catKey ? `${cat.title || itemCatKey} · #${id}` : `#${id}`;
+      const _wnbEl = document.getElementById('wordNumBadge');
+      const _isVirtualOrMerged = (typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey));
+      const _isVsortView = (typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::') && (typeof r59SortMode === 'undefined' || r59SortMode === 'default') && !isShuffled);
+      const _seqNo = (_isVsortView && typeof current.displaySeq === 'number' && current.displaySeq > 0)
+        ? current.displaySeq
+        : ((_isVirtualOrMerged || (typeof r59SortMode !== 'undefined' && r59SortMode !== 'default') || isShuffled)
+            ? (currentIndex + 1)
+            : id);
+      if (_wnbEl) {
+        _wnbEl.textContent = _isVirtualOrMerged
+          ? `#${_seqNo}`
+          : (current.catKey && current.catKey !== currentCatKey ? `${cat.title || itemCatKey} · #${_seqNo}` : `#${_seqNo}`);
+      }
+      const _origPill = document.getElementById('r62OriginPill');
+      if (_origPill) {
+        const _origCat = CATEGORIES[itemCatKey];
+        if ((_isVirtualOrMerged || itemCatKey !== currentCatKey) && _origCat) {
+          _origPill.style.display = 'inline-flex';
+          _origPill.textContent = `원본: ${_origCat.title} #${id}`;
+        } else {
+          _origPill.style.display = 'none';
+        }
+      }
       const synWrapEl = document.getElementById('wordSynonymsWrap');
       if (synWrapEl) synWrapEl.scrollTop = 0;
       const dBody = document.getElementById('detailContent');
@@ -17765,9 +18076,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       listEl.innerHTML = '';
       const query = (document.getElementById('searchInput').value || '').toLowerCase();
 
-      let displayList = (typeof getCurrentScopePool === 'function')
-        ? [...getCurrentScopePool()]
-        : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]);
+      let displayList = (typeof r61GetSidebarOrderedPool === 'function')
+        ? r61GetSidebarOrderedPool()
+        : ((typeof getCurrentScopePool === 'function')
+            ? [...getCurrentScopePool()]
+            : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]));
 
       if (currentSidebarFilter === 'bookmarked') {
         displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
@@ -17957,15 +18270,37 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       let idx = activeList.findIndex(w => w.id === id && (!targetCatKey || getItemCatKey(w) === targetCatKey));
       if (idx === -1) {
         // 현재 필터/복습 목록에 없는 단어를 사이드바에서 클릭 시 전체 모드로 점프
-        activeList = [...wordList];
+        activeList = (typeof r59ApplySortAndFilters === 'function') ? r59ApplySortAndFilters(wordList) : [...wordList];
         currentMode = 'FULL';
         updateModeBadge('전체 학습', 'FULL');
-        idx = activeList.findIndex(w => w.id === id);
+        idx = activeList.findIndex(w => w.id === id && (!targetCatKey || getItemCatKey(w) === targetCatKey));
+        if (idx === -1) idx = activeList.findIndex(w => w.id === id);
       }
       if (idx !== -1) {
         currentIndex = idx;
         isRevealed = (studyType === 'VOCAB');
         updateCard();
+        renderSidebar();
+      }
+    }
+
+    function jumpToFirstWord(silent = false) {
+      if (!activeList || activeList.length === 0) {
+        if (!silent) showToast('표시할 단어가 없습니다.');
+        return;
+      }
+      clearAllTimers();
+      currentVideoPlayCount = 0;
+      currentIndex = 0;
+      isRevealed = (studyType === 'VOCAB');
+      const sbListEl = document.getElementById('sidebarList');
+      if (sbListEl) sbListEl.scrollTop = 0;
+      updateCard();
+      renderSidebar();
+      if (!silent) {
+        const first = activeList[0];
+        const label = first ? (parseWordTerms(first.text)[0] || first.text) : '';
+        showToast(`⏮ 목록 1번 단어${label ? ` (${label})` : ''}로 이동했습니다.`);
       }
     }
 
@@ -17978,10 +18313,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       for (let offset = 1; offset <= total; offset++) {
         const idx = (currentIndex + offset) % total;
         const item = activeList[idx];
-        const st = statusMap[getWordKey(item.id)] || 'none';
+        const itemCk = getItemCatKey(item);
+        const st = statusMap[getWordKey(item.id, itemCk)] || 'none';
         if (st === 'none') {
-          jumpToWord(item.id);
-          showToast(`⏭️ 다음 미체크 단어 #${item.id}로 이동했습니다.`);
+          jumpToWord(item.id, itemCk);
+          showToast(`⏭️ 다음 미체크 단어(${idx + 1}번)로 이동했습니다.`);
           return;
         }
       }
@@ -19167,13 +19503,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       document.getElementById('btnNumeric').addEventListener('click', () => {
         clearAllTimers();
-        activeList.sort((a, b) => a.id - b.id);
+        if (typeof r59SortMode !== 'undefined') r59SortMode = 'default';
+        activeList = (typeof r59ApplySortAndFilters === 'function') ? r59ApplySortAndFilters(wordList) : [...wordList];
+        activeList.sort((a, b) => (a.id || 0) - (b.id || 0));
         currentIndex = 0;
         isShuffled = false;
         updateOrderButtonUI('numeric');
+        if (typeof r59SyncSortButtons === 'function') r59SyncSortButtons();
+        const sbListEl = document.getElementById('sidebarList');
+        if (sbListEl) sbListEl.scrollTop = 0;
         updateCard();
         renderSidebar();
-        showToast('🔢 번호순으로 정렬했습니다.');
+        showToast('🔢 번호순 1번부터 정렬했습니다.');
       });
 
       document.getElementById('btnRangeCheck').addEventListener('click', () => {
@@ -20201,7 +20542,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     }
 
     // 4) 사이드바 가상 스크롤(Virtual List): 14,000+ 단어에서도 DOM 35개 안팎 유지
-    function r25BuildSidebarRowEl(item, curActive) {
+    function r25BuildSidebarRowEl(item, curActive, listIdx = -1) {
       const div = document.createElement('div');
       const itemCatKey = getItemCatKey(item);
       div.dataset.id = String(item.id);
@@ -20253,8 +20594,30 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       label.className = 'word-label' + (isHidden ? ' blurred' : '');
       const sideTerms = parseWordTerms(item.text);
       const synExtra = sideTerms.length > 1 ? ` (+${sideTerms.length - 1})` : '';
-      label.textContent = `${item.id}. ${sideTerms[0] || item.text}${synExtra}${isBm ? ' ⭐' : ''}`;
-      if (!isHidden) label.title = `${item.id}. ${item.text}`;
+      const isCustomOrder = (typeof r59SortMode !== 'undefined' && r59SortMode !== 'default')
+        || Boolean(typeof r59Top20Only !== 'undefined' && r59Top20Only)
+        || Boolean(typeof r59SubtopicFilter !== 'undefined' && r59SubtopicFilter)
+        || Boolean(isShuffled)
+        || (typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey));
+      const isVsortDefault = (typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::')
+        && (typeof r59SortMode === 'undefined' || r59SortMode === 'default') && !isShuffled);
+      let dispNum = item.id;
+      if (isVsortDefault && typeof item.displaySeq === 'number' && item.displaySeq > 0) {
+        dispNum = item.displaySeq;
+      } else if (isCustomOrder && listIdx >= 0) {
+        dispNum = listIdx + 1;
+      } else if (typeof item.displaySeq === 'number' && item.displaySeq > 0) {
+        dispNum = item.displaySeq;
+      }
+      let orderSuffix = '';
+      if (typeof r59SortMode !== 'undefined' && r59SortMode === 'view' && typeof r59GetWordSortMeta === 'function') {
+        const smItem = r59GetWordSortMeta(item, itemCatKey);
+        if (smItem && (smItem.v || smItem.gv)) orderSuffix = ` · 🔥${smItem.v || smItem.gv}위`;
+      } else if (isCustomOrder && listIdx >= 0 && dispNum !== item.id && !(typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey))) {
+        orderSuffix = ` (#${item.id})`;
+      }
+      label.textContent = `${dispNum}. ${sideTerms[0] || item.text}${synExtra}${orderSuffix}${isBm ? ' ⭐' : ''}`;
+      if (!isHidden) label.title = `${dispNum}번 (원본 #${item.id}) · ${item.text}`;
       label.addEventListener('click', () => {
         jumpToWord(item.id, item.catKey || null);
         if (uiPrefs.layout === 'mobile') closeMobileDrawer();
@@ -20351,7 +20714,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         r25PerfState.sbWinEnd = total;
         const frag = document.createDocumentFragment();
         for (let i = 0; i < total; i++) {
-          frag.appendChild(r25BuildSidebarRowEl(items[i], curActive));
+          frag.appendChild(r25BuildSidebarRowEl(items[i], curActive, i));
         }
         listEl.innerHTML = '';
         listEl.appendChild(frag);
@@ -20400,7 +20763,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         frag.appendChild(topSp);
       }
       for (let i = start; i < end; i++) {
-        frag.appendChild(r25BuildSidebarRowEl(items[i], curActive));
+        frag.appendChild(r25BuildSidebarRowEl(items[i], curActive, i));
       }
       if (end < total) {
         const botSp = document.createElement('div');
@@ -20430,9 +20793,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
-      let displayList = (typeof getCurrentScopePool === 'function')
-        ? [...getCurrentScopePool()]
-        : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]);
+      let displayList = (typeof r61GetSidebarOrderedPool === 'function')
+        ? r61GetSidebarOrderedPool()
+        : ((typeof getCurrentScopePool === 'function')
+            ? [...getCurrentScopePool()]
+            : ((currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList]));
 
       if (currentSidebarFilter === 'bookmarked') {
         displayList = displayList.filter(item => bookmarkSet.has(getWordKey(item.id, getItemCatKey(item))));
@@ -25177,7 +25542,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
        선택 일괄 직전 1회 취소/초기화 · 모바일 세로 고정
        ========================================================= */
     function getVisibleSidebarItems() {
-      const scopePool = (typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList;
+      const scopePool = (typeof r61GetSidebarOrderedPool === 'function')
+        ? r61GetSidebarOrderedPool()
+        : ((typeof getCurrentScopePool === 'function') ? getCurrentScopePool() : wordList);
       const query = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase();
       let list = [...scopePool];
 
@@ -27993,11 +28360,22 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     let r59SubtopicFilter = '';
     const r59DictAxis = { hands: '', sym: '' };
 
+    const R62_CAT_TITLE_ALIASES = {
+      '나라': '나라명 및 지명',
+      '동물': '동식물',
+      '음식': '식생활',
+      '직업': '사회생활',
+      '경제활동': '경제생활'
+    };
+    let r62WordFallbackIndex = null;
+
     function r59NormTitle(s) {
       return String(s || '')
         .replace(/^\d+\s+/, '')
         .replace(/\s*\[[^\]]*\]\s*/g, ' ')
         .replace(/\s*\([^)]*\)\s*/g, ' ')
+        .replace(/\b(I{1,3}|IV|V)\b/gi, '')
+        .replace(/(II|III)$/i, '')
         .replace(/\s+/g, '')
         .trim()
         .toLowerCase();
@@ -28007,6 +28385,26 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (!urlStr) return '';
       const m = String(urlStr).match(/origin_no=(\d+)/i);
       return m ? m[1] : '';
+    }
+
+    function r62EnsureWordFallbackIndex(sm) {
+      if (r62WordFallbackIndex && r62WordFallbackIndex._src === sm) return r62WordFallbackIndex;
+      const byWordCTE = new Map();
+      const byWordSPE = new Map();
+      if (sm && sm.byOid) {
+        Object.entries(sm.byOid).forEach(([oid, info]) => {
+          const isSpe = String((info && info.c) || '').startsWith('SPE');
+          const targetMap = isSpe ? byWordSPE : byWordCTE;
+          const wStr = String((info && info.w) || '');
+          const parts = wStr.split(',');
+          const cands = [r59NormTitle(wStr), ...parts.map(r59NormTitle)].filter(Boolean);
+          for (const cd of cands) {
+            if (!targetMap.has(cd)) targetMap.set(cd, oid);
+          }
+        });
+      }
+      r62WordFallbackIndex = { _src: sm, cte: byWordCTE, spe: byWordSPE };
+      return r62WordFallbackIndex;
     }
 
     window.r59GetWordSortMeta = function(item, catKey) {
@@ -28022,20 +28420,40 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (!sm || !sm.byOid) {
         return oid ? { oid } : null;
       }
+      // 1단계: 정확 OID 매칭
       if (oid && sm.byOid[oid]) {
         return Object.assign({ oid }, sm.byOid[oid]);
       }
-      // Fallback: urls가 없는 구버전 .js 호환 (카테고리 기본명 + 정규화 표제어)
-      if (sm.byTitle) {
-        const baseCat = cat ? String(cat.title || '').replace(/\s+\d+$/, '').replace(/^\[[^\]]+\]\s*/, '').trim() : '';
-        const rawText = String(item.text || item.originalText || '');
-        const firstPart = rawText.split(',')[0] || rawText;
-        const cands = [r59NormTitle(rawText), r59NormTitle(firstPart)].filter(Boolean);
+      // 2단계: 과목 별칭(제12과 나라->나라명 및 지명, 경제활동->경제생활 등) + 전체 동의어 정규화 매칭
+      const rawText = String(item.text || item.originalText || '');
+      const parts = rawText.split(',');
+      const cands = [r59NormTitle(rawText), ...parts.map(r59NormTitle)].filter(Boolean);
+      if (sm.byTitle && cat) {
+        const rawBase = String(cat.title || '')
+          .replace(/^제\s*\d+\s*과\s*/, '')
+          .replace(/\s+\d+$/, '')
+          .replace(/^\[[^\]]+\]\s*/, '')
+          .trim();
+        const mappedCat = R62_CAT_TITLE_ALIASES[rawBase] || rawBase;
         for (const c of cands) {
-          const hitOid = baseCat ? sm.byTitle[`${baseCat}|${c}`] : '';
+          const hitOid = (mappedCat && sm.byTitle[`${mappedCat}|${c}`])
+            || (rawBase && sm.byTitle[`${rawBase}|${c}`])
+            || '';
           if (hitOid && sm.byOid[hitOid]) {
             return Object.assign({ oid: hitOid }, sm.byOid[hitOid]);
           }
+        }
+      }
+      // 3단계: 전역 표제어 폴백 인덱스 매칭 (일반 수어 CTE 우선 / 전문용어 SPE 우선)
+      const fb = r62EnsureWordFallbackIndex(sm);
+      const isSpeCat = cat && typeof parseCategoryHierarchyMeta === 'function'
+        && parseCategoryHierarchyMeta(ck, cat).l1.includes('전문');
+      for (const c of cands) {
+        const hitOid = isSpeCat
+          ? (fb.spe.get(c) || fb.cte.get(c))
+          : (fb.cte.get(c) || fb.spe.get(c));
+        if (hitOid && sm.byOid[hitOid]) {
+          return Object.assign({ oid: hitOid }, sm.byOid[hitOid]);
         }
       }
       return oid ? { oid } : null;
@@ -28056,26 +28474,58 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     };
 
     window.r59IsMergedCatKey = function(catKey) {
-      return typeof catKey === 'string' && catKey.startsWith('merged::');
+      return typeof catKey === 'string' && (
+        catKey.startsWith('merged::') ||
+        catKey.startsWith('vsort::') ||
+        catKey.startsWith('custom::')
+      );
     };
 
     window.r59GetMergedCatMeta = function(catKey) {
+      if (typeof catKey === 'string' && catKey.startsWith('custom::') && typeof r62GetCustomCatMeta === 'function') {
+        return r62GetCustomCatMeta(catKey);
+      }
       if (R59_MERGED_REGISTRY[catKey]) return R59_MERGED_REGISTRY[catKey];
-      // 재구성 폴백
+      if (typeof catKey === 'string' && catKey.startsWith('vsort::') && typeof r62RebuildVirtualChunkMeta === 'function') {
+        const rebuilt = r62RebuildVirtualChunkMeta(catKey);
+        if (rebuilt) return rebuilt;
+      }
       const parts = String(catKey || '').split('::');
+      const scopeType = parts[1] || '통합';
       const baseName = parts[2] || '통합 과목';
-      const matched = Object.keys(CATEGORIES || {}).filter(k => {
+      const allKeys = Object.keys(CATEGORIES || {}).filter(k => {
         const c = CATEGORIES[k];
-        if (!c) return false;
-        const m = (typeof parseCategoryHierarchyMeta === 'function') ? parseCategoryHierarchyMeta(k, c) : null;
-        return m && m.baseName === baseName;
+        return c && !c.disabled && Array.isArray(c.rawData) && c.rawData.length > 0;
       });
-      return r59MakeMergedCatKey(parts[1] || '통합', baseName, matched);
+      let matched = [];
+      if (scopeType === 'ALL') {
+        matched = allKeys;
+      } else if (scopeType === 'L1') {
+        const targetL1 = baseName.replace(/\s*전체$/, '').trim();
+        matched = allKeys.filter(k => {
+          const m = (typeof parseCategoryHierarchyMeta === 'function') ? parseCategoryHierarchyMeta(k, CATEGORIES[k]) : null;
+          return m && m.l1.replace(/^[^\s]+\s*/, '').trim() === targetL1;
+        });
+      } else {
+        matched = allKeys.filter(k => {
+          const m = (typeof parseCategoryHierarchyMeta === 'function') ? parseCategoryHierarchyMeta(k, CATEGORIES[k]) : null;
+          return m && m.baseName === baseName;
+        });
+      }
+      const key = r59MakeMergedCatKey(scopeType, baseName, matched);
+      return R59_MERGED_REGISTRY[key];
     };
 
     window.r59BuildMergedWordList = function(catKey) {
+      if (typeof catKey === 'string' && catKey.startsWith('custom::') && typeof r62BuildCustomWordList === 'function') {
+        return r62BuildCustomWordList(catKey);
+      }
+      if (typeof catKey === 'string' && catKey.startsWith('vsort::') && typeof r62BuildVirtualChunkWordList === 'function') {
+        return r62BuildVirtualChunkWordList(catKey);
+      }
       const info = r59GetMergedCatMeta(catKey);
       const out = [];
+      let seq = 1;
       (info.keys || []).forEach(k => {
         const cat = CATEGORIES[k];
         if (!cat || !Array.isArray(cat.rawData)) return;
@@ -28083,8 +28533,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           const str = String(raw).trim();
           const m = str.match(/^(\d+)\s*(.*)/);
           const item = m
-            ? { id: parseInt(m[1], 10), text: m[2] || str, originalText: str, catKey: k }
-            : { id: idx + 1, text: str, originalText: str, catKey: k };
+            ? { id: parseInt(m[1], 10), text: m[2] || str, originalText: str, catKey: k, displaySeq: seq++ }
+            : { id: idx + 1, text: str, originalText: str, catKey: k, displaySeq: seq++ };
           out.push(item);
         });
       });
@@ -28133,10 +28583,18 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         });
         if (filtered.length > 0) arr = filtered;
       }
+      const isMultiCat = (typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey)
+        && (currentCatKey.startsWith('merged::ALL::') || currentCatKey.startsWith('merged::L1::')));
+
       if (r59SortMode === 'hand') {
         arr.sort((a, b) => {
           const ma = r59GetWordSortMeta(a);
           const mb = r59GetWordSortMeta(b);
+          if (isMultiCat) {
+            const ca = (ma && ma.c) ? ma.c : 'ZZZ999';
+            const cb = (mb && mb.c) ? mb.c : 'ZZZ999';
+            if (ca !== cb) return ca.localeCompare(cb);
+          }
           const ha = (ma && ma.h) ? ma.h : 999999;
           const hb = (mb && mb.h) ? mb.h : 999999;
           if (ha !== hb) return ha - hb;
@@ -28146,13 +28604,83 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         arr.sort((a, b) => {
           const ma = r59GetWordSortMeta(a);
           const mb = r59GetWordSortMeta(b);
-          const va = (ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999;
-          const vb = (mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999;
+          const va = isMultiCat
+            ? ((ma && (ma.gv || ma.v)) ? (ma.gv || ma.v) : 999999)
+            : ((ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999);
+          const vb = isMultiCat
+            ? ((mb && (mb.gv || mb.v)) ? (mb.gv || mb.v) : 999999)
+            : ((mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999);
           if (va !== vb) return va - vb;
           return (a.id || 0) - (b.id || 0);
         });
       }
       return arr;
+    };
+
+    window.r61GetSidebarOrderedPool = function() {
+      const hasCustomOrder = (r59SortMode !== 'default') || r59Top20Only || Boolean(r59SubtopicFilter) || Boolean(isShuffled);
+      if (hasCustomOrder && Array.isArray(activeList) && activeList.length > 0) {
+        return [...activeList];
+      }
+      if (typeof getCurrentScopePool === 'function') {
+        return [...getCurrentScopePool()];
+      }
+      return (currentMode === 'FULL' || currentMode.startsWith('REVIEW')) ? [...wordList] : [...activeList];
+    };
+
+    window.r61RefreshMergeQuickBar = function() {
+      const btnGrp = document.getElementById('btnMergeCurrentGroup');
+      const btnAll = document.getElementById('btnMergeAllCategories');
+      if (!btnGrp && !btnAll) return;
+
+      const enabledKeys = Object.keys(CATEGORIES || {}).filter(k => {
+        const c = CATEGORIES[k];
+        return c && !c.disabled && Array.isArray(c.rawData) && c.rawData.length > 0;
+      });
+
+      if (btnAll) {
+        const isAllActive = typeof currentCatKey === 'string' && currentCatKey.startsWith('merged::ALL::');
+        btnAll.classList.toggle('active', isAllActive);
+        btnAll.dataset.mergeAllKeys = enabledKeys.length ? '1' : '';
+      }
+
+      if (btnGrp) {
+        let baseName = '';
+        let l1 = '📚 일반 수어';
+        let siblingKeys = [];
+
+        if (typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey)) {
+          if (!currentCatKey.startsWith('merged::ALL::') && !currentCatKey.startsWith('merged::L1::')) {
+            const info = r59GetMergedCatMeta(currentCatKey);
+            baseName = info.baseName || '';
+            l1 = info.l1 || l1;
+            siblingKeys = info.keys || [];
+          }
+        } else if (CATEGORIES[currentCatKey] && typeof parseCategoryHierarchyMeta === 'function') {
+          const meta = parseCategoryHierarchyMeta(currentCatKey, CATEGORIES[currentCatKey]);
+          baseName = meta.baseName;
+          l1 = meta.l1;
+          siblingKeys = enabledKeys.filter(k => {
+            const m = parseCategoryHierarchyMeta(k, CATEGORIES[k]);
+            return m && m.l1 === l1 && m.baseName === baseName;
+          });
+        }
+
+        if (baseName && siblingKeys.length >= 2) {
+          const mKey = r59MakeMergedCatKey(l1, baseName, siblingKeys);
+          const isGrpActive = currentCatKey === mKey;
+          btnGrp.style.display = '';
+          btnGrp.dataset.mergeKey = mKey;
+          btnGrp.classList.toggle('active', isGrpActive);
+          btnGrp.textContent = isGrpActive
+            ? `📦 ${baseName} 통합 중 (${siblingKeys.length}묶음)`
+            : `📦 ${baseName} 1~${siblingKeys.length} 통합`;
+        } else {
+          btnGrp.style.display = 'none';
+          btnGrp.dataset.mergeKey = '';
+          btnGrp.classList.remove('active');
+        }
+      }
     };
 
     function r59SyncSortButtons() {
@@ -28163,22 +28691,21 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       if (bh) bh.classList.toggle('active', r59SortMode === 'hand');
       if (bv) bv.classList.toggle('active', r59SortMode === 'view');
       if (bt) bt.classList.toggle('active', r59Top20Only);
-      if (bn && r59SortMode !== 'default') bn.classList.remove('active');
+      if (bn) bn.classList.toggle('active', r59SortMode === 'default' && !isShuffled);
     }
 
     function r59ReapplyCurrentList(toastMsg) {
       if (!Array.isArray(wordList) || wordList.length === 0) return;
-      const curItem = activeList[currentIndex];
-      const curKey = curItem ? getWordKey(curItem.id, getItemCatKey(curItem)) : '';
+      clearAllTimers();
       fullActiveList = r59ApplySortAndFilters(wordList);
       activeList = [...fullActiveList];
-      if (curKey) {
-        const idx = activeList.findIndex(w => getWordKey(w.id, getItemCatKey(w)) === curKey);
-        currentIndex = idx >= 0 ? idx : 0;
-      } else {
-        currentIndex = 0;
-      }
+      // 정렬/필터 변경 시 항상 1번(맨 처음) 단어부터 시작하고 사이드바도 최상단으로 이동
+      currentIndex = 0;
+      isRevealed = (studyType === 'VOCAB');
       r59SyncSortButtons();
+      const sbListEl = document.getElementById('sidebarList');
+      if (sbListEl) sbListEl.scrollTop = 0;
+      if (typeof r62RefreshChunkScopeBanner === 'function') r62RefreshChunkScopeBanner();
       renderSidebar();
       updateCard();
       if (toastMsg && typeof showToast === 'function') showToast(toastMsg);
@@ -28336,8 +28863,61 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       ['btnNumeric', 'btnShuffle', 'btnSmartShuffle'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('click', () => { r59SortMode = 'default'; r59SyncSortButtons(); });
+        if (el) el.addEventListener('click', () => {
+          r59SortMode = 'default';
+          r59SyncSortButtons();
+          const sb = document.getElementById('sidebarList');
+          if (sb) sb.scrollTop = 0;
+        });
       });
+
+      const btnFirst = document.getElementById('btnJumpFirstWord');
+      if (btnFirst) {
+        btnFirst.addEventListener('click', () => {
+          if (typeof jumpToFirstWord === 'function') jumpToFirstWord(false);
+        });
+      }
+
+      const numBadge = document.getElementById('wordNumBadge');
+      if (numBadge) {
+        numBadge.title = '클릭하면 현재 목록 1번(맨 처음)으로 이동';
+        numBadge.addEventListener('click', () => {
+          if (currentIndex === 0) {
+            showToast('이미 현재 목록 1번 단어입니다.');
+          } else if (typeof jumpToFirstWord === 'function') {
+            jumpToFirstWord(false);
+          }
+        });
+      }
+
+      const btnMergeGrp = document.getElementById('btnMergeCurrentGroup');
+      if (btnMergeGrp) {
+        btnMergeGrp.addEventListener('click', () => {
+          const mKey = btnMergeGrp.dataset.mergeKey;
+          if (!mKey) return;
+          selectCategoryFromTree(mKey);
+          showToast('📦 분할된 과목을 전체 통합해 1번부터 불러왔습니다.');
+        });
+      }
+
+      const btnMergeAll = document.getElementById('btnMergeAllCategories');
+      if (btnMergeAll) {
+        btnMergeAll.addEventListener('click', () => {
+          const enabledKeys = Object.keys(CATEGORIES || {}).filter(k => {
+            const c = CATEGORIES[k];
+            return c && !c.disabled && Array.isArray(c.rawData) && c.rawData.length > 0;
+          });
+          if (enabledKeys.length === 0) {
+            showToast('통합할 과목이 없습니다.');
+            return;
+          }
+          const allKey = r59MakeMergedCatKey('ALL', '전체 수어', enabledKeys);
+          selectCategoryFromTree(allKey);
+          showToast('🌐 전체 과목을 통합해 1번부터 불러왔습니다.');
+        });
+      }
+
+      if (typeof r61RefreshMergeQuickBar === 'function') r61RefreshMergeQuickBar();
 
       // 모의고사 1회 재생 컷 토글 & 요요 오답 카운트 동기화
       const btnOneShot = document.getElementById('btnMeOneShotCut');
@@ -28379,6 +28959,686 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       window.addEventListener('DOMContentLoaded', () => setTimeout(initRound59Upgrades, 50));
     } else {
       setTimeout(initRound59Upgrades, 50);
+    }
+
+    /* ==========================================================================
+       Round 62: 수형순/조회순 300개 가상 재분할(연속 번호 301~1451) ·
+                 커스텀 가상 카테고리 · 원본 유기적 동기화 · 외부 웹 플로팅 팝업
+       ========================================================================== */
+    const R62_CUSTOM_CATS_KEY = 'sign_custom_categories_v1';
+    const R62_WEB_BOOKMARKS_KEY = 'sign_web_popup_bookmarks_v1';
+    const R62_VIRTUAL_CHUNK_CACHE = {};
+    let r62PendingWordRefs = [];
+
+    function r62SafeGetJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed !== null && parsed !== undefined ? parsed : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function r62SafeSetJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    // ---------- 1) 수형순/조회순 300개 가상 재분할 엔진 (연속 번호 1~300, 301~600, ..., 1201~1451) ----------
+    window.r62BuildVirtualSortedChunks = function(l1, baseName, subKeys, sortMode = 'hand', chunkSize = 300) {
+      const mergedWords = [];
+      (subKeys || []).forEach(k => {
+        const cat = CATEGORIES[k];
+        if (!cat || !Array.isArray(cat.rawData)) return;
+        cat.rawData.forEach((raw, idx) => {
+          const str = String(raw).trim();
+          const m = str.match(/^(\d+)\s*(.*)/);
+          mergedWords.push(
+            m ? { id: parseInt(m[1], 10), text: m[2] || str, originalText: str, catKey: k }
+              : { id: idx + 1, text: str, originalText: str, catKey: k }
+          );
+        });
+      });
+
+      if (sortMode === 'hand') {
+        mergedWords.sort((a, b) => {
+          const ma = r59GetWordSortMeta(a, a.catKey);
+          const mb = r59GetWordSortMeta(b, b.catKey);
+          const ha = (ma && ma.h) ? ma.h : 999999;
+          const hb = (mb && mb.h) ? mb.h : 999999;
+          if (ha !== hb) return ha - hb;
+          return (a.id || 0) - (b.id || 0);
+        });
+      } else if (sortMode === 'view') {
+        mergedWords.sort((a, b) => {
+          const ma = r59GetWordSortMeta(a, a.catKey);
+          const mb = r59GetWordSortMeta(b, b.catKey);
+          const va = (ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999;
+          const vb = (mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999;
+          if (va !== vb) return va - vb;
+          return (a.id || 0) - (b.id || 0);
+        });
+      }
+
+      // 전체 정렬된 순서대로 1..N 연속 번호(displaySeq) 부여!
+      mergedWords.forEach((item, globalIdx) => {
+        item.displaySeq = globalIdx + 1;
+      });
+
+      const modeLabel = sortMode === 'hand' ? '수형순' : '조회순';
+      const chunks = [];
+      const total = mergedWords.length;
+      const totalChunks = Math.max(1, Math.ceil(total / chunkSize));
+
+      for (let i = 0; i < totalChunks; i++) {
+        const start = i * chunkSize;
+        const slice = mergedWords.slice(start, start + chunkSize);
+        if (slice.length === 0) continue;
+        const partNo = i + 1;
+        const vKey = `vsort::${sortMode}::${baseName}::${partNo}`;
+        const rangeLabel = `${start + 1}~${start + slice.length}`;
+        const meta = {
+          key: vKey,
+          l1,
+          baseName,
+          sortMode,
+          partNo,
+          startSeq: start + 1,
+          endSeq: start + slice.length,
+          title: `${baseName} ${modeLabel} ${partNo} (${rangeLabel})`,
+          shortLabel: `${sortMode === 'hand' ? '✋' : '🔥'} ${baseName} ${modeLabel} ${partNo}`,
+          rangeLabel: `${rangeLabel}번`,
+          keys: [...subKeys],
+          wordCnt: slice.length,
+          words: slice
+        };
+        R59_MERGED_REGISTRY[vKey] = meta;
+        R62_VIRTUAL_CHUNK_CACHE[vKey] = slice;
+        chunks.push(meta);
+      }
+      return chunks;
+    };
+
+    window.r62RebuildVirtualChunkMeta = function(vKey) {
+      if (R59_MERGED_REGISTRY[vKey]) return R59_MERGED_REGISTRY[vKey];
+      const parts = String(vKey || '').split('::');
+      if (parts.length < 4) return null;
+      const sortMode = parts[1] === 'view' ? 'view' : 'hand';
+      const baseName = parts[2];
+      const subKeys = Object.keys(CATEGORIES || {}).filter(k => {
+        const c = CATEGORIES[k];
+        if (!c || c.disabled || !Array.isArray(c.rawData) || c.rawData.length === 0) return false;
+        const m = (typeof parseCategoryHierarchyMeta === 'function') ? parseCategoryHierarchyMeta(k, c) : null;
+        return m && m.baseName === baseName;
+      });
+      if (subKeys.length === 0) return null;
+      const firstMeta = parseCategoryHierarchyMeta(subKeys[0], CATEGORIES[subKeys[0]]);
+      r62BuildVirtualSortedChunks(firstMeta.l1, baseName, subKeys, sortMode, 300);
+      return R59_MERGED_REGISTRY[vKey] || null;
+    };
+
+    window.r62BuildVirtualChunkWordList = function(vKey) {
+      if (!R62_VIRTUAL_CHUNK_CACHE[vKey]) {
+        r62RebuildVirtualChunkMeta(vKey);
+      }
+      const list = R62_VIRTUAL_CHUNK_CACHE[vKey] || [];
+      return list.map(it => Object.assign({}, it));
+    };
+
+    window.r62RefreshChunkScopeBanner = function() {
+      const banner = document.getElementById('r62ChunkScopeBanner');
+      const msgEl = document.getElementById('r62ChunkScopeMsg');
+      const btnFull = document.getElementById('btnR62SwitchFullMerged');
+      const btnResplit = document.getElementById('btnR62SwitchResplit1');
+      if (!banner || !msgEl) return;
+
+      const isSingleChunk = !r59IsMergedCatKey(currentCatKey) && CATEGORIES[currentCatKey] && typeof parseCategoryHierarchyMeta === 'function';
+      if (!isSingleChunk || (r59SortMode !== 'hand' && r59SortMode !== 'view')) {
+        banner.classList.remove('show');
+        return;
+      }
+
+      const meta = parseCategoryHierarchyMeta(currentCatKey, CATEGORIES[currentCatKey]);
+      const siblings = Object.keys(CATEGORIES || {}).filter(k => {
+        const c = CATEGORIES[k];
+        if (!c || c.disabled || !Array.isArray(c.rawData) || c.rawData.length === 0) return false;
+        const m = parseCategoryHierarchyMeta(k, c);
+        return m && m.l1 === meta.l1 && m.baseName === meta.baseName;
+      });
+
+      if (siblings.length < 2) {
+        banner.classList.remove('show');
+        return;
+      }
+
+      const totalWords = siblings.reduce((acc, k) => acc + (CATEGORIES[k].rawData ? CATEGORIES[k].rawData.length : 0), 0);
+      const modeName = r59SortMode === 'hand' ? '수형순' : '조회순';
+      msgEl.innerHTML = `💡 현재 <b>${escapeHtml(meta.cleanTitle)}</b> 일부만 ${modeName} 정렬 중입니다. <b>${escapeHtml(meta.baseName)} 전체(1~${totalWords.toLocaleString()}번)</b> 기준 ${modeName}으로 보시겠어요?`;
+      banner.classList.add('show');
+
+      if (btnFull) {
+        btnFull.onclick = () => {
+          const mKey = r59MakeMergedCatKey(meta.l1, meta.baseName, siblings);
+          selectCategoryFromTree(mKey);
+          showToast(`📦 ${meta.baseName} 전체(1~${totalWords.toLocaleString()}번) 기준 ${modeName} 1번부터 열었습니다.`);
+        };
+      }
+      if (btnResplit) {
+        btnResplit.onclick = () => {
+          const chunks = r62BuildVirtualSortedChunks(meta.l1, meta.baseName, siblings, r59SortMode, 300);
+          if (chunks.length > 0) {
+            r59SortMode = 'default';
+            selectCategoryFromTree(chunks[0].key);
+            showToast(`📑 ${meta.baseName} ${modeName} 300개 재분할 1묶음(1~300번)을 열었습니다.`);
+          }
+        };
+      }
+    };
+
+    // ---------- 2) 사용자 커스텀 가상 카테고리 (임의 단어장 · 원본과 100% 유기적 동기화) ----------
+    function r62LoadCustomCats() {
+      const list = r62SafeGetJson(R62_CUSTOM_CATS_KEY, []);
+      return Array.isArray(list) ? list : [];
+    }
+
+    function r62SaveCustomCats(list) {
+      r62SafeSetJson(R62_CUSTOM_CATS_KEY, Array.isArray(list) ? list : []);
+    }
+
+    function r62ResolveWordRef(ref, seqNo = 0) {
+      if (!ref || !ref.catKey) return null;
+      const cat = CATEGORIES[ref.catKey];
+      if (!cat || !Array.isArray(cat.rawData)) return null;
+      for (let idx = 0; idx < cat.rawData.length; idx++) {
+        const str = String(cat.rawData[idx]).trim();
+        const m = str.match(/^(\d+)\s*(.*)/);
+        const wid = m ? parseInt(m[1], 10) : idx + 1;
+        if (wid === Number(ref.id)) {
+          return {
+            id: wid,
+            text: m ? (m[2] || str) : str,
+            originalText: str,
+            catKey: ref.catKey,
+            displaySeq: seqNo > 0 ? seqNo : wid
+          };
+        }
+      }
+      return null;
+    }
+
+    window.r62GetCustomCatMeta = function(catKey) {
+      const cid = String(catKey || '').replace(/^custom::/, '');
+      const found = r62LoadCustomCats().find(c => c.id === cid);
+      const refs = (found && Array.isArray(found.refs)) ? found.refs : [];
+      return {
+        key: catKey,
+        l1: '⭐ 내 커스텀',
+        baseName: found ? found.name : '내 카테고리',
+        title: found ? `⭐ ${found.name}` : '⭐ 내 카테고리',
+        keys: Array.from(new Set(refs.map(r => r.catKey))),
+        wordCnt: refs.length
+      };
+    };
+
+    window.r62BuildCustomWordList = function(catKey) {
+      const cid = String(catKey || '').replace(/^custom::/, '');
+      const found = r62LoadCustomCats().find(c => c.id === cid);
+      if (!found || !Array.isArray(found.refs)) return [];
+      const out = [];
+      let seq = 1;
+      found.refs.forEach(ref => {
+        const item = r62ResolveWordRef(ref, seq);
+        if (item) { out.push(item); seq++; }
+      });
+      return out;
+    };
+
+    window.r62CreateCustomCategory = function(name, initialRefs = []) {
+      const cleanName = String(name || '').trim();
+      if (!cleanName) return null;
+      const cats = r62LoadCustomCats();
+      const newCat = {
+        id: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        name: cleanName,
+        refs: [],
+        createdAt: Date.now()
+      };
+      const seen = new Set();
+      (initialRefs || []).forEach(r => {
+        const k = `${r.catKey}_${r.id}`;
+        if (!seen.has(k)) { seen.add(k); newCat.refs.push({ catKey: r.catKey, id: Number(r.id) }); }
+      });
+      cats.unshift(newCat);
+      r62SaveCustomCats(cats);
+      return newCat;
+    };
+
+    window.r62AddRefsToCustomCategory = function(cid, refs) {
+      const cats = r62LoadCustomCats();
+      const target = cats.find(c => c.id === cid);
+      if (!target) return 0;
+      if (!Array.isArray(target.refs)) target.refs = [];
+      const seen = new Set(target.refs.map(r => `${r.catKey}_${r.id}`));
+      let added = 0;
+      (refs || []).forEach(r => {
+        const k = `${r.catKey}_${r.id}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          target.refs.push({ catKey: r.catKey, id: Number(r.id) });
+          added++;
+        }
+      });
+      r62SaveCustomCats(cats);
+      if (currentCatKey === `custom::${cid}`) loadCategoryData();
+      return added;
+    };
+
+    window.r62RemoveRefFromCustomCategory = function(cid, catKey, id) {
+      const cats = r62LoadCustomCats();
+      const target = cats.find(c => c.id === cid);
+      if (!target || !Array.isArray(target.refs)) return false;
+      const before = target.refs.length;
+      target.refs = target.refs.filter(r => !(r.catKey === catKey && Number(r.id) === Number(id)));
+      r62SaveCustomCats(cats);
+      if (currentCatKey === `custom::${cid}`) loadCategoryData();
+      return target.refs.length < before;
+    };
+
+    window.r62DeleteCustomCategory = function(cid) {
+      const cats = r62LoadCustomCats().filter(c => c.id !== cid);
+      r62SaveCustomCats(cats);
+      if (currentCatKey === `custom::${cid}`) {
+        const firstReal = Object.keys(CATEGORIES || {}).find(k => CATEGORIES[k] && !CATEGORIES[k].disabled && CATEGORIES[k].rawData && CATEGORIES[k].rawData.length > 0);
+        if (firstReal) selectCategoryFromTree(firstReal);
+      }
+    };
+
+    window.r62RenderCustomCategoriesInTree = function(bodyEl, queryStr = '') {
+      const cats = r62LoadCustomCats();
+      const q = String(queryStr || '').trim().toLowerCase();
+      const filtered = q ? cats.filter(c => c.name.toLowerCase().includes(q)) : cats;
+
+      const sec = document.createElement('div');
+      sec.className = 'r62-custom-section';
+      sec.innerHTML = `
+        <div class="r62-custom-section-head">
+          <span style="font-size:0.82rem; font-weight:800; color:var(--text-primary);">⭐ 내 커스텀 카테고리 (${cats.length})</span>
+          <button type="button" class="mini-btn accent" id="btnTreeNewCustomCat" style="padding:3px 9px; font-size:0.72rem;">+ 새 카테고리 만들기</button>
+        </div>
+      `;
+      const row = document.createElement('div');
+      row.className = 'r62-custom-cat-row';
+      if (filtered.length === 0) {
+        row.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted);">원하는 단어를 임의로 모아 나만의 카테고리(수형순/조회순 지원)를 만들어보세요.</span>`;
+      } else {
+        filtered.forEach(c => {
+          const cKey = `custom::${c.id}`;
+          const wrap = document.createElement('div');
+          wrap.className = 'r62-custom-chip-wrap' + (currentCatKey === cKey ? ' active' : '');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'r62-custom-chip-btn';
+          btn.innerHTML = `<span>📁 ${escapeHtml(c.name)}</span><span class="cat-chip-sub">${(c.refs || []).length}단어</span>`;
+          btn.addEventListener('click', () => selectCategoryFromTree(cKey));
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'r62-custom-mini-act';
+          del.title = '카테고리 삭제';
+          del.textContent = '✕';
+          del.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            r62DeleteCustomCategory(c.id);
+            renderCatTreeModal();
+            showToast(`🗑️ '${c.name}' 카테고리를 삭제했습니다.`);
+          });
+          wrap.appendChild(btn);
+          wrap.appendChild(del);
+          row.appendChild(wrap);
+        });
+      }
+      sec.appendChild(row);
+      bodyEl.appendChild(sec);
+
+      const newBtn = sec.querySelector('#btnTreeNewCustomCat');
+      if (newBtn) {
+        newBtn.addEventListener('click', () => {
+          if (typeof closeCatTreeModal === 'function') closeCatTreeModal();
+          r62OpenCustomCatModal([]);
+        });
+      }
+    };
+
+    function r62RenderCustomCatModalList() {
+      const listEl = document.getElementById('customCatManagerList');
+      const infoEl = document.getElementById('customCatPendingInfo');
+      if (!listEl) return;
+
+      if (infoEl) {
+        if (r62PendingWordRefs.length > 0) {
+          infoEl.style.display = 'block';
+          infoEl.textContent = `📌 담을 단어 ${r62PendingWordRefs.length}개가 선택되었습니다. 아래 카테고리를 클릭해 바로 추가하거나 새 카테고리를 만드세요.`;
+        } else {
+          infoEl.style.display = 'none';
+        }
+      }
+
+      const cats = r62LoadCustomCats();
+      listEl.innerHTML = '';
+      if (cats.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:18px 8px; color:var(--text-muted); font-size:0.8rem;">아직 만든 카테고리가 없습니다. 위 입력창에 이름을 적어 만들어보세요.</div>';
+        return;
+      }
+
+      cats.forEach(c => {
+        const refs = Array.isArray(c.refs) ? c.refs : [];
+        const singleRef = r62PendingWordRefs.length === 1 ? r62PendingWordRefs[0] : null;
+        const alreadyIn = singleRef && refs.some(r => r.catKey === singleRef.catKey && Number(r.id) === Number(singleRef.id));
+
+        const card = document.createElement('div');
+        card.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-subtle);';
+
+        const left = document.createElement('div');
+        left.style.cssText = 'min-width:0; flex:1;';
+        left.innerHTML = `<div style="font-size:0.84rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📁 ${escapeHtml(c.name)}</div><div style="font-size:0.72rem; color:var(--text-muted);">${refs.length}단어 · 원본과 실시간 동기화</div>`;
+
+        const right = document.createElement('div');
+        right.style.cssText = 'display:flex; align-items:center; gap:4px; flex-shrink:0;';
+
+        if (r62PendingWordRefs.length > 0) {
+          const actBtn = document.createElement('button');
+          actBtn.type = 'button';
+          actBtn.className = 'mini-btn' + (alreadyIn ? '' : ' accent');
+          actBtn.textContent = alreadyIn ? '빼기' : `+ 담기(${r62PendingWordRefs.length})`;
+          actBtn.addEventListener('click', () => {
+            if (alreadyIn && singleRef) {
+              r62RemoveRefFromCustomCategory(c.id, singleRef.catKey, singleRef.id);
+              showToast(`'${c.name}'에서 단어를 뺐습니다.`);
+            } else {
+              const added = r62AddRefsToCustomCategory(c.id, r62PendingWordRefs);
+              showToast(`📁 '${c.name}'에 ${added}개 단어를 담았습니다.`);
+            }
+            r62RenderCustomCatModalList();
+          });
+          right.appendChild(actBtn);
+        }
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'mini-btn';
+        openBtn.textContent = '열기';
+        openBtn.addEventListener('click', () => {
+          document.getElementById('customCatModal').classList.remove('open');
+          selectCategoryFromTree(`custom::${c.id}`);
+        });
+        right.appendChild(openBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'mini-btn danger';
+        delBtn.textContent = '삭제';
+        delBtn.addEventListener('click', () => {
+          r62DeleteCustomCategory(c.id);
+          r62RenderCustomCatModalList();
+          showToast(`🗑️ '${c.name}' 카테고리를 삭제했습니다.`);
+        });
+        right.appendChild(delBtn);
+
+        card.appendChild(left);
+        card.appendChild(right);
+        listEl.appendChild(card);
+      });
+    }
+
+    window.r62OpenCustomCatModal = function(wordRefs = []) {
+      r62PendingWordRefs = Array.isArray(wordRefs) ? wordRefs : [];
+      const modal = document.getElementById('customCatModal');
+      if (!modal) return;
+      r62RenderCustomCatModalList();
+      modal.classList.add('open');
+    };
+
+    // ---------- 3) 외부 웹 멀티태스킹 플로팅 팝업 ----------
+    const R62_DEFAULT_WEB_PRESETS = [
+      { id: 'yt', label: '📺 유튜브', url: 'https://www.youtube.com/results?search_query=%ED%95%9C%EA%B5%AD%EC%88%98%EC%96%B4', sideOnly: true },
+      { id: 'sldict', label: '📖 수어사전', url: 'https://sldict.korean.go.kr/front/main/main.do', sideOnly: true },
+      { id: 'naver', label: '📗 네이버', url: 'https://dict.naver.com/', sideOnly: true },
+      { id: 'google', label: '🔎 구글', url: 'https://www.google.com/', sideOnly: true }
+    ];
+
+    window.r62NormalizeExternalUrl = function(rawInput) {
+      let s = String(rawInput || '').trim();
+      if (!s) return { rawUrl: '', embedUrl: '', isYoutube: false };
+      if (!/^https?:\/\//i.test(s)) {
+        if (/^[a-z0-9-]+\.[a-z]{2,}/i.test(s)) s = 'https://' + s;
+        else s = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s);
+      }
+
+      let ytId = '';
+      const mWatch = s.match(/(?:youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/i);
+      if (mWatch) ytId = mWatch[1];
+      if (ytId) {
+        return {
+          rawUrl: `https://www.youtube.com/watch?v=${ytId}`,
+          embedUrl: `https://www.youtube.com/embed/${ytId}?rel=0`,
+          isYoutube: true
+        };
+      }
+      return { rawUrl: s, embedUrl: s, isYoutube: false };
+    };
+
+    window.r62OpenSideBrowserWindow = function(url) {
+      const target = String(url || '').trim() || 'https://www.youtube.com/';
+      const w = Math.min(560, Math.floor((window.screen.availWidth || 1280) * 0.45));
+      const h = Math.min(860, Math.floor((window.screen.availHeight || 900) * 0.9));
+      const left = Math.max(0, (window.screen.availWidth || 1280) - w - 16);
+      const top = 40;
+      const win = window.open(target, 'r62SideWebPopup', `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+      if (!win) {
+        window.open(target, '_blank', 'noopener');
+      }
+    };
+
+    function r62LoadWebUrlInPopup(rawInput, autoSideIfBlocked = false) {
+      const parsed = r62NormalizeExternalUrl(rawInput);
+      if (!parsed.rawUrl) return;
+      const urlInp = document.getElementById('r62WebUrlInput');
+      const iframe = document.getElementById('r62WebIframe');
+      const titleEl = document.getElementById('r62WebPopupTitle');
+      if (urlInp) urlInp.value = parsed.rawUrl;
+      if (titleEl) titleEl.textContent = parsed.isYoutube ? '📺 유튜브 플레이어 (플로팅)' : `🌐 ${parsed.rawUrl.replace(/^https?:\/\//, '').slice(0, 28)}`;
+
+      if (autoSideIfBlocked && !parsed.isYoutube) {
+        r62OpenSideBrowserWindow(parsed.rawUrl);
+        showToast('🪟 우측 독립 팝업 창으로 열었습니다.');
+        return;
+      }
+      if (iframe) iframe.src = parsed.embedUrl;
+    }
+
+    function r62RenderWebPresets() {
+      const bar = document.getElementById('r62WebPresetsBar');
+      if (!bar) return;
+      const customBms = r62SafeGetJson(R62_WEB_BOOKMARKS_KEY, []);
+      bar.innerHTML = '';
+
+      R62_DEFAULT_WEB_PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'r62-web-preset-chip';
+        btn.textContent = p.label;
+        btn.title = `${p.url} (${p.sideOnly ? '독립 팝업창으로 바로 열기' : '내부 열기'})`;
+        btn.addEventListener('click', () => r62LoadWebUrlInPopup(p.url, Boolean(p.sideOnly)));
+        bar.appendChild(btn);
+      });
+
+      (Array.isArray(customBms) ? customBms : []).forEach((bm, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'r62-web-preset-chip';
+        btn.textContent = `⭐ ${bm.label}`;
+        btn.title = `${bm.url} (우클릭으로 삭제)`;
+        btn.addEventListener('click', () => r62LoadWebUrlInPopup(bm.url, false));
+        btn.addEventListener('contextmenu', (ev) => {
+          ev.preventDefault();
+          const next = customBms.filter((_, i) => i !== idx);
+          r62SafeSetJson(R62_WEB_BOOKMARKS_KEY, next);
+          r62RenderWebPresets();
+          showToast(`즐겨찾기 '${bm.label}' 삭제됨`);
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function initRound62Upgrades() {
+      const closeModalBtn = document.getElementById('btnCloseCustomCatModal');
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', () => {
+          document.getElementById('customCatModal').classList.remove('open');
+        });
+      }
+      const createBtn = document.getElementById('btnCreateCustomCat');
+      if (createBtn) {
+        createBtn.addEventListener('click', () => {
+          const inp = document.getElementById('newCustomCatNameInput');
+          const name = (inp && inp.value || '').trim();
+          if (!name) { showToast('카테고리 이름을 입력해주세요.'); return; }
+          const created = r62CreateCustomCategory(name, r62PendingWordRefs);
+          if (inp) inp.value = '';
+          r62RenderCustomCatModalList();
+          showToast(r62PendingWordRefs.length > 0
+            ? `📁 '${created.name}' 생성 및 ${r62PendingWordRefs.length}개 단어 추가 완료!`
+            : `📁 '${created.name}' 카테고리를 만들었습니다.`);
+        });
+      }
+
+      const btnAddCur = document.getElementById('btnAddWordToCustomCat');
+      if (btnAddCur) {
+        btnAddCur.addEventListener('click', () => {
+          const cur = activeList[currentIndex];
+          if (!cur) { showToast('현재 표시 중인 단어가 없습니다.'); return; }
+          r62OpenCustomCatModal([{ catKey: getItemCatKey(cur), id: cur.id }]);
+        });
+      }
+
+      const btnAddSel = document.getElementById('btnAddSelectedToCustomCat');
+      if (btnAddSel) {
+        btnAddSel.addEventListener('click', () => {
+          if (selectedWords.size === 0) {
+            showToast('사이드바 체크박스로 단어를 먼저 선택해주세요.');
+            return;
+          }
+          const pool = (typeof r61GetSidebarOrderedPool === 'function') ? r61GetSidebarOrderedPool() : wordList;
+          const refs = pool.filter(w => selectedWords.has(w.id)).map(w => ({ catKey: getItemCatKey(w), id: w.id }));
+          if (refs.length === 0) { showToast('선택된 단어를 찾지 못했습니다.'); return; }
+          r62OpenCustomCatModal(refs);
+        });
+      }
+
+      const btnMgr = document.getElementById('btnOpenCustomCatManager');
+      if (btnMgr) {
+        btnMgr.addEventListener('click', () => r62OpenCustomCatModal([]));
+      }
+
+      const popup = document.getElementById('r62WebPopup');
+      const btnOpenWeb = document.getElementById('btnOpenWebPopup');
+      if (btnOpenWeb && popup) {
+        btnOpenWeb.addEventListener('click', () => {
+          popup.classList.toggle('open');
+          popup.classList.remove('minimized');
+          if (popup.classList.contains('open')) r62RenderWebPresets();
+        });
+      }
+      const btnCloseWeb = document.getElementById('btnR62WebClose');
+      if (btnCloseWeb && popup) btnCloseWeb.addEventListener('click', () => popup.classList.remove('open'));
+
+      const btnMinWeb = document.getElementById('btnR62WebMinimize');
+      if (btnMinWeb && popup) btnMinWeb.addEventListener('click', () => popup.classList.toggle('minimized'));
+
+      const opRange = document.getElementById('r62WebOpacityRange');
+      if (opRange && popup) {
+        opRange.addEventListener('input', () => {
+          popup.style.opacity = String(Number(opRange.value || 100) / 100);
+        });
+      }
+
+      const urlInp = document.getElementById('r62WebUrlInput');
+      const btnGo = document.getElementById('btnR62WebGo');
+      if (btnGo && urlInp) {
+        const go = () => r62LoadWebUrlInPopup(urlInp.value, false);
+        btnGo.addEventListener('click', go);
+        urlInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+      }
+
+      const btnSideWin = document.getElementById('btnR62WebSideWindow');
+      if (btnSideWin && urlInp) {
+        btnSideWin.addEventListener('click', () => {
+          const parsed = r62NormalizeExternalUrl(urlInp.value || 'https://www.youtube.com/');
+          r62OpenSideBrowserWindow(parsed.rawUrl || 'https://www.youtube.com/');
+        });
+      }
+
+      const btnAddBm = document.getElementById('btnR62WebAddBm');
+      if (btnAddBm && urlInp) {
+        btnAddBm.addEventListener('click', () => {
+          const parsed = r62NormalizeExternalUrl(urlInp.value);
+          if (!parsed.rawUrl) { showToast('먼저 주소를 입력해주세요.'); return; }
+          const label = parsed.rawUrl.replace(/^https?:\/\/(www\.)?/, '').split('/')[0].slice(0, 14) || '사이트';
+          const list = r62SafeGetJson(R62_WEB_BOOKMARKS_KEY, []);
+          list.push({ label, url: parsed.rawUrl });
+          r62SafeSetJson(R62_WEB_BOOKMARKS_KEY, list.slice(-12));
+          r62RenderWebPresets();
+          showToast(`⭐ '${label}' 즐겨찾기에 저장했습니다.`);
+        });
+      }
+
+      const btnCurSldict = document.getElementById('btnR62WebCurWordSldict');
+      if (btnCurSldict) {
+        btnCurSldict.addEventListener('click', () => {
+          const cur = activeList[currentIndex];
+          const kw = cur ? (parseWordTerms(cur.text)[0] || cur.text) : '';
+          if (typeof openSldictSearch === 'function') openSldictSearch(kw);
+        });
+      }
+
+      const btnCurYt = document.getElementById('btnR62WebCurWordYt');
+      if (btnCurYt) {
+        btnCurYt.addEventListener('click', () => {
+          const cur = activeList[currentIndex];
+          const kw = cur ? (parseWordTerms(cur.text)[0] || cur.text) : '한국수어';
+          r62OpenSideBrowserWindow(`https://www.youtube.com/results?search_query=${encodeURIComponent(kw + ' 수어')}`);
+        });
+      }
+
+      const handle = document.getElementById('r62WebPopupDragHandle');
+      if (handle && popup) {
+        let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+        handle.addEventListener('mousedown', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button, input, label')) return;
+          dragging = true;
+          const rect = popup.getBoundingClientRect();
+          startX = e.clientX; startY = e.clientY;
+          origLeft = rect.left; origTop = rect.top;
+          popup.style.right = 'auto'; popup.style.bottom = 'auto';
+          popup.style.left = origLeft + 'px'; popup.style.top = origTop + 'px';
+        });
+        document.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          const nx = Math.max(4, Math.min(window.innerWidth - 120, origLeft + (e.clientX - startX)));
+          const ny = Math.max(4, Math.min(window.innerHeight - 48, origTop + (e.clientY - startY)));
+          popup.style.left = nx + 'px'; popup.style.top = ny + 'px';
+        });
+        document.addEventListener('mouseup', () => { dragging = false; });
+      }
+
+      r62RenderWebPresets();
+      r62RefreshChunkScopeBanner();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRound62Upgrades);
+    } else {
+      initRound62Upgrades();
     }
   })();
 
@@ -28691,6 +29951,63 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     </div>
   </div>
 
+
+  <!-- =========================================================
+       Round 62: 내 커스텀 카테고리 관리 모달
+       ========================================================= -->
+  <div class="modal-overlay" id="customCatModal">
+    <div class="modal-card" style="width:min(480px, 94vw); max-height:86vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <h3 id="customCatModalTitle">📁 내 커스텀 카테고리</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseCustomCatModal">✕</button>
+      </div>
+      <div class="modal-body" style="overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
+        <div id="customCatPendingInfo" style="display:none; padding:8px 10px; border-radius:9px; background:rgba(59,130,246,0.1); font-size:0.8rem; font-weight:700; color:var(--accent);"></div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="newCustomCatNameInput" class="search-input" placeholder="새 카테고리 이름 (예: 수형 집중, 시험 필수)" style="flex:1; min-width:0; height:36px;">
+          <button type="button" id="btnCreateCustomCat" class="btn-primary" style="height:36px; padding:0 14px; font-size:0.8rem; white-space:nowrap;">+ 만들기</button>
+        </div>
+        <div id="customCatManagerList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <div style="font-size:0.74rem; color:var(--text-muted); line-height:1.45;">
+          ※ 내 커스텀 카테고리는 <code>sign_data.js</code> 원본 단어를 참조하므로, 여기서 체크한 완료·모름·즐겨찾기·메모가 원본 과목(기타 1~5, 법률 1~2 등)과 실시간 동기화됩니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Round 62: 외부 웹 멀티태스킹 플로팅 팝업 (유튜브 · 수어사전 · 자유 URL)
+       ========================================================= -->
+  <div class="r62-web-popup" id="r62WebPopup" role="dialog" aria-label="외부 웹 멀티태스킹 팝업">
+    <div class="r62-web-head" id="r62WebPopupDragHandle">
+      <div class="r62-web-title" id="r62WebPopupTitle">🌐 멀티태스킹 웹 팝업</div>
+      <div class="r62-web-head-actions">
+        <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.68rem; color:var(--text-muted);" title="팝업 투명도 조절">
+          투명
+          <input type="range" id="r62WebOpacityRange" min="45" max="100" value="100" style="width:46px; accent-color:var(--accent);">
+        </label>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebSideWindow" title="iframe 차단 사이트(네이버/구글 등)를 화면 우측 독립 팝업 창으로 나란히 띄우기">🪟 독립창</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebMinimize" title="최소화 / 펼치기">_</button>
+        <button type="button" class="r62-web-head-btn" id="btnR62WebClose" title="닫기">✕</button>
+      </div>
+    </div>
+    <div class="r62-web-toolbar">
+      <input type="text" id="r62WebUrlInput" class="r62-web-url-input" placeholder="유튜브 링크 또는 웹사이트 URL 입력 (예: https://youtu.be/...)" autocomplete="off" spellcheck="false">
+      <button type="button" class="r62-web-head-btn" id="btnR62WebGo" style="background:var(--accent); color:#fff; border-color:var(--accent);">열기</button>
+      <button type="button" class="r62-web-head-btn" id="btnR62WebAddBm" title="현재 주소를 즐겨찾기에 저장">⭐</button>
+    </div>
+    <div class="r62-web-presets" id="r62WebPresetsBar"></div>
+    <div class="r62-web-body">
+      <div class="r62-web-notice" id="r62WebNotice">
+        <span>💡 유튜브 링크는 바로 재생되며, 차단되는 사이트는 우측 상단 <b>🪟 독립창</b>을 누르세요.</span>
+        <div style="display:flex; gap:4px;">
+          <button type="button" class="r62-web-head-btn" id="btnR62WebCurWordSldict" style="height:22px; font-size:0.68rem;">📖 현재단어 수어사전</button>
+          <button type="button" class="r62-web-head-btn" id="btnR62WebCurWordYt" style="height:22px; font-size:0.68rem;">📺 현재단어 유튜브</button>
+        </div>
+      </div>
+      <iframe id="r62WebIframe" class="r62-web-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="외부 웹 뷰어"></iframe>
+    </div>
+  </div>
 
   <!-- 전체 통합 모의고사 모달 (Round 30) -->
   <div class="modal-overlay" id="mockExamModal">
