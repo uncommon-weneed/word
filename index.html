@@ -19197,7 +19197,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     function updateOrderButtonUI(mode = null) {
       document.getElementById('btnShuffle').classList.toggle('active', mode ? mode === 'shuffle' : isShuffled);
       document.getElementById('btnSmartShuffle').classList.toggle('active', mode === 'smart');
-      document.getElementById('btnNumeric').classList.toggle('active', mode ? mode === 'numeric' : !isShuffled);
+      const _effS = (typeof window.r73GetEffectiveSortMode === 'function') ? window.r73GetEffectiveSortMode() : 'default';
+      document.getElementById('btnNumeric').classList.toggle('active', mode ? (mode === 'numeric' && _effS === 'default') : (!isShuffled && _effS === 'default'));
     }
 
     function updateStats() {
@@ -20843,9 +20844,17 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       document.getElementById('btnNumeric').addEventListener('click', () => {
         clearAllTimers();
+        isShuffled = false;
+        const _info = (typeof window.r73InspectCurrentGroup === 'function') ? window.r73InspectCurrentGroup() : null;
+        if (_info && typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::') && _info.activeSort !== 'default' && typeof window.r73ApplyUnifiedSortAndChunk === 'function') {
+          window.r73ApplyUnifiedSortAndChunk('default', _info.activeChunkSize, true, null);
+          updateOrderButtonUI('numeric');
+          if (typeof r59SyncSortButtons === 'function') r59SyncSortButtons();
+          return;
+        }
         if (typeof r59SortMode !== 'undefined') r59SortMode = 'default';
         activeList = (typeof r59ApplySortAndFilters === 'function') ? r59ApplySortAndFilters(wordList) : [...wordList];
-        activeList.sort((a, b) => (a.id || 0) - (b.id || 0));
+        activeList.sort((a, b) => window.r73CompareWords(a, b, 'default', false));
         currentIndex = 0;
         isShuffled = false;
         updateOrderButtonUI('numeric');
@@ -29958,6 +29967,53 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       row.style.display = '';
     };
 
+    /* R74: 정렬 로직 단일화 (공통 비교기 & 활성 정렬 단일 진실 공급원) */
+    window.r73CompareWords = function(a, b, sortMode, isMultiCat = false) {
+      if (sortMode === 'hand') {
+        const ma = r59GetWordSortMeta(a, a.catKey);
+        const mb = r59GetWordSortMeta(b, b.catKey);
+        if (isMultiCat) {
+          const ca = (ma && ma.c) ? ma.c : 'ZZZ999';
+          const cb = (mb && mb.c) ? mb.c : 'ZZZ999';
+          if (ca !== cb) return ca.localeCompare(cb);
+        }
+        const ha = (ma && ma.h) ? ma.h : 999999;
+        const hb = (mb && mb.h) ? mb.h : 999999;
+        if (ha !== hb) return ha - hb;
+      } else if (sortMode === 'view') {
+        const ma = r59GetWordSortMeta(a, a.catKey);
+        const mb = r59GetWordSortMeta(b, b.catKey);
+        const va = isMultiCat
+          ? ((ma && (ma.gv || ma.v)) ? (ma.gv || ma.v) : 999999)
+          : ((ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999);
+        const vb = isMultiCat
+          ? ((mb && (mb.gv || mb.v)) ? (mb.gv || mb.v) : 999999)
+          : ((mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999);
+        if (va !== vb) return va - vb;
+      }
+      // 동률/미분류 시 과목 키 -> 번호 순서로 결정적 정렬(서로 다른 묶음 ID 뒤섞임 방지)
+      const ckA = String((a && a.catKey) || '');
+      const ckB = String((b && b.catKey) || '');
+      if (ckA !== ckB) {
+        const mA = ckA.match(/^cat(\d+)$/);
+        const mB = ckB.match(/^cat(\d+)$/);
+        if (mA && mB) return parseInt(mA[1], 10) - parseInt(mB[1], 10);
+        return ckA.localeCompare(ckB);
+      }
+      return (a.id || 0) - (b.id || 0);
+    };
+
+    window.r73GetEffectiveSortMode = function() {
+      if (typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::')) {
+        const meta = (typeof r59GetMergedCatMeta === 'function') ? r59GetMergedCatMeta(currentCatKey) : null;
+        if (meta && meta.sortMode) return meta.sortMode;
+        const parts = currentCatKey.split('::');
+        if (parts[1] === 'view' || parts[1] === 'hand') return parts[1];
+        return 'default';
+      }
+      return (typeof r59SortMode !== 'undefined') ? r59SortMode : 'default';
+    };
+
     window.r59ApplySortAndFilters = function(baseList) {
       let arr = [...(baseList || [])];
       if (r59SubtopicFilter) {
@@ -29976,33 +30032,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const isMultiCat = (typeof r59IsMergedCatKey === 'function' && r59IsMergedCatKey(currentCatKey)
         && (currentCatKey.startsWith('merged::ALL::') || currentCatKey.startsWith('merged::L1::')));
 
-      if (r59SortMode === 'hand') {
-        arr.sort((a, b) => {
-          const ma = r59GetWordSortMeta(a);
-          const mb = r59GetWordSortMeta(b);
-          if (isMultiCat) {
-            const ca = (ma && ma.c) ? ma.c : 'ZZZ999';
-            const cb = (mb && mb.c) ? mb.c : 'ZZZ999';
-            if (ca !== cb) return ca.localeCompare(cb);
-          }
-          const ha = (ma && ma.h) ? ma.h : 999999;
-          const hb = (mb && mb.h) ? mb.h : 999999;
-          if (ha !== hb) return ha - hb;
-          return (a.id || 0) - (b.id || 0);
-        });
-      } else if (r59SortMode === 'view') {
-        arr.sort((a, b) => {
-          const ma = r59GetWordSortMeta(a);
-          const mb = r59GetWordSortMeta(b);
-          const va = isMultiCat
-            ? ((ma && (ma.gv || ma.v)) ? (ma.gv || ma.v) : 999999)
-            : ((ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999);
-          const vb = isMultiCat
-            ? ((mb && (mb.gv || mb.v)) ? (mb.gv || mb.v) : 999999)
-            : ((mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999);
-          if (va !== vb) return va - vb;
-          return (a.id || 0) - (b.id || 0);
-        });
+      if (r59SortMode === 'hand' || r59SortMode === 'view') {
+        arr.sort((a, b) => window.r73CompareWords(a, b, r59SortMode, isMultiCat));
       }
       return arr;
     };
@@ -30074,14 +30105,15 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     };
 
     function r59SyncSortButtons() {
+      const effSort = (typeof window.r73GetEffectiveSortMode === 'function') ? window.r73GetEffectiveSortMode() : r59SortMode;
       const bh = document.getElementById('btnSortHand');
       const bv = document.getElementById('btnSortView');
       const bt = document.getElementById('btnFilterTop20');
       const bn = document.getElementById('btnNumeric');
-      if (bh) bh.classList.toggle('active', r59SortMode === 'hand');
-      if (bv) bv.classList.toggle('active', r59SortMode === 'view');
+      if (bh) bh.classList.toggle('active', effSort === 'hand' && !isShuffled);
+      if (bv) bv.classList.toggle('active', effSort === 'view' && !isShuffled);
       if (bt) bt.classList.toggle('active', r59Top20Only);
-      if (bn) bn.classList.toggle('active', r59SortMode === 'default' && !isShuffled);
+      if (bn) bn.classList.toggle('active', effSort === 'default' && !isShuffled);
     }
 
     function r59ReapplyCurrentList(toastMsg) {
@@ -30213,7 +30245,15 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             return;
           }
           isShuffled = false;
-          r59SortMode = (r59SortMode === 'hand') ? 'default' : 'hand';
+          const curEff = (typeof window.r73GetEffectiveSortMode === 'function') ? window.r73GetEffectiveSortMode() : r59SortMode;
+          const nextSort = (curEff === 'hand') ? 'default' : 'hand';
+          const info = (typeof window.r73InspectCurrentGroup === 'function') ? window.r73InspectCurrentGroup() : null;
+          if (info && typeof window.r73ApplyUnifiedSortAndChunk === 'function') {
+            window.r73ApplyUnifiedSortAndChunk(nextSort, info.activeChunkSize, true, null);
+            if (typeof r59SyncSortButtons === 'function') r59SyncSortButtons();
+            return;
+          }
+          r59SortMode = nextSort;
           r59ReapplyCurrentList(r59SortMode === 'hand' ? '✋ 국립국어원 수형순으로 정렬했습니다.' : '🔢 기본 번호순으로 돌아왔습니다.');
         });
       }
@@ -30226,7 +30266,15 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
             return;
           }
           isShuffled = false;
-          r59SortMode = (r59SortMode === 'view') ? 'default' : 'view';
+          const curEff = (typeof window.r73GetEffectiveSortMode === 'function') ? window.r73GetEffectiveSortMode() : r59SortMode;
+          const nextSort = (curEff === 'view') ? 'default' : 'view';
+          const info = (typeof window.r73InspectCurrentGroup === 'function') ? window.r73InspectCurrentGroup() : null;
+          if (info && typeof window.r73ApplyUnifiedSortAndChunk === 'function') {
+            window.r73ApplyUnifiedSortAndChunk(nextSort, info.activeChunkSize, true, null);
+            if (typeof r59SyncSortButtons === 'function') r59SyncSortButtons();
+            return;
+          }
+          r59SortMode = nextSort;
           r59ReapplyCurrentList(r59SortMode === 'view' ? '🔥 국립국어원 조회순(인기순)으로 정렬했습니다.' : '🔢 기본 번호순으로 돌아왔습니다.');
         });
       }
@@ -30391,24 +30439,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         });
       });
 
-      if (sortMode === 'hand') {
-        mergedWords.sort((a, b) => {
-          const ma = r59GetWordSortMeta(a, a.catKey);
-          const mb = r59GetWordSortMeta(b, b.catKey);
-          const ha = (ma && ma.h) ? ma.h : 999999;
-          const hb = (mb && mb.h) ? mb.h : 999999;
-          if (ha !== hb) return ha - hb;
-          return (a.id || 0) - (b.id || 0);
-        });
-      } else if (sortMode === 'view') {
-        mergedWords.sort((a, b) => {
-          const ma = r59GetWordSortMeta(a, a.catKey);
-          const mb = r59GetWordSortMeta(b, b.catKey);
-          const va = (ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999;
-          const vb = (mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999;
-          if (va !== vb) return va - vb;
-          return (a.id || 0) - (b.id || 0);
-        });
+      if (sortMode === 'hand' || sortMode === 'view') {
+        mergedWords.sort((a, b) => window.r73CompareWords(a, b, sortMode, false));
       }
 
       // 전체 정렬된 순서대로 1..N 연속 번호(displaySeq) 부여!
@@ -30429,9 +30461,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const slice = effSize > 0 ? mergedWords.slice(start, start + step) : mergedWords.slice(0);
         if (slice.length === 0) continue;
         const partNo = i + 1;
-        const vKey = effSize === 300 && sortMode !== 'default'
-          ? `vsort::${sortMode}::${baseName}::${partNo}`
-          : `vsort::${sortMode}::${baseName}::${effSize}::${partNo}`;
+        const l1Tag = String(l1 || '').replace(/::/g, ' ').trim();
+        const vKey = `vsort::${sortMode}::${l1Tag}::${baseName}::${effSize}::${partNo}`;
         const rangeLabel = `${start + 1}~${start + slice.length}`;
         const meta = {
           key: vKey,
@@ -30463,22 +30494,65 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     };
 
     window.r62RebuildVirtualChunkMeta = function(vKey) {
-      if (R59_MERGED_REGISTRY[vKey]) return R59_MERGED_REGISTRY[vKey];
       const parts = String(vKey || '').split('::');
       if (parts.length < 4) return null;
       const sortMode = parts[1] === 'view' ? 'view' : (parts[1] === 'hand' ? 'hand' : 'default');
-      const baseName = parts[2];
-      const chunkSize = parts.length >= 5 ? (parseInt(parts[3], 10) || 0) : 300;
+      let l1Filter = '';
+      let baseName = '';
+      let chunkSize = 300;
+      if (parts.length >= 6) {
+        l1Filter = parts[2];
+        baseName = parts[3];
+        chunkSize = parseInt(parts[4], 10) || 0;
+      } else if (parts.length === 5) {
+        baseName = parts[2];
+        chunkSize = parseInt(parts[3], 10) || 0;
+      } else {
+        baseName = parts[2];
+        chunkSize = 300;
+      }
+      const cached = R59_MERGED_REGISTRY[vKey];
+      if (cached && (!l1Filter || cached.l1 === l1Filter)) return cached;
+
       const subKeys = Object.keys(CATEGORIES || {}).filter(k => {
         const c = CATEGORIES[k];
         if (!c || c.disabled || !Array.isArray(c.rawData) || c.rawData.length === 0) return false;
         const m = (typeof parseCategoryHierarchyMeta === 'function') ? parseCategoryHierarchyMeta(k, c) : null;
-        return m && m.baseName === baseName;
+        if (!m || m.baseName !== baseName) return false;
+        if (l1Filter) return m.l1 === l1Filter;
+        return true;
       });
-      if (subKeys.length === 0) return null;
-      const firstMeta = parseCategoryHierarchyMeta(subKeys[0], CATEGORIES[subKeys[0]]);
-      r62BuildVirtualSortedChunks(firstMeta.l1, baseName, subKeys, sortMode, chunkSize);
-      return R59_MERGED_REGISTRY[vKey] || null;
+      // 구버전(l1 없는 4/5-part) 키에서 l1이 여러 개 겹치면 '일반 수어' 우선(1451개 통합 등), 없으면 첫 그룹만 선택
+      let finalKeys = subKeys;
+      let chosenL1 = l1Filter;
+      if (!chosenL1 && subKeys.length > 0) {
+        const groups = {};
+        subKeys.forEach(k => {
+          const m = parseCategoryHierarchyMeta(k, CATEGORIES[k]);
+          if (!m) return;
+          (groups[m.l1] = groups[m.l1] || []).push(k);
+        });
+        const l1Keys = Object.keys(groups);
+        if (l1Keys.length > 1) {
+          chosenL1 = l1Keys.find(g => g.includes('일반')) || l1Keys[0];
+          finalKeys = groups[chosenL1];
+        } else if (l1Keys.length === 1) {
+          chosenL1 = l1Keys[0];
+          finalKeys = groups[chosenL1];
+        }
+      }
+      if (finalKeys.length === 0) return null;
+      const chunks = r62BuildVirtualSortedChunks(chosenL1, baseName, finalKeys, sortMode, chunkSize);
+      if (R59_MERGED_REGISTRY[vKey]) return R59_MERGED_REGISTRY[vKey];
+      // 구버전 키로 복원 요청된 경우 partNo가 맞는 새 키를 찾아 별칭 매핑
+      const partNo = parseInt(parts[parts.length - 1], 10) || 1;
+      const hit = chunks[Math.min(Math.max(0, partNo - 1), chunks.length - 1)];
+      if (hit) {
+        R59_MERGED_REGISTRY[vKey] = hit;
+        R62_VIRTUAL_CHUNK_CACHE[vKey] = hit.words;
+        return hit;
+      }
+      return null;
     };
 
     window.r62BuildVirtualChunkWordList = function(vKey) {
@@ -31698,6 +31772,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     };
 
     // 현재 카테고리의 baseName / sibling 목록 / 활성 정렬 / 묶음 크기 추출
+    window.r73InspectCurrentGroup = r73InspectCurrentGroup;
+    window.r73ApplyUnifiedSortAndChunk = r73ApplyUnifiedSortAndChunk;
+    window.r73SyncUnifiedBarUI = r73SyncUnifiedBarUI;
     function r73InspectCurrentGroup() {
       if (!currentCatKey || typeof CATEGORIES === 'undefined') return null;
       if (currentCatKey.startsWith('custom::') || currentCatKey.startsWith('merged::ALL::') || currentCatKey.startsWith('merged::L1::')) {
@@ -31737,7 +31814,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         const c = CATEGORIES[k];
         if (!c || c.disabled || !Array.isArray(c.rawData) || c.rawData.length === 0) return false;
         const m = (typeof parseCategoryHierarchyMeta === 'function') ? parseCategoryHierarchyMeta(k, c) : null;
-        return m && m.baseName === baseName;
+        return m && m.baseName === baseName && (!l1 || m.l1 === l1);
       });
       if (siblings.length === 0) return null;
       const totalWords = siblings.reduce((sum, k) => sum + (CATEGORIES[k].rawData ? CATEGORIES[k].rawData.length : 0), 0);
@@ -31808,6 +31885,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       bar.querySelectorAll('.r73-sort-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.r73Sort === info.activeSort);
       });
+      if (typeof r59SyncSortButtons === 'function') r59SyncSortButtons();
       if (sizeSel) {
         sizeSel.value = String(info.activeChunkSize);
       }
