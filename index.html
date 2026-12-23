@@ -29769,93 +29769,194 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     let r62WordFallbackIndex = null;
 
     function r59NormTitle(s) {
-      return String(s || '')
+      let str = String(s || '');
+      if (str.includes('&') && typeof decodeHtmlEntities === 'function') {
+        str = decodeHtmlEntities(str);
+      }
+      return str
         .replace(/^\d+\s+/, '')
         .replace(/\s*\[[^\]]*\]\s*/g, ' ')
         .replace(/\s*\([^)]*\)\s*/g, ' ')
+        .replace(/\s*<[^>]*>\s*/g, ' ')
+        .replace(/\s*《[^》]*》\s*/g, ' ')
+        .replace(/[ⅠⅡⅢⅣⅤ①②③④⑤⑥⑦⑧⑨⑩]/g, '')
         .replace(/\b(I{1,3}|IV|V)\b/gi, '')
         .replace(/(II|III)$/i, '')
+        .replace(/[~·ㆍ•\-_,.;:!?'"‘’“”]/g, '')
         .replace(/\s+/g, '')
+        .replace(/\d+$/, '')
         .trim()
         .toLowerCase();
     }
 
+    function r75ExtractWordCandidates(rawText) {
+      let str = String(rawText || '');
+      if (str.includes('&') && typeof decodeHtmlEntities === 'function') {
+        str = decodeHtmlEntities(str);
+      }
+      const parts = str.split(/[,/·ㆍ;|]/);
+      const set = new Set();
+      const whole = r59NormTitle(str);
+      if (whole) set.add(whole);
+      parts.forEach(p => {
+        const n = r59NormTitle(p);
+        if (n) set.add(n);
+      });
+      return Array.from(set);
+    }
+
     function r59ExtractOid(urlStr) {
       if (!urlStr) return '';
-      const m = String(urlStr).match(/origin_no=(\d+)/i);
+      const raw = Array.isArray(urlStr) ? String(urlStr[0] || '') : String(urlStr);
+      const m = raw.match(/(?:origin_no|originNo|sign_no)=(\d+)/i);
       return m ? m[1] : '';
+    }
+
+    function r75PickBetterOid(sm, prevOid, nextOid) {
+      if (!prevOid) return nextOid;
+      if (!nextOid || prevOid === nextOid) return prevOid;
+      const a = sm.byOid[prevOid];
+      const b = sm.byOid[nextOid];
+      if (!a) return nextOid;
+      if (!b) return prevOid;
+      const aHasBoth = Boolean((a.v || a.gv) && a.h);
+      const bHasBoth = Boolean((b.v || b.gv) && b.h);
+      if (aHasBoth !== bHasBoth) return bHasBoth ? nextOid : prevOid;
+      const aHasAny = Boolean(a.v || a.gv || a.h);
+      const bHasAny = Boolean(b.v || b.gv || b.h);
+      if (aHasAny !== bHasAny) return bHasAny ? nextOid : prevOid;
+      const av = (a.v || a.gv || 999999);
+      const bv = (b.v || b.gv || 999999);
+      return bv < av ? nextOid : prevOid;
     }
 
     function r62EnsureWordFallbackIndex(sm) {
       if (r62WordFallbackIndex && r62WordFallbackIndex._src === sm) return r62WordFallbackIndex;
       const byWordCTE = new Map();
       const byWordSPE = new Map();
+      const byCatWord = new Map();
+      const cache = new Map();
       if (sm && sm.byOid) {
         Object.entries(sm.byOid).forEach(([oid, info]) => {
           const isSpe = String((info && info.c) || '').startsWith('SPE');
           const targetMap = isSpe ? byWordSPE : byWordCTE;
-          const wStr = String((info && info.w) || '');
-          const parts = wStr.split(',');
-          const cands = [r59NormTitle(wStr), ...parts.map(r59NormTitle)].filter(Boolean);
+          const cands = r75ExtractWordCandidates((info && info.w) || '');
           for (const cd of cands) {
-            if (!targetMap.has(cd)) targetMap.set(cd, oid);
+            targetMap.set(cd, r75PickBetterOid(sm, targetMap.get(cd), oid));
           }
         });
       }
-      r62WordFallbackIndex = { _src: sm, cte: byWordCTE, spe: byWordSPE };
+      if (sm && sm.byTitle) {
+        Object.entries(sm.byTitle).forEach(([k, oid]) => {
+          if (!oid || !sm.byOid || !sm.byOid[oid]) return;
+          const sep = k.indexOf('|');
+          const catPart = sep >= 0 ? k.slice(0, sep).trim() : '';
+          const wordPart = sep >= 0 ? k.slice(sep + 1) : k;
+          const normCat = catPart.replace(/\s+/g, '').toLowerCase();
+          const cands = r75ExtractWordCandidates(wordPart);
+          const info = sm.byOid[oid];
+          const isSpe = String((info && info.c) || '').startsWith('SPE');
+          const targetMap = isSpe ? byWordSPE : byWordCTE;
+          for (const cd of cands) {
+            if (normCat) {
+              const ck = `${normCat}|${cd}`;
+              byCatWord.set(ck, r75PickBetterOid(sm, byCatWord.get(ck), oid));
+            }
+            targetMap.set(cd, r75PickBetterOid(sm, targetMap.get(cd), oid));
+          }
+        });
+      }
+      r62WordFallbackIndex = { _src: sm, cte: byWordCTE, spe: byWordSPE, byCatWord, cache };
       return r62WordFallbackIndex;
     }
 
     window.r59GetWordSortMeta = function(item, catKey) {
       if (!item) return null;
       const ck = catKey || (typeof getItemCatKey === 'function' ? getItemCatKey(item) : currentCatKey);
+      const sm = window.SIGN_SORT_META;
+      if (!sm || !sm.byOid) {
+        const cat0 = (typeof CATEGORIES !== 'undefined' && CATEGORIES[ck]) ? CATEGORIES[ck] : null;
+        let oid0 = item.origin_no ? String(item.origin_no) : '';
+        if (!oid0 && cat0 && cat0.urls) {
+          const u = (typeof lookupField === 'function') ? lookupField(cat0.urls, item) : (cat0.urls[item.id] || '');
+          oid0 = r59ExtractOid(u);
+        }
+        return oid0 ? { oid: oid0 } : null;
+      }
+
+      const fb = r62EnsureWordFallbackIndex(sm);
+      const cacheKey = `${ck}|${item.id}|${item.text || ''}`;
+      if (fb.cache.has(cacheKey)) return fb.cache.get(cacheKey);
+
       const cat = (typeof CATEGORIES !== 'undefined' && CATEGORIES[ck]) ? CATEGORIES[ck] : null;
-      let oid = '';
-      if (cat && cat.urls) {
+      let oid = item.origin_no ? String(item.origin_no) : '';
+      if (!oid && cat && cat.urls) {
         const u = (typeof lookupField === 'function') ? lookupField(cat.urls, item) : (cat.urls[item.id] || '');
         oid = r59ExtractOid(u);
       }
-      const sm = window.SIGN_SORT_META;
-      if (!sm || !sm.byOid) {
-        return oid ? { oid } : null;
+
+      // 1단계: 정확 OID 매칭 (단, rank가 비어있으면 폴백으로 보완)
+      let exactMeta = (oid && sm.byOid[oid]) ? Object.assign({ oid }, sm.byOid[oid]) : null;
+      if (exactMeta && (exactMeta.v || exactMeta.gv) && exactMeta.h) {
+        fb.cache.set(cacheKey, exactMeta);
+        return exactMeta;
       }
-      // 1단계: 정확 OID 매칭
-      if (oid && sm.byOid[oid]) {
-        return Object.assign({ oid }, sm.byOid[oid]);
-      }
-      // 2단계: 과목 별칭(제12과 나라->나라명 및 지명, 경제활동->경제생활 등) + 전체 동의어 정규화 매칭
+
       const rawText = String(item.text || item.originalText || '');
-      const parts = rawText.split(',');
-      const cands = [r59NormTitle(rawText), ...parts.map(r59NormTitle)].filter(Boolean);
-      if (sm.byTitle && cat) {
+      const cands = r75ExtractWordCandidates(rawText);
+
+      // 2단계: 과목 별칭 + 정규화된 byTitle 매칭
+      let foundMeta = null;
+      if (cat && cands.length > 0) {
         const rawBase = String(cat.title || '')
+          .replace(/^[^\-:]+\s*[\-:]\s*/, '')
           .replace(/^제\s*\d+\s*과\s*/, '')
           .replace(/\s+\d+$/, '')
           .replace(/^\[[^\]]+\]\s*/, '')
           .trim();
         const mappedCat = R62_CAT_TITLE_ALIASES[rawBase] || rawBase;
+        const normMapped = mappedCat.replace(/\s+/g, '').toLowerCase();
+        const normRaw = rawBase.replace(/\s+/g, '').toLowerCase();
         for (const c of cands) {
-          const hitOid = (mappedCat && sm.byTitle[`${mappedCat}|${c}`])
-            || (rawBase && sm.byTitle[`${rawBase}|${c}`])
+          const hitOid = (sm.byTitle && ((mappedCat && sm.byTitle[`${mappedCat}|${c}`]) || (rawBase && sm.byTitle[`${rawBase}|${c}`])))
+            || (normMapped && fb.byCatWord.get(`${normMapped}|${c}`))
+            || (normRaw && fb.byCatWord.get(`${normRaw}|${c}`))
             || '';
           if (hitOid && sm.byOid[hitOid]) {
-            return Object.assign({ oid: hitOid }, sm.byOid[hitOid]);
+            foundMeta = Object.assign({ oid: hitOid }, sm.byOid[hitOid]);
+            break;
           }
         }
       }
-      // 3단계: 전역 표제어 폴백 인덱스 매칭 (일반 수어 CTE 우선 / 전문용어 SPE 우선)
-      const fb = r62EnsureWordFallbackIndex(sm);
-      const isSpeCat = cat && typeof parseCategoryHierarchyMeta === 'function'
-        && parseCategoryHierarchyMeta(ck, cat).l1.includes('전문');
-      for (const c of cands) {
-        const hitOid = isSpeCat
-          ? (fb.spe.get(c) || fb.cte.get(c))
-          : (fb.cte.get(c) || fb.spe.get(c));
-        if (hitOid && sm.byOid[hitOid]) {
-          return Object.assign({ oid: hitOid }, sm.byOid[hitOid]);
+
+      // 3단계: 전역 표제어 폴백 인덱스 매칭 (일반 수어 CTE 우선 / 전문용어 SPE 우선, 랭크 보유 OID 우선)
+      if (!foundMeta && cands.length > 0) {
+        const isSpeCat = cat && typeof parseCategoryHierarchyMeta === 'function'
+          && parseCategoryHierarchyMeta(ck, cat).l1.includes('전문');
+        for (const c of cands) {
+          const hitOid = isSpeCat
+            ? (fb.spe.get(c) || fb.cte.get(c))
+            : (fb.cte.get(c) || fb.spe.get(c));
+          if (hitOid && sm.byOid[hitOid]) {
+            foundMeta = Object.assign({ oid: hitOid }, sm.byOid[hitOid]);
+            break;
+          }
         }
       }
-      return oid ? { oid } : null;
+
+      // exactMeta가 부분 랭크만 가진 경우 foundMeta의 누락 랭크를 보완 병합
+      let result = null;
+      if (exactMeta && foundMeta) {
+        result = Object.assign({}, foundMeta, exactMeta, {
+          v: exactMeta.v || foundMeta.v,
+          gv: exactMeta.gv || foundMeta.gv,
+          h: exactMeta.h || foundMeta.h
+        });
+      } else {
+        result = exactMeta || foundMeta || (oid ? { oid } : null);
+      }
+      fb.cache.set(cacheKey, result);
+      return result;
     };
 
     window.r59MakeMergedCatKey = function(l1, baseName, subKeys) {
@@ -29967,8 +30068,80 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       row.style.display = '';
     };
 
+    /* R75: sort_meta 미등록 단어 자동 위치 보정 (조회순: 원순서 비례 보간 / 수형순: 수형 설명 유사군 매칭 + 비례 보간) */
+    function r75ExtractHandDescKey(item) {
+      if (!item) return '';
+      const ck = item.catKey || currentCatKey;
+      const cat = (typeof CATEGORIES !== 'undefined' && CATEGORIES[ck]) ? CATEGORIES[ck] : null;
+      if (!cat || !cat.descs) return '';
+      const raw = (typeof lookupField === 'function') ? lookupField(cat.descs, item) : (cat.descs[item.id] || '');
+      if (!raw) return '';
+      const clean = String(raw).replace(/<[^>]*>/g, '').replace(/\s+/g, '').trim();
+      return clean.length >= 6 ? clean.slice(0, 10) : '';
+    }
+
+    window.r75BuildEffectiveRankMap = function(list, sortMode, isMultiCat = false) {
+      const rankMap = new Map();
+      if (!Array.isArray(list) || list.length === 0 || (sortMode !== 'view' && sortMode !== 'hand')) {
+        return rankMap;
+      }
+      let minR = Infinity;
+      let maxR = -Infinity;
+      const handDescBuckets = (sortMode === 'hand') ? new Map() : null;
+      const missing = [];
+
+      list.forEach((item, idx) => {
+        const m = r59GetWordSortMeta(item, item.catKey);
+        let r = 0;
+        if (sortMode === 'hand') {
+          r = (m && m.h) ? Number(m.h) : 0;
+        } else if (sortMode === 'view') {
+          r = isMultiCat
+            ? ((m && (m.gv || m.v)) ? Number(m.gv || m.v) : 0)
+            : ((m && (m.v || m.gv)) ? Number(m.v || m.gv) : 0);
+        }
+        if (r > 0 && Number.isFinite(r)) {
+          rankMap.set(item, r);
+          if (r < minR) minR = r;
+          if (r > maxR) maxR = r;
+          if (handDescBuckets) {
+            const dk = r75ExtractHandDescKey(item);
+            if (dk) {
+              const b = handDescBuckets.get(dk) || { sum: 0, cnt: 0 };
+              b.sum += r; b.cnt += 1;
+              handDescBuckets.set(dk, b);
+            }
+          }
+        } else {
+          missing.push({ item, idx });
+        }
+      });
+
+      if (missing.length === 0) return rankMap;
+      const hasKnown = Number.isFinite(minR) && Number.isFinite(maxR);
+      const baseMin = hasKnown ? minR : 1;
+      const baseSpan = hasKnown ? Math.max(1, maxR - minR) : Math.max(1, list.length);
+      const denom = Math.max(1, list.length - 1);
+
+      missing.forEach(({ item, idx }) => {
+        if (handDescBuckets) {
+          const dk = r75ExtractHandDescKey(item);
+          const b = dk ? handDescBuckets.get(dk) : null;
+          if (b && b.cnt > 0) {
+            // 같은 수형 시작 설명을 가진 단어군의 평균 위치 바로 옆(+0.45)에 배치
+            rankMap.set(item, (b.sum / b.cnt) + 0.45);
+            return;
+          }
+        }
+        // 원순서(국립국어원 기본/정확도순) 비율을 관측된 랭크 구간에 비례 보간해 맨 뒤 쏠림 방지
+        const ratio = idx / denom;
+        rankMap.set(item, baseMin + ratio * baseSpan + 0.35);
+      });
+      return rankMap;
+    };
+
     /* R74: 정렬 로직 단일화 (공통 비교기 & 활성 정렬 단일 진실 공급원) */
-    window.r73CompareWords = function(a, b, sortMode, isMultiCat = false) {
+    window.r73CompareWords = function(a, b, sortMode, isMultiCat = false, rankMap = null) {
       if (sortMode === 'hand') {
         const ma = r59GetWordSortMeta(a, a.catKey);
         const mb = r59GetWordSortMeta(b, b.catKey);
@@ -29977,18 +30150,22 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           const cb = (mb && mb.c) ? mb.c : 'ZZZ999';
           if (ca !== cb) return ca.localeCompare(cb);
         }
-        const ha = (ma && ma.h) ? ma.h : 999999;
-        const hb = (mb && mb.h) ? mb.h : 999999;
+        const ha = (rankMap && rankMap.has(a)) ? rankMap.get(a) : ((ma && ma.h) ? ma.h : 999999);
+        const hb = (rankMap && rankMap.has(b)) ? rankMap.get(b) : ((mb && mb.h) ? mb.h : 999999);
         if (ha !== hb) return ha - hb;
       } else if (sortMode === 'view') {
         const ma = r59GetWordSortMeta(a, a.catKey);
         const mb = r59GetWordSortMeta(b, b.catKey);
-        const va = isMultiCat
-          ? ((ma && (ma.gv || ma.v)) ? (ma.gv || ma.v) : 999999)
-          : ((ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999);
-        const vb = isMultiCat
-          ? ((mb && (mb.gv || mb.v)) ? (mb.gv || mb.v) : 999999)
-          : ((mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999);
+        const va = (rankMap && rankMap.has(a))
+          ? rankMap.get(a)
+          : (isMultiCat
+              ? ((ma && (ma.gv || ma.v)) ? (ma.gv || ma.v) : 999999)
+              : ((ma && (ma.v || ma.gv)) ? (ma.v || ma.gv) : 999999));
+        const vb = (rankMap && rankMap.has(b))
+          ? rankMap.get(b)
+          : (isMultiCat
+              ? ((mb && (mb.gv || mb.v)) ? (mb.gv || mb.v) : 999999)
+              : ((mb && (mb.v || mb.gv)) ? (mb.v || mb.gv) : 999999));
         if (va !== vb) return va - vb;
       }
       // 동률/미분류 시 과목 키 -> 번호 순서로 결정적 정렬(서로 다른 묶음 ID 뒤섞임 방지)
@@ -30033,7 +30210,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         && (currentCatKey.startsWith('merged::ALL::') || currentCatKey.startsWith('merged::L1::')));
 
       if (r59SortMode === 'hand' || r59SortMode === 'view') {
-        arr.sort((a, b) => window.r73CompareWords(a, b, r59SortMode, isMultiCat));
+        const _rm = window.r75BuildEffectiveRankMap(arr, r59SortMode, isMultiCat);
+        arr.sort((a, b) => window.r73CompareWords(a, b, r59SortMode, isMultiCat, _rm));
       }
       return arr;
     };
@@ -30440,7 +30618,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       });
 
       if (sortMode === 'hand' || sortMode === 'view') {
-        mergedWords.sort((a, b) => window.r73CompareWords(a, b, sortMode, false));
+        const _rm = window.r75BuildEffectiveRankMap(mergedWords, sortMode, false);
+        mergedWords.sort((a, b) => window.r73CompareWords(a, b, sortMode, false, _rm));
       }
 
       // 전체 정렬된 순서대로 1..N 연속 번호(displaySeq) 부여!
