@@ -15276,8 +15276,14 @@
 
       const extBtn = document.getElementById('btnGlobalDictExtSearch');
       if (extBtn) {
-        extBtn.href = buildSldictSearchUrl(rawQuery);
-        extBtn.textContent = rawQuery ? `🌐 '${rawQuery.slice(0, 10)}' 수어사전 ↗` : '🌐 수어사전 ↗';
+        const cleanExtQ = String(rawQuery || '').trim();
+        extBtn.href = buildSldictSearchUrl(cleanExtQ);
+        if (cleanExtQ) {
+          extBtn.setAttribute('data-sldict-q', cleanExtQ);
+        } else {
+          extBtn.removeAttribute('data-sldict-q');
+        }
+        extBtn.textContent = cleanExtQ ? `🌐 '${cleanExtQ.slice(0, 10)}' 수어사전 ↗` : '🌐 수어사전 ↗';
       }
 
       if (badgeEl) badgeEl.textContent = `${matched.length.toLocaleString()}건`;
@@ -15300,9 +15306,9 @@
             <div style="font-size:0.94rem; font-weight:800; color:var(--text-primary);">${titleMsg}</div>
             <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">국립국어원 한국수어사전에서 바로 찾아보실 수 있습니다.</div>
             <div class="hybrid-empty-links">
-              <a class="dict-ext-btn" href="${allUrl}" target="_blank" rel="noopener noreferrer">🔗 전체 수어사전 검색 ↗</a>
-              <a class="dict-ext-btn" href="${cteUrl}" target="_blank" rel="noopener noreferrer">💬 일상생활 수어 ↗</a>
-              <a class="dict-ext-btn" href="${speUrl}" target="_blank" rel="noopener noreferrer">🔬 전문용어 ↗</a>
+              <a class="dict-ext-btn" href="${allUrl}" data-sldict-q="${escapeHtml(rawQuery)}" target="_blank" rel="noopener noreferrer">🔗 전체 수어사전 검색 ↗</a>
+              <a class="dict-ext-btn" href="${cteUrl}" data-sldict-q="${escapeHtml(rawQuery)}" data-sldict-cat="CTE" target="_blank" rel="noopener noreferrer">💬 일상생활 수어 ↗</a>
+              <a class="dict-ext-btn" href="${speUrl}" data-sldict-q="${escapeHtml(rawQuery)}" data-sldict-cat="SPE" target="_blank" rel="noopener noreferrer">🔬 전문용어 ↗</a>
             </div>
           </div>`;
         return;
@@ -15316,7 +15322,7 @@
       if (window.__lastDictEstimatedMode && rawQuery) {
         const estBanner = document.createElement('div');
         estBanner.className = 'dict-estimated-banner';
-        estBanner.innerHTML = `💡 <strong>'${escapeHtml(rawQuery)}'</strong>와 정확히 일치하는 단어는 없지만, 형태·설명이 비슷한 단어를 추정해 추천합니다. <a href="${buildSldictSearchUrl(rawQuery)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:800; text-decoration:underline; margin-left:4px;">수어사전 직접 검색 ↗</a>`;
+        estBanner.innerHTML = `💡 <strong>'${escapeHtml(rawQuery)}'</strong>와 정확히 일치하는 단어는 없지만, 형태·설명이 비슷한 단어를 추정해 추천합니다. <a href="${buildSldictSearchUrl(rawQuery)}" data-sldict-q="${escapeHtml(rawQuery)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:800; text-decoration:underline; margin-left:4px;">수어사전 직접 검색 ↗</a>`;
         frag.appendChild(estBanner);
       }
       const statusBadgeMap = {
@@ -15435,7 +15441,10 @@
       const vidUrl = extractVideoSrc(entry.videoRaw);
       const cleanDesc = decodeHtmlEntities(String(entry.desc || '')).trim();
       const cleanComb = decodeHtmlEntities(String(entry.comb || '')).trim();
-      const dictSearchUrl = entry.url || `https://sldict.korean.go.kr/front/sign/signList.do?searchKeyword=${encodeURIComponent(terms[0] || entry.text)}`;
+      const fallbackSearchWord = String(terms[0] || entry.text || '').trim();
+      const hasDirectUrl = Boolean(entry.url);
+      const dictSearchUrl = hasDirectUrl ? entry.url : buildSldictSearchUrl(fallbackSearchWord);
+      const dictSearchDataAttr = hasDirectUrl ? '' : ` data-sldict-q="${escapeHtml(fallbackSearchWord)}"`;
       const wKey = `${entry.catKey}_${entry.id}`;
       const isBm = bookmarkSet.has(wKey);
 
@@ -15445,7 +15454,7 @@
       } else {
         mediaHtml = `<div style="text-align:center; padding:16px; color:#cbd5e1; font-size:0.84rem;">
           등록된 영상이 없습니다.<br>
-          <a href="${dictSearchUrl}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:700; display:inline-block; margin-top:8px;">🔗 한국수어사전에서 검색 →</a>
+          <a href="${dictSearchUrl}"${dictSearchDataAttr} target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:700; display:inline-block; margin-top:8px;">🔗 한국수어사전에서 검색 →</a>
         </div>`;
       }
 
@@ -15460,7 +15469,7 @@
             <button type="button" id="btnDictToggleCompare" class="mini-btn${isInCompareTray(entry.catKey, entry.id) ? ' accent' : ''}" title="비교함에 담아 다른 단어와 나란히 비교">${isInCompareTray(entry.catKey, entry.id) ? '⚖️ 비교 담김 ✓' : '📌 비교 담기'}</button>
             <button type="button" id="btnDictToggleBm" class="mini-btn${isBm ? ' warn' : ''}" title="즐겨찾기">${isBm ? '★ 즐겨찾기' : '☆ 즐겨찾기'}</button>
             <button type="button" id="btnDictCopyDesc" class="mini-btn" title="단어와 수형 설명 복사">📋 복사</button>
-            <a href="${dictSearchUrl}" target="_blank" rel="noopener noreferrer" class="dict-ext-btn">🔗 원문 ↗</a>
+            <a href="${dictSearchUrl}"${dictSearchDataAttr} target="_blank" rel="noopener noreferrer" class="dict-ext-btn">🔗 원문 ↗</a>
             <button type="button" id="btnDictJumpToStudy" class="btn-primary" style="padding:7px 13px; font-size:0.8rem;">🚀 학습 이동</button>
           </div>
         </div>
@@ -16409,14 +16418,72 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       updateCatPickerTrigger();
     }
 
+    /* === 국립국어원 한국수어사전 통합검색 연동 (POST searchAllList.do) ===
+     * 국립국어원 한국수어사전 메인 통합검색(#headerForm)은
+     * POST 방식으로 /front/search/searchAllList.do 에 searchKeyword 를 전송합니다.
+     * 기존 GET /front/sign/signList.do?searchKeyword=... 방식은 다른 검색창으로
+     * 연결되어 결과가 나오지 않으므로, 클릭 시 숨겨진 POST 폼을 새 탭으로 제출합니다.
+     */
     function buildSldictSearchUrl(keyword, topCategory = '') {
       const q = String(keyword || '').trim();
       if (!q) {
-        if (topCategory) return `https://sldict.korean.go.kr/front/sign/signList.do?top_category=${encodeURIComponent(topCategory)}`;
+        if (topCategory) {
+          return `https://sldict.korean.go.kr/front/sign/signList.do?top_category=${encodeURIComponent(topCategory)}`;
+        }
         return 'https://sldict.korean.go.kr/front/main/main.do';
       }
-      const base = `https://sldict.korean.go.kr/front/sign/signList.do?searchKeyword=${encodeURIComponent(q)}`;
+      const base = `https://sldict.korean.go.kr/front/search/searchAllList.do?searchKeyword=${encodeURIComponent(q)}`;
       return topCategory ? `${base}&top_category=${encodeURIComponent(topCategory)}` : base;
+    }
+
+    function openSldictSearch(keyword, topCategory = '') {
+      const q = String(keyword || '').trim();
+      if (!q) {
+        window.open(buildSldictSearchUrl('', topCategory), '_blank', 'noopener');
+        return;
+      }
+
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = 'https://sldict.korean.go.kr/front/search/searchAllList.do';
+      form.target = '_blank';
+      form.acceptCharset = 'UTF-8';
+      form.style.display = 'none';
+
+      const appendHidden = (name, value) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      };
+
+      appendHidden('searchKeyword', q);
+      if (topCategory) {
+        appendHidden('top_category', topCategory);
+      }
+
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(() => {
+        if (form.parentNode) form.parentNode.removeChild(form);
+      }, 600);
+    }
+
+    if (!window.__sldictPostDelegateBound) {
+      window.__sldictPostDelegateBound = true;
+      document.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a[data-sldict-q]') : null;
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+        const q = (link.getAttribute('data-sldict-q') || '').trim();
+        const cat = (link.getAttribute('data-sldict-cat') || '').trim();
+        if (!q) return;
+
+        e.preventDefault();
+        openSldictSearch(q, cat);
+      });
     }
 
     /* === 3단계 계층 카테고리 선택기 (대분류 > 중분류 > 분할 묶음) === */
@@ -17738,7 +17805,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
               <div style="font-size:0.8rem; color:var(--text-muted);">현재 과목에 '${escapeHtml(rawQ)}' 단어가 없습니다.</div>
               <div class="hybrid-empty-links">
                 <button type="button" id="btnSideSearchGlobal" class="mini-btn">📖 전체 과목 검색</button>
-                <a class="dict-ext-btn" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 9px; font-size:0.74rem;">🌐 수어사전 ↗</a>
+                <a class="dict-ext-btn" href="${extUrl}" data-sldict-q="${escapeHtml(rawQ)}" target="_blank" rel="noopener noreferrer" style="padding:5px 9px; font-size:0.74rem;">🌐 수어사전 ↗</a>
               </div>
             </div>`;
           const gBtn = document.getElementById('btnSideSearchGlobal');
@@ -20407,7 +20474,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
               <div style="font-size:0.8rem; color:var(--text-muted);">현재 과목에 '${escapeHtml(rawQ)}' 단어가 없습니다.</div>
               <div class="hybrid-empty-links">
                 <button type="button" id="btnSideSearchGlobal" class="mini-btn">📖 전체 과목 검색</button>
-                <a class="dict-ext-btn" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 9px; font-size:0.74rem;">🌐 수어사전 ↗</a>
+                <a class="dict-ext-btn" href="${extUrl}" data-sldict-q="${escapeHtml(rawQ)}" target="_blank" rel="noopener noreferrer" style="padding:5px 9px; font-size:0.74rem;">🌐 수어사전 ↗</a>
               </div>
             </div>`;
           const gBtn = document.getElementById('btnSideSearchGlobal');
