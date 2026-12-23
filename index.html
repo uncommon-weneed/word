@@ -11757,6 +11757,87 @@
       accent-color: var(--accent);
       cursor: pointer;
     }
+
+    /* === Round 68: 16:9 유튜브 와이드 웹창 · 전 팝업 통합 리사이즈 핸들 · 모바일 최적화 === */
+    .r62-web-popup {
+      width: min(560px, calc(100vw - 24px));
+      height: min(380px, calc(100vh - 84px));
+    }
+    .r68-universal-resize-handle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      cursor: nwse-resize;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: linear-gradient(135deg, transparent 48%, rgba(99, 102, 241, 0.32) 50%);
+      border-bottom-right-radius: 12px;
+      user-select: none;
+    }
+    .r68-universal-resize-handle:hover {
+      background: linear-gradient(135deg, transparent 42%, rgba(99, 102, 241, 0.6) 46%);
+      color: #fff;
+    }
+
+    /* 모바일(<=760px 또는 data-layout="mobile") 박스 크기·줄넘김·팝업 안전 방어 */
+    @media (max-width: 760px) {
+      .r68-universal-resize-handle,
+      .r64-web-resize-handle {
+        display: none !important;
+      }
+      .r62-web-popup {
+        left: 8px !important;
+        right: 8px !important;
+        bottom: 8px !important;
+        top: auto !important;
+        width: calc(100vw - 16px) !important;
+        height: min(260px, 44dvh) !important;
+      }
+      #sidebarToolsPanel.sidebar-tools-panel {
+        left: 10px !important;
+        right: 10px !important;
+        top: 60px !important;
+        width: calc(100vw - 20px) !important;
+        max-height: 74dvh !important;
+      }
+      .compare-cards-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .compare-card-video {
+        max-height: 240px !important;
+      }
+      .cat-l3-chips {
+        grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important;
+      }
+      .cat-tree-global-merge-bar {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    html[data-layout="mobile"] .r68-universal-resize-handle,
+    html[data-layout="mobile"] .r64-web-resize-handle {
+      display: none !important;
+    }
+    html[data-layout="mobile"] .r62-web-popup {
+      left: 8px !important;
+      right: 8px !important;
+      bottom: 8px !important;
+      top: auto !important;
+      width: calc(100vw - 16px) !important;
+      height: min(260px, 44dvh) !important;
+    }
+    html[data-layout="mobile"] #sidebarToolsPanel.sidebar-tools-panel {
+      left: 10px !important;
+      right: 10px !important;
+      top: 60px !important;
+      width: calc(100vw - 20px) !important;
+      max-height: 74dvh !important;
+    }
   </style>
 </head>
 <body>
@@ -12013,13 +12094,9 @@
           </button>
           <div class="r67-last-study-bar" id="r67LastStudyBar">
             <div class="r67-last-jump-group">
-              <button type="button" class="r67-last-btn" id="btnR67JumpLastStay" title="이 과목에서 마지막으로 머물렀던 단어로 이동">📍 마지막: 없음</button>
-              <button type="button" class="r67-last-btn check-pill" id="btnR67JumpLastCheck" style="display:none;" title="이 과목에서 마지막으로 체크한 단어로 이동">✓ 체크</button>
+              <button type="button" class="r67-last-btn" id="btnR67JumpLastStay" title="이 과목에서 이전에 마지막으로 머물렀던 단어로 바로 이동">📍 마지막: 없음</button>
+              <button type="button" class="r67-last-btn check-pill" id="btnR67JumpLastCheck" style="display:none;" title="이 과목에서 마지막으로 체크한 단어로 바로 이동">✓ 체크</button>
             </div>
-            <label class="r67-auto-resume-label" title="과목을 열 때 마지막 학습 단어로 자동 이동 (켜기/끄기)">
-              <input type="checkbox" id="chkR67AutoResume" checked>
-              <span>자동이어</span>
-            </label>
           </div>
           <div class="r64-tools-backdrop" id="sidebarToolsBackdrop"></div>
           <div class="sidebar-tools-panel" id="sidebarToolsPanel" role="dialog" aria-label="정렬 및 범위체크 도구">
@@ -13426,8 +13503,22 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    function decodeHtmlEntities(str) {
+      const s = String(str == null ? '' : str);
+      if (!s.includes('&')) return s;
+      return s
+        .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+        .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&apos;/gi, "'")
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&');
+    }
+
     function escapeHtml(str) {
-      return String(str == null ? '' : str)
+      return decodeHtmlEntities(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -17969,12 +18060,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function parseWordTerms(text) {
       if (!text) return [];
-      return String(text).split(',').map(t => t.trim()).filter(Boolean);
+      return decodeHtmlEntities(text).split(',').map(t => t.trim()).filter(Boolean);
     }
 
     function extractInlineCombination(desc, comb) {
-      let cleanDesc = desc || '';
-      let finalComb = comb || '';
+      let cleanDesc = decodeHtmlEntities(desc || '');
+      let finalComb = decodeHtmlEntities(comb || '');
       if (!finalComb && cleanDesc) {
         const m = cleanDesc.match(/^\[결합:\s*([^\]]+)\]\s*/);
         if (m) {
@@ -30348,7 +30439,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       // S / M / L 원클릭 크기 프리셋
-      const sizePresets = { sm: [380, 440], md: [520, 620], lg: [760, 740] };
+      const sizePresets = { sm: [440, 310], md: [580, 390], lg: [800, 520] };
       document.querySelectorAll('[data-r64-size]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (!popup) return;
@@ -30453,39 +30544,53 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
        ROUND 67: 과목별 마지막 머문 단어 · 마지막 체크 단어 기록 & 자동 이어하기 토글
        ========================================================= */
     const R67_LAST_MAP_KEY = 'signStudyLastWordMap_v1';
-    const R67_AUTO_RESUME_KEY = 'signStudyAutoResume_v1';
     let r67LastStudyMap = {};
-    let r67AutoResumeEnabled = true;
-    let r67SuppressNextStaySave = false;
+    let r67SessionSnapshot = {}; // 과목 진입 직전에 저장되어 있던 '이전 마지막 머문 단어' 보존
+    let r67SkipInitialStayForCat = null;
 
     function r67LoadState() {
       try {
         r67LastStudyMap = JSON.parse(safeStorage.get(R67_LAST_MAP_KEY, '{}') || '{}') || {};
       } catch (_) { r67LastStudyMap = {}; }
-      const rawAuto = safeStorage.get(R67_AUTO_RESUME_KEY, 'true');
-      r67AutoResumeEnabled = (rawAuto !== 'false');
-      const chk = document.getElementById('chkR67AutoResume');
-      if (chk) chk.checked = r67AutoResumeEnabled;
     }
 
     function r67SaveState() {
       safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
-      safeStorage.set(R67_AUTO_RESUME_KEY, String(r67AutoResumeEnabled));
       try {
         const uid = currentUserId || '게스트';
         const prof = ensureProfile(uid);
         prof.lastStudyMap = r67LastStudyMap;
-        prof.autoResumeLastWord = r67AutoResumeEnabled;
         saveAllProfiles();
       } catch (_) {}
     }
 
+    function r67JumpSafe(target) {
+      if (!target) return;
+      const tId = target.id;
+      const tCat = target.itemCatKey || currentCatKey;
+      let idx = activeList.findIndex(w => w.id === tId && getItemCatKey(w) === tCat);
+      if (idx < 0) idx = activeList.findIndex(w => w.id === tId);
+      if (idx >= 0) {
+        currentIndex = idx;
+        updateCard();
+        renderSidebar();
+        const sideEl = document.getElementById(`side-item-${tCat}-${tId}`) || document.getElementById(`side-item-${tId}`);
+        if (sideEl && sideEl.scrollIntoView) sideEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        showToast(`📍 #${target.seqNo || tId} ${target.text} 단어로 이동했습니다.`);
+      } else if (typeof jumpToWord === 'function') {
+        jumpToWord(tId, tCat);
+      }
+    }
+
     window.r67RecordLastStay = function(catKey, itemCatKey, id, text, seqNo) {
-      if (!catKey || r67SuppressNextStaySave) {
-        r67SuppressNextStaySave = false;
+      if (!catKey) return;
+      // 과목 최초 진입 시 1번 단어로 기존 기록을 덮어쓰지 않도록 1회 보호
+      if (r67SkipInitialStayForCat === catKey) {
+        r67SkipInitialStayForCat = null;
+        r67RenderLastStudyBar();
         return;
       }
-      const shortWord = (typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '';
+      const shortWord = decodeHtmlEntities((typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '');
       const rec = r67LastStudyMap[catKey] || {};
       rec.stay = { itemCatKey: itemCatKey || catKey, id, text: shortWord, seqNo: seqNo || id, ts: Date.now() };
       r67LastStudyMap[catKey] = rec;
@@ -30495,7 +30600,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     window.r67RecordLastCheck = function(catKey, itemCatKey, id, text, status) {
       if (!catKey) return;
-      const shortWord = (typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '';
+      const shortWord = decodeHtmlEntities((typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '');
       const rec = r67LastStudyMap[catKey] || {};
       rec.check = { itemCatKey: itemCatKey || catKey, id, text: shortWord, status, ts: Date.now() };
       r67LastStudyMap[catKey] = rec;
@@ -30508,15 +30613,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const chkBtn = document.getElementById('btnR67JumpLastCheck');
       if (!stayBtn) return;
       const rec = r67LastStudyMap[currentCatKey] || {};
-      const stay = rec.stay;
+      const snap = r67SessionSnapshot[currentCatKey];
+      const stay = snap || rec.stay;
       const chk = rec.check;
 
       if (stay) {
-        stayBtn.textContent = `📍 머문 #${stay.seqNo || stay.id} ${stay.text}`;
-        stayBtn.title = `마지막 머문 단어: #${stay.seqNo || stay.id} ${stay.text}` + (chk ? ` / 마지막 체크: #${chk.id} ${chk.text}` : '') + ' (클릭 시 이동)';
+        stayBtn.textContent = `📍 이전 머문 #${stay.seqNo || stay.id} ${stay.text}`;
+        stayBtn.title = `이전에 마지막으로 머문 단어: #${stay.seqNo || stay.id} ${stay.text}` + (chk ? ` / 마지막 체크: #${chk.id} ${chk.text}` : '') + ' (클릭 시 이동)';
         stayBtn.disabled = false;
       } else if (chk) {
-        stayBtn.textContent = `✓ 체크 #${chk.id} ${chk.text}`;
+        stayBtn.textContent = `✓ 마지막 체크 #${chk.id} ${chk.text}`;
         stayBtn.title = `마지막 체크 단어: #${chk.id} ${chk.text} (클릭 시 이동)`;
         stayBtn.disabled = false;
       } else {
@@ -30536,41 +30642,106 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     };
 
+    // 과목 로드 시 자동 이동 없이 이전 마지막 머문 단어 스냅샷만 보존
     window.r67ApplyAutoResumeForCurrentCategory = function() {
-      if (!r67AutoResumeEnabled || !Array.isArray(activeList) || activeList.length === 0) return;
       const rec = r67LastStudyMap[currentCatKey];
-      if (!rec) return;
-      const target = rec.stay || rec.check;
-      if (!target) return;
-      const idx = activeList.findIndex(w => w.id === target.id && getItemCatKey(w) === (target.itemCatKey || currentCatKey));
-      if (idx > 0) {
-        currentIndex = idx;
-        r67SuppressNextStaySave = true;
+      if (rec && rec.stay) {
+        r67SessionSnapshot[currentCatKey] = { ...rec.stay };
+        r67SkipInitialStayForCat = currentCatKey;
       }
     };
 
+    // Universal smooth drag-resize helper for ALL floating windows & popup modals
+    function r68AttachResizeHandle(el, opts = {}) {
+      if (!el || el.dataset.r68Resizable === '1') return;
+      el.dataset.r68Resizable = '1';
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+
+      const handle = document.createElement('div');
+      handle.className = 'r68-universal-resize-handle';
+      handle.title = '드래그하여 창 크기 조절 (더블클릭: 기본 크기 복원)';
+      handle.textContent = '↘';
+      el.appendChild(handle);
+
+      const minW = opts.minW || 300;
+      const minH = opts.minH || 240;
+      let resizing = false, sx = 0, sy = 0, ow = 0, oh = 0;
+
+      handle.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        el.style.width = '';
+        el.style.height = '';
+        el.style.maxWidth = '';
+        el.style.maxHeight = '';
+        showToast('📐 기본 창 크기로 복원했습니다.');
+      });
+
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        resizing = true;
+        const r = el.getBoundingClientRect();
+        sx = e.clientX; sy = e.clientY; ow = r.width; oh = r.height;
+        el.style.maxWidth = 'none';
+        el.style.maxHeight = 'none';
+        el.style.width = ow + 'px';
+        el.style.height = oh + 'px';
+        document.querySelectorAll('iframe').forEach(f => { f.style.pointerEvents = 'none'; });
+        if (typeof r64BringPopupToFront === 'function' && (el.id === 'sidebarToolsPanel' || el.classList.contains('floating-word-popup'))) {
+          r64BringPopupToFront(el);
+        }
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!resizing) return;
+        const nw = Math.max(minW, Math.min(window.innerWidth - 16, ow + (e.clientX - sx)));
+        const nh = Math.max(minH, Math.min(window.innerHeight - 20, oh + (e.clientY - sy)));
+        el.style.width = nw + 'px';
+        el.style.height = nh + 'px';
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (resizing) {
+          resizing = false;
+          document.querySelectorAll('iframe').forEach(f => { f.style.pointerEvents = ''; });
+        }
+      });
+    }
+
     function initRound67LastStudy() {
       r67LoadState();
-      const chk = document.getElementById('chkR67AutoResume');
-      if (chk) {
-        chk.addEventListener('change', () => {
-          r67AutoResumeEnabled = chk.checked;
-          r67SaveState();
-          showToast(r67AutoResumeEnabled ? '📍 과목 이동 시 마지막 학습 단어로 자동 이어하기 ON' : '📍 자동 이어하기 OFF (항상 1번부터 시작)');
-        });
-      }
       document.getElementById('btnR67JumpLastStay')?.addEventListener('click', () => {
         const rec = r67LastStudyMap[currentCatKey] || {};
-        const target = rec.stay || rec.check;
-        if (!target) return;
-        jumpToWord(target.id, target.itemCatKey || null);
+        const target = r67SessionSnapshot[currentCatKey] || rec.stay || rec.check;
+        r67JumpSafe(target);
       });
       document.getElementById('btnR67JumpLastCheck')?.addEventListener('click', () => {
         const rec = r67LastStudyMap[currentCatKey] || {};
-        if (!rec.check) return;
-        jumpToWord(rec.check.id, rec.check.itemCatKey || null);
+        r67JumpSafe(rec.check);
       });
       r67RenderLastStudyBar();
+
+      // 모든 주요 팝업·플로팅 창에 드래그 리사이즈 핸들 일괄 부착
+      [
+        ['#sidebarToolsPanel', 280, 260],
+        ['#globalDictModal .global-dict-card', 420, 360],
+        ['#signCompareModal .compare-modal-card', 420, 360],
+        ['#mockExamModal .mock-exam-card', 380, 340],
+        ['#catTreeModal .modal-card', 380, 340],
+        ['#settingsModal .modal-card', 360, 340],
+        ['#customCatModal .modal-card', 340, 280]
+      ].forEach(([sel, mw, mh]) => {
+        const el = document.querySelector(sel);
+        if (el) r68AttachResizeHandle(el, { minW: mw, minH: mh });
+      });
+
+      // 동적으로 생성되는 독립 단어 팝업(.floating-word-popup)에도 자동 부착
+      const obs = new MutationObserver(() => {
+        document.querySelectorAll('.floating-word-popup').forEach(fwp => {
+          r68AttachResizeHandle(fwp, { minW: 280, minH: 240 });
+        });
+      });
+      obs.observe(document.body, { childList: true });
     }
 
     if (document.readyState === 'loading') {
