@@ -11854,6 +11854,92 @@
       width: calc(100vw - 20px) !important;
       max-height: 74dvh !important;
     }
+
+    /* === Round 70: 담백한 UI 정돈 · 60fps GPU 최적화 · 웹 팝업 8방향 테두리 드래그 리사이즈 === */
+    .top-header,
+    .sidebar,
+    .study-card,
+    .modal-card,
+    .r62-web-popup,
+    .sidebar-tools-panel,
+    .floating-word-popup,
+    .modal-overlay.open,
+    #headerMorePopover.header-more-popover,
+    .r65-web-more-popover {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .modal-overlay.open {
+      background: rgba(15, 23, 42, 0.42) !important;
+    }
+    .top-header {
+      background: var(--bg-card) !important;
+      box-shadow: 0 1px 0 var(--border) !important;
+    }
+    .sidebar,
+    .study-card {
+      background: var(--bg-card) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+      contain: layout style;
+    }
+    .sidebar-list {
+      contain: layout style;
+      overscroll-behavior: contain;
+    }
+    .r62-web-popup,
+    #sidebarToolsPanel.sidebar-tools-panel,
+    .floating-word-popup {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
+      border: 1.5px solid var(--border-strong) !important;
+    }
+    .r70-dragging,
+    .r70-dragging * {
+      transition: none !important;
+      user-select: none !important;
+    }
+    .r70-dragging {
+      will-change: left, top, width, height;
+    }
+    /* 웹 팝업 8방향 투명 리사이즈 테두리/모서리 그립 (마우스·터치 공통, 유튜브 버튼 간섭 최소화) */
+    .r70-edge-grip {
+      position: absolute;
+      z-index: 35;
+      touch-action: none;
+      background: transparent;
+    }
+    .r70-edge-grip.n  { top: -3px; left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+    .r70-edge-grip.s  { bottom: -3px; left: 10px; right: 18px; height: 8px; cursor: ns-resize; }
+    .r70-edge-grip.e  { top: 10px; bottom: 18px; right: -3px; width: 8px; cursor: ew-resize; }
+    .r70-edge-grip.w  { top: 10px; bottom: 10px; left: -3px; width: 8px; cursor: ew-resize; }
+    .r70-edge-grip.nw { top: -3px; left: -3px; width: 14px; height: 14px; cursor: nwse-resize; }
+    .r70-edge-grip.ne { top: -3px; right: -3px; width: 14px; height: 14px; cursor: nesw-resize; }
+    .r70-edge-grip.sw { bottom: -3px; left: -3px; width: 16px; height: 16px; cursor: nesw-resize; }
+    .r70-edge-grip.se { bottom: -3px; right: -3px; width: 18px; height: 18px; cursor: nwse-resize; }
+    .r62-web-popup.minimized .r70-edge-grip { display: none !important; }
+    .r62-web-head,
+    .r64-tools-popup-head {
+      touch-action: none;
+    }
+    /* 기존 우하단 표시만 담백하고 작게 정리 (실제 드래그는 8방향 그립이 담당) */
+    .r64-web-resize-handle {
+      width: 16px !important;
+      height: 16px !important;
+      font-size: 0.65rem !important;
+      opacity: 0.65;
+      background: linear-gradient(135deg, transparent 54%, rgba(100, 116, 139, 0.35) 56%) !important;
+      touch-action: none;
+    }
+    .r64-web-resize-handle:hover {
+      opacity: 1;
+      background: linear-gradient(135deg, transparent 48%, var(--accent) 50%) !important;
+      color: #fff !important;
+    }
+    /* 모바일에서도 웹 팝업 상단/하단 드래그 조절 허용 */
+    @media (max-width: 760px) {
+      .r70-edge-grip.n, .r70-edge-grip.s, .r70-edge-grip.e, .r70-edge-grip.w {
+        display: block !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -19028,18 +19114,22 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       listEl.appendChild(sbFrag);
     }
 
-    function updateSidebarActive(shouldScroll = true) {
+    function updateSidebarActive(forceScroll = false) {
       const cur = activeList[currentIndex];
       if (!cur) return;
       const listEl = document.getElementById('sidebarList');
       const curCat = getItemCatKey(cur);
       const activeKey = `${curCat}_${cur.id}`;
+      // R70: 단어가 실제로 바뀐 경우에만 사이드바 내부 스크롤을 조정하고, 같은 단어에서 정답/체크/조작 시에는 스크롤 유지
+      const wordChanged = (window._r70LastActiveWordKey !== activeKey);
+      window._r70LastActiveWordKey = activeKey;
+      const shouldScrollList = Boolean(forceScroll || wordChanged);
 
-      // 가상 스크롤 목록(r25PerfState)과 동기화 및 뷰포트 밖일 때 중앙으로 자동 스크롤
+      // 사이드바 내부(#sidebarList.scrollTop)만 조정 (외부 페이지 window 스크롤은 절대 건드리지 않음)
       if (listEl && typeof r25PerfState !== 'undefined' && Array.isArray(r25PerfState.sbItems) && r25PerfState.sbItems.length > 0) {
         const items = r25PerfState.sbItems;
         const targetIdx = items.findIndex(w => w.id === cur.id && getItemCatKey(w) === curCat);
-        if (targetIdx >= 0 && shouldScroll) {
+        if (targetIdx >= 0 && shouldScrollList) {
           const rowH = r25PerfState.sbRowHeight || (uiPrefs.layout === 'mobile' ? 36 : 38);
           const viewH = listEl.clientHeight || 480;
           const itemTop = targetIdx * rowH;
@@ -19047,8 +19137,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           const curTop = listEl.scrollTop;
           const curBot = curTop + viewH;
           if (itemTop < curTop + 4 || itemBot > curBot - 4) {
-            const desiredTop = Math.max(0, itemTop - Math.floor((viewH - rowH) / 2));
-            listEl.scrollTop = desiredTop;
+            listEl.scrollTop = Math.max(0, itemTop - Math.floor((viewH - rowH) / 2));
           }
           if (items.length > 200 && typeof r25RenderVirtualSidebarWindow === 'function') {
             const winStart = r25PerfState.sbWinStart ?? -1;
@@ -19073,11 +19162,13 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
       if (el) {
         el.classList.add('active');
-        if (shouldScroll && listEl) {
+        if (shouldScrollList && listEl) {
+          // scrollIntoView 대신 listEl.scrollTop만 직접 계산해 전체 화면 튐(가운데 복귀) 원천 차단
           const lr = listEl.getBoundingClientRect();
           const er = el.getBoundingClientRect();
           if (er.top < lr.top + 4 || er.bottom > lr.bottom - 4) {
-            el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            const delta = (er.top - lr.top) - (listEl.clientHeight / 2) + (er.height / 2);
+            listEl.scrollTop = Math.max(0, listEl.scrollTop + delta);
           }
         }
       }
@@ -20329,26 +20420,39 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         panel.addEventListener('mousedown', () => {
           if (typeof r64BringPopupToFront === 'function') r64BringPopupToFront(panel);
         });
-        let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
-        head.addEventListener('mousedown', (e) => {
+        let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0, rafId = 0, pendX = 0, pendY = 0;
+        head.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
           if (e.target && e.target.closest && e.target.closest('button')) return;
           dragging = true;
           const r = panel.getBoundingClientRect();
           sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top;
           panel.style.left = ol + 'px'; panel.style.top = ot + 'px';
+          panel.classList.add('r70-dragging');
+          try { head.setPointerCapture(e.pointerId); } catch (_) {}
           if (typeof r64BringPopupToFront === 'function') r64BringPopupToFront(panel);
         });
-        document.addEventListener('mousemove', (e) => {
+        head.addEventListener('pointermove', (e) => {
           if (!dragging) return;
-          panel.style.left = Math.max(4, Math.min(window.innerWidth - 120, ol + (e.clientX - sx))) + 'px';
-          panel.style.top = Math.max(4, Math.min(window.innerHeight - 48, ot + (e.clientY - sy))) + 'px';
-        });
-        document.addEventListener('mouseup', () => {
-          if (dragging) {
-            dragging = false;
-            if (typeof window.r69SaveWinBounds === 'function') window.r69SaveWinBounds('toolsPanel', panel);
+          pendX = Math.max(4, Math.min(window.innerWidth - 120, ol + (e.clientX - sx)));
+          pendY = Math.max(4, Math.min(window.innerHeight - 48, ot + (e.clientY - sy)));
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              rafId = 0;
+              panel.style.left = pendX + 'px';
+              panel.style.top = pendY + 'px';
+            });
           }
         });
+        const finishToolsDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          panel.classList.remove('r70-dragging');
+          if (typeof window.r69SaveWinBounds === 'function') window.r69SaveWinBounds('toolsPanel', panel);
+        };
+        head.addEventListener('pointerup', finishToolsDrag);
+        head.addEventListener('pointercancel', finishToolsDrag);
       })();
 
       document.getElementById('btnShuffle').addEventListener('click', () => {
@@ -26394,10 +26498,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       // 카드 업데이트·셔플·체크할 때마다 체크 횟수 배지 & 세션 스냅샷 자동 갱신
       const origUpdateCardR12 = updateCard;
+      let _r70SnapTimer = null;
       updateCard = function() {
         origUpdateCardR12.apply(this, arguments);
         updateWordCheckCountBadgeUI();
-        saveActiveSessionSnapshot();
+        clearTimeout(_r70SnapTimer);
+        _r70SnapTimer = setTimeout(saveActiveSessionSnapshot, 260);
       };
 
       const origUpdateStatsR12 = updateStats;
@@ -27749,10 +27855,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       // updateCard & updateStats 연동 (암기 팁 + 다음 영상 프리로드 + 일일 목표)
       if (typeof updateCard === 'function') {
         const origUpdCard16 = updateCard;
+        let _r70PreloadTimer = null;
         updateCard = function() {
           origUpdCard16.apply(this, arguments);
           renderCurrentWordTip();
-          preloadUpcomingSignVideos();
+          clearTimeout(_r70PreloadTimer);
+          _r70PreloadTimer = setTimeout(preloadUpcomingSignVideos, 140);
         };
       }
       if (typeof updateStats === 'function') {
@@ -28004,9 +28112,14 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
       if (typeof updateCard === 'function') {
         const origUpdCard20 = updateCard;
+        let _r70InsightRaf = 0;
         updateCard = function() {
           origUpdCard20.apply(this, arguments);
-          updatePcInsightPanel();
+          if (_r70InsightRaf) cancelAnimationFrame(_r70InsightRaf);
+          _r70InsightRaf = requestAnimationFrame(() => {
+            _r70InsightRaf = 0;
+            updatePcInsightPanel();
+          });
         };
       }
       if (typeof updateStats === 'function') {
@@ -30664,62 +30777,141 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         r62OpenSideBrowserWindow(r64LastSideUrl || 'https://www.youtube.com/');
       });
 
-      // 드래그 이동 & 우하단 리사이즈 핸들 (드래그 중 iframe 이벤트 차단으로 끊김 0%)
+      // R70: 웹 팝업 60fps Pointer Events + rAF 드래그 이동 & 8방향(좌·우·상·하·4모서리) 자유 리사이즈
       const handle = document.getElementById('r62WebPopupDragHandle');
       const resizeHandle = document.getElementById('r64WebResizeHandle');
       const webIframe = document.getElementById('r62WebIframe');
       if (handle && popup) {
-        let dragging = false, resizing = false;
+        let mode = null; // 'drag' | 'n'|'s'|'e'|'w'|'ne'|'nw'|'se'|'sw'
         let startX = 0, startY = 0, origLeft = 0, origTop = 0, origW = 0, origH = 0;
+        let rafId = 0, nextRect = null;
 
-        handle.addEventListener('mousedown', (e) => {
-          if (e.target && e.target.closest && e.target.closest('button, input, label')) return;
-          dragging = true;
-          const rect = popup.getBoundingClientRect();
-          startX = e.clientX; startY = e.clientY;
-          origLeft = rect.left; origTop = rect.top;
-          popup.style.right = 'auto'; popup.style.bottom = 'auto';
-          popup.style.left = origLeft + 'px'; popup.style.top = origTop + 'px';
-          if (webIframe) webIframe.style.pointerEvents = 'none';
-          if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
-        });
-
-        if (resizeHandle) {
-          resizeHandle.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            resizing = true;
-            const rect = popup.getBoundingClientRect();
-            startX = e.clientX; startY = e.clientY;
-            origW = rect.width; origH = rect.height;
-            popup.style.right = 'auto'; popup.style.bottom = 'auto';
-            popup.style.left = rect.left + 'px'; popup.style.top = rect.top + 'px';
-            if (webIframe) webIframe.style.pointerEvents = 'none';
-            if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
+        // 8방향 테두리/모서리 그립 동적 생성
+        if (!popup.querySelector('.r70-edge-grip')) {
+          ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se'].forEach(dir => {
+            const g = document.createElement('div');
+            g.className = `r70-edge-grip ${dir}`;
+            g.dataset.r70Dir = dir;
+            g.title = '드래그하여 창 크기 조절 (더블클릭: 기본 크기 복원)';
+            popup.appendChild(g);
           });
         }
 
-        document.addEventListener('mousemove', (e) => {
-          if (dragging) {
-            const nx = Math.max(4, Math.min(window.innerWidth - 120, origLeft + (e.clientX - startX)));
-            const ny = Math.max(4, Math.min(window.innerHeight - 48, origTop + (e.clientY - startY)));
-            popup.style.left = nx + 'px'; popup.style.top = ny + 'px';
-          } else if (resizing) {
-            const nw = Math.max(320, Math.min(window.innerWidth - 16, origW + (e.clientX - startX)));
-            const nh = Math.max(260, Math.min(window.innerHeight - 24, origH + (e.clientY - startY)));
-            popup.style.width = nw + 'px';
-            popup.style.height = nh + 'px';
+        const resetWebPopupSize = () => {
+          popup.classList.remove('minimized');
+          popup.style.width = '';
+          popup.style.height = '';
+          popup.style.left = '';
+          popup.style.top = '';
+          popup.style.right = '';
+          popup.style.bottom = '';
+          if (typeof window.r69ClearWinBounds === 'function') window.r69ClearWinBounds('webPopup');
+          showToast('📐 웹 팝업을 기본 크기(16:9)로 복원했습니다.');
+        };
+
+        const beginOp = (opMode, e, captureEl) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          e.preventDefault();
+          e.stopPropagation();
+          mode = opMode;
+          const rect = popup.getBoundingClientRect();
+          startX = e.clientX; startY = e.clientY;
+          origLeft = rect.left; origTop = rect.top;
+          origW = rect.width; origH = rect.height;
+          popup.style.right = 'auto'; popup.style.bottom = 'auto';
+          popup.style.left = origLeft + 'px'; popup.style.top = origTop + 'px';
+          popup.style.width = origW + 'px'; popup.style.height = origH + 'px';
+          popup.classList.add('r70-dragging');
+          if (webIframe) webIframe.style.pointerEvents = 'none';
+          try { if (captureEl && captureEl.setPointerCapture) captureEl.setPointerCapture(e.pointerId); } catch (_) {}
+          if (!popup.classList.contains('r64-unpinned')) r64BringPopupToFront(popup);
+        };
+
+        const moveOp = (e) => {
+          if (!mode) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const minW = Math.min(300, vw - 16);
+          const minH = Math.min(220, vh - 24);
+          const maxW = vw - 12;
+          const maxH = vh - 16;
+
+          let l = origLeft, t = origTop, w = origW, h = origH;
+          if (mode === 'drag') {
+            l = Math.max(4, Math.min(vw - Math.min(w, 120), origLeft + dx));
+            t = Math.max(4, Math.min(vh - 48, origTop + dy));
+          } else {
+            if (mode.includes('e')) {
+              w = Math.max(minW, Math.min(maxW - l, origW + dx));
+            }
+            if (mode.includes('s')) {
+              h = Math.max(minH, Math.min(maxH - t, origH + dy));
+            }
+            if (mode.includes('w')) {
+              const clampedW = Math.max(minW, Math.min(origLeft + origW - 4, origW - dx));
+              l = origLeft + (origW - clampedW);
+              w = clampedW;
+            }
+            if (mode.includes('n')) {
+              const clampedH = Math.max(minH, Math.min(origTop + origH - 4, origH - dy));
+              t = origTop + (origH - clampedH);
+              h = clampedH;
+            }
           }
+          nextRect = { l, t, w, h };
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              rafId = 0;
+              if (!nextRect) return;
+              popup.style.left = nextRect.l + 'px';
+              popup.style.top = nextRect.t + 'px';
+              if (mode !== 'drag') {
+                popup.style.width = nextRect.w + 'px';
+                popup.style.height = nextRect.h + 'px';
+              }
+            });
+          }
+        };
+
+        const endOp = () => {
+          if (!mode) return;
+          mode = null;
+          nextRect = null;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          popup.classList.remove('r70-dragging');
+          if (webIframe) webIframe.style.pointerEvents = '';
+          if (typeof window.r69SaveWinBounds === 'function') window.r69SaveWinBounds('webPopup', popup);
+        };
+
+        handle.addEventListener('pointerdown', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button, input, label')) return;
+          beginOp('drag', e, handle);
+        });
+        handle.addEventListener('pointermove', moveOp);
+        handle.addEventListener('pointerup', endOp);
+        handle.addEventListener('pointercancel', endOp);
+        handle.addEventListener('dblclick', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button, input, label')) return;
+          resetWebPopupSize();
         });
 
-        document.addEventListener('mouseup', () => {
-          if (dragging || resizing) {
-            dragging = false;
-            resizing = false;
-            if (webIframe) webIframe.style.pointerEvents = '';
-            if (typeof window.r69SaveWinBounds === 'function') window.r69SaveWinBounds('webPopup', popup);
-          }
+        popup.querySelectorAll('.r70-edge-grip').forEach(grip => {
+          grip.addEventListener('pointerdown', (e) => beginOp(grip.dataset.r70Dir || 'se', e, grip));
+          grip.addEventListener('pointermove', moveOp);
+          grip.addEventListener('pointerup', endOp);
+          grip.addEventListener('pointercancel', endOp);
+          grip.addEventListener('dblclick', (e) => { e.stopPropagation(); resetWebPopupSize(); });
         });
+
+        if (resizeHandle) {
+          resizeHandle.addEventListener('pointerdown', (e) => beginOp('se', e, resizeHandle));
+          resizeHandle.addEventListener('pointermove', moveOp);
+          resizeHandle.addEventListener('pointerup', endOp);
+          resizeHandle.addEventListener('pointercancel', endOp);
+          resizeHandle.addEventListener('dblclick', (e) => { e.stopPropagation(); resetWebPopupSize(); });
+        }
       }
 
       r62RenderWebPresets();
@@ -30856,7 +31048,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const rec = r67LastStudyMap[catKey] || {};
       rec.stay = { itemCatKey: itemCatKey || catKey, id, text: shortWord, seqNo: seqNo || id, ts: Date.now() };
       r67LastStudyMap[catKey] = rec;
-      safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
+      clearTimeout(window._r70StaySaveTimer);
+      window._r70StaySaveTimer = setTimeout(() => {
+        safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
+      }, 250);
       r67RenderLastStudyBar();
     };
 
@@ -30913,25 +31108,41 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
     };
 
-    // Universal smooth drag-resize helper (R69: 단일 전역 리스너 위임으로 메모리 누수 0%)
+    // Universal smooth drag-resize helper (R70: Pointer Events + rAF + 단일 전역 위임)
     let r69ActiveResize = null;
+    let r70ResizeRaf = 0;
+    let r70ResizeNext = null;
     if (!window._r69ResizeDelegated) {
       window._r69ResizeDelegated = true;
-      document.addEventListener('mousemove', (e) => {
+      document.addEventListener('pointermove', (e) => {
         if (!r69ActiveResize) return;
         const s = r69ActiveResize;
-        const nw = Math.max(s.minW, Math.min(window.innerWidth - 16, s.ow + (e.clientX - s.sx)));
-        const nh = Math.max(s.minH, Math.min(window.innerHeight - 20, s.oh + (e.clientY - s.sy)));
-        s.el.style.width = nw + 'px';
-        s.el.style.height = nh + 'px';
+        r70ResizeNext = {
+          el: s.el,
+          w: Math.max(s.minW, Math.min(window.innerWidth - 16, s.ow + (e.clientX - s.sx))),
+          h: Math.max(s.minH, Math.min(window.innerHeight - 20, s.oh + (e.clientY - s.sy)))
+        };
+        if (!r70ResizeRaf) {
+          r70ResizeRaf = requestAnimationFrame(() => {
+            r70ResizeRaf = 0;
+            if (!r70ResizeNext) return;
+            r70ResizeNext.el.style.width = r70ResizeNext.w + 'px';
+            r70ResizeNext.el.style.height = r70ResizeNext.h + 'px';
+          });
+        }
       });
-      document.addEventListener('mouseup', () => {
+      const finishDelegatedResize = () => {
         if (!r69ActiveResize) return;
         const s = r69ActiveResize;
         r69ActiveResize = null;
+        r70ResizeNext = null;
+        if (r70ResizeRaf) { cancelAnimationFrame(r70ResizeRaf); r70ResizeRaf = 0; }
+        s.el.classList.remove('r70-dragging');
         document.querySelectorAll('iframe').forEach(f => { f.style.pointerEvents = ''; });
         if (typeof s.onResizeEnd === 'function') s.onResizeEnd(s.el);
-      });
+      };
+      document.addEventListener('pointerup', finishDelegatedResize);
+      document.addEventListener('pointercancel', finishDelegatedResize);
     }
 
     function r68AttachResizeHandle(el, opts = {}) {
@@ -30958,7 +31169,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         showToast('📐 기본 창 크기로 복원했습니다.');
       });
 
-      handle.addEventListener('mousedown', (e) => {
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
         e.preventDefault();
         e.stopPropagation();
         const r = el.getBoundingClientRect();
@@ -30966,6 +31178,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         el.style.maxHeight = 'none';
         el.style.width = r.width + 'px';
         el.style.height = r.height + 'px';
+        el.classList.add('r70-dragging');
         r69ActiveResize = {
           el, minW, minH,
           sx: e.clientX, sy: e.clientY,
