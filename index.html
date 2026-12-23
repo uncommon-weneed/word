@@ -789,7 +789,7 @@
       color: var(--accent);
     }
     #toast {
-      z-index: 100250 !important;
+      z-index: 200000 !important;
     }
     .chk-count-pill {
       display: inline-flex;
@@ -11510,17 +11510,20 @@
       position: fixed !important;
       top: 84px;
       left: min(312px, calc(100vw - 370px));
+      right: auto;
+      bottom: auto;
       transform: none !important;
-      width: min(350px, calc(100vw - 20px)) !important;
-      max-height: min(82vh, 640px) !important;
+      width: min(350px, calc(100vw - 20px));
+      max-width: calc(100vw - 16px) !important;
+      max-height: min(82vh, 640px);
       overflow-y: auto !important;
       overflow-x: hidden !important;
-      z-index: 100045 !important;
-      padding: 12px 12px 14px !important;
+      z-index: 100045;
+      padding: 12px 12px 16px !important;
       border-radius: 14px !important;
       background: var(--bg-card, var(--bg-surface)) !important;
       border: 1.5px solid var(--border-strong) !important;
-      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28) !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
       gap: 8px !important;
     }
     .r64-tools-popup-head {
@@ -11559,14 +11562,14 @@
 
     /* 4) 외부 웹 팝업 & 독립 단어 팝업: 항상 최상위(z-index 12050+) + 커스텀 리사이즈 핸들 + 검색 바 */
     .r62-web-popup {
-      z-index: 12050 !important;
+      z-index: 100050;
       resize: none !important;
     }
     .r62-web-popup.r64-unpinned {
       z-index: 2500 !important;
     }
     .floating-word-popup {
-      z-index: 12040 !important;
+      z-index: 100040;
     }
     .r62-web-head-btn.active {
       background: var(--accent) !important;
@@ -11636,7 +11639,7 @@
 
     /* === Round 65: 초간단 플로팅 웹/유튜브 창 + ⋯ 추가기능 팝오버 + 최상위 고정(100050) === */
     .r62-web-popup {
-      z-index: 100050 !important;
+      z-index: 100050;
       width: min(440px, calc(100vw - 24px));
       height: min(320px, calc(100vh - 84px));
       right: 16px;
@@ -11646,7 +11649,7 @@
       z-index: 2500 !important;
     }
     .floating-word-popup {
-      z-index: 100040 !important;
+      z-index: 100040;
     }
     .r65-web-more-popover {
       position: absolute;
@@ -11880,7 +11883,7 @@
     .study-card {
       background: var(--bg-card) !important;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
-      contain: layout style;
+      contain: none !important;
     }
     .sidebar-list {
       contain: layout style;
@@ -20410,15 +20413,19 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       document.getElementById('btnToggleSidebarTools').addEventListener('click', () => {
         setSidebarToolsPopupOpen();
         const p = document.getElementById('sidebarToolsPanel');
-        if (p && p.classList.contains('open') && typeof r64BringPopupToFront === 'function') r64BringPopupToFront(p);
+        if (p && p.classList.contains('open') && typeof window.r64BringPopupToFront === 'function') window.r64BringPopupToFront(p);
       });
       document.getElementById('btnCloseSidebarToolsPopup')?.addEventListener('click', () => setSidebarToolsPopupOpen(false));
       (() => {
         const panel = document.getElementById('sidebarToolsPanel');
         const head = panel && panel.querySelector('.r64-tools-popup-head');
         if (!panel || !head) return;
-        panel.addEventListener('mousedown', () => {
-          if (typeof r64BringPopupToFront === 'function') r64BringPopupToFront(panel);
+        // R71: body 직속으로 포탈 이동 -> .sidebar 스택 컨텍스트/클리핑으로 영상 뒤로 숨거나 좌표 튀는 현상 원천 차단
+        if (panel.parentElement !== document.body) {
+          document.body.appendChild(panel);
+        }
+        panel.addEventListener('pointerdown', () => {
+          if (typeof window.r64BringPopupToFront === 'function') window.r64BringPopupToFront(panel);
         });
         let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0, rafId = 0, pendX = 0, pendY = 0;
         head.addEventListener('pointerdown', (e) => {
@@ -20427,10 +20434,11 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           dragging = true;
           const r = panel.getBoundingClientRect();
           sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top;
+          panel.style.right = 'auto'; panel.style.bottom = 'auto';
           panel.style.left = ol + 'px'; panel.style.top = ot + 'px';
           panel.classList.add('r70-dragging');
           try { head.setPointerCapture(e.pointerId); } catch (_) {}
-          if (typeof r64BringPopupToFront === 'function') r64BringPopupToFront(panel);
+          if (typeof window.r64BringPopupToFront === 'function') window.r64BringPopupToFront(panel);
         });
         head.addEventListener('pointermove', (e) => {
           if (!dragging) return;
@@ -27564,7 +27572,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const effH = initH || 340;
       card.style.left = `${Math.max(12, Math.min(window.innerWidth - effW - 12, 40 + offset))}px`;
       card.style.top = `${Math.max(54, Math.min(window.innerHeight - effH - 12, 74 + offset))}px`;
-      card.style.zIndex = String(++fwpZCounter);
+      if (typeof window.r64BringPopupToFront === 'function') window.r64BringPopupToFront(card);
+      else card.style.zIndex = String(++fwpZCounter);
 
       let fwpResizeObserver = null;
       let fwpResizeSaveTimer = null;
@@ -27584,7 +27593,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         fwpResizeObserver.observe(card);
       }
 
-      card.addEventListener('mousedown', () => { card.style.zIndex = String(++fwpZCounter); });
+      card.addEventListener('pointerdown', () => {
+        if (typeof window.r64BringPopupToFront === 'function') window.r64BringPopupToFront(card);
+        else card.style.zIndex = String(++fwpZCounter);
+      });
 
       const head = document.createElement('div');
       head.className = 'fwp-head';
@@ -27678,7 +27690,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         startX = cx; startY = cy;
         origL = parseFloat(card.style.left) || 40;
         origT = parseFloat(card.style.top) || 74;
-        card.style.zIndex = String(++fwpZCounter);
+        if (typeof window.r64BringPopupToFront === 'function') window.r64BringPopupToFront(card);
+      else card.style.zIndex = String(++fwpZCounter);
       };
       const onMove = (cx, cy) => {
         if (!dragging) return;
@@ -30478,9 +30491,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
     function r64BringPopupToFront(el) {
       if (!el) return;
-      window.__r64TopZ = Math.max(window.__r64TopZ || 100050, 100050) + 1;
-      el.style.zIndex = String(window.__r64TopZ);
+      window.__r64TopZ = Math.max(window.__r64TopZ || 100055, 100055) + 1;
+      el.style.setProperty('z-index', String(window.__r64TopZ), 'important');
     }
+    window.r64BringPopupToFront = r64BringPopupToFront;
 
     function r64IsUrlLike(str) {
       const s = (str || '').trim();
