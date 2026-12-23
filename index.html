@@ -10137,6 +10137,18 @@
       padding: 0 5px !important;
     }
     html[data-layout="mobile"] #dailyGoalPill.goal-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 2px !important;
+      max-width: 82px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      padding: 0 6px !important;
+      font-size: 0.68rem !important;
+      flex-shrink: 0 !important;
+    }
+    html[data-layout="mobile"] #dailyGoalPill .today-breakdown-chip {
       display: none !important;
     }
     html[data-layout="mobile"] #btnHeaderMore {
@@ -12252,6 +12264,183 @@
       box-sizing: border-box !important;
       white-space: nowrap !important;
     }
+
+    /* === Round 76: 모바일 상태색상 · 단일 더보기 메뉴(⋯) · 칸넘침/줄넘음 원천 차단 === */
+    .word-header-card[data-word-status="known"],
+    .sidebar-item[data-word-status="known"] {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
+      border-left: 3.5px solid #10b981 !important;
+    }
+    .word-header-card[data-word-status="unknown"],
+    .sidebar-item[data-word-status="unknown"] {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.05) 100%) !important;
+      border-left: 3.5px solid #ef4444 !important;
+    }
+    .word-header-card[data-word-status="review"],
+    .sidebar-item[data-word-status="review"] {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+      border-left: 3.5px solid #f59e0b !important;
+    }
+    .sidebar-item.active[data-word-status="known"] {
+      box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.55) !important;
+    }
+    .sidebar-item.active[data-word-status="unknown"] {
+      box-shadow: inset 0 0 0 1.5px rgba(239, 68, 68, 0.55) !important;
+    }
+    .sidebar-item.active[data-word-status="review"] {
+      box-shadow: inset 0 0 0 1.5px rgba(245, 158, 11, 0.55) !important;
+    }
+
+    /* 모바일 단일 더보기 버튼 (PC에서는 숨김) */
+    .r76-mob-word-menu-btn {
+      display: none;
+    }
+    .r76-mob-word-popover {
+      position: fixed;
+      z-index: 9999;
+      min-width: 210px;
+      max-width: min(270px, calc(100vw - 20px));
+      background: var(--bg-card, #ffffff);
+      color: var(--text-primary, #111827);
+      border: 1px solid var(--border, #e5e7eb);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .r76-mob-word-popover.open {
+      display: flex;
+    }
+    .r76-mob-pop-info {
+      font-size: 0.72rem;
+      color: var(--text-muted, #6b7280);
+      padding: 5px 8px 7px;
+      border-bottom: 1px solid var(--border, #e5e7eb);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .r76-mob-pop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-primary, #111827);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .r76-mob-pop-item:active,
+    .r76-mob-pop-item:hover {
+      background: var(--bg-subtle, rgba(99, 102, 241, 0.1));
+    }
+
+    html[data-layout="mobile"] .word-header-card {
+      position: relative !important;
+      padding: 8px 10px !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    html[data-layout="mobile"] .word-header-card .word-meta-row {
+      padding-right: 40px !important;
+      gap: 5px !important;
+      overflow: hidden !important;
+      flex-wrap: nowrap !important;
+    }
+    /* 모바일 단어 카드에서 원본번호·신규/복습·미체크/상태 텍스트 배지 숨김 (색상 + ⋯ 팝오버로 통합) */
+    html[data-layout="mobile"] #r62OriginPill,
+    html[data-layout="mobile"] #wordStageBadge,
+    html[data-layout="mobile"] #wordStatusBadge {
+      display: none !important;
+    }
+    /* 모바일에서 개별 5개 아이콘 숨기고 단일 ⋯ 버튼으로 통합 */
+    html[data-layout="mobile"] .word-header-card .word-quick-icons {
+      display: none !important;
+    }
+    html[data-layout="mobile"] .r76-mob-word-menu-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: absolute !important;
+      top: 7px !important;
+      right: 8px !important;
+      width: 30px !important;
+      height: 26px !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--border, #d1d5db) !important;
+      background: var(--bg-subtle, rgba(148, 163, 184, 0.12)) !important;
+      color: var(--text-primary, #111827) !important;
+      font-size: 0.95rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      cursor: pointer !important;
+      z-index: 4 !important;
+      padding: 0 !important;
+    }
+    /* 모바일 단어 목록 행: 상태 텍스트 배지·PC 팝업 버튼 숨기고 칸 넘침/겹침 완전 차단 */
+    html[data-layout="mobile"] .sidebar-item {
+      gap: 4px !important;
+      padding: 4px 8px !important;
+      overflow: hidden !important;
+      max-width: 100% !important;
+    }
+    html[data-layout="mobile"] .sidebar-item .status-dot-badge,
+    html[data-layout="mobile"] .sidebar-item .sidebar-popout-btn {
+      display: none !important;
+    }
+    html[data-layout="mobile"] .sidebar-item .word-label {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    html[data-layout="mobile"] .sidebar-item .sidebar-item-meta {
+      flex: 0 0 auto !important;
+      gap: 3px !important;
+      max-width: 78px !important;
+      overflow: hidden !important;
+    }
+    /* 모바일 하단/사이드바 버튼 줄넘음·칸넘침 방지 */
+    html[data-layout="mobile"] .r67-last-study-bar {
+      height: 30px !important;
+      min-height: 30px !important;
+      max-height: 30px !important;
+      padding: 0 6px !important;
+      overflow: hidden !important;
+    }
+    html[data-layout="mobile"] .r67-last-jump-group {
+      flex-wrap: nowrap !important;
+      overflow: hidden !important;
+      min-width: 0 !important;
+    }
+    html[data-layout="mobile"] .r67-last-btn,
+    html[data-layout="mobile"] .r73-global-last-btn {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      min-width: 0 !important;
+      line-height: 1.1 !important;
+    }
+    html[data-layout="mobile"] .r67-last-btn.check-pill {
+      max-width: 96px !important;
+      flex-shrink: 0 !important;
+    }
+    html[data-layout="mobile"] .mark-btn-bar .mark-btn,
+    html[data-layout="mobile"] .nav-btn-bar .nav-btn,
+    html[data-layout="mobile"] .video-quick-bar button {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      min-width: 0 !important;
+    }
   </style>
 </head>
 <body>
@@ -12784,6 +12973,7 @@
                     <div class="word-title-text" id="topWordTitle">단어를 불러오는 중...</div>
                 <div class="word-synonyms-wrap" id="wordSynonymsWrap" style="display:none;"></div>
               </div>
+                  <button type="button" id="btnR76MobWordMenu" class="r76-mob-word-menu-btn" aria-label="단어 도구 메뉴" title="원본 정보 · 짝 · 비교 · 단어장 · 즐겨찾기 · 발음">⋯</button>
                   <div class="word-quick-icons">
                     <button type="button" id="btnOpenWordToolsPopup" class="circle-icon-btn word-tools-trigger" title="헷갈리는 짝 · 내 단어장 관리 팝업 열기">🔗<span id="wordPairBadgeDot" class="pair-dot-badge" style="display:none;">0</span></button>
                     <button type="button" id="btnCompareCurrentWord" class="circle-icon-btn" title="이 단어를 비교함에 담기 / 빼기">⚖️</button>
@@ -14381,19 +14571,133 @@
           const localProf = userProfiles[uid];
           const cloudTime = Date.parse(data.profile.updatedAt || 0) || 0;
           const localTime = Date.parse((localProf && localProf.updatedAt) || 0) || 0;
-          const shouldApply = onlyIfNewer
-            ? (!localProf || cloudTime > localTime)
-            : (!localProf || cloudTime >= localTime || Object.keys(localProf.statusMap || {}).length === 0);
 
+          // R76: PC ↔ 모바일 단어별 타임스탬프 기반 양방향 스마트 병합 (단순 덮어쓰기/무시 방지)
+          const mergedRes = (function mergeCloudAndLocalProfile(loc, cld) {
+            if (!loc) return { profile: cld, changed: true };
+            const out = { ...cld, ...loc };
+            let changed = false;
+
+            // 1) wordHistory: 단어별 체크 이력 타임스탬프 합집합 병합
+            const locHist = (loc.wordHistory && typeof loc.wordHistory === 'object') ? loc.wordHistory : {};
+            const cldHist = (cld.wordHistory && typeof cld.wordHistory === 'object') ? cld.wordHistory : {};
+            const mergedHist = {};
+            const allHistKeys = new Set([...Object.keys(locHist), ...Object.keys(cldHist)]);
+            const getEntryTs = (e) => {
+              if (!e || typeof e !== 'object') return 0;
+              return Number(e.ts || e.t || Date.parse(e.at || e.date || '') || 0);
+            };
+            allHistKeys.forEach(wk => {
+              const la = Array.isArray(locHist[wk]) ? locHist[wk] : [];
+              const ca = Array.isArray(cldHist[wk]) ? cldHist[wk] : [];
+              if (ca.length === 0) { mergedHist[wk] = la; return; }
+              if (la.length === 0) { mergedHist[wk] = ca; changed = true; return; }
+              const seen = new Set();
+              const combined = [];
+              [...la, ...ca].forEach(ev => {
+                const ts = getEntryTs(ev);
+                const sig = `${ts}|${ev && ev.s ? ev.s : ''}`;
+                if (!seen.has(sig)) {
+                  seen.add(sig);
+                  combined.push(ev);
+                }
+              });
+              combined.sort((a, b) => getEntryTs(a) - getEntryTs(b));
+              if (combined.length !== la.length) changed = true;
+              mergedHist[wk] = combined;
+            });
+            out.wordHistory = mergedHist;
+
+            // 2) statusMap: 양쪽 다 있는 단어는 최신 wordHistory 타임스탬프 우선, 한쪽에만 있으면 보존
+            const locSt = (loc.statusMap && typeof loc.statusMap === 'object') ? loc.statusMap : {};
+            const cldSt = (cld.statusMap && typeof cld.statusMap === 'object') ? cld.statusMap : {};
+            const mergedSt = { ...locSt };
+            Object.keys(cldSt).forEach(wk => {
+              const cs = cldSt[wk];
+              if (!cs || cs === 'none') return;
+              const ls = locSt[wk];
+              if (!ls || ls === 'none') {
+                mergedSt[wk] = cs;
+                changed = true;
+              } else if (ls !== cs) {
+                const lArr = Array.isArray(locHist[wk]) ? locHist[wk] : [];
+                const cArr = Array.isArray(cldHist[wk]) ? cldHist[wk] : [];
+                const lTs = lArr.length ? getEntryTs(lArr[lArr.length - 1]) : localTime;
+                const cTs = cArr.length ? getEntryTs(cArr[cArr.length - 1]) : cloudTime;
+                if (cTs >= lTs) {
+                  mergedSt[wk] = cs;
+                  changed = true;
+                }
+              }
+            });
+            out.statusMap = mergedSt;
+
+            // 3) bookmarks 합집합 병합
+            const locBm = Array.isArray(loc.bookmarks) ? loc.bookmarks : [];
+            const cldBm = Array.isArray(cld.bookmarks) ? cld.bookmarks : [];
+            const bmSet = new Set([...locBm, ...cldBm]);
+            if (bmSet.size !== locBm.length) changed = true;
+            out.bookmarks = Array.from(bmSet);
+
+            // 4) dailyLogs / dailyStats / wordMemos / lastStudyMap / globalLastStudy / viewPrefs 최신 병합
+            if (cld.dailyLogs && typeof cld.dailyLogs === 'object') {
+              const dl = { ...(loc.dailyLogs || {}) };
+              Object.entries(cld.dailyLogs).forEach(([day, val]) => {
+                if (typeof val === 'number') {
+                  if ((dl[day] || 0) < val) { dl[day] = val; changed = true; }
+                } else if (val && typeof val === 'object') {
+                  const lv = dl[day] || {};
+                  const nextCnt = Math.max(Number(lv.count || 0), Number(val.count || 0));
+                  const nextNew = Math.max(Number(lv.newCount || 0), Number(val.newCount || 0));
+                  const nextRev = Math.max(Number(lv.reviewCount || 0), Number(val.reviewCount || 0));
+                  if (nextCnt !== Number(lv.count || 0) || nextNew !== Number(lv.newCount || 0) || nextRev !== Number(lv.reviewCount || 0)) {
+                    dl[day] = { ...lv, ...val, count: nextCnt, newCount: nextNew, reviewCount: nextRev };
+                    changed = true;
+                  }
+                }
+              });
+              out.dailyLogs = dl;
+            }
+            if (cld.wordMemos && typeof cld.wordMemos === 'object') {
+              const wm = { ...(loc.wordMemos || {}) };
+              Object.entries(cld.wordMemos).forEach(([k, v]) => {
+                if (v && !wm[k]) { wm[k] = v; changed = true; }
+              });
+              out.wordMemos = wm;
+            }
+            if (cld.lastStudyMap && typeof cld.lastStudyMap === 'object') {
+              out.lastStudyMap = { ...(loc.lastStudyMap || {}), ...cld.lastStudyMap };
+              Object.keys(loc.lastStudyMap || {}).forEach(k => {
+                const lr = loc.lastStudyMap[k] || {};
+                const cr = cld.lastStudyMap[k] || {};
+                out.lastStudyMap[k] = {
+                  stay: (Number(cr.stay?.ts || 0) > Number(lr.stay?.ts || 0)) ? cr.stay : (lr.stay || cr.stay),
+                  check: (Number(cr.check?.ts || 0) > Number(lr.check?.ts || 0)) ? cr.check : (lr.check || cr.check)
+                };
+              });
+            }
+            if (cld.globalLastStudy && Number(cld.globalLastStudy.ts || 0) > Number(loc.globalLastStudy?.ts || 0)) {
+              out.globalLastStudy = { ...cld.globalLastStudy };
+              changed = true;
+            }
+            if (cld.viewPrefs && Number(cld.viewPrefs.ts || 0) > Number(loc.viewPrefs?.ts || 0)) {
+              out.viewPrefs = { ...cld.viewPrefs };
+              changed = true;
+            }
+            out.updatedAt = new Date(Math.max(cloudTime, localTime, Date.now())).toISOString();
+            return { profile: out, changed };
+          })(localProf, data.profile);
+
+          const shouldApply = mergedRes.changed || !localProf || cloudTime > localTime || (!onlyIfNewer && cloudTime >= localTime);
+          const isValidSyncCat = (ck) => Boolean(ck && (CATEGORIES[ck] || String(ck).startsWith('vsort::') || String(ck).startsWith('merged::')));
           const localLastBefore = getSavedLastSession(uid);
           const cloudLast = data.profile.lastSession || null;
-          const cloudLastNewer = !!(cloudLast && cloudLast.catKey && CATEGORIES[cloudLast.catKey] &&
+          const cloudLastNewer = !!(cloudLast && isValidSyncCat(cloudLast.catKey) &&
             ((Date.parse(cloudLast.updatedAt || 0) || 0) > (Date.parse((localLastBefore && localLastBefore.updatedAt) || 0) || 0)));
 
           if (shouldApply || cloudLastNewer) {
             const bestLast = pickNewerLastSession(localLastBefore, cloudLast);
-            if (shouldApply) userProfiles[uid] = data.profile;
-            else if (!userProfiles[uid]) userProfiles[uid] = data.profile;
+            userProfiles[uid] = mergedRes.profile;
             if (bestLast) {
               userProfiles[uid].lastSession = bestLast;
               writeLocalLastSession(uid, bestLast);
@@ -14440,7 +14744,7 @@
                     if (cs) cs.value = currentCatKey;
                     if (typeof updateCatPickerTrigger === 'function') updateCatPickerTrigger();
                     loadCategoryData();
-                    if (bestLast.wordId !== undefined && bestLast.wordId !== null) jumpToWord(Number(bestLast.wordId));
+                    if (bestLast.wordId !== undefined && bestLast.wordId !== null) jumpToWord(Number(bestLast.wordId), bestLast.itemCatKey || null);
                   } finally {
                     isRestoringLastSession = false;
                   }
@@ -14472,12 +14776,11 @@
     }
 
     function autoPullCloudOnReturn() {
-      if (cloudPushDirty) return;
       const base = getCloudBaseUrl();
       if (!base || uiPrefs.cloudAutoSync === false) return;
       if (!currentUserId || currentUserId === ADMIN_ROLE_ID || currentUserId === '게스트') return;
       const now = Date.now();
-      if (now - lastCloudAutoPullAt < 5000) return;
+      if (now - lastCloudAutoPullAt < 4000) return;
       lastCloudAutoPullAt = now;
       pullUserProfileFromCloud(currentUserId, true, { onlyIfNewer: true });
     }
@@ -14518,7 +14821,7 @@
       }
     }
 
-    const CLOUD_PUSH_DEBOUNCE_MS = 45000;
+    const CLOUD_PUSH_DEBOUNCE_MS = 6000;
 
     function scheduleCloudPush() {
       const base = getCloudBaseUrl();
@@ -14527,7 +14830,7 @@
       cloudPushDirty = true;
       updateCloudStatusBadge('ready', '💾 저장됨·대기');
       const _sp = document.getElementById('cloudStatusPill');
-      if (_sp) _sp.title = '기기에 즉시 저장됨! 클릭하면 45초를 기다리지 않고 지금 바로 클라우드에 동기화합니다 (KV 쓰기 절약 모드)';
+      if (_sp) _sp.title = '기기에 즉시 저장됨! 6초 내 자동 클라우드 동기화 (클릭 시 즉시 동기화)';
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
         cloudPushTimer = null;
@@ -18828,6 +19131,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
       // 1~7회 체크 배경 게이지 & 횟수 배지 적용 (word-header-card)
       const headerCardEl = document.querySelector('.word-header-card');
+      if (headerCardEl) headerCardEl.dataset.wordStatus = status || 'none';
       const chkInfo = applyCheckVisual(headerCardEl, key);
       const isAnswerHiddenMode = (studyType === 'REVERSE' || studyType === 'CHOICE') && !isRevealed;
       if (headerCardEl) {
@@ -19122,7 +19426,8 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         recordTodayStudyHit(cur, type, itemCatKey);
         const labels = { known: '✅ 아는 문제로 체크', unknown: '❌ 모르는 문제로 체크', review: '⚠️ 재확인으로 체크' };
         if (typeof r67RecordLastCheck === 'function') {
-          r67RecordLastCheck(currentCatKey, itemCatKey, cur.id, cur.text, type);
+          const _chkSeq = (typeof cur.displaySeq === 'number' && cur.displaySeq > 0) ? cur.displaySeq : (currentIndex + 1);
+          r67RecordLastCheck(currentCatKey, itemCatKey, cur.id, cur.text, type, _chkSeq);
         }
         showToast(labels[type]);
       }
@@ -19363,6 +19668,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
 
         const key = getWordKey(item.id, itemCatKey);
         const st = statusMap[key] || 'none';
+        div.dataset.wordStatus = st;
         const badgeText = st === 'known' ? '완료' : st === 'unknown' ? '모름' : st === 'review' ? '재확인' : '미체크';
         const isHidden = hiddenWords.has(item.id);
         const isBm = bookmarkSet.has(key);
@@ -21928,6 +22234,7 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           }
         }
       }
+      div.dataset.wordStatus = st;
       const badgeText = st === 'known' ? '완료' : st === 'unknown' ? '모름' : st === 'review' ? '재확인' : '미체크';
       const isHidden = hiddenWords.has(item.id);
       const isBm = bookmarkSet.has(key);
@@ -31669,21 +31976,130 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       el.style.height = h + 'px';
     };
 
+    function r76GetItemOid(itemCatKey, id) {
+      try {
+        const cat = (typeof CATEGORIES !== 'undefined' && CATEGORIES[itemCatKey]) ? CATEGORIES[itemCatKey] : null;
+        if (!cat || !cat.urls) return '';
+        const u = cat.urls[String(id)] || cat.urls[String(parseInt(id, 10))] || '';
+        const m = String(u).match(/(?:origin_no|originNo|sign_no)=(\d+)/i);
+        return m ? m[1] : '';
+      } catch (_) { return ''; }
+    }
+
+    function r76PrimaryTerm(text) {
+      const raw = (typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '';
+      return decodeHtmlEntities(String(raw)).trim();
+    }
+
+    function r76GetGroupMapKey(catKey) {
+      try {
+        if (typeof r73InspectCurrentGroup === 'function' && catKey === currentCatKey) {
+          const g = r73InspectCurrentGroup();
+          if (g && g.baseName) return `group::${g.baseName}`;
+        }
+        if (typeof catKey === 'string' && catKey.startsWith('vsort::')) {
+          const parts = catKey.split('::');
+          if (parts[3]) return `group::${parts[3]}`;
+        }
+        if (typeof CATEGORIES !== 'undefined' && CATEGORIES[catKey] && typeof parseCategoryHierarchyMeta === 'function') {
+          const m = parseCategoryHierarchyMeta(catKey, CATEGORIES[catKey]);
+          if (m && m.baseName) return `group::${m.baseName}`;
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    window.r76FindWordIndexInList = function(list, target) {
+      if (!Array.isArray(list) || list.length === 0 || !target) return -1;
+      const tId = Number(target.id);
+      const tCat = target.itemCatKey || '';
+      const tOid = target.oid ? String(target.oid) : '';
+      const tText = target.text ? r76PrimaryTerm(target.text) : '';
+      const tSeq = target.seqNo ? Number(target.seqNo) : 0;
+
+      // 1순위: origin_no(OID) 정확 일치 (데이터 번들 번호 재배치에도 100% 불변)
+      if (tOid) {
+        const iOid = list.findIndex(w => r76GetItemOid(getItemCatKey(w), w.id) === tOid);
+        if (iOid >= 0) return iOid;
+      }
+      // 2순위: itemCatKey + id 일치 (단, 저장된 표제어가 있는데 전혀 다른 단어면 건너뜀)
+      if (tCat && Number.isFinite(tId)) {
+        const iExact = list.findIndex(w => Number(w.id) === tId && getItemCatKey(w) === tCat);
+        if (iExact >= 0) {
+          if (!tText || r76PrimaryTerm(list[iExact].text) === tText) return iExact;
+        }
+      }
+      // 3순위: 대표 표제어 정확 일치 (itemCatKey 일치 우선)
+      if (tText) {
+        if (tCat) {
+          const iTextCat = list.findIndex(w => getItemCatKey(w) === tCat && r76PrimaryTerm(w.text) === tText);
+          if (iTextCat >= 0) return iTextCat;
+        }
+        const iText = list.findIndex(w => r76PrimaryTerm(w.text) === tText);
+        if (iText >= 0) return iText;
+      }
+      // 4순위: displaySeq 일치 (vsort 묶음 내 표시 번호)
+      if (tSeq > 0) {
+        const iSeq = list.findIndex(w => Number(w.displaySeq) === tSeq);
+        if (iSeq >= 0) return iSeq;
+      }
+      // 5순위: 최후 수단 id 일치
+      if (Number.isFinite(tId)) {
+        return list.findIndex(w => Number(w.id) === tId);
+      }
+      return -1;
+    };
+
     function r67JumpSafe(target) {
-      if (!target) return;
-      const tId = target.id;
-      const tCat = target.itemCatKey || currentCatKey;
-      let idx = activeList.findIndex(w => w.id === tId && getItemCatKey(w) === tCat);
-      if (idx < 0) idx = activeList.findIndex(w => w.id === tId);
+      if (!target) {
+        showToast('이동할 기록이 아직 없습니다.');
+        return;
+      }
+      let idx = window.r76FindWordIndexInList(activeList, target);
+      if (idx < 0 && Array.isArray(wordList) && wordList.length > 0) {
+        // 현재 필터(예: 미체크 필터)로 가려진 경우 전체 학습 목록으로 자동 해제 후 이동
+        const fullIdx = window.r76FindWordIndexInList(wordList, target);
+        if (fullIdx >= 0) {
+          activeList = (typeof r59ApplySortAndFilters === 'function') ? r59ApplySortAndFilters(wordList) : [...wordList];
+          currentMode = 'FULL';
+          if (typeof updateModeBadge === 'function') updateModeBadge('전체 학습', 'FULL');
+          idx = window.r76FindWordIndexInList(activeList, target);
+        }
+      }
+      // 현재 vsort:: 묶음에 없고 같은 과목의 다른 묶음에 있는 경우 해당 묶음으로 자동 전환
+      if (idx < 0 && typeof currentCatKey === 'string' && currentCatKey.startsWith('vsort::') && typeof r73InspectCurrentGroup === 'function') {
+        const info = r73InspectCurrentGroup();
+        if (info && typeof r62BuildVirtualSortedChunks === 'function') {
+          const chunks = r62BuildVirtualSortedChunks(info.l1, info.baseName, info.siblings, info.activeSort, info.activeChunkSize);
+          const foundChunk = chunks.find(ch => window.r76FindWordIndexInList(ch.words || [], target) >= 0);
+          if (foundChunk) {
+            if (typeof selectCategoryFromTree === 'function') selectCategoryFromTree(foundChunk.key);
+            else { currentCatKey = foundChunk.key; loadCategoryData(); }
+            idx = window.r76FindWordIndexInList(activeList, target);
+          }
+        }
+      }
+
       if (idx >= 0) {
+        clearAllTimers();
+        currentVideoPlayCount = 0;
         currentIndex = idx;
         isRevealed = (studyType === 'VOCAB');
         updateCard();
         renderSidebar();
         if (typeof updateSidebarActive === 'function') updateSidebarActive(true);
-        showToast(`📍 #${target.seqNo || tId} ${target.text} 단어로 이동했습니다.`);
+        if (typeof uiPrefs !== 'undefined' && uiPrefs.layout === 'mobile' && typeof closeMobileDrawer === 'function') {
+          closeMobileDrawer();
+        }
+        const curW = activeList[idx];
+        const dispNo = (curW && typeof curW.displaySeq === 'number' && curW.displaySeq > 0) ? curW.displaySeq : (target.seqNo || (idx + 1));
+        const dispText = curW ? r76PrimaryTerm(curW.text) : (target.text || '');
+        showToast(`📍 #${dispNo} ${dispText} 단어로 이동했습니다.`);
       } else if (typeof jumpToWord === 'function') {
-        jumpToWord(tId, tCat);
+        jumpToWord(target.id, target.itemCatKey || null);
+        if (typeof uiPrefs !== 'undefined' && uiPrefs.layout === 'mobile' && typeof closeMobileDrawer === 'function') {
+          closeMobileDrawer();
+        }
       }
     }
 
@@ -31695,10 +32111,19 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         r67RenderLastStudyBar();
         return;
       }
-      const shortWord = decodeHtmlEntities((typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '');
+      const shortWord = r76PrimaryTerm(text);
+      const effItemCat = itemCatKey || catKey;
+      const oid = r76GetItemOid(effItemCat, id);
+      const entry = { itemCatKey: effItemCat, id, text: shortWord, seqNo: seqNo || id, oid, ts: Date.now() };
       const rec = r67LastStudyMap[catKey] || {};
-      rec.stay = { itemCatKey: itemCatKey || catKey, id, text: shortWord, seqNo: seqNo || id, ts: Date.now() };
+      rec.stay = entry;
       r67LastStudyMap[catKey] = rec;
+      const grpKey = r76GetGroupMapKey(catKey);
+      if (grpKey) {
+        const gRec = r67LastStudyMap[grpKey] || {};
+        gRec.stay = entry;
+        r67LastStudyMap[grpKey] = gRec;
+      }
       clearTimeout(window._r70StaySaveTimer);
       window._r70StaySaveTimer = setTimeout(() => {
         safeStorage.set(R67_LAST_MAP_KEY, JSON.stringify(r67LastStudyMap));
@@ -31706,32 +32131,55 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       r67RenderLastStudyBar();
     };
 
-    window.r67RecordLastCheck = function(catKey, itemCatKey, id, text, status) {
+    window.r67RecordLastCheck = function(catKey, itemCatKey, id, text, status, seqNo) {
       if (!catKey) return;
-      const shortWord = decodeHtmlEntities((typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '');
+      const shortWord = r76PrimaryTerm(text);
+      const effItemCat = itemCatKey || catKey;
+      const oid = r76GetItemOid(effItemCat, id);
+      const entry = { itemCatKey: effItemCat, id, text: shortWord, status, seqNo: seqNo || id, oid, ts: Date.now() };
       const rec = r67LastStudyMap[catKey] || {};
-      rec.check = { itemCatKey: itemCatKey || catKey, id, text: shortWord, status, ts: Date.now() };
+      rec.check = entry;
       r67LastStudyMap[catKey] = rec;
+      const grpKey = r76GetGroupMapKey(catKey);
+      if (grpKey) {
+        const gRec = r67LastStudyMap[grpKey] || {};
+        gRec.check = entry;
+        r67LastStudyMap[grpKey] = gRec;
+      }
       r67SaveState();
       r67RenderLastStudyBar();
     };
+
+    function r76ResolveLastRecForCurrent() {
+      const direct = r67LastStudyMap[currentCatKey] || {};
+      const grpKey = r76GetGroupMapKey(currentCatKey);
+      const grp = grpKey ? (r67LastStudyMap[grpKey] || {}) : {};
+      const pick = (a, b) => {
+        if (a && b) return Number(b.ts || 0) > Number(a.ts || 0) ? b : a;
+        return a || b || null;
+      };
+      return {
+        stay: pick(direct.stay, grp.stay),
+        check: pick(direct.check, grp.check)
+      };
+    }
 
     window.r67RenderLastStudyBar = function() {
       const stayBtn = document.getElementById('btnR67JumpLastStay');
       const chkBtn = document.getElementById('btnR67JumpLastCheck');
       if (!stayBtn) return;
-      const rec = r67LastStudyMap[currentCatKey] || {};
+      const rec = r76ResolveLastRecForCurrent();
       const snap = r67SessionSnapshot[currentCatKey];
       const stay = snap || rec.stay;
       const chk = rec.check;
 
       if (stay) {
-        stayBtn.textContent = `📍 이전 머문 #${stay.seqNo || stay.id} ${stay.text}`;
-        stayBtn.title = `이전에 마지막으로 머문 단어: #${stay.seqNo || stay.id} ${stay.text}` + (chk ? ` / 마지막 체크: #${chk.id} ${chk.text}` : '') + ' (클릭 시 이동)';
+        stayBtn.textContent = `📍 #${stay.seqNo || stay.id} ${stay.text}`;
+        stayBtn.title = `이전에 마지막으로 머문 단어: #${stay.seqNo || stay.id} ${stay.text}` + (chk ? ` / 마지막 체크: #${chk.seqNo || chk.id} ${chk.text}` : '') + ' (클릭 시 이동)';
         stayBtn.disabled = false;
       } else if (chk) {
-        stayBtn.textContent = `✓ 마지막 체크 #${chk.id} ${chk.text}`;
-        stayBtn.title = `마지막 체크 단어: #${chk.id} ${chk.text} (클릭 시 이동)`;
+        stayBtn.textContent = `✓ #${chk.seqNo || chk.id} ${chk.text}`;
+        stayBtn.title = `마지막 체크 단어: #${chk.seqNo || chk.id} ${chk.text} (클릭 시 이동)`;
         stayBtn.disabled = false;
       } else {
         stayBtn.textContent = '📍 마지막 학습: 기록 없음';
@@ -31740,10 +32188,10 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
 
       if (chkBtn) {
-        if (chk && (!stay || stay.id !== chk.id || stay.itemCatKey !== chk.itemCatKey)) {
+        if (chk) {
           chkBtn.style.display = 'inline-flex';
-          chkBtn.textContent = `✓ ${chk.text}`;
-          chkBtn.title = `마지막 체크 단어(#${chk.id} ${chk.text})로 바로 이동`;
+          chkBtn.textContent = `✓ #${chk.seqNo || chk.id} ${chk.text}`;
+          chkBtn.title = `마지막 체크 단어(#${chk.seqNo || chk.id} ${chk.text})로 바로 이동`;
         } else {
           chkBtn.style.display = 'none';
         }
@@ -31846,12 +32294,12 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
     function initRound67LastStudy() {
       r67LoadState();
       document.getElementById('btnR67JumpLastStay')?.addEventListener('click', () => {
-        const rec = r67LastStudyMap[currentCatKey] || {};
+        const rec = r76ResolveLastRecForCurrent();
         const target = r67SessionSnapshot[currentCatKey] || rec.stay || rec.check;
         r67JumpSafe(target);
       });
       document.getElementById('btnR67JumpLastCheck')?.addEventListener('click', () => {
-        const rec = r67LastStudyMap[currentCatKey] || {};
+        const rec = r76ResolveLastRecForCurrent();
         r67JumpSafe(rec.check);
       });
       r67RenderLastStudyBar();
@@ -32116,7 +32564,6 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       const gl = r73GlobalLastStudy;
       if (!gl || !gl.catKey) return;
       let targetCatKey = gl.catKey;
-      // vsort:: 키라면 저장된 정렬·묶음 크기로 정확히 재구성
       if (targetCatKey.startsWith('vsort::') && typeof r62RebuildVirtualChunkMeta === 'function') {
         r62RebuildVirtualChunkMeta(targetCatKey);
       }
@@ -32124,12 +32571,9 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
         if (typeof selectCategoryFromTree === 'function') selectCategoryFromTree(targetCatKey);
         else { currentCatKey = targetCatKey; loadCategoryData(); }
       }
-      if (typeof jumpToWord === 'function') {
-        jumpToWord(gl.id, gl.itemCatKey || null);
-      }
+      r67JumpSafe(gl);
       r73SyncUnifiedBarUI();
       r73RenderGlobalLastBtn();
-      showToast(`🌍 마지막 학습 위치(#${gl.seqNo || gl.id} ${gl.text})로 그대로 복귀했습니다.`);
     }
 
     // 망각곡선 기반 오늘의 복습 큐 생성 (Spaced-Repetition Urgency)
@@ -32205,14 +32649,16 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
       }
       const info = r73InspectCurrentGroup();
       const shortWord = decodeHtmlEntities((typeof parseWordTerms === 'function' ? parseWordTerms(text)[0] : text) || text || '');
+      const effItemCat73 = itemCatKey || catKey;
       r73GlobalLastStudy = {
         catKey,
         baseName: info ? info.baseName : ((CATEGORIES[catKey] && CATEGORIES[catKey].title) || catKey),
         sortMode: info ? info.activeSort : 'default',
         chunkSize: info ? info.activeChunkSize : r73ViewPrefs.chunkSize,
         chunkIdx: info ? info.activePartNo : 1,
-        itemCatKey: itemCatKey || catKey,
+        itemCatKey: effItemCat73,
         id,
+        oid: r76GetItemOid(effItemCat73, id),
         text: shortWord,
         seqNo: seqNo || id,
         ts: Date.now()
@@ -32286,6 +32732,74 @@ ${cleanDesc || '수형 설명 없음'}${cleanComb ? `
           return res;
         };
       }
+
+      // R76: 모바일 단일 '⋯' 단어 도구 팝오버 메뉴 (원본 정보 + 짝/비교/단어장/즐겨찾기/발음 통합)
+      (function initR76MobileWordMenu() {
+        const trigger = document.getElementById('btnR76MobWordMenu');
+        if (!trigger || trigger.dataset.r76Bound === '1') return;
+        trigger.dataset.r76Bound = '1';
+
+        let pop = document.getElementById('r76MobWordPopover');
+        if (!pop) {
+          pop = document.createElement('div');
+          pop.id = 'r76MobWordPopover';
+          pop.className = 'r76-mob-word-popover';
+          pop.setAttribute('role', 'menu');
+          document.body.appendChild(pop);
+        }
+
+        const closePop = () => { pop.classList.remove('open'); };
+
+        const renderAndOpen = () => {
+          const origTxt = (document.getElementById('r62OriginPill')?.textContent || '').trim();
+          const stageTxt = (document.getElementById('wordStageBadge')?.textContent || '').trim();
+          const statusTxt = (document.getElementById('wordStatusBadge')?.textContent || '').trim();
+          const bmText = (document.getElementById('btnBookmarkWord')?.textContent || '☆').trim();
+          const pairDot = document.getElementById('wordPairBadgeDot');
+          const pairCnt = (pairDot && pairDot.style.display !== 'none') ? pairDot.textContent.trim() : '';
+
+          const infoParts = [statusTxt, stageTxt, origTxt].filter(Boolean);
+          pop.innerHTML = `
+            <div class="r76-mob-pop-info">${escapeHtml(infoParts.join(' · ') || '단어 정보')}</div>
+            <button type="button" class="r76-mob-pop-item" data-r76-act="btnOpenWordToolsPopup"><span>🔗 헷갈리는 짝${pairCnt ? ' (' + escapeHtml(pairCnt) + ')' : ''}</span><span>›</span></button>
+            <button type="button" class="r76-mob-pop-item" data-r76-act="btnCompareCurrentWord"><span>⚖️ 비교함 담기 / 빼기</span><span>›</span></button>
+            <button type="button" class="r76-mob-pop-item" data-r76-act="btnAddWordToCustomCat"><span>📁 내 단어장 담기</span><span>›</span></button>
+            <button type="button" class="r76-mob-pop-item" data-r76-act="btnBookmarkWord"><span>${escapeHtml(bmText)} 즐겨찾기</span><span>›</span></button>
+            <button type="button" class="r76-mob-pop-item" data-r76-act="btnQuickTts"><span>🔊 발음 듣기</span><span>›</span></button>
+          `;
+
+          pop.querySelectorAll('[data-r76-act]').forEach(b => {
+            b.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const targetId = b.dataset.r76Act;
+              closePop();
+              document.getElementById(targetId)?.click();
+            });
+          });
+
+          const r = trigger.getBoundingClientRect();
+          pop.classList.add('open');
+          const pw = pop.offsetWidth || 220;
+          const ph = pop.offsetHeight || 220;
+          const left = Math.max(10, Math.min(window.innerWidth - pw - 10, r.right - pw));
+          let top = r.bottom + 6;
+          if (top + ph > window.innerHeight - 10) top = Math.max(10, r.top - ph - 6);
+          pop.style.left = left + 'px';
+          pop.style.top = top + 'px';
+        };
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (pop.classList.contains('open')) closePop();
+          else renderAndOpen();
+        });
+        document.addEventListener('click', (e) => {
+          if (pop.classList.contains('open') && !pop.contains(e.target) && e.target !== trigger) {
+            closePop();
+          }
+        });
+        window.addEventListener('resize', closePop);
+      })();
       r73SyncUnifiedBarUI();
       r73RenderGlobalLastBtn();
     }
