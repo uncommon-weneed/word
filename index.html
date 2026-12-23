@@ -14821,7 +14821,7 @@
       }
     }
 
-    const CLOUD_PUSH_DEBOUNCE_MS = 6000;
+    const CLOUD_PUSH_DEBOUNCE_MS = 45000;
 
     function scheduleCloudPush() {
       const base = getCloudBaseUrl();
@@ -14830,7 +14830,7 @@
       cloudPushDirty = true;
       updateCloudStatusBadge('ready', '💾 저장됨·대기');
       const _sp = document.getElementById('cloudStatusPill');
-      if (_sp) _sp.title = '기기에 즉시 저장됨! 6초 내 자동 클라우드 동기화 (클릭 시 즉시 동기화)';
+      if (_sp) _sp.title = '기기에 즉시 저장됨! 클릭하면 45초를 기다리지 않고 지금 바로 클라우드에 동기화합니다 (KV 쓰기 절약 모드)';
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
         cloudPushTimer = null;
